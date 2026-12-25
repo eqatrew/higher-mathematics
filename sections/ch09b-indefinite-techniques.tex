@@ -42,7 +42,7 @@
   &\cdot(x^2+p_1x+q_1)^{m_1}\cdots(x^2+p_rx+q_r)^{m_r},
 \end{aligned}
 \]
-其中 $a_1,\ldots,a_s$ 互不相同，$p_j^2-4q_j<0$，$b_0\ne0$。则存在\keyword{唯一}的一组常数 $A_{ih}$、$B_{jh}$、$C_{jh}$，使得
+其中 $a_1,\ldots,a_s$ 互不相同，各二次因式也两两不同，$p_j^2-4q_j<0$，$b_0\ne0$。则存在\keyword{唯一}的一组常数 $A_{ih}$、$B_{jh}$、$C_{jh}$，使得
 \[
 \begin{aligned}
   \frac{P(x)}{Q(x)}={}&\sum_{i=1}^{s}\sum_{h=1}^{k_i}\frac{A_{ih}}{(x-a_i)^h}\\
@@ -88,7 +88,7 @@
 分解只是第一步，真正的目的是积分。下面说明这四类部分分式都可以积出来。
 
 \begin{proposition}[四类部分分式的积分]\label{prop:ch09b-fourint}
-设各分母因式如注~\ref{rem:ch09b-fourtypes} 所述，$a>0$，则
+设各分母因式如注~\ref{rem:ch09b-fourtypes} 所述，$a\in\R$，则
 \begin{align}
   \int\frac{A}{x-a}\,\dd x&=A\ln|x-a|+C,\label{eq:ch09b-t1}\\
   \int\frac{A}{(x-a)^k}\,\dd x&=\frac{A}{(1-k)(x-a)^{k-1}}+C\quad(k\ge2),\label{eq:ch09b-t2}
@@ -96,9 +96,9 @@
 而当 $p^2-4q<0$ 时，记 $D=4q-p^2>0$，有
 \begin{equation}\label{eq:ch09b-t3}
   \int\frac{Bx+C}{x^2+px+q}\,\dd x
-  =\frac{B}{2}\ln(x^2+px+q)+\frac{2C-Bp}{\sqrt{D}}\arctan\frac{2x+p}{\sqrt{D}}+C .
+  =\frac{B}{2}\ln(x^2+px+q)+\frac{2C-Bp}{\sqrt{D}}\arctan\frac{2x+p}{\sqrt{D}}+C_0 .
 \end{equation}
-对于 $m$ 重不可约二次因式，则用下一节给出的递推公式逐次降低幂次。
+积分常数 $C_0$ 与分子中的系数 $C$ 无关。对于 $m$ 重不可约二次因式，用下文的递推公式逐次降低幂次。
 \end{proposition}
 \begin{proof}
 前一式与第二式由基本积分表直接得到。只证第三式。把分子拆成“分母导数的倍数”与常数：

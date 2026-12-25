@@ -138,7 +138,7 @@
 
 \section{可积条件与性质}\label{sec:ch10-properties}
 
-按定义验证可积性要排除所有分法与取法，实际中几乎无法操作。达布（\eng{Darboux}）的想法是：对每个固定分法，用上和、下和把一切可能的黎曼和夹住，于是可积性化归为“上、下和之差能否任意小”。
+按定义验证可积性要同时控制所有充分细的分法及任意取样点，实际中几乎无法操作。达布（\eng{Darboux}）的想法是：对每个固定分法，用上和、下和把一切可能的黎曼和夹住，于是可积性化归为“上、下和之差能否任意小”。
 
 \subsection{达布和与可积的充要条件}
 
@@ -175,7 +175,7 @@
 \begin{proof}
 （必要性）设 $f$ 可积、积分值为 $I$。任给 $\eps>0$，存在 $\delta>0$，使当 $\lambda(T)<\delta$ 时对任意取法都有 $\bigl|\sum f(\xi_i)\Delta x_i-I\bigr|<\eps$。取定这样的 $T$。由上、下确界的定义，可取 $\xi_i^{(1)}$、$\xi_i^{(2)}$ 使 $f(\xi_i^{(1)})\Delta x_i>M_i\Delta x_i-\eps/n$、$f(\xi_i^{(2)})\Delta x_i<m_i\Delta x_i+\eps/n$，相加得 $S(T)<I+2\eps$、$s(T)>I-2\eps$，故 $S(T)-s(T)<4\eps$。
 
-（充分性）设对任意 $\eps>0$ 存在 $T_0$ 使 $S(T_0)-s(T_0)<\eps$。记 $M=\sup\abs{f}$，$\nu$ 为 $T_0$ 的分点数。对任一分法 $T$，把 $T$ 与 $T_0$ 的分点合并得加细 $T'$，由引理 $s(T)\le s(T')\le S(T')\le S(T)$；$T'$ 至多把 $T$ 中 $\nu$ 个小区间切开，每切一个长度不超过 $\lambda(T)$ 的区间，上和与下和的改变量都不超过 $2M\lambda(T)$，故 $S(T)-s(T)\le\bigl[S(T_0)-s(T_0)\bigr]+4M\nu\lambda(T)$。令 $\overline I=\inf_T S(T)$、$\underline I=\sup_T s(T)$，由引理 $\underline I\le\overline I$，而上式给出 $\overline I-\underline I\le\eps$ 对任意 $\eps>0$ 成立，故二者相等，记作 $I$。对任意 $T$ 与取定的 $\xi_i$，$\bigl|\sum f(\xi_i)\Delta x_i-I\bigr|\le S(T)-s(T)$，当 $\lambda(T)<\eps/(4M\nu)$ 时右端小于 $2\eps$，故 $f$ 可积。
+（充分性）设对任意 $\eps>0$ 存在 $T_0$ 使 $S(T_0)-s(T_0)<\eps$。记 $M=1+\sup\abs{f}$，$\nu$ 为 $T_0$ 的分点数。对任一分法 $T$，把 $T$ 与 $T_0$ 的分点合并得加细 $T'$，由引理 $s(T)\le s(T')\le S(T')\le S(T)$；$T'$ 至多把 $T$ 中 $\nu$ 个小区间切开，每切一个长度不超过 $\lambda(T)$ 的区间，上和与下和的改变量都不超过 $2M\lambda(T)$，故 $S(T)-s(T)\le\bigl[S(T_0)-s(T_0)\bigr]+4M\nu\lambda(T)$。令 $\overline I=\inf_T S(T)$、$\underline I=\sup_T s(T)$，由引理 $\underline I\le\overline I$，而上式给出 $\overline I-\underline I\le\eps$ 对任意 $\eps>0$ 成立，故二者相等，记作 $I$。对任意 $T$ 与取定的 $\xi_i$，$\bigl|\sum f(\xi_i)\Delta x_i-I\bigr|\le S(T)-s(T)$，当 $\lambda(T)<\eps/(4M\nu)$ 时右端小于 $2\eps$，故 $f$ 可积。
 \end{proof}
 
 \subsection{可积的充分条件}
@@ -195,7 +195,7 @@ $f$ 在闭区间上一致连续：任给 $\eps>0$，存在 $\delta>0$，使当 $
 设 $f$ 在 $[a,b]$ 上有界且只有有限个间断点，则 $f$ 在 $[a,b]$ 上可积。
 \end{theorem}
 \begin{proof}[证明思路]
-设 $\abs{f}\le M$（$M=0$ 时 $f\equiv0$，显然可积），间断点为 $c_1,\ldots,c_k$。任给 $\eps>0$，取 $\eta=\dfrac{\eps}{8kM}$，用长度不超过 $2\eta$ 的开区间覆盖每个间断点，总长不超过 $2k\eta=\dfrac{\eps}{4M}$。挖去这些开区间后，$[a,b]$ 剩下有限个闭区间，$f$ 在其上连续从而一致连续；把每个剩余闭区间分得足够细，使振幅之和小于 $\dfrac{\eps}{2}$，再补上被挖去部分的分点得分法 $T$。于是落在剩余部分的振幅和小于 $\dfrac{\eps}{2}$，落在被挖去部分的振幅和不超过 $2M\cdot\dfrac{\eps}{4M}=\dfrac{\eps}{2}$，故 $\sum\omega_i\Delta x_i<\eps$，由定理~\ref{thm:ch10-darboux}，$f$ 可积。
+取 $M>0$ 使 $\abs f\le M$。若没有间断点，结论已证。否则用有限个小区间覆盖所有间断点，使总长小于 $\eps/(4M)$（端点用单侧区间）。在剩余有限个闭区间上，$f$ 分别一致连续。把它们分得足够细，使每个小区间上振幅 $\omega_i$ 小于 $\eps/[2(b-a)]$。将覆盖区间的端点也加入分法，则剩余部分的加权和 $\sum\omega_i\Delta x_i$ 至多为 $\eps/2$，覆盖部分的加权和小于 $2M\cdot\eps/(4M)=\eps/2$。由定理~\ref{thm:ch10-darboux}，$f$ 可积。
 \end{proof}
 
 \begin{theorem}[单调函数可积]\label{thm:ch10-mono}
@@ -212,7 +212,7 @@ $f$ 在闭区间上一致连续：任给 $\eps>0$，存在 $\delta>0$，使当 $
 \end{proof}
 
 \begin{remark}[三类可积函数的关系]\label{rem:ch10-classes}
-“连续”“有界且只有有限个间断点”“单调”都是可积的\keyword{充分条件}，且互不包含：连续函数可积，但只有一个跳跃间断点的函数也可积（定理~\ref{thm:ch10-finite}）而不连续；单调函数可积，却可以有无穷多个间断点。另一方面，有界函数仍可能不可积（注~\ref{rem:ch10-dirichlet}），可见它们都不是必要条件。
+在闭区间上，连续函数必有界，且间断点有零个，所以第一类包含于第二类。单调函数可以有无穷多个间断点，例如在 $[0,1]$ 上取 $f(0)=0$，并令 $f(x)=1/n$ 当 $1/(n+1)<x\le1/n$（$n\in\N^*$）。它单调不减，因而可积，却在每个 $1/n$（$n\ge2$）处跳跃。反过来，$x^2$ 在 $[-1,1]$ 上连续可积却不单调。可见三条都是充分条件，任何一条单独来看都不是必要条件。
 \end{remark}
 
 \subsection{定积分的基本性质}
@@ -368,7 +368,7 @@ $f$ 在闭区间上一致连续：任给 $\eps>0$，存在 $\delta>0$，使当 $
   \frac{\Delta\Phi}{\Delta x}-f(x)
   =\frac{1}{\Delta x}\int_x^{x+\Delta x}\bigl[f(t)-f(x)\bigr]\dd t
 \]
-（$\Delta x<0$ 时两端同时变号，等式仍成立）。由 $f$ 在 $x$ 处连续，任给 $\eps>0$，存在 $\delta>0$，使当 $\abs{t-x}<\delta$ 时 $\abs{f(t)-f(x)}<\eps$。故当 $0<\abs{\Delta x}<\delta$ 时，
+（$\Delta x<0$ 时用反向积分的约定，等式仍成立）。由 $f$ 在 $x$ 处连续，任给 $\eps>0$，存在 $\delta>0$，使当 $\abs{t-x}<\delta$ 时 $\abs{f(t)-f(x)}<\eps$。故当 $0<\abs{\Delta x}<\delta$ 时，
 \[
   \Bigl|\frac{\Delta\Phi}{\Delta x}-f(x)\Bigr|
   \le\frac{1}{\abs{\Delta x}}\Bigl|\int_x^{x+\Delta x}\abs{f(t)-f(x)}\,\dd t\Bigr|
@@ -376,6 +376,13 @@ $f$ 在闭区间上一致连续：任给 $\eps>0$，存在 $\delta>0$，使当 $
 \]
 因此 $\dlim_{\Delta x\to0}\dfrac{\Delta\Phi}{\Delta x}=f(x)$，即 $\Phi'(x)=f(x)$；端点处只考虑单侧增量，论证相同。
 \end{proof}
+\begin{tip}[被积函数有间断点时如何求导]
+上面的证明只用到了 $f$ 可积且在所求点 $x$ 连续。若内点 $c$ 的两侧极限都存在且有限，用同一估计分别考察左右差商，有
+\[
+ \Phi'_-(c)=f(c^-),\qquad \Phi'_+(c)=f(c^+).
+\]
+所以在跳跃间断点处 $\Phi$ 连续但不可导。在可去间断点处 $\Phi$ 仍可导，导数等于两侧极限的共同值。例如将 $f(t)=t^2$ 在 $0$ 的值单独改为 $1$，不改变积分 $\int_0^x f(t)\,\dd t=x^3/3$，故 $\Phi'(0)=0\ne f(0)$。
+\end{tip}
 
 \begin{corollary}[原函数存在定理]\label{cor:ch10-primitive}
 若 $f$ 在区间 $I$ 上连续，则对任意 $a\in I$，$\Phi(x)=\displaystyle\int_a^x f(t)\,\dd t$ 是 $f$ 在 $I$ 上的一个原函数。
@@ -483,7 +490,7 @@ $-\cos x$ 是 $\sin x$ 的原函数，故 $\displaystyle\int_0^{\pi}\sin x\,\dd 
 \subsection{换元积分法}
 
 \begin{theorem}[定积分的换元公式]\label{thm:ch10-subst}
-设 $f$ 在 $[a,b]$ 上连续，$x=\varphi(t)$ 在 $[\alpha,\beta]$ 上有连续导数，且 $t$ 从 $\alpha$ 变到 $\beta$ 时 $\varphi(t)$ 单调地从 $a$ 变到 $b$，即 $\varphi(\alpha)=a$、$\varphi(\beta)=b$（若 $\varphi$ 单调减少，则 $\varphi(\alpha)=b$、$\varphi(\beta)=a$）。则
+设 $\varphi$ 在以 $\alpha,\beta$ 为端点的闭区间上连续可导，$f$ 在包含 $\varphi$ 值域的区间上连续。按积分方向记 $a=\varphi(\alpha)$，$b=\varphi(\beta)$，不要求 $a<b$ 或 $\alpha<\beta$。则
 \begin{equation}\label{eq:ch10-subst}
   \int_a^b f(x)\,\dd x=\int_\alpha^\beta f\bigl(\varphi(t)\bigr)\,\varphi'(t)\,\dd t .
 \end{equation}
@@ -501,7 +508,11 @@ $-\cos x$ 是 $\sin x$ 的原函数，故 $\displaystyle\int_0^{\pi}\sin x\,\dd 
 \end{proof}
 
 \begin{remark}[换元的条件与要点]\label{rem:ch10-subscond}
-换元公式有三个要点：$\varphi$ 单调，保证 $t$ 与 $x$ 一一对应、从 $\alpha$ 到 $\beta$ 恰好走遍 $[a,b]$ 一次；$\varphi'$ 连续，保证复合后的被积函数连续、原函数存在；计算中最容易忘的是\keyword{换元必须换限}——要把上下限同时换成对应的 $\alpha$、$\beta$，算出结果后不必回代成 $x$。其实证明只用到 $F$ 与 $G$ 的复合关系，故 $\varphi$ 不单调时只要 $\varphi$ 有连续导数、$\varphi(\alpha)=a$、$\varphi(\beta)=b$ 且 $f$ 在 $\varphi$ 的值域上连续，式~\eqref{eq:ch10-subst} 仍成立；单调性主要是为保证一一对应。
+\keyword{换元时要换限，并保留方向。} 若 $\alpha<\beta$ 且 $\varphi$ 递减，则 $a>b$，左端是从大到小的积分。若交换积分限，就要补一个负号。例如令 $x=1-t$，有
+\[
+  \int_0^1 x^2\,\dd x=\int_1^0(1-t)^2(-\dd t)=\int_0^1(1-t)^2\,\dd t=\frac13 .
+\]
+上述公式由原函数的链式法则得到，不要求 $\varphi$ 单调。若解题时需要反解 $t=\varphi^{-1}(x)$，则要选好单调分支，必要时分段。
 \end{remark}
 
 \begin{example}[四分之一圆的面积]\label{ex:ch10-sub1}

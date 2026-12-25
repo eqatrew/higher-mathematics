@@ -269,9 +269,16 @@
   {\sffamily\small\color{hisFrame!80!black}\ignorespaces}%
 }{\end{tcolorbox}}
 
+% 完整讲义在章末提供复习入口。未包含附录 B 的选章版保留原有标题。
+\newcommand{\reviewlink}{%
+  \ifdefined\withreview
+    \hfill\begingroup\hypersetup{linkcolor=white}%
+    \hyperref[review:\arabic{chapter}]{\small 考点与自测\enspace 第~\pageref*{review:\arabic{chapter}}~页}%
+    \endgroup
+  \fi}
 \newenvironment{summary}[1][本章小结]{%
   \begin{tcolorbox}[mathbox,colframe=sumFrame,colback=sumBack,
-    title={#1},colbacktitle=sumFrame]%
+    title={#1\reviewlink},colbacktitle=sumFrame]%
   \noindent\ignorespaces
 }{\end{tcolorbox}}
 
@@ -349,7 +356,7 @@
   bookmarksnumbered=true,
   bookmarksopen=true,
   bookmarksopenlevel=1,
-  pdftitle={高等数学：从映射到分析学},
+  pdftitle={高等数学：从映射到分析学（考点修订版）},
   pdfauthor={冰绒},
   pdfsubject={高等数学笔记（编写：DeepSeek；校对：冰绒、GPT；防伪编号 BRGS-2026-1221-7E4A9C）},
   pdfkeywords={高等数学, 微积分, 极限, 连续, 导数, 微分, 中值定理, 不定积分, 定积分, 向量代数, 空间解析几何, 多元函数微分学, 重积分, 曲线积分, 曲面积分, 无穷级数, 微分方程, 积分深化, 经济应用, 学习笔记, 冰绒, DeepSeek, GPT, 防伪编号 BRGS-2026-1221-7E4A9C},

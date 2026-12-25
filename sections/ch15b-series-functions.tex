@@ -18,7 +18,7 @@
 \end{definition}
 
 \begin{theorem}[收敛半径与收敛域]\label{thm:ch15-radius}
-设 $\sum a_nx^n$ 的收敛半径为 $R$，则 $\abs{x}<R$ 时绝对收敛，$\abs{x}>R$ 时发散；在 $x=\pm R$ 处可能收敛也可能发散，须分别判断。因此收敛域是 $(-R,R)$、$[-R,R)$、$(-R,R]$、$[-R,R]$ 之一；$R=+\infty$ 时收敛域为 $(-\infty,+\infty)$，$R=0$ 时收敛域为 $\{0\}$。
+设 $\sum a_nx^n$ 的收敛半径为 $R$，则 $\abs{x}<R$ 时绝对收敛，$\abs{x}>R$ 时发散；当 $0<R<+\infty$ 时，在 $x=\pm R$ 处可能收敛也可能发散，须分别判断。因此收敛域是 $(-R,R)$、$[-R,R)$、$(-R,R]$、$[-R,R]$ 之一；$R=+\infty$ 时收敛域为 $(-\infty,+\infty)$，$R=0$ 时收敛域为 $\{0\}$。
 \end{theorem}
 \begin{proof}
 当 $\abs{x}<R$ 时，由上确界的定义存在收敛点 $x_0$ 使 $\abs{x}<\abs{x_0}$，由阿贝尔定理，$\sum a_nx^n$ 绝对收敛；当 $\abs{x}>R$ 时若收敛，则与 $R$ 是上确界矛盾。端点处 $R$ 的定义不能给出结论。
@@ -27,10 +27,10 @@
 收敛半径可用比值或根值求出。对 $x\ne0$，令 $u_n=\abs{a_nx^n}$，若 $\rho=\limn\abs{a_{n+1}/a_n}$ 存在，则 $\limn u_{n+1}/u_n=\rho\abs{x}$；若 $\rho=\limn\sqrt[n]{\abs{a_n}}$ 存在，则 $\limn\sqrt[n]{u_n}=\rho\abs{x}$。由比值、根值判别法，立即得到：
 
 \begin{theorem}[收敛半径的求法]\label{thm:ch15-radius-formula}
-设 $\rho=\displaystyle\limn\Bigl|\frac{a_{n+1}}{a_n}\Bigr|$ 或 $\rho=\displaystyle\limn\sqrt[n]{\abs{a_n}}$ 存在（允许为 $+\infty$），则 $\sum a_nx^n$ 的收敛半径 $R=\dfrac1\rho$；约定 $\rho=0$ 时 $R=+\infty$，$\rho=+\infty$ 时 $R=0$。
+使用比值公式时要求系数从某项起非零。设 $\rho=\displaystyle\limn\Bigl|\frac{a_{n+1}}{a_n}\Bigr|$ 或 $\rho=\displaystyle\limn\sqrt[n]{\abs{a_n}}$ 存在（允许为 $+\infty$），则 $\sum a_nx^n$ 的收敛半径 $R=\dfrac1\rho$；约定 $\rho=0$ 时 $R=+\infty$，$\rho=+\infty$ 时 $R=0$。
 \end{theorem}
 
-需要说明的是，若幂级数缺项（如 $\sum x^{2n}/2^n$），比值公式可能失效，应作代换（如令 $t=x^2$）或直接用根值公式；一般公式 $R=1/\limsup_{n\to\infty}\sqrt[n]{\abs{a_n}}$ 可处理任意幂级数，本课程只要求掌握上述两种情形。
+需要说明的是，若幂级数缺项（如 $\sum x^{2n}/2^n$），比值公式可能失效，应作代换（如令 $t=x^2$）或对实际的非零项应用根值判别法；一般公式 $R=1/\limsup_{n\to\infty}\sqrt[n]{\abs{a_n}}$ 可处理任意幂级数，本课程只要求掌握上述两种情形。
 
 \begin{example}[求收敛半径与收敛域]\label{ex:ch15-domain}
 求幂级数 $\displaystyle\sum_{n=1}^{\infty}\frac{(x-2)^n}{n3^n}$ 的收敛半径与收敛域。
@@ -386,7 +386,7 @@ $f$ 满足狄利克雷条件，且为奇函数，故 $a_0=0$，$a_n=0$，而
   \item 级数收敛 $\iff$ 部分和 $S_n$ 有极限；$\limn a_n=0$ 只是必要条件。收敛级数可线性组合、加括号，去掉或改变有限项不影响敛散性。
   \item 正项级数收敛 $\iff$ 部分和有界；判别法见表~\ref{tab:ch15-tests}。基准：几何级数 $\sum q^n$（$\abs{q}<1$）与 $p$-级数 $\sum n^{-p}$（$p>1$）。比值或根值极限为 $1$ 时失效；比较判别法注意不等号方向，积分判别法要求被积函数单调减少。
   \item 交错级数：$a_n$ 单调减少且趋于 $0$，则 $\sum(-1)^{n-1}a_n$ 收敛且 $\abs{r_n}\le a_{n+1}$。绝对收敛必收敛；绝对收敛级数可重排、可作柯西乘积，条件收敛级数不能随意重排。狄利克雷判别法处理“部分和有界 $\times$ 单调趋于零”，阿贝尔判别法处理“收敛 $\times$ 单调有界”。
-  \item 幂级数 $\sum a_n(x-x_0)^n$：先用比值或根值公式求 $R$，再对端点 $x_0\pm R$ 单独判断；缺项幂级数用代换或根值公式。在 $(-R,R)$ 内和函数连续，可逐项求导、逐项积分，收敛半径不变，但端点可能改变。
+  \item 幂级数 $\sum a_n(x-x_0)^n$：先用比值或根值公式求 $R$，再对端点 $x_0\pm R$ 单独判断；缺项幂级数用代换或根值公式。在 $(x_0-R,x_0+R)$ 内和函数连续，可逐项求导、逐项积分，收敛半径不变，但端点可能改变。
   \item 函数展开：幂级数展开若存在必为泰勒级数 $\sum f^{(n)}(x_0)(x-x_0)^n/n!$，收敛于 $f$ 的充要条件是余项趋于零。常用展开见表~\ref{tab:ch15-expansions}；间接展开通过代换、逐项求导、逐项积分完成。注意端点：$\ln(1+x)$ 的收敛域为 $(-1,1]$，$\arctan x$ 为 $[-1,1]$，二项级数的端点随 $\alpha$ 而变。
   \item 傅里叶级数：系数公式见定义~\ref{def:ch15-fourier}（周期 $2l$ 时把 $\cos nx,\sin nx$ 换成 $\cos\frac{n\pi x}{l},\sin\frac{n\pi x}{l}$，$\frac1\pi$ 换成 $\frac1l$）。狄利克雷定理：连续点收敛于 $f$，间断点与端点收敛于左右极限的平均值。奇函数只有正弦项，偶函数只有余弦项；$[0,l]$ 上的函数可作奇、偶延拓。帕塞瓦尔等式给出平均平方值与系数平方和的关系。
 \end{enumerate}

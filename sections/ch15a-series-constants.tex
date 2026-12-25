@@ -151,7 +151,7 @@
   \item 若 $\sum b_n$ 收敛，则 $\sum a_n$ 收敛；
   \item 若 $\sum a_n$ 发散，则 $\sum b_n$ 发散。
 \end{enumerate}
-若 $b_n>0$，且 $\displaystyle\limn\frac{a_n}{b_n}=l$，则还有极限形式：
+另有极限形式。此处不要求 $a_n\le b_n$，只要求两数列非负、$b_n$ 从某项起为正，且 $\displaystyle\limn\frac{a_n}{b_n}=l$（允许为 $+\infty$）。则
 \begin{enumerate}
   \setcounter{enumi}{2}
   \item $0<l<+\infty$ 时，$\sum a_n$ 与 $\sum b_n$ 同敛散；
@@ -227,7 +227,7 @@ $p>1$ 时，对 $n\ge2$ 有 $\dfrac1{n^p}\le\displaystyle\int_{n-1}^{n}\frac{\dd
 \begin{theorem}[比值判别法与根值判别法]\label{thm:ch15-ratio}
 设 $\sum a_n$ 为正项级数。
 \begin{enumerate}
-  \item（达朗贝尔判别法）若 $\displaystyle\limn\frac{a_{n+1}}{a_n}=\rho$，则 $\rho<1$ 时收敛，$\rho>1$ 时发散，$\rho=1$ 时失效；
+  \item（达朗贝尔判别法）若 $a_n$ 从某项起严格为正，且 $\displaystyle\limn\frac{a_{n+1}}{a_n}=\rho$，则 $\rho<1$ 时收敛，$\rho>1$ 时发散，$\rho=1$ 时失效；
   \item（柯西根值判别法）若 $\displaystyle\limn\sqrt[n]{a_n}=\rho$，则 $\rho<1$ 时收敛，$\rho>1$ 时发散，$\rho=1$ 时失效。
 \end{enumerate}
 $\rho=+\infty$ 时级数发散。
@@ -294,14 +294,14 @@ $\rho=+\infty$ 时级数发散。
 \begin{theorem}[莱布尼茨判别法]\label{thm:ch15-leibniz}
 若交错级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}a_n\ (a_n>0)$ 满足：
 \begin{enumerate}
-  \item $a_n\ge a_{n+1}\ (n=1,2,\ldots)$（从某项起单调减少即可）；
+  \item $a_n\ge a_{n+1}\ (n=1,2,\ldots)$（即从首项起单调不增）；
   \item $\limn a_n=0$，
 \end{enumerate}
 则级数收敛，其和 $S$ 满足 $0\le S\le a_1$；且用前 $n$ 项部分和 $S_n$ 近似 $S$ 时，
 \begin{equation}\label{eq:ch15-leibniz-rem}
   \abs{S-S_n}\le a_{n+1},
 \end{equation}
-余项的符号与第一个被舍弃的项相同。
+非零余项的符号与第一个被舍弃的项相同。
 \end{theorem}
 \begin{proof}
 由条件 (1)，
@@ -315,6 +315,9 @@ $\rho=+\infty$ 时级数发散。
 \]
 故 $\{S_{2m+1}\}$ 单调不增且以 $S_2$ 为下界；由 $S_{2m+1}-S_{2m}=a_{2m+1}\to0$ 知两子列同趋于 $S$，从而 $S_n\to S$。再由 $S_{2m}\le S\le S_{2m+1}$ 得 $0\le S-S_{2m}\le a_{2m+1}$ 与 $-a_{2m+2}\le S-S_{2m+1}\le0$，即式~\eqref{eq:ch15-leibniz-rem}。
 \end{proof}
+\begin{remark}[从某项起单调时如何估计]
+若从 $a_N$ 起才单调不增且趋于零，仍可判断收敛。把前 $N-1$ 项单独相加，对尾级数应用定理，则 $n\ge N-1$ 时仍有 $\abs{S-S_n}\le a_{n+1}$，但未必有 $0\le S\le a_1$。例如 $1-10+1-\tfrac12+\tfrac13-\cdots= -9+\ln2<0$。
+\end{remark}
 
 \begin{definition}[绝对收敛与条件收敛]\label{def:ch15-abs}
 若 $\sum\abs{a_n}$ 收敛，则称 $\sum a_n$ \term{绝对收敛}；若 $\sum a_n$ 收敛而 $\sum\abs{a_n}$ 发散，则称 $\sum a_n$ \term{条件收敛}。
@@ -425,5 +428,5 @@ $\rho=+\infty$ 时级数发散。
 \begin{pitfall}[交错级数与条件收敛的陷阱]\label{pit:ch15-conditional}
 (1) 莱布尼茨判别法中“$a_n$ 单调减少”不能省。例如取 $a_n=\dfrac1n$（$n$ 为奇数）、$a_n=\dfrac1{n^2}$（$n$ 为偶数），则 $a_n>0$ 且 $a_n\to0$，但 $a_n$ 不单调（$a_2=\frac14<a_3=\frac13$）；此时 $\sum(-1)^{n-1}a_n$ 的奇数项构成发散的 $\sum\frac1{2k-1}$，偶数项收敛，故原级数发散。
 
-(2) $\sum\abs{a_n}$ 发散不能推出 $\sum a_n$ 发散：$\sum(-1)^{n-1}/n$ 就是反例。应先看绝对收敛；若 $\sum\abs{a_n}$ 发散，再用莱布尼茨、狄利克雷或阿贝尔判别法判断原级数是否收敛。条件收敛级数不能随意重排、加括号或逐项合并。
+(2) $\sum\abs{a_n}$ 发散不能推出 $\sum a_n$ 发散：$\sum(-1)^{n-1}/n$ 就是反例。应先看绝对收敛；若 $\sum\abs{a_n}$ 发散，再用莱布尼茨、狄利克雷或阿贝尔判别法判断原级数是否收敛。条件收敛级数保持原顺序、每组只有有限项时可以加括号，和不变。但不能任意重排，也不能由分组后的级数收敛反推原级数收敛。
 \end{pitfall}

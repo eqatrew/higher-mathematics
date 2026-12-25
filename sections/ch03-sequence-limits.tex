@@ -341,6 +341,28 @@
 处理递推数列时建议按固定顺序书写：先归纳证明有界（同时给出界的具体数值），再作差或作比证明单调，最后由准则断言极限存在并在递推式中取极限。用夹逼准则时则要找到两个“好算”的数列，通常对通项逐项作最大、最小估计，使两端极限相同；估计写得越整齐，证明越短。
 \end{tip}
 
+\subsection{从单调有界到柯西准则}\label{sec:complete-sequence}
+\begin{proposition}[区间套与收敛子列]\label{prop:nested}
+若非空闭区间 $I_n=[a_n,b_n]$ 逐个嵌套，即 $I_{n+1}\subseteq I_n$，且 $b_n-a_n\to0$，则它们恰有一个公共点。由此可知，每个有界实数列都有收敛子列。
+\end{proposition}
+\begin{proof}
+左端点递增有上界，右端点递减有下界，两者极限之差为零。设公共极限为 $c$，则 $a_n\le c\le b_n$ 对每个 $n$ 成立。任意两个公共点之距不超过 $b_n-a_n$，故只能有一个。
+
+把有界数列的全部项放在一个闭区间中。每次二等分，保留含无穷多个下标所对应项的一个闭半区间。所选区间的长度趋于零。在第 $k$ 个区间里选一项 $x_{n_k}$，要求 $n_k>n_{k-1}$（$k\ge2$）。因 $x_{n_k}$ 与 $c$ 同在该区间，故 $x_{n_k}\to c$。
+\end{proof}
+\begin{theorem}[实数列的柯西收敛准则]\label{thm:sequence-cauchy}
+实数列 $\{x_n\}$ 收敛，当且仅当对每个 $\eps>0$，都存在 $N$，使 $m,n>N$ 时 $\abs{x_m-x_n}<\eps$。
+\end{theorem}
+\begin{proof}
+若 $x_n\to c$，使两项与 $c$ 的距离都小于 $\eps/2$ 即可。反之，先取 $\eps=1$ 并固定 $m=N+1$，可知尾段有界，连同前面有限项，全列有界。取收敛子列 $x_{n_k}\to c$。按 $\eps/2$ 取 $N$，再固定一个 $n_k>N$ 使 $\abs{x_{n_k}-c}<\eps/2$，则 $n>N$ 时
+\[
+ \abs{x_n-c}\le\abs{x_n-x_{n_k}}+\abs{x_{n_k}-c}<\eps .
+\]
+\end{proof}
+\begin{pitfall}[相邻两项的距离趋零够不够？]
+取 $x_n=\sqrt n$，有 $x_{n+1}-x_n=1/(\sqrt{n+1}+\sqrt n)\to0$，但 $x_{4n}-x_n=\sqrt n$。准则要求同一个 $N$ 能控制尾段中的任意两项。第 15 章将把它用于级数的部分和。
+\end{pitfall}
+
 \section{重要极限与常数 \texorpdfstring{$\ee$}{e}}
 
 有一类与“指数型”增长相关的数列无法用四则运算化简，最重要的是 $\left(1+\dfrac1n\right)^n$。计算前几项得 $2,\,2.25,\,2.370,\,2.441,\ldots$，它似乎在增大但有界，而 $\left(1+\dfrac1n\right)^{n+1}$ 则从上方递减。本节用单调有界准则把这一现象严格化。
@@ -357,11 +379,11 @@
 \]
 其中 $k=0,1$ 时约定相应的乘积为 $1$。对固定 $k\ge 2$，每个因子 $1-\dfrac jn$（$1\le j\le k-1$）都随 $n$ 增大而增大，而 $x_{n+1}$ 的展开式还比 $x_n$ 多一个正项，故 $x_n<x_{n+1}$。
 
-又展开式中每个因子都小于 $1$，故
+又对 $k\ge2$，乘积中的因子均小于 $1$。将每项中的乘积用 $1$ 估计，得
 \[
-  x_n<\sum_{k=0}^{n}\frac1{k!}\le 1+1+\frac12+\frac1{2^2}+\cdots+\frac1{2^{n-1}}<3,
+x_n\le\sum_{k=0}^{n}\frac1{k!}\le 1+\sum_{k=1}^{n}\frac1{2^{k-1}}=3-2^{1-n}<3,
 \]
-这里用到 $k!\ge 2^{k-1}$（$k\ge 1$）与等比级数部分和小于 $1$。
+这里用到 $k!\ge 2^{k-1}$（$k\ge1$）。
 \end{proof}
 
 \begin{theorem}[重要极限]\label{thm:ch03-e}
@@ -581,5 +603,11 @@
 
 6. $\left(1+\dfrac1n\right)^{2n-1}=\left[\left(1+\dfrac1n\right)^{n}\right]^2\left(1+\dfrac1n\right)^{-1}\to\ee^2$；$\left(\dfrac{n+1}{n}\right)^{n+2}=\left(1+\dfrac1n\right)^{n}\left(1+\dfrac1n\right)^{2}\to\ee$。
 
-7. 取 $M$ 使 $\abs{a_n}\le M$。对 $\eps>0$ 取 $N_1$ 使 $n>N_1$ 时 $\abs{a_n-A}<\dfrac\eps2$，再取 $N>\max\left\{N_1,\dfrac{2N_1(M+\abs A)}{\eps}\right\}$，则 $n>N$ 时前 $N_1$ 项的平均部分与 $A$ 的偏差、其余项的平均偏差都小于 $\dfrac\eps2$，故整体平均值与 $A$ 的误差小于 $\eps$。
+7. 取 $M$ 使 $\abs{a_k}\le M$。给定 $\eps>0$，取 $N_1$ 使 $k>N_1$ 时 $\abs{a_k-A}<\eps/2$。对 $n>N_1$，有
+\[
+ \left|\frac1n\sum_{k=1}^n a_k-A\right|
+ \le \frac1n\sum_{k=1}^{N_1}\abs{a_k-A}+\frac1n\sum_{k=N_1+1}^n\abs{a_k-A}
+ \le\frac{N_1(M+\abs A)}{n}+\frac{\eps}{2}.
+\]
+再取 $n>2N_1(M+\abs A)/\eps$，右端小于 $\eps$。
 \end{answers}

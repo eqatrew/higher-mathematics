@@ -107,7 +107,7 @@ $\displaystyle\int f(x)\,\dd x$ & $f$ 的不定积分 & $=F(x)+C$ \\
 $\displaystyle\int_a^b f(x)\,\dd x$ & $f$ 在 $[a,b]$ 上的定积分 & 黎曼和的极限 \\
 $a,\ b$ & 积分下限、积分上限 & 可以 $a>b$，此时积分变号 \\
 $[a,b]$ & 积分区间 & 被积函数在区间上须有界 \\
-$\Phi(x)=\displaystyle\int_a^x f(t)\,\dd t$ & 变上限积分函数 & 连续时 $\Phi'(x)=f(x)$ \\
+$\Phi(x)=\displaystyle\int_a^x f(t)\,\dd t$ & 变上限积分函数 & $f$ 在 $x$ 处连续时 $\Phi'(x)=f(x)$ \\
 $\displaystyle\int_a^{+\infty} f(x)\,\dd x$ & 无穷限反常积分 & 按极限定义 \\
 $\displaystyle\int_a^b f(x)\,\dd x$（$b$ 为瑕点） & 无界函数的反常积分 & 也称瑕积分 \\
 $\displaystyle F(b)-F(a)$ & 牛顿–莱布尼茨公式 & 记作 $\Bigl[F(x)\Bigr]_a^b$ \\
@@ -283,7 +283,7 @@ $\Pi$ & 18.6 节的利润记号 & 该节用 $L$ 表示劳动投入，为避免�
 $\mathrm{AC},\ \mathrm{AR}$ & 平均成本、平均收益 & $\mathrm{AC}=C/Q$，$\mathrm{AR}=R/Q$ \\
 $\mathrm{MC},\ \mathrm{MR},\ \mathrm{ML}$ & 边际成本、边际收益、边际利润 & 分别为 $C'(Q)$、$R'(Q)$、$L'(Q)$；内部利润最大满足 $\mathrm{MR}=\mathrm{MC}$ \\
 $E_{y/x}$ & 点弹性 & $E_{y/x}=\frac{x}{y}\frac{\dd y}{\dd x}$；表示 $x$ 增加 $1\%$ 时 $y$ 近似变化 $E_{y/x}\%$ \\
-$E_d$ & 需求价格弹性 & $E_d=-\frac{P}{Q_d}\frac{\dd Q_d}{\dd P}$（取正值）；$E_d>1$ 富有弹性，$E_d<1$ 缺乏弹性 \\
+$E_d$ & 需求价格弹性 & $E_d=-\frac{P}{Q_d}\frac{\dd Q_d}{\dd P}$（需求递减时非负）；$E_d>1$ 富有弹性，$E_d<1$ 缺乏弹性 \\
 $\mathrm{CS}$ & 消费者剩余 & $\mathrm{CS}=\int_0^{Q_0}P_d(Q)\,\dd Q-P_0Q_0$；也可写为 $\int_{P_0}^{P_{\max}}Q_d(P)\,\dd P$ \\
 $\mathrm{PS}$ & 生产者剩余 & $\mathrm{PS}=P_0Q_0-\int_0^{Q_0}P_s(Q)\,\dd Q$；也可写为 $\int_{P_{\min}}^{P_0}Q_s(P)\,\dd P$ \\
 $\mathrm{PV}$ & 连续现金流的现值 & $\mathrm{PV}=\int_0^T f(t)\ee^{-rt}\,\dd t$，$r$ 为连续复利利率；$f(t)=A$ 且 $T\to+\infty$ 时为 $A/r$ \\
@@ -292,7 +292,7 @@ $Q=AK^\alpha L^\beta$ & Cobb--Douglas 生产函数 & $A>0$，$\alpha,\beta>0$ �
 $\mathrm{MP}_K,\ \mathrm{MP}_L$ & 资本、劳动的边际产量 & $\mathrm{MP}_K=\alpha Q/K$，$\mathrm{MP}_L=\beta Q/L$；$K\mathrm{MP}_K+L\mathrm{MP}_L=(\alpha+\beta)Q$ \\
 $\mathrm{MRTS}_{L,K}$ & 边际技术替代率 & $=-\frac{\dd K}{\dd L}=\frac{\mathrm{MP}_L}{\mathrm{MP}_K}=\frac{\beta K}{\alpha L}$ \\
 $\lambda$ & 拉格朗日乘数 & 又称影子价格；经济最优化中 $\mathcal{L}=f-\lambda(g-c)$，$\lambda=\frac{\dd f^*}{\dd c}$ 表示约束放松一单位时最优值的增量 \\
-$y_{t+1}=ay_t+b$ & 一阶线性差分方程 & 常系数；通解 $y_t=y^*+a^t(y_0-y^*)$（$a\ne1$），$y^*=\frac{b}{1-a}$；稳定当且仅当 $\abs{a}<1$ \\
+$y_{t+1}=ay_t+b$ & 一阶线性差分方程 & 常系数；通解 $y_t=y^*+a^t(y_0-y^*)$（$a\ne1$），$y^*=\frac{b}{1-a}$；对任意初值收敛于同一均衡当且仅当 $\abs{a}<1$ \\
 $Y_t=cY_{t-1}+C_0+I$ & 乘数模型 & 均衡收入 $Y^*=\frac{C_0+I}{1-c}$，乘数为 $\frac{1}{1-c}$；$c$ 为边际消费倾向 \\
 $G$ & 基尼系数 & $G=1-2\int_0^1L(x)\,\dd x$，其中 $L(x)$ 为收入分配曲线（Lorenz 曲线） \\
 \bottomrule

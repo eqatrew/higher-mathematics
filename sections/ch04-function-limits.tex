@@ -609,10 +609,10 @@ $\infty/\infty$、$\dfrac{+\infty}{+\infty}$、$\dfrac{-\infty}{-\infty}$ & 未�
 
 \section{无穷小的比较}
 
-虽然无穷小都趋于零，但两个无穷小之商可能趋于 $0$、为无穷大或不存在，说明它们趋于零的“快慢”可以相差很远：$x\to0$ 时 $x^2$ 比 $x$ 更快地趋于零，而 $\sin x$ 与 $x$ 几乎“同步”．把这种快慢差异定量化，就得到无穷小的阶，它是简化极限计算的有力工具．
+虽然无穷小都趋于零，但两个无穷小之商可能趋于零、趋于非零常数、成为无穷大或振荡而无极限，说明它们趋于零的“快慢”可以相差很远：$x\to0$ 时 $x^2$ 比 $x$ 更快地趋于零，而 $\sin x$ 与 $x$ 几乎“同步”．把这种快慢差异定量化，就得到无穷小的阶，它是简化极限计算的有力工具．
 
 \begin{definition}[无穷小的阶]\label{def:ch04-order}
-设 $\alpha(x),\beta(x)$ 当 $x\to x_0$ 时都是无穷小，且在 $x_0$ 的某去心邻域内 $\beta(x)\neq0$．（1）若 $\dlim_{x\to x_0}\dfrac{\alpha(x)}{\beta(x)}=0$，则称 $\alpha$ 是比 $\beta$ \term{高阶}的无穷小，记作 $\alpha=o(\beta)$；（2）若 $\dlim_{x\to x_0}\dfrac{\alpha(x)}{\beta(x)}=c\neq0$（$c$ 为常数），则称 $\alpha$ 与 $\beta$ 是\term{同阶}无穷小，特别当 $c=1$ 时称 $\alpha$ 与 $\beta$ \term{等价}，记作 $\alpha\sim\beta$；（3）若该比为 $\infty$，则称 $\alpha$ 是比 $\beta$ \term{低阶}的无穷小；（4）若 $\dlim_{x\to x_0}\dfrac{\alpha(x)}{[\beta(x)]^k}=c\neq0$（$k>0$），则称 $\alpha$ 是关于 $\beta$ 的 $k$ 阶无穷小．
+设 $\alpha(x),\beta(x)$ 当 $x\to x_0$ 时都是无穷小，且在 $x_0$ 的某去心邻域内 $\beta(x)\neq0$．（1）若 $\dlim_{x\to x_0}\dfrac{\alpha(x)}{\beta(x)}=0$，则称 $\alpha$ 是比 $\beta$ \term{高阶}的无穷小，记作 $\alpha=o(\beta)$；（2）若 $\dlim_{x\to x_0}\dfrac{\alpha(x)}{\beta(x)}=c\neq0$（$c$ 为常数），则称 $\alpha$ 与 $\beta$ 是\term{同阶}无穷小，特别当 $c=1$ 时称 $\alpha$ 与 $\beta$ \term{等价}，记作 $\alpha\sim\beta$；（3）若该比为 $\infty$，则称 $\alpha$ 是比 $\beta$ \term{低阶}的无穷小；（4）若 $\dlim_{x\to x_0}\dfrac{\alpha(x)}{[\beta(x)]^k}=c\neq0$（$k>0$，$c$ 为有限常数，所用幂在相应去心邻域内有定义），则称 $\alpha$ 是关于 $\beta$ 的 $k$ 阶无穷小．
 \end{definition}
 
 \begin{theorem}[等价无穷小替换]\label{thm:ch04-replace}
@@ -645,8 +645,8 @@ $\infty/\infty$、$\dfrac{+\infty}{+\infty}$、$\dfrac{-\infty}{-\infty}$ & 未�
     $\arcsin x\sim x$ & $\arcsin ax\sim ax$ & 变量代换 \\
     $\arctan x\sim x$ & $\arctan ax\sim ax$ & 变量代换 \\
     $1-\cos x\sim\dfrac12x^2$ & $1-\cos ax\sim\dfrac12a^2x^2$ & 半角公式 \\
-    $\ln(1+x)\sim x$ & $\ln(1+ax)\sim ax$ & 对数函数的连续性 \\
-    $\ee^x-1\sim x$ & $\ee^{ax}-1\sim ax$ & 指数函数的连续性 \\
+    $\ln(1+x)\sim x$ & $\ln(1+ax)\sim ax$ & 第二个重要极限取对数 \\
+    $\ee^x-1\sim x$ & $\ee^{ax}-1\sim ax$ & 令 $u=\ee^x-1$ \\
     $(1+x)^{a}-1\sim ax$ & $\sqrt[n]{1+x}-1\sim\dfrac xn$ & $a\neq0$ \\
     $\log_a(1+x)\sim\dfrac{x}{\ln a}$ & $a>0,\ a\neq1$ & 换底公式 \\
     $x-\sin x\sim\dfrac{x^3}{6}$ & $\arcsin x-x\sim\dfrac{x^3}{6}$ & 高阶等价 \\
@@ -655,7 +655,11 @@ $\infty/\infty$、$\dfrac{+\infty}{+\infty}$、$\dfrac{-\infty}{-\infty}$ & 未�
   \end{tabular}
 \end{table}
 
-表~\ref{tab:ch04-equiv} 中前五项由两个重要极限直接得到，后几项用到对数函数与指数函数的连续性（下一章将证明），这里先列作结论使用．这些等价关系是极限计算中最常用的工具，应当熟记．
+表~\ref{tab:ch04-equiv} 中，作为自变量系数的 $a$ 取非零常数，$n$ 为正整数。以前两类函数为例，$\sin x\sim x$ 源于第一个重要极限，反三角函数则用反函数代换。对数项可由
+\[
+ \frac{\ln(1+x)}x=\ln\bigl((1+x)^{1/x}\bigr)\longrightarrow\ln\ee=1
+\]
+得到，这里用到第二个重要极限和对数函数的连续性。再令 $u=\ee^x-1$，有 $(\ee^x-1)/x=u/\ln(1+u)\to1$。最后两行涉及三阶项，到第 8 章可用泰勒公式验证。
 
 \begin{pitfall}[加减项不能随意替换]
 在 $\dlim_{x\to0}\dfrac{\tan x-\sin x}{x^3}$ 中，若把分子两项分别替换为 $x-x=0$，会得到错误的 $0$．正确做法是先变形为乘积：$\tan x-\sin x=\tan x(1-\cos x)$，再用 $\tan x\sim x$、$1-\cos x\sim\dfrac{x^2}{2}$，得极限为 $\dfrac12$．原因是 $\tan x$ 与 $\sin x$ 是等价无穷小，它们的差是更高阶的无穷小，替换后这一阶的信息就丢失了．一般地，只有当分子（分母）中的各项替换后不会相互抵消时，才能逐项替换．

@@ -33,7 +33,7 @@ $\dlim_{x\to 0^+}x\ln x$ & $0$ & 用洛必达法则或换元 \\
 
 \subsection{等价无穷小（当 $x\to 0$ 时）}
 
-当 $x\to 0$ 时，下列各对无穷小是等价的：
+当 $x\to0$ 时，下列各对无穷小等价。涉及参数时，取 $\alpha\ne0$、$a>0$ 且 $a\ne1$。
 \[
 \begin{aligned}
   &\sin x\sim \tan x\sim \arcsin x\sim \arctan x\sim \ln(1+x)\sim \ee^x-1\sim x, \\
@@ -43,7 +43,7 @@ $\dlim_{x\to 0^+}x\ln x$ & $0$ & 用洛必达法则或换元 \\
 \]
 
 \begin{pitfall}
-等价无穷小替换只能用于\textbf{乘除}关系中的因子，不能随意用于加减关系：
+等价无穷小作乘除因子时可以直接替换。加减式须先检查替换误差是否比最终保留的项高阶。
 例如 $\dlim_{x\to 0}\dfrac{\tan x-\sin x}{x^3}$ 中若把 $\tan x$ 与 $\sin x$ 都换成 $x$，
 会得到 $0$，而正确答案是 $\dfrac12$。
 \end{pitfall}
@@ -84,7 +84,7 @@ $\arccot x$ & $-\frac{1}{1+x^2}$ & $\ln\abs{x}$ & $\frac{1}{x}$ \\
   &\bigl(Cu\bigr)'=Cu',\qquad
    \frac{\dd y}{\dd x}=\frac{\dd y}{\dd u}\cdot\frac{\dd u}{\dd x}
    \quad\text{（链式法则）},\\[2pt]
-  &f'(x)=\frac{1}{\varphi'(y)}\quad\text{（反函数求导，其中 }y=f(x)\text{ 与 }x=\varphi(y)\text{ 互为反函数）}.
+&f'(x)=\frac{1}{\varphi'(y)}\quad\text{（反函数求导，}y=f(x),\ x=\varphi(y),\ \varphi'(y)\ne0\text{）}.
 \end{aligned}
 \]
 
@@ -126,7 +126,7 @@ $\arccot x$ & $-\frac{1}{1+x^2}$ & $\ln\abs{x}$ & $\frac{1}{x}$ \\
 
 \subsection{不定积分基本表}
 
-以下 $C$ 为任意常数；公式在右端有意义的区间上成立。
+$C$ 是任意常数，各公式在被积函数连续且原函数可导的区间上使用。幂函数积分首式要求 $\mu\ne-1$，指数积分要求 $a>0$ 且 $a\ne1$，含 $a^2$ 的公式取 $a>0$。不同连通区间可分别选取积分常数。
 
 \begin{longtable}{>{\centering\arraybackslash}p{0.20\textwidth}
                   >{\centering\arraybackslash}p{0.24\textwidth}
@@ -154,7 +154,7 @@ $\displaystyle\int \sec x\,\dd x$ & $\ln\abs{\sec x+\tan x}+C$ & $\displaystyle\
 \begin{itemize}[leftmargin=2.6em,itemsep=0.5em]
   \item 分部积分：$\displaystyle\int u\,\dd v=uv-\int v\,\dd u$，定积分形式为
         $\displaystyle\int_a^b u\,\dd v=\Bigl[uv\Bigr]_a^b-\int_a^b v\,\dd u$。
-  \item 定积分换元：若 $x=\varphi(t)$ 单调可导，且 $\varphi(\alpha)=a$、$\varphi(\beta)=b$，则
+  \item 定积分换元。若 $\varphi$ 连续可导，$f$ 在其值域上连续，且 $\varphi(\alpha)=a$、$\varphi(\beta)=b$，则
         \[
           \int_a^b f(x)\,\dd x=\int_{\alpha}^{\beta}f(\varphi(t))\,\varphi'(t)\,\dd t .
         \]
@@ -221,7 +221,7 @@ $\ee^{x}$ & $\displaystyle\sum_{n=0}^{\infty}\frac{x^n}{n!}$ & $x\in\R$ \\
 $\sin x$ & $\displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)!}$ & $x\in\R$ \\
 $\cos x$ & $\displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n}}{(2n)!}$ & $x\in\R$ \\
 $\ln(1+x)$ & $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^n}{n}$ & $-1<x\le1$ \\
-$(1+x)^{\alpha}$ & $\displaystyle 1+\sum_{n=1}^{\infty}\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}\,x^n$ & $\abs{x}<1$（端点视 $\alpha$ 而定） \\
+$(1+x)^{\alpha}$ & $\displaystyle 1+\sum_{n=1}^{\infty}\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}\,x^n$ & 见注~\ref{rem:ch15-binomial} \\
 $\dfrac{1}{1-x}$ & $\displaystyle\sum_{n=0}^{\infty}x^n$ & $\abs{x}<1$ \\
 $\arctan x$ & $\displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{2n+1}$ & $\abs{x}\le1$ \\
 \bottomrule

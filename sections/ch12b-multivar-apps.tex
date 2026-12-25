@@ -12,7 +12,10 @@
 存在，则称其为 $f$ 在 $P_0$ 处沿方向 $l$ 的\term{方向导数}，记作 $\left.\pd{f}{l}\right|_{P_0}$ 或 $D_{\bm e_l}f(P_0)$。三元情形用单位向量 $(\cos\alpha,\cos\beta,\cos\gamma)$，定义相同。
 \end{definition}
 
-方向导数是一元函数 $g(t)=f(x_0+t\cos\alpha,y_0+t\cos\beta)$ 在 $t=0$ 处的右导数。沿相反方向的方向导数互为相反数（若存在）。取 $\bm e_l=(1,0)$ 得 $\partial f/\partial l=f_x$，取 $\bm e_l=(0,1)$ 得 $f_y$，所以方向导数是偏导数的推广。
+记 $g(t)=f(x_0+t\cos\alpha,y_0+t\cos\beta)$。按上面的单侧定义，$D_{\bm e_l}f(P_0)=g'_+(0)$，$D_{-\bm e_l}f(P_0)=-g'_-(0)$。只有 $g$ 在零点可导时，这两个方向导数才互为相反数。同理，若通常的双侧偏导 $f_x$ 存在，沿 $(1,0)$ 的方向导数才可直接写成 $f_x$。
+\begin{pitfall}[相反方向也可能有相同的正导数]
+对 $f(x,y)=|x|$，在原点沿 $(1,0)$ 或 $(-1,0)$ 前进距离 $t>0$，函数值都增加 $t$。两个方向导数均为 $1$，但 $f_x(0,0)$ 不存在。若题目用 $t\to0$ 的双侧极限定义方向导数，则本例沿这两个方向的导数都不存在。
+\end{pitfall}
 
 \begin{theorem}[可微时方向导数的计算]\label{thm:ch12-dirdiff}
 若 $f(x,y)$ 在 $P_0$ 处可微，则 $f$ 沿任一方向 $l$ 的方向导数存在，且
@@ -30,7 +33,7 @@
 \end{proof}
 
 \begin{pitfall}[方向导数存在不等于可微]\label{pit:ch12-dirdiff}
-定理~\ref{thm:ch12-dirdiff} 的公式以 $f$ 可微为前提；若 $f$ 不可微，即使沿所有方向的方向导数都存在，也不能用 $f_x\cos\alpha+f_y\cos\beta$ 计算。例如 $f(x,y)=\dfrac{x^2y}{x^2+y^2}$（原点补零）在原点沿任一方向 $\bm e_l=(\cos\alpha,\cos\beta)$ 的方向导数为
+定理~\ref{thm:ch12-dirdiff} 的公式以 $f$ 可微为前提；若 $f$ 不可微，即使沿所有方向的方向导数都存在，也不能保证能用 $f_x\cos\alpha+f_y\cos\beta$ 计算。例如 $f(x,y)=\dfrac{x^2y}{x^2+y^2}$（原点补零）在原点沿任一方向 $\bm e_l=(\cos\alpha,\cos\beta)$ 的方向导数为
 \[
   \dlim_{t\to0^+}\frac{f(t\cos\alpha,t\cos\beta)}{t}=\cos^2\alpha\cos\beta,
 \]
@@ -217,7 +220,7 @@ $t=\pi/2$ 时对应点 $M_0(0,1,\pi/2)$，且 $(\varphi',\psi',\omega')=(-\sin t
 \end{definition}
 
 \begin{theorem}[极值的必要条件]\label{thm:ch12-exneed}
-若 $f$ 在 $P_0(x_0,y_0)$ 处可微且取得极值，则
+若 $f$ 在定义域内点 $P_0(x_0,y_0)$ 处可微且取得极值，则
 \[
   f_x(x_0,y_0)=0,\qquad f_y(x_0,y_0)=0.
 \]
@@ -228,6 +231,16 @@ $t=\pi/2$ 时对应点 $M_0(0,1,\pi/2)$，且 $(\varphi',\psi',\omega')=(-\sin t
 
 使 $f_x=f_y=0$ 的点称为\term{驻点}。驻点未必是极值点，例如 $f(x,y)=xy$ 在原点处 $f_x=f_y=0$，但沿不同方向 $f$ 的符号不同；偏导数不存在的点也可能是极值点，例如 $f(x,y)=\sqrt{x^2+y^2}$ 在原点取极小值。因此寻找极值点时，除驻点外还要检查偏导数不存在的点。
 
+\subsubsection{二元函数的二阶泰勒公式}
+设 $f$ 在 $P_0=(x_0,y_0)$ 附近有连续二阶偏导数，记 $\rho^2=h^2+k^2$。沿线段令 $g(t)=f(x_0+th,y_0+tk)$，对 $g$ 在 $0$ 处展开至一次，保留二阶拉格朗日余项。由链式法则及二阶偏导数的连续性，
+\[
+ \begin{aligned}
+ f(x_0+h,y_0+k)-f(P_0)
+ &=f_xh+f_yk\\
+ &\quad+\tfrac12(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2)+o(\rho^2).
+ \end{aligned}
+\]
+右端各偏导均在 $P_0$ 取值。余项来自将线段中间点的二阶偏导换成 $P_0$ 处的值，每个系数的误差均为 $o(1)$。在驻点处一次项消失，二次项决定了常用的极值判别法。
 \begin{theorem}[极值的充分条件]\label{thm:ch12-exsuff}
 设 $f$ 在 $P_0(x_0,y_0)$ 的某邻域内具有连续二阶偏导数，且 $f_x(P_0)=f_y(P_0)=0$。记
 \[
@@ -236,11 +249,11 @@ $t=\pi/2$ 时对应点 $M_0(0,1,\pi/2)$，且 $(\varphi',\psi',\omega')=(-\sin t
 则：当 $\Delta>0$ 时，$P_0$ 是极值点（$A>0$ 为极小值点，$A<0$ 为极大值点）；当 $\Delta<0$ 时，$P_0$ 不是极值点，称为\term{鞍点}；当 $\Delta=0$ 时，不能判定，需另行讨论。
 \end{theorem}
 \begin{proof}[证明思路]
-由泰勒公式（第 8 章），在驻点处
+由上面的二阶泰勒公式，在驻点处
 \[
-  f(P_0+h,k)-f(P_0)=\frac12\bigl(Ah^2+2Bhk+Ck^2\bigr)+o(h^2+k^2).
+  f(P_0+(h,k))-f(P_0)=\frac12\bigl(Ah^2+2Bhk+Ck^2\bigr)+o(h^2+k^2).
 \]
-当 $A\ne0$ 时配方得 $Ah^2+2Bhk+Ck^2=A\Bigl(h+\dfrac BA k\Bigr)^2+\dfrac{AC-B^2}{A}k^2$。若 $\Delta>0$，则 $A$、$C$ 同号且 $A\ne0$，二次型正定（$A>0$）或负定（$A<0$），从而 $f$ 在 $P_0$ 取极小或极大；若 $\Delta<0$，二次型沿不同方向异号，$P_0$ 不是极值点。$\Delta=0$ 时二次型符号不能确定，需看更高阶项。
+当 $A\ne0$ 时配方得 $Ah^2+2Bhk+Ck^2=A\Bigl(h+\dfrac BA k\Bigr)^2+\dfrac{AC-B^2}{A}k^2$。若 $\Delta>0$，则 $A$、$C$ 同号且 $A\ne0$，二次型正定（$A>0$）或负定（$A<0$），从而 $f$ 在 $P_0$ 取极小或极大；若 $\Delta<0$，二次型沿不同方向异号，$P_0$ 不是极值点。$\Delta=0$ 时二次型沿某个非零方向为零，需另作判断。例如 $x^2+y^4$ 和 $x^2-y^4$ 在原点二次项相同，前者有极小值，后者没有极值。
 \end{proof}
 
 \begin{example}[无条件极值]\label{ex:ch12-extremum}
@@ -291,7 +304,7 @@ $f_x=3x^2+6x-9=3(x+3)(x-1)$，$f_y=-3y^2+6y=-3y(y-2)$。令 $f_x=f_y=0$，得驻
 \[
   y+2z+\lambda yz=0,\quad x+2z+\lambda xz=0,\quad 2x+2y+\lambda xy=0,\quad xyz=32.
 \]
-前两式相减得 $(y-x)(1+\lambda z)=0$。若 $1+\lambda z=0$，则由第一式得 $2z=0$，矛盾；故 $x=y$。代入第三式得 $4x+\lambda x^2=0$，即 $\lambda=-4/x$。再代入第一式得 $x+2z-4z=0$，即 $x=2z$。由 $xyz=32$ 得 $x^2\cdot\dfrac x2=32$，即 $x^3=64$，故 $x=y=4$，$z=2$。由实际问题可知最小值存在，且上述驻点唯一，故它就是最小值点。此时
+前两式相减得 $(y-x)(1+\lambda z)=0$。若 $1+\lambda z=0$，则由第一式得 $2z=0$，矛盾；故 $x=y$。代入第三式得 $4x+\lambda x^2=0$，即 $\lambda=-4/x$。再代入第一式得 $x+2z-4z=0$，即 $x=2z$。由 $xyz=32$ 得 $x^2\cdot\dfrac x2=32$，即 $x^3=64$，故 $x=y=4$，$z=2$。由均值不等式，$S\ge3\sqrt[3]{(xy)(2xz)(2yz)}=3\sqrt[3]{4\cdot32^2}=48$，等号恰在 $xy=2xz=2yz$ 时成立，因此这是全局最小值点。此时
 \[
   S=4\times4+2\times4\times2+2\times4\times2=48\ (\mathrm{m^2}).
 \]
@@ -321,7 +334,7 @@ $f_x=3x^2+6x-9=3(x+3)(x-1)$，$f_y=-3y^2+6y=-3y(y-2)$。令 $f_x=f_y=0$，得驻
   \item (1) 求 $z=x^2\ln y$ 在 $(2,\ee)$ 处的全微分；(2) 用全微分近似计算 $1.04^{2.02}$。
   \item 设 $f(x,y)=\sqrt{\abs{xy}}$，讨论 $f$ 在 $(0,0)$ 处的偏导数与可微性。
   \item 设 $z=f(x+y,xy)$，其中 $f$ 具有二阶连续偏导数，求 $\pd{z}{x}$、$\pd{z}{y}$、$\pdd{z}{x}{y}$。
-  \item 设 $z=z(x,y)$ 由 $\ee^z-xyz=0$ 确定，求 $\pd{z}{x}$、$\pd{z}{y}$。
+  \item 设 $z=z(x,y)$ 由 $\ee^z-xyz=0$ 确定。在 $\ee^z-xy\ne0$ 的点处求 $\pd{z}{x}$、$\pd{z}{y}$。
   \item 设 $x=u\cos v$、$y=u\sin v$（$u>0$），求在 $(u,v)=(2,\pi/3)$ 处的 $\pd{u}{x}$、$\pd{u}{y}$、$\pd{v}{x}$、$\pd{v}{y}$。
   \item 设 $f(x,y,z)=x^2+2y^2+3z^2$，求 $f$ 在点 $(1,1,1)$ 处沿从 $(1,1,1)$ 到 $(2,2,3)$ 的方向的方向导数，并求最大方向导数及其方向。
   \item 求曲线 (1) $x=t$、$y=t^2$、$z=t^3$ 在 $t=1$ 处的切线与法平面；(2) $\begin{cases}x^2+y^2+z^2=6,\\ x+y+z=0\end{cases}$ 在点 $(1,-2,1)$ 处的切线与法平面。
@@ -340,9 +353,9 @@ $f_x=3x^2+6x-9=3(x+3)(x-1)$，$f_y=-3y^2+6y=-3y(y-2)$。令 $f_x=f_y=0$，得驻
   5. (1) $\dd z=4\dd x+\frac{4}{\ee}\dd y$；(2) 取 $f=x^y$，$(x_0,y_0)=(1,2)$，$\Delta x=0.04$，$\Delta y=0.02$，得 $1.04^{2.02}\approx1+2\times0.04=1.08$（精确值约 $1.0824$）。\quad
   6. $f_x(0,0)=f_y(0,0)=0$；不可微（$\frac{\abs{\Delta z}}{\rho}=\sqrt{\frac{\abs{hk}}{h^2+k^2}}$ 沿 $h=k$ 趋于 $\frac1{\sqrt2}$）。\quad
   7. 记 $u=x+y$，$v=xy$，则 $z_x=f_u+yf_v$，$z_y=f_u+xf_v$，$z_{xy}=f_{uu}+(x+y)f_{uv}+xyf_{vv}+f_v$（$f_u,f_v$ 为 $f$ 对第一、第二变量的偏导）。\quad
-  8. $\pd{z}{x}=\dfrac{yz}{\ee^z-xy}$，$\pd{z}{y}=\dfrac{xz}{\ee^z-xy}$。\quad
+  8. 因 $F_z=\ee^z-xy\ne0$，由隐函数求导公式得 $\pd{z}{x}=\dfrac{yz}{\ee^z-xy}$，$\pd{z}{y}=\dfrac{xz}{\ee^z-xy}$。\quad
   9. $\pd{u}{x}=\frac12$，$\pd{u}{y}=\frac{\sqrt3}{2}$，$\pd{v}{x}=-\frac{\sqrt3}{4}$，$\pd{v}{y}=\frac14$。\quad
-  10. $\grad f=(2,4,6)$，单位方向 $\frac1{\sqrt6}(1,1,2)$，方向导数 $\frac{18}{\sqrt6}=3\sqrt6$；最大方向导数为 $2\sqrt{14}$，方向为 $(1,2,3)$。\quad
+  10. $\grad f=(2,4,6)$，单位方向 $\frac1{\sqrt6}(1,1,2)$，方向导数 $\frac{18}{\sqrt6}=3\sqrt6$；最大方向导数为 $2\sqrt{14}$，对应的单位方向为 $(1,2,3)/\sqrt{14}$。\quad
   11. (1) 切线 $\frac{x-1}{1}=\frac{y-1}{2}=\frac{z-1}{3}$，法平面 $x+2y+3z=6$；(2) 切线 $y=-2$、$x+z=2$，法平面 $z=x$。\quad
   12. 切平面 $2x+4y-z-3=0$，法线 $\frac{x-1}{2}=\frac{y-1}{4}=\frac{z-3}{-1}$。\quad
   13. 驻点 $(0,0)$、$(1,1)$；$(0,0)$ 处 $\Delta=-9<0$，不是极值点；$(1,1)$ 处 $\Delta=27>0$、$A=6>0$，极小值 $f(1,1)=-1$。\quad

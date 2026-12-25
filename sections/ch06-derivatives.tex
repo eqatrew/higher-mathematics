@@ -781,10 +781,11 @@ $f'(x_0)$ 是一个\keyword{数}，$f'(x)$ 是一个\keyword{函数}，二者通
 表示。例如圆、椭圆、摆线都可以这样表示。本节讨论如何由参数方程求 $y$ 对 $x$ 的导数。
 
 \begin{proposition}[参数方程所确定函数的导数]\label{prop:ch06-param}
-设 $x=\varphi(t)$ 与 $y=\psi(t)$ 在区间 $J$ 上可导，且 $\varphi'(t)\neq0$。则参数方程在局部确定 $y$ 为 $x$ 的可导函数，且
+设 $x=\varphi(t)$ 与 $y=\psi(t)$ 在区间 $J$ 内连续可导，且 $\varphi'(t)\neq0$。则参数方程在局部确定 $y$ 为 $x$ 的可导函数，且
 \begin{equation}\label{eq:ch06-param1}
-  \frac{\dd y}{\dd x}=\frac{\psi'(t)}{\varphi'(t)}=\frac{y'(t)}{x'(t)},
+\frac{\dd y}{\dd x}=\frac{\psi'(t)}{\varphi'(t)}=\frac{y'(t)}{x'(t)}.
 \end{equation}
+若 $\varphi,\psi$ 在所考察的点还二阶可导，则
 \begin{equation}\label{eq:ch06-param2}
   \frac{\dd^{2}y}{\dd x^{2}}
   =\frac{\psi''(t)\varphi'(t)-\psi'(t)\varphi''(t)}{\left[\varphi'(t)\right]^{3}} .
@@ -792,7 +793,7 @@ $f'(x_0)$ 是一个\keyword{数}，$f'(x)$ 是一个\keyword{函数}，二者通
 \end{proposition}
 
 \begin{proof}
-由 $\varphi'(t)\neq0$ 且 $\varphi'$ 连续（在通常情形下），$\varphi$ 在局部严格单调，从而存在反函数 $t=\varphi^{-1}(x)$。由反函数求导法则，
+由 $\varphi'(t)\neq0$ 且 $\varphi'$ 连续，$\varphi$ 在局部严格单调，从而存在反函数 $t=\varphi^{-1}(x)$。由反函数求导法则，
 \[
   \frac{\dd t}{\dd x}=\frac{1}{\varphi'(t)} .
 \]
@@ -975,13 +976,13 @@ $f'(x_0)$ 是一个\keyword{数}，$f'(x)$ 是一个\keyword{函数}，二者通
 \end{exercises}
 
 \begin{answers}
-1. $f'(2)=-\dfrac{1}{4}$，$f'(x)=-\dfrac{1}{x^{2}}$。\quad
+1. 当 $x\ne0$ 时，差商为 $\dfrac{1/(x+h)-1/x}{h}=-\dfrac1{x(x+h)}$。令 $h\to0$ 得 $f'(x)=-1/x^2$，特别地 $f'(2)=-1/4$。\quad
 2. 可导，$f'(0)=\lim\limits_{h\to0}h\sin\dfrac{1}{h}=0$（夹逼准则）。\quad
 3. 不可导：$f'_+(0)=1$，$f'_-(0)=-1$。\quad
 4. 设切点为 $(t,\ee^{t})$，切线为 $y-\ee^{t}=\ee^{t}(x-t)$，过原点得 $t=1$，故切线为 $y=\ee x$。\quad
-5. $y'=-\dfrac{1}{2\sqrt{1-x^{2}}}$（先令 $u=\sqrt{\dfrac{1-x}{1+x}}$，用链式法则化简）。\quad
+5. 当 $-1<x<1$ 时，$y'=-\dfrac{1}{2\sqrt{1-x^{2}}}$（先令 $u=\sqrt{\dfrac{1-x}{1+x}}$，用链式法则化简）。\quad
 6. $y'=-\dfrac{2x+y}{x+2y}$；在 $(1,1)$ 处切线斜率为 $-1$，$y''=-\dfrac{2}{3}$。\quad
-7. $\dfrac{\dd y}{\dd x}=\dfrac{2}{3t}$，$\dfrac{\dd^{2}y}{\dd x^{2}}=-\dfrac{2}{9t^{4}}$。\quad
+7. 当 $t\ne0$ 时，$\dfrac{\dd y}{\dd x}=\dfrac{2}{3t}$，$\dfrac{\dd^{2}y}{\dd x^{2}}=-\dfrac{2}{9t^{4}}$。当 $t=0$ 时，$\dfrac{y-0}{x-1}=\dfrac1t$ 没有有限极限，故在 $x=1$ 处不可导。\quad
 8. $y^{(n)}=2^{n-1}\ee^{2x}(2x+n)$。\quad
 9. 取对数得 $y'=x^{1/x}\cdot\dfrac{1-\ln x}{x^{2}}$。\quad
 10. 提示：$\abs{f(x)}$ 在 $x_0$ 的左右差商分别趋于 $-\abs{f'(x_0)}$ 与 $\abs{f'(x_0)}$，二者相等当且仅当 $f'(x_0)=0$。

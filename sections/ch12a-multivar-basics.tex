@@ -92,7 +92,7 @@
 $\dlim_{x\to x_0}\dlim_{y\to y_0}f(x,y)$ 与 $\dlim_{y\to y_0}\dlim_{x\to x_0}f(x,y)$。二重极限要求两个变量同时趋于定值，累次极限则规定了先后次序。
 
 \begin{theorem}[二重极限与累次极限的关系]\label{thm:ch12-iterated}
-设 $f$ 在 $P_0=(x_0,y_0)$ 的某去心邻域内有定义，$\dlim_{(x,y)\to(x_0,y_0)}f(x,y)=A$，且对 $x_0$ 的某去心邻域内的每个 $x$，极限 $\varphi(x)=\dlim_{y\to y_0}f(x,y)$ 存在。若 $\dlim_{x\to x_0}\varphi(x)$ 存在，则
+设 $f$ 在 $P_0=(x_0,y_0)$ 的某去心邻域内有定义，$\dlim_{(x,y)\to(x_0,y_0)}f(x,y)=A$，且对 $x_0$ 的某去心邻域内的每个 $x$，极限 $\varphi(x)=\dlim_{y\to y_0}f(x,y)$ 存在。则外层极限也存在，并且
 \[
   \dlim_{x\to x_0}\dlim_{y\to y_0}f(x,y)=A.
 \]
@@ -207,7 +207,7 @@ $\dlim_{x\to x_0}\dlim_{y\to y_0}f(x,y)$ 与 $\dlim_{y\to y_0}\dlim_{x\to x_0}f(
 同理 $f_y(0,0)=0$。但沿 $x$ 轴有 $f(x,0)=0\to0$，沿直线 $y=x$ 有 $f(x,x)=\dfrac12\to\dfrac12$，两条路径的极限不同，故二重极限不存在，$f$ 在 $(0,0)$ 处不连续。
 \end{solution}
 
-反过来，连续也未必有偏导数：$f(x,y)=\sqrt{x^2+y^2}$ 在原点连续，但 $f_x(0,0)$、$f_y(0,0)$ 都不存在（相应的差商绝对值恒为 $1$）。若 $f_x$、$f_y$ 在 $(x_0,y_0)$ 附近存在且在 $(x_0,y_0)$ 处连续，则 $f$ 在 $(x_0,y_0)$ 处可微（见下一节），这是更强的条件。
+反过来，连续也未必有偏导数：$f(x,y)=\sqrt{x^2+y^2}$ 在原点连续，但 $f_x(0,0)$、$f_y(0,0)$ 都不存在（沿坐标轴差商为 $|h|/h$，两侧极限分别为 $-1$ 和 $1$）。若 $f_x$、$f_y$ 在 $(x_0,y_0)$ 附近存在且在 $(x_0,y_0)$ 处连续，则 $f$ 在 $(x_0,y_0)$ 处可微（见下一节），这是更强的条件。
 
 \subsection{高阶偏导数与混合偏导的相等条件}
 
@@ -399,7 +399,7 @@ $\dlim_{x\to x_0}\dlim_{y\to y_0}f(x,y)$ 与 $\dlim_{y\to y_0}\dlim_{x\to x_0}f(
 \subsection{全微分形式不变性}
 
 \begin{proposition}[全微分形式不变性]\label{prop:ch12-invariance}
-设 $z=f(u,v)$ 可微，则不论 $u,v$ 是自变量还是中间变量，都有 $\dd z=\pd{f}{u}\dd u+\pd{f}{v}\dd v$。
+设 $z=f(u,v)$ 可微，则不论 $u,v$ 是自变量还是可微的中间变量，都有 $\dd z=\pd{f}{u}\dd u+\pd{f}{v}\dd v$。
 \end{proposition}
 \begin{proof}
 若 $u,v$ 是自变量，这正是全微分的定义。若 $u=u(x,y)$、$v=v(x,y)$ 可微，则 $\dd u=u_x\dd x+u_y\dd y$、$\dd v=v_x\dd x+v_y\dd y$，代入得
