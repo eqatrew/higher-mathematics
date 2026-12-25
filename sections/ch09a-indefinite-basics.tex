@@ -106,11 +106,11 @@
 求导与求不定积分是互逆的运算，这一事实可以写成下面两条性质；它们也是全部积分运算的出发点。
 
 \begin{proposition}[不定积分的基本性质]\label{prop:ch09-linear}
-设 $f$、$g$ 在区间 $I$ 上连续，$\alpha$、$\beta$ 为常数。则
+设 $f$、$g$ 在区间 $I$ 上连续，$F,G$ 分别为它们的一个原函数，$\alpha,\beta$ 为常数。则
 \begin{enumerate}
   \item $\left(\displaystyle\int f(x)\,\dd x\right)'=f(x)$，即 $\dd\left(\int f(x)\,\dd x\right)=f(x)\,\dd x$；
   \item $\displaystyle\int F'(x)\,\dd x=F(x)+C$，即 $\displaystyle\int\dd F(x)=F(x)+C$；
-  \item $\displaystyle\int\bigl[\alpha f(x)+\beta g(x)\bigr]\dd x=\alpha\int f(x)\,\dd x+\beta\int g(x)\,\dd x$。
+  \item $\displaystyle\int\bigl[\alpha f(x)+\beta g(x)\bigr]\dd x=\alpha F(x)+\beta G(x)+C$。
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -122,8 +122,11 @@
 \[
   \int\bigl[\alpha f(x)+\beta g(x)\bigr]\dd x=\alpha F(x)+\beta G(x)+C .
 \]
-而 $\alpha\int f(x)\,\dd x+\beta\int g(x)\,\dd x=\alpha F(x)+\beta G(x)+C_1$。两者表示同一个函数族，任意常数可以合并，故等式成立。
+若 $\alpha,\beta$ 不全为零，右端也可写作 $\alpha\int f(x)\,\dd x+\beta\int g(x)\,\dd x$，因为 $\alpha C_1+\beta C_2$ 能遍取实数。若两系数均为零，则应写 $\int0\,\dd x=C$。
 \end{proof}
+\begin{pitfall}[定义域不连通时，常数要分开取]
+若 $F'(x)=1/x$ 在 $x\ne0$ 时成立，且 $F(-1)=2$、$F(1)=-1$，则负半轴上 $F(x)=\ln|x|+2$，正半轴上 $F(x)=\ln x-1$。两支的导数相同，积分常数却互不约束，因为不能跨过 $0$ 使用拉格朗日中值定理。
+\end{pitfall}
 
 \begin{remark}[性质 (3) 的用法]\label{rem:ch09-sumrule}
 性质 (3) 把“和的积分”化为“积分的和”，是把复杂被积函数拆成若干基本函数之和的理论依据。使用时只需把常数 $\alpha$、$\beta$ 提到积分号外，逐项积分，最后统一写一个积分常数 $C$；若每项都另写一个常数，反而累赘。
@@ -147,7 +150,7 @@
 
 \begin{table}[htbp]
   \centering
-  \caption{基本积分表（$C$ 为任意常数）}
+  \caption{基本积分表（$C$ 为任意常数，含 $a^2$ 的公式取 $a>0$）}
   \label{tab:ch09-basic}
   \small
   \begin{tabular}{@{}ll@{}}

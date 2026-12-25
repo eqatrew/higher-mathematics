@@ -154,6 +154,7 @@ $p\ne1$ 时 $\int_1^A x^{-p}\dd x=\frac{A^{1-p}-1}{1-p}$，$p=1$ 时为 $\ln A$�
 \end{definition}
 
 \subsection{非负函数的比较判别法}
+本节比较与绝对收敛判别中，均假定所涉函数在积分区间的每个有限闭子区间上可积。若有其他瑕点，需先拆开并分别讨论。
 
 \begin{theorem}[比较判别法]\label{thm:ch17-compare}
 设 $f,g$ 在 $[a,+\infty)$ 上非负，且 $0\le f(x)\le g(x)$。若 $\displaystyle\int_a^{+\infty}g\,\dd x$ 收敛，则 $\displaystyle\int_a^{+\infty}f\,\dd x$ 收敛；若 $\displaystyle\int_a^{+\infty}f\,\dd x$ 发散，则 $\displaystyle\int_a^{+\infty}g\,\dd x$ 发散。
@@ -240,7 +241,7 @@ $p\ne1$ 时 $\int_1^A x^{-p}\dd x=\frac{A^{1-p}-1}{1-p}$，$p=1$ 时为 $\ln A$�
 存在，则称 $I(t)$ 为\term{含参变量积分}（后者称为\term{含参反常积分}），$t$ 称为\term{参变量}。若 $f$ 在 $[a,b]\times[c,d]$ 上连续，则称 $\int_a^b f(x,t)\,\dd x$ 为\term{含参正常积分}。
 \end{definition}
 
-\subsection{含参正常积分的三个性质}
+\subsection{含参正常积分的基本性质}
 
 \begin{theorem}[连续性]\label{thm:ch17-param-cont}
 设 $f(x,t)$ 在矩形 $[a,b]\times[c,d]$ 上连续，则 $I(t)=\displaystyle\int_a^b f(x,t)\,\dd x$ 在 $[c,d]$ 上连续。
@@ -263,6 +264,25 @@ $f$ 在紧矩形上一致连续：对任意 $\eps>0$，存在 $\delta>0$，使 $
 \]
 因为 $\pd{f}{t}$ 在矩形上连续从而一致连续，当 $\abs{\Delta t}$ 充分小时，对一切 $x$ 有 $\abs{\pd{f}{t}(x,t+\theta_x\Delta t)-\pd{f}{t}(x,t)}<\eps$，故差商与 $\int_a^b\pd{f}{t}(x,t)\dd x$ 之差不超过 $\eps(b-a)$。令 $\Delta t\to0$ 即得式~\eqref{eq:ch17-param-diff}；端点处考虑单侧导数，论证相同。
 \end{proof}
+\begin{proposition}[上下限和被积函数同时含参数]\label{prop:leibniz-moving}
+设 $f,f_t$ 在 $[a,b]\times[c,d]$ 上连续，$u,v$ 在 $(c,d)$ 内可导且取值于 $[a,b]$。若 $H(t)=\int_{u(t)}^{v(t)}f(x,t)\,\dd x$，则
+\[
+ H'(t)=f(v(t),t)v'(t)-f(u(t),t)u'(t)+\int_{u(t)}^{v(t)} f_t(x,t)\,\dd x .
+\]
+\end{proposition}
+\begin{proof}
+令 $G(s,t)=\int_a^s f(x,t)\,\dd x$。由微积分基本定理和上一定理，$G_s=f(s,t)$，$G_t=\int_a^s f_t(x,t)\,\dd x$。对 $H(t)=G(v(t),t)-G(u(t),t)$ 用链式法则，合并两个积分就得结论。
+\end{proof}
+\begin{example}[求导时不漏项]
+设 $H(t)=\int_t^{2t}\ee^{tx}\,\dd x$，求 $H'(1)$。
+\end{example}
+\begin{solution}
+上限、下限以及被积函数各贡献一项，故
+\[
+ H'(1)=2\ee^2-\ee+\int_1^2 x\ee^x\,\dd x
+       =2\ee^2-\ee+\bigl[(x-1)\ee^x\bigr]_1^2=3\ee^2-\ee .
+\]
+\end{solution}
 
 \begin{theorem}[交换积分次序]\label{thm:ch17-exchange}
 设 $f(x,t)$ 在矩形 $[a,b]\times[c,d]$ 上连续，则

@@ -1,0 +1,471 @@
+% 附录 B，每个专题从新的一页开始。题号与原章号一一对应。
+\chapter{分章考点与自测}\label{app:review}
+\begingroup
+\newcommand{\reviewrow}[3]{%
+  \hyperref[ch:#1]{第~\ref*{ch:#1}~章}&
+  \hyperref[review:#2]{#3}&\pageref{review:#2}\\}
+\newcommand{\reviewpage}[3]{%
+  \clearpage
+  \section{#2}\label{review:\arabic{section}}
+  \noindent{\small\sffamily\color{accent}
+    \hyperref[ch:#1]{回看第~\ref*{ch:#1}~章\enspace 第~\pageref*{ch:#1}~页}%
+    \hfill\hyperref[app:review]{返回专题目录}}\par
+  \vspace{0.7em}
+  \noindent\textcolor{defFrame}{\bfseries\sffamily 解题要点}\quad #3\par}
+\newcommand{\worked}[1]{%
+  \par\vspace{.6em}\noindent\textcolor{exFrame}{\bfseries\sffamily 例题}\quad #1\par
+  \nobreak\smallskip\noindent\textcolor{solFrame}{\bfseries\sffamily 解}\quad\ignorespaces}
+\newcommand{\testpair}[2]{%
+  \begin{tcolorbox}[mathbox,colframe=accent,colback=accentlight,
+    colbacktitle=accent,title={自测}]
+    \begin{enumerate}[label=\arabic*.,leftmargin=1.8em,topsep=0pt,itemsep=4pt]
+      \item #1
+      \item #2
+    \end{enumerate}
+  \end{tcolorbox}}
+\newcommand{\keypair}[2]{%
+  \vfill
+  \noindent{\color{accent!45}\rule{\linewidth}{0.45pt}}\par
+  \noindent{\bfseries\sffamily\small\color{accentdark}自测解答}
+  \begin{enumerate}[label=\arabic*.,leftmargin=1.8em,topsep=3pt,itemsep=3pt]
+    \small\item #1
+    \item #2
+  \end{enumerate}}
+\noindent 每个专题对应一章。点击左列回看正文，点击中列进入专题。做题时可先遮住下方的解答，写出关键一步，再检查条件和结论。
+\par\medskip
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{.96\linewidth}{@{}lXr@{}}
+\toprule
+\textbf{正文} & \textbf{专题} & \textbf{页码}\\
+\midrule
+\reviewrow{01}{1}{像与原像，集合运算何时保留等号}
+\reviewrow{02}{2}{复合函数的定义域、分支与值域}
+\reviewrow{03}{3}{递推数列的收敛证明与误差估计}
+\reviewrow{04}{4}{主项抵消与含参极限}
+\reviewrow{05}{5}{介值定理与不动点}
+\reviewrow{06}{6}{分段函数的可导性与导函数的连续性}
+\reviewrow{07}{7}{线性近似与误差上界}
+\reviewrow{08}{8}{构造辅助函数证明中值命题}
+\reviewrow{09}{9}{含根式的有理化与回代}
+\reviewrow{10}{10}{从求和极限识别定积分}
+\midrule
+\reviewrow{11}{11}{过两平面交线的平面束}
+\reviewrow{12}{12}{隐函数组的偏导数与雅可比行列式}
+\reviewrow{13}{13}{交换积分次序时如何分区}
+\reviewrow{14}{14}{带奇点的通量与内外法向}
+\reviewrow{15}{15}{幂级数的和函数与端点}
+\reviewrow{16}{16}{已知齐次方程一个解时降阶}
+\reviewrow{17}{17}{含参数反常积分的两个端点}
+\reviewrow{18}{18}{产能约束下的利润与边际价值}
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\reviewpage{01}{像与原像的集合运算}
+{给定 $f:X\to Y$，判断集合等式时先把“属于”翻译成条件。$y\in f(A)$ 要求\emph{存在} $x\in A$ 使 $f(x)=y$，而 $x\in f^{-1}(B)$ 只需检查 $f(x)\in B$。这两种说法中的量词不同。}
+
+\worked{证明对任意 $A,B\subseteq X$，有 $f(A\cap B)\subseteq f(A)\cap f(B)$。何时对所有 $A,B$ 都能取等号？}
+若 $y=f(x)$ 且 $x\in A\cap B$，则同一个 $x$ 说明 $y$ 同时属于两个像集，故包含关系成立。
+
+反过来，若 $y\in f(A)\cap f(B)$，只能先找出 $a\in A$ 与 $b\in B$ 使 $f(a)=f(b)=y$。当 $f$ 为单射时，$a=b$，从而 $y\in f(A\cap B)$。这证明了充分性。
+
+若 $f$ 不是单射，可取 $a\ne b$ 但 $f(a)=f(b)$。令 $A=\{a\}$、$B=\{b\}$，则
+\[
+ f(A\cap B)=\varnothing,\qquad f(A)\cap f(B)=\{f(a)\}.
+\]
+故对所有 $A,B$ 都有等号的充要条件是 $f$ 为单射。
+
+\testpair{设 $f:\R\to\R$，$f(x)=x^2$。求 $f^{-1}([1,4])$ 和 $f(f^{-1}([-1,4]))$。}
+{证明对任意 $C,D\subseteq Y$，有 $f^{-1}(C\setminus D)=f^{-1}(C)\setminus f^{-1}(D)$。需要 $f$ 可逆吗？}
+\keypair{由 $1\le x^2\le4$ 得 $[-2,-1]\cup[1,2]$。第二问只保留值域内的元素，结果是 $[-1,4]\cap[0,+\infty)=[0,4]$。}
+{$x$ 属于左边当且仅当 $f(x)\in C$ 且 $f(x)\notin D$，这正是 $x$ 属于右边的条件。这里 $f^{-1}$ 表示原像集运算，任意映射都可用。}
+
+\reviewpage{02}{复合函数的定义域、分支与值域}
+{先列出内层表达式的全部限制，再把外层的限制加进去。求值域时若要反解自变量，须保留根号的符号条件。求反函数前还要检查单射性。}
+
+\worked{设 $f(x)=\sqrt{(1-x)/(1+x)}$。求定义域、值域和反函数。}
+分子、分母的零点为 $1,-1$。列表或分区间判断分式的符号，得到 $-1<x\le1$。注意 $x=-1$ 使分母为零，而 $x=1$ 使被开方数为零，后者可以取到。
+
+令 $y=f(x)$，则 $y\ge0$，且
+\[
+ y^2(1+x)=1-x\quad\Longrightarrow\quad x=\frac{1-y^2}{1+y^2}.
+\]
+对每个 $y\ge0$，该式都给出唯一的 $x$。由 $1+x=2/(1+y^2)>0$ 与 $1-x=2y^2/(1+y^2)\ge0$ 知它落在定义域内。代回原式得 $\sqrt{y^2}=y$，所以值域为 $[0,+\infty)$，且
+\[
+ f^{-1}(x)=\frac{1-x^2}{1+x^2},\qquad x\ge0 .
+\]
+虽然有理式对负数也有意义，反函数的定义域仍要取原函数的值域。
+
+\testpair{求 $g(x)=\ln\sqrt{(1-x)/(1+x)}$ 的定义域。}
+{将 $h(x)=x^2-4x+3$ 分别限制在 $[2,+\infty)$ 和 $(-\infty,2]$，写出两支反函数及各自的定义域。}
+\keypair{对数的真数须严格为正，在例题的定义域中再删去 $x=1$，得 $(-1,1)$。}
+{由 $h(x)=(x-2)^2-1$ 得两支反函数依次为 $2+\sqrt{x+1}$、$2-\sqrt{x+1}$。两支定义域都是 $[-1,+\infty)$，根号前的符号由原函数所在区间决定。}
+
+\reviewpage{03}{递推数列的收敛与误差估计}
+{先确认递推不会离开所选区间，再求不动点。若能证明 $\abs{x_{n+1}-a}\le q\abs{x_n-a}$，其中 $0<q<1$，就可以同时证明收敛并估计误差，不必强求单调性。}
+
+\worked{设 $x_1=1$，$x_{n+1}=1+1/x_n$。证明数列收敛，给出使误差小于 $10^{-3}$ 的一个充分条件。}
+由 $1\le x_n\le2$ 可得 $3/2\le x_{n+1}\le2$，归纳可知全列留在 $[1,2]$ 中。前几项为 $1,2,3/2,5/3,\ldots$，全列不单调。
+
+令 $a$ 为方程 $a=1+1/a$ 的正根，即 $a=(1+\sqrt5)/2$。目前只把 $a$ 当作候选值。相减得
+\[
+ x_{n+1}-a=-\frac{x_n-a}{a x_n},\qquad
+ |x_{n+1}-a|\le a^{-1}|x_n-a|.
+\]
+迭代后有 $|x_n-a|\le a^{-(n-1)}|1-a|=a^{-n}\to0$，所以极限确为 $a$。由 $a^{15}>10^3$ 可知 $n\ge15$ 已足够，估计不要求给出最小的 $n$。
+
+\testpair{若从某项起 $x_n\ge3/2$，上面的误差递推因子可改成多大？}
+{设 $y_1=0$，$y_{n+1}=\sqrt{2+y_n}$。不用单调有界准则，给出 $|y_n-2|$ 的一个趋于零的上界。}
+\keypair{当 $n\ge2$ 时，$1/(a x_n)\le 2/(3a)$。这个因子比 $1/a$ 小，估计更紧。}
+{先归纳得 $0\le y_n\le2$。有理化得 $|y_{n+1}-2|=|y_n-2|/(\sqrt{2+y_n}+2)\le |y_n-2|/2$，故 $|y_n-2|\le2(1/2)^{n-1}$。}
+
+\reviewpage{04}{主项抵消与含参极限}
+{若分子、分母都趋于零，先找分母的阶，再决定分子要展开到哪一阶。出现待定参数时，有限极限要求分子中次数低于分母主项的系数全部为零。这里用到第 8 章的泰勒公式。}
+
+\worked{求实数 $a,b$，使 $\displaystyle\lim_{x\to0}\frac{\ln(1+x)-ax-bx^2}{x-\sin x}$ 存在且有限，并求极限。}
+分母中一次项抵消，$x-\sin x=x^3/6+o(x^3)$。把分子也展开到三次，得
+\[
+ \ln(1+x)-ax-bx^2
+ =(1-a)x+\left(-\tfrac12-b\right)x^2+\tfrac13x^3+o(x^3).
+\]
+若 $1-a\ne0$，比值的绝对值与 $1/x^2$ 同阶。若 $a=1$ 但 $-\tfrac12-b\ne0$，比值的绝对值与 $1/|x|$ 同阶。两种情形都没有有限极限。故必须且只需
+\[
+ a=1,\qquad b=-\tfrac12,\qquad
+ \lim_{x\to0}\frac{\ln(1+x)-x+x^2/2}{x-\sin x}
+ =\frac{1/3}{1/6}=2.
+\]
+若直接把 $\ln(1+x)$ 和 $\sin x$ 都换成 $x$，三次项的信息就丢失了。
+
+\testpair{求 $\displaystyle\lim_{x\to0}\frac{\ee^x-1-\sin x}{1-\cos x}$。}
+{求 $\displaystyle\lim_{x\to0}(1+x)^{1/x^2}\ee^{-1/x}$。为什么不宜先拆成两个极限？}
+\keypair{分子为 $x^2/2+o(x^2)$，分母也是 $x^2/2+o(x^2)$，故极限为 $1$。}
+{在 $0$ 附近底数为正。整体取对数，得 $[\ln(1+x)-x]/x^2\to-1/2$，故极限为 $\ee^{-1/2}$。分开后在每一侧都遇到零与无穷大的乘积。}
+
+\reviewpage{05}{介值定理与不动点}
+{证明 $f(x)=x$ 有解时，构造 $g(x)=f(x)-x$。先查端点是否本身就是解，再对连续函数使用零点定理。存在性、唯一性和迭代收敛性需要分别论证。}
+
+\worked{设 $f:[0,1]\to[0,1]$ 连续且单调不增。证明 $f$ 恰有一个不动点，并说明从任意初值出发反复迭代是否都能找到它。}
+令 $g(x)=f(x)-x$。由值域限制得
+\[
+ g(0)=f(0)\ge0,\qquad g(1)=f(1)-1\le0 .
+\]
+等号成立时，相应端点就是零点。否则 $g(0)g(1)<0$，由零点定理知存在 $\xi\in(0,1)$ 使 $g(\xi)=0$。
+
+若 $0\le x_1<x_2\le1$，则
+\[
+ g(x_1)-g(x_2)=f(x_1)-f(x_2)+(x_2-x_1)>0 ,
+\]
+故 $g$ 严格递减，零点唯一。
+
+取 $f(x)=1-x$。唯一不动点是 $1/2$，但从 $x_1=0$ 开始，$x_{n+1}=f(x_n)$ 在 $0$ 与 $1$ 之间交替。存在唯一解并不能保证这种迭代收敛。
+
+\testpair{仅知 $f:[0,1]\to[0,1]$ 连续，能否保证不动点存在？能否保证唯一？}
+{证明方程 $\cos x=x$ 在 $(0,1)$ 内有唯一解。}
+\keypair{存在，端点符号的论证没有用到单调性。未必唯一，例如 $f(x)=x$ 的每个点都是不动点。}
+{取 $g(x)=\cos x-x$。$g(0)=1>0$、$g(1)=\cos1-1<0$，故有内点零点。余弦在 $[0,1]$ 上递减，所以 $g$ 严格递减，零点唯一。}
+
+\reviewpage{06}{分段函数的可导性与导函数的连续性}
+{在分界点先用函数值查连续性，再用差商查可导性。最后在去心邻域求出导函数，比较它的极限与分界点的导数。三个问题使用的表达式不同。}
+
+\worked{设 $p>0$，当 $x\ne0$ 时 $f(x)=|x|^p\sin(1/x)$，且 $f(0)=0$。讨论 $f$ 在 $0$ 处的连续性、可导性和导数的连续性。}
+因 $\abs{f(x)}\le |x|^p\to0$，对所有 $p>0$ 都连续。由差商
+\[
+ \frac{f(h)-f(0)}h=\sgn(h)|h|^{p-1}\sin(1/h)
+\]
+知 $p>1$ 时 $f'(0)=0$。若 $0<p\le1$，沿 $h=1/(2n\pi)$ 差商为零，沿 $h=1/(2n\pi+\pi/2)$ 则为 $h^{p-1}$，两者不能趋于同一有限值。
+
+对 $x\ne0$ 求导得
+\[
+ f'(x)=p\,\sgn(x)|x|^{p-1}\sin(1/x)-|x|^{p-2}\cos(1/x).
+\]
+当 $p>2$ 时两项都趋于零。若 $1<p\le2$，取 $x=1/(2n\pi)$，第一项为零，第二项为 $-|x|^{p-2}$，不趋于 $f'(0)=0$。故导函数在 $0$ 连续当且仅当 $p>2$。
+
+\testpair{当 $x<0$ 时 $g(x)=ax+b$，当 $x\ge0$ 时 $g(x)=\ee^x$。求使 $g$ 在 $0$ 可导的 $a,b$。}
+{若 $h(0)=0$ 且 $|h(x)|\le x^2$，能否确定 $h'(0)$？}
+\keypair{连续性先给出 $b=1$，再由左导数 $a$ 等于右导数 $1$ 得 $a=1$。}
+{能。$x\ne0$ 时差商的绝对值不超过 $|x|$，由夹逼准则得 $h'(0)=0$。}
+
+\reviewpage{07}{线性近似与误差上界}
+{求近似值时，选择函数值和导数容易计算的基点。若还要保证误差，使用区间上的导数界。对 $f\in C^2$，设 $M$ 是基点与目标点之间 $|f''|$ 的上界，由第 8 章的泰勒公式可得}
+\[
+ \left|f(a+h)-f(a)-f'(a)h\right|\le \frac{M}{2}h^2 .
+\]
+
+\worked{不用计算器近似求 $\sqrt{4.08}$，判断近似值偏大还是偏小，并保证绝对误差不超过 $10^{-4}$。}
+取 $f(x)=\sqrt x$，$a=4$，$h=0.08$。因为 $f'(4)=1/4$，线性近似为
+\[
+ f(4)+f'(4)h=2+\frac{0.08}{4}=2.02 .
+\]
+对 $4\le x\le4.08$，$f''(x)=-1/(4x^{3/2})<0$，且 $|f''(x)|\le1/32$。故切线给出偏大的近似值，且
+\[
+ 0<2.02-\sqrt{4.08}\le\frac{(0.08)^2}{64}=0.0001 .
+\]
+也可用平方差复核。因 $2.02^2-4.08=0.0004$，除以 $2.02+\sqrt{4.08}>4$ 就得到同样的误差保证。
+
+\testpair{用线性近似估算 $\ln1.02$，并给出一个严格误差上界。}
+{若 $f(x)=x^2$，在 $x=0$ 测得 $|\Delta x|\le0.01$，微分为多少？实际的 $|\Delta f|$ 至多是多少？}
+\keypair{在 $1$ 处线性化得 $\ln1.02\approx0.02$。区间 $[1,1.02]$ 上 $|f''(x)|=1/x^2\le1$，故误差不超过 $(0.02)^2/2=0.0002$，近似值偏大。}
+{$\dd f=2x\,\dd x=0$，但 $\Delta f=(\Delta x)^2$，故 $|\Delta f|\le10^{-4}$，端点可取等号。导数为零时须检查更高阶项。}
+
+\reviewpage{08}{用辅助函数证明中值命题}
+{看到 $f'(\xi)+p(\xi)f(\xi)$ 时，尝试把它乘以一个非零因子 $w$，凑成 $(wf)'$。由乘积法则，应选 $w'/w=p$。随后核对新函数的两个端点值是否相等。}
+
+\worked{设 $f$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，$f(0)=1$、$f(1)=2$。证明存在 $\xi\in(0,1)$，使 $(1+\xi)f'(\xi)=f(\xi)$。}
+目标式移项后，与商的求导公式中的分子相同。取
+\[
+ F(x)=\frac{f(x)}{1+x},\qquad
+ F'(x)=\frac{(1+x)f'(x)-f(x)}{(1+x)^2}.
+\]
+因 $1+x>0$，$F$ 在闭区间连续、开区间可导。又
+\[
+ F(0)=1,\qquad F(1)=\frac22=1 .
+\]
+由罗尔定理存在 $\xi\in(0,1)$ 使 $F'(\xi)=0$，分母不为零，分子即为零，得证。此题也可先除以 $1+\xi$，从 $p(x)=-1/(1+x)$ 求出 $w(x)=1/(1+x)$。
+
+\testpair{若 $f$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导且 $f(a)=f(b)=0$，证明存在 $\xi$ 使 $f'(\xi)+2\xi f(\xi)=0$。}
+{若 $f\in C^2[0,2]$ 且 $f(0)=f(1)=f(2)=0$，证明存在 $\eta\in(0,2)$ 使 $f''(\eta)=0$。}
+\keypair{令 $F(x)=\ee^{x^2}f(x)$，则 $F(a)=F(b)=0$。由罗尔定理 $F'(\xi)=\ee^{\xi^2}[f'(\xi)+2\xi f(\xi)]=0$，约去非零因子。}
+{在 $[0,1]$、$[1,2]$ 上分别应用罗尔定理，得到 $0<u<1<v<2$ 且 $f'(u)=f'(v)=0$。再对 $f'$ 在 $[u,v]$ 上应用一次罗尔定理。}
+
+\reviewpage{09}{含根式的有理化与回代}
+{若被积式是 $x$ 与若干个 $x^{1/m}$ 的有理式，可令 $x=t^k$，其中 $k$ 为根指数的最小公倍数。选取实数分支后，把微分也换成 $t$ 的表达式，最后回代并求导验算。}
+
+\worked{求 $\displaystyle\int\frac{\dd x}{\sqrt x+\sqrt[3]x}$，其中 $x>0$。}
+令 $t=x^{1/6}>0$，则 $x=t^6$，$\dd x=6t^5\,\dd t$，两个根式分别是 $t^3$、$t^2$。故
+\[
+ \begin{aligned}
+ I&=6\int\frac{t^3}{t+1}\,\dd t
+   =6\int\left(t^2-t+1-\frac1{t+1}\right)\dd t\\
+  &=2t^3-3t^2+6t-6\ln(1+t)+C .
+ \end{aligned}
+\]
+代回得
+\[
+ I=2\sqrt x-3\sqrt[3]x+6\sqrt[6]x-6\ln(1+\sqrt[6]x)+C .
+\]
+验算时可以先对 $t$ 求导，再除以 $\dd x/\dd t=6t^5$，得到 $1/[t^2(t+1)]$，即原被积函数。这里 $1+t>0$，所以对数里可以省略绝对值。
+
+\testpair{在 $x>0$ 上求 $\displaystyle\int\frac{\dd x}{1+\sqrt x}$。}
+{在 $x>0$ 上求 $\displaystyle\int\frac{\dd x}{x^{2/3}(1+x^{1/3})}$。}
+\keypair{令 $t=\sqrt x$，则原式 $=2\int(1-1/(1+t))\,\dd t=2\sqrt x-2\ln(1+\sqrt x)+C$。}
+{令 $t=\sqrt[3]x$，$\dd x=3t^2\,\dd t$。约去 $t^2$，得到 $3\int\dd t/(1+t)=3\ln(1+\sqrt[3]x)+C$。}
+
+\reviewpage{10}{从求和极限识别定积分}
+{先提取步长 $\Delta x$，再把剩下的部分写成 $f(x_k)$。当 $f$ 在 $[a,b]$ 上连续，$\Delta x=(b-a)/n$，$x_k=a+k\Delta x$ 时，}
+\[
+ \lim_{n\to\infty}\sum_{k=1}^n f(x_k)\,\Delta x=\int_a^b f(x)\,\dd x .
+\]
+若端点处函数无界，不可直接套用上式。先检查能否去掉间断点，或另行估计靠近端点的和。
+
+\worked{求 $\displaystyle\lim_{n\to\infty}\sqrt[n]{\prod_{k=1}^n\left(1+\frac{k}{n}\right)}$。}
+每个因子都为正，记根式为 $A_n$。先取自然对数，把乘积变为和，同时得到步长 $1/n$，
+\[
+ \ln A_n=\frac1n\sum_{k=1}^n\ln\left(1+\frac{k}{n}\right)
+ \longrightarrow \int_0^1\ln(1+x)\,\dd x=2\ln2-1 .
+\]
+最后用指数函数的连续性，得到 $A_n\to\ee^{2\ln2-1}=4/\ee$。因每个因子都在 $1$ 和 $2$ 之间，所得极限也应在此区间，可用作量级检查。
+
+\testpair{求 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{n}{n^2+k^2}$。}
+{求 $\displaystyle\lim_{n\to\infty}\frac1n\sum_{k=1}^n\left(2+\frac{3k}{n}\right)^2$。取区间 $[2,5]$ 时，外面的 $1/n$ 如何处理？}
+\keypair{每项改写为 $\dfrac1n\cdot\dfrac1{1+(k/n)^2}$，故极限为 $\int_0^1(1+x^2)^{-1}\,\dd x=\pi/4$。}
+{步长为 $3/n$，故要在积分外保留因子 $1/3$。结果为 $\frac13\int_2^5x^2\,\dd x=(125-8)/9=13$。}
+
+\reviewpage{11}{过两平面交线的平面束}
+{设两个平面 $F=0$ 和 $G=0$ 的法向量不平行。凡过它们交线的平面都可写为 $\lambda F+\mu G=0$，其中 $(\lambda,\mu)\ne(0,0)$。若只用 $F+kG=0$，还需另查 $G=0$。}
+
+\worked{求经过直线 $L\colon x+y+z=1,\ x-y=0$ 且垂直于平面 $x+2y+3z=0$ 的平面。}
+令 $F=x+y+z-1$，$G=x-y$。因为 $L$ 上每一点同时满足 $F=G=0$，所求平面可从平面束中选出。其法向量为
+\[
+ \bm n=\lambda(1,1,1)+\mu(1,-1,0)
+      =(\lambda+\mu,\lambda-\mu,\lambda).
+\]
+两平面垂直要求法向量内积为零，故
+\[
+ \bm n\cdot(1,2,3)=6\lambda-\mu=0 .
+\]
+取 $\lambda=1,\mu=6$，得 $7x-5y+z-1=0$。代入交线上的一般点 $(t,t,1-2t)$，左端恒为零。再算 $(7,-5,1)\cdot(1,2,3)=0$，两个条件均满足。
+
+\testpair{经过同一条直线 $L$ 和点 $(0,0,0)$ 的平面是什么？只用 $F+kG=0$ 会怎样？}
+{求过 $L$ 且平行于向量 $(1,0,1)$ 的平面。}
+\keypair{代入原点得 $-\lambda=0$，故 $\mu\ne0$，平面为 $x-y=0$。只用 $F+kG=0$ 会得到 $-1=0$，遗漏整张平面。}
+{令 $(\lambda+\mu,\lambda-\mu,\lambda)\cdot(1,0,1)=2\lambda+\mu=0$，取 $(\lambda,\mu)=(1,-2)$，得 $-x+3y+z-1=0$。}
+
+\reviewpage{12}{隐函数组的偏导数}
+{求 $u(x,y),v(x,y)$ 的偏导时，先核对基点是否满足两个方程，再看关于未知量 $u,v$ 的雅可比行列式是否非零。连续可微且行列式非零时，方程组在该点附近确定唯一的可微分支。}
+
+\worked{方程组 $u^2+v^2=x,\ uv=y$ 在 $(x,y)=(5,2)$ 处取 $(u,v)=(2,1)$。求四个一阶偏导数。}
+代入得 $2^2+1^2=5$、$2\cdot1=2$。对等式两边取全微分，在给定点得到
+\[
+ \begin{pmatrix}4&2\\1&2\end{pmatrix}
+ \begin{pmatrix}\dd u\\\dd v\end{pmatrix}
+ =\begin{pmatrix}\dd x\\\dd y\end{pmatrix}.
+\]
+系数行列式为 $4\cdot2-2\cdot1=6\ne0$。解此线性方程组，
+\[
+ \dd u=\tfrac13\,\dd x-\tfrac13\,\dd y,\qquad
+ \dd v=-\tfrac16\,\dd x+\tfrac23\,\dd y .
+\]
+于是 $u_x=1/3,\ u_y=-1/3,\ v_x=-1/6,\ v_y=2/3$。求 $x$ 偏导时固定 $y$，右端取列向量 $(1,0)^{\mathsf T}$，求 $y$ 偏导时则取 $(0,1)^{\mathsf T}$。
+
+\testpair{沿例题的分支，若 $\Delta x=0.03$、$\Delta y=-0.03$，用全微分估计 $u,v$ 的增量。}
+{同一方程组在 $u=v=1$ 处能否直接使用上述公式？考察 $x-2y$ 的符号。}
+\keypair{$\Delta u\approx0.03/3+0.03/3=0.02$，$\Delta v\approx-0.03/6-2(0.03)/3=-0.025$。}
+{行列式为 $2(u^2-v^2)=0$。又 $x-2y=(u-v)^2\ge0$，故 $(2,1)$ 的任一完整邻域都包含没有实解的点，不能在该邻域内定义实值隐函数组。}
+
+\reviewpage{13}{交换积分次序时如何分区}
+{先把积分限写成联立不等式，确定区域在新外轴上的投影。用与新内轴平行的直线扫过区域，当决定边界的曲线发生切换时，分开写成两个或更多累次积分。}
+
+\worked{交换积分次序，并用新次序计算 $\displaystyle I=\int_0^1\dd x\int_{x^2}^{2-x}x\ee^y\,\dd y$。}
+原区域为 $0\le x\le1,\ x^2\le y\le2-x$。反过来，固定 $y$，则 $0\le y\le2$，且 $x$ 同时不超过 $1,\sqrt y,2-y$。两条曲线相交于 $(1,1)$，因此以 $y=1$ 为分界。
+\begin{center}
+\begin{tikzpicture}[scale=1.68,>=Stealth,font=\small]
+ \fill[accent!14] (0,0) -- plot[domain=0:1,samples=60] (\x,{\x*\x}) -- (0,1) -- cycle;
+ \fill[exFrame!15] (0,1)--(1,1)--(0,2)--cycle;
+ \draw[->] (-.14,0)--(1.8,0) node[right] {$x$};
+ \draw[->] (0,-.10)--(0,2.30) node[above] {$y$};
+ \draw[accent,very thick,domain=0:1,samples=60] plot (\x,{\x*\x});
+ \draw[exFrame,very thick] (0,2)--(1,1);
+ \draw[dashed] (0,1)--(1,1)--(1,0);
+ \draw[->,accent,thick] (0,.49)--(.70,.49);
+ \draw[->,exFrame,thick] (0,1.45)--(.55,1.45);
+ \node[left] at (0,1){$1$}; \node[left] at (0,2){$2$};
+ \node[below] at (1,0){$1$}; \node[below left] at (0,0){$O$};
+ \node[anchor=west,exFrame] at (1.5,1.60) {$1\le y\le2:\quad 0\le x\le 2-y$};
+ \node[anchor=west,accent] at (1.5,.6) {$0\le y\le1:\quad 0\le x\le \sqrt y$};
+\end{tikzpicture}
+\end{center}
+\vspace{-0.7em}
+\[
+ \begin{aligned}
+ I&=\int_0^1\dd y\int_0^{\sqrt y}x\ee^y\,\dd x
+    +\int_1^2\dd y\int_0^{2-y}x\ee^y\,\dd x\\
+  &=\tfrac12\int_0^1 y\ee^y\,\dd y+\tfrac12\int_1^2(2-y)^2\ee^y\,\dd y
+   =\tfrac12(1+2\ee^2-5\ee).
+ \end{aligned}
+\]
+\testpair{将例题的被积函数换成 $1$，计算区域面积。}
+{若 $0\le x\le1,\ x^2\le y\le x$，交换次序后还要分段吗？写出新积分限。}
+\keypair{两部分面积分别为 $\int_0^1\sqrt y\,\dd y=2/3$、$\int_1^2(2-y)\,\dd y=1/2$，总面积为 $7/6$。}
+{不需要。给定 $0\le y\le1$，左界为 $x=y$，右界为 $x=\sqrt y$，两界在内部无需切换。}
+
+\reviewpage{14}{带奇点的通量与内外法向}
+{使用高斯公式前，先检查曲面是否封闭、法向是否朝外、场在内部是否有奇点。有奇点时可先挖去小球，再在剩余区域应用高斯公式。内边界的外法向指向被挖去的部分。}
+
+\worked{令 $r=\sqrt{x^2+y^2+z^2}$，$\bm F=(x,y,z)/r^3$。光滑闭曲面 $\Sigma$ 围住原点且取外侧，求通量 $\displaystyle\iint_\Sigma\bm F\cdot\bm n\,\dd S$。}
+当 $r>0$ 时，$\pd{}{x}(xr^{-3})=r^{-3}-3x^2r^{-5}$，其余两项类似，故
+\[
+ \divg\bm F=3r^{-3}-3(x^2+y^2+z^2)r^{-5}=0 .
+\]
+原点处场无定义。取充分小的 $\eps>0$，使球 $r\le\eps$ 完全在内部，将它挖去。剩余区域在小球面上的外单位法向量为 $-(x,y,z)/\eps$，故内边界通量为
+\[
+ \iint_{r=\eps} -\frac{1}{\eps^2}\,\dd S=-4\pi .
+\]
+剩余区域内部散度为零，两部分边界通量之和为零。因此所求外边界通量为 $4\pi$，与外表面的具体形状无关。
+
+\testpair{若同一闭曲面及其内部都不含原点，答案是多少？若包围原点却改取内侧呢？}
+{设 $\bm G=(x,y,z)$，求它穿过抛物面 $z=1-x^2-y^2$ 在 $z\ge0$ 部分的向上通量。}
+\keypair{不含原点时可直接在内部用高斯公式，通量为 $0$。包围原点而取内侧时，通量变为 $-4\pi$。}
+{补 $z=0$ 的单位圆盘，取下侧，补面通量为零。$\divg\bm G=3$，所围体积为 $2\pi\int_0^1(1-r^2)r\,\dd r=\pi/2$，故向上通量为 $3\pi/2$。}
+
+\reviewpage{15}{幂级数的和函数与端点}
+{移到展开中心后，先求半径，再将两个端点代回原级数判敛。逐项求导或积分只自动保证开区间内的结论。若端点收敛，可以用阿贝尔极限定理从区间内部求和。}
+
+\worked{求 $\displaystyle S(x)=\sum_{n=1}^{\infty}\frac{(x-2)^n}{n(n+1)}$ 的收敛域与和函数。}
+设 $t=x-2$。由比值判别法，收敛半径为 $1$。在 $t=\pm1$ 处，取绝对值后为裂项级数 $\sum[1/n-1/(n+1)]=1$，故收敛域为 $[1,3]$。
+
+当 $0<|t|<1$ 时，利用 $\sum_{n\ge1}t^n/n=-\ln(1-t)$ 并移项得
+\[
+ \begin{aligned}
+ S(x)&=\sum_{n=1}^{\infty}\frac{t^n}{n}
+         -\frac1t\sum_{m=2}^{\infty}\frac{t^m}{m}\\
+     &=-\ln(1-t)-\frac{-\ln(1-t)-t}{t}
+       =1+\left(\frac1t-1\right)\ln(1-t).
+ \end{aligned}
+\]
+当 $t=0$ 时，原级数每一项都是零。两端点已证收敛，可取单侧极限。综上，
+\[
+ S(x)=
+ \begin{cases}
+ 1-2\ln2, & x=1,\\
+ 1+\dfrac{3-x}{x-2}\ln(3-x), & 1<x<3,\quad x\ne2,\\
+ 0,&x=2,\\
+ 1,&x=3.
+ \end{cases}
+\]
+
+\testpair{例题逐项求导后，所得级数的收敛域是什么？}
+{求 $\displaystyle\sum_{n=1}^{\infty}\frac{1}{2^n n(n+1)}$。}
+\keypair{导级数为 $\sum_{n\ge1}t^{n-1}/(n+1)$。在 $t=-1$ 交错收敛，$t=1$ 发散，故收敛域为 $[1,3)$。}
+{取 $t=1/2$，即 $x=5/2$。代入和函数，得 $1+\ln(1/2)=1-\ln2$。}
+
+\reviewpage{16}{已知齐次方程一个解时降阶}
+{对 $y''+P(x)y'+Q(x)y=f(x)$，若已知对应齐次方程的解 $y_1$，可在 $y_1\ne0$ 的区间内令 $y=y_1v$。展开后含 $v$ 的项由于齐次方程而相消，剩下}
+\[
+ y_1v''+(2y_1'+Py_1)v'=f .
+\]
+令 $w=v'$ 就得到一阶线性方程。求出 $w$ 后还要积分一次，保留第二个任意常数。
+
+\worked{已知对应齐次方程有解 $y_1=x$，求 $x>0$ 上 $x^2y''-2xy'+2y=x^3$ 的通解。}
+直接代入可检验 $y_1$ 满足齐次方程。设 $y=xv$，则 $y'=v+xv'$，$y''=2v'+xv''$。代入得
+\[
+ x^2(2v'+xv'')-2x(v+xv')+2xv=x^3v''=x^3 .
+\]
+在 $x>0$ 上可除以 $x^3$，故 $v''=1$。两次积分得到
+\[
+ v=\tfrac12 x^2+C_1x+C_2,\qquad
+ y=\tfrac12 x^3+C_1x^2+C_2x .
+\]
+检查通解时，将 $x,x^2$ 分别代入左端都得零。它们在 $(0,+\infty)$ 上线性无关，另有 $x^3/2$ 产生右端 $x^3$，三个部分都符合要求。
+
+\testpair{若再给出 $y(1)=0,\ y'(1)=0$，求特解。}
+{将例题右端改为 $x^2$，仍取 $x>0$。写出一个特解，并说明为何不能只试 $Ax^2$。}
+\keypair{由 $C_1+C_2=-1/2$ 和 $2C_1+C_2=-3/2$，得 $C_1=-1,C_2=1/2$，故 $y=x(x-1)^2/2$。}
+{此时 $v''=1/x$，可取 $v=x\ln x$，故特解为 $x^2\ln x$。$Ax^2$ 属于齐次解，代入左端恒为零。}
+
+\reviewpage{17}{含参数反常积分的两个端点}
+{先按瑕点和无穷端点拆分积分。对正函数，每个端点都可用等价比较。不同端点给出的参数条件应取交集，临界值单独检查。}
+
+\worked{设 $p,q\in\R$，讨论 $\displaystyle I(p,q)=\int_0^{+\infty}\frac{x^{p-1}}{(1+x)^q}\,\dd x$ 的收敛范围，并用 Beta 函数表示其值。}
+在 $1$ 处分开。当 $x\to0^+$ 时，被积函数与 $x^{p-1}$ 等价，因此要求 $p-1>-1$，即 $p>0$。当 $x\to+\infty$ 时，被积函数与 $x^{p-1-q}$ 等价，要求 $p-1-q<-1$，即 $p<q$。故
+\[
+ I(p,q)\ \text{收敛}\quad\Longleftrightarrow\quad 0<p<q .
+\]
+在临界值 $p=0$ 或 $p=q$ 处，相应的比较函数为 $1/x$，积分发散。
+
+在收敛范围内令 $t=x/(1+x)$，则 $x=t/(1-t)$，$\dd x=\dd t/(1-t)^2$。两个端点分别对应 $0,1$，有
+\[
+ I(p,q)=\int_0^1 t^{p-1}(1-t)^{q-p-1}\,\dd t
+ =B(p,q-p)=\frac{\Gamma(p)\Gamma(q-p)}{\Gamma(q)} .
+\]
+Beta 函数要求两个参数都为正，恰好与上述判敛结果一致。
+
+\testpair{求 $\displaystyle\int_0^{+\infty}\frac{x}{(1+x)^4}\,\dd x$。}
+{对哪些实数 $a$，$\displaystyle\int_0^{+\infty}\frac{x^a}{1+x^2}\,\dd x$ 收敛？}
+\keypair{取 $p=2,q=4$，得 $B(2,2)=1!1!/3!=1/6$。}
+{零点处与 $x^a$ 同阶，要求 $a>-1$。无穷远处与 $x^{a-2}$ 同阶，要求 $a<1$。故 $-1<a<1$。}
+
+\reviewpage{18}{产能约束下的利润与边际价值}
+{先列可行区间，再比较驻点和端点。若最优解恰为产能上限，边际利润可以为正。将最大利润写成产能的函数，可以判断多一单位产能值多少钱。}
+
+\worked{某厂商的反需求为 $P=60-Q$，总成本为 $C(Q)=Q^2+12Q+100$。产量可连续调整，固定成本已发生，产能为 $K\ge0$，只在非负价格下销售。求最优产量和最大利润，并解释 $K=8$ 时产能的边际价值。}
+可行区间为 $0\le Q\le\min\{K,60\}$。将利润配方得
+\[
+ L(Q)=(60-Q)Q-C(Q)=48Q-2Q^2-100
+      =188-2(Q-12)^2 .
+\]
+故 $Q^*=\min\{K,12\}$。最大利润为
+\[
+ V(K)=
+ \begin{cases}
+ 48K-2K^2-100,&0\le K\le12,\\
+ 188,&K>12.
+ \end{cases}
+\]
+当 $K=8$ 时，最优产量为 $8$，利润为 $156$，$V'(8)=48-4\cdot8=16$。在这个产能附近，增加很小的产能 $\Delta K$，最大利润约增加 $16\Delta K$。若整个增加一个单位，实际增量是 $V(9)-V(8)=170-156=14$，可见边际量给出局部近似。
+
+\testpair{当 $K=15$ 时，最优售价与产能的边际价值各是多少？}
+{在 $K=8$ 的基础上，一次性增加一个单位产能需额外支付 $15$。若只考虑这一期，是否值得？}
+\keypair{$Q^*=12$，故 $P^*=48$。产能尚有剩余，$V'(15)=0$。}
+{不值得。实际净增量是 $14-15=-1$。若直接拿 $V'(8)=16$ 和 $15$ 比较，就会把有限增量与瞬时变化率混淆。}
+\endgroup

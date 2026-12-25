@@ -99,10 +99,10 @@
 
 \subsection{可积条件与性质}
 
-与一元定积分一样，按定义验证可积性要排除所有分法与取法，实际中难以操作；下面的充分条件覆盖了本课程遇到的大多数情形。
+与一元定积分一样，按定义验证可积性要同时控制所有充分细的分法及任意取样点，实际中难以操作；下面的充分条件覆盖了本课程遇到的大多数情形。
 
 \begin{theorem}[可积的充分条件]\label{thm:ch13-integrable}
-设 $f$ 在有界闭区域 $D$ 上有界。若下列条件之一成立，则 $f$ 在 $D$ 上可积：
+设 $f$ 在具有分段光滑边界的有界闭区域 $D$ 上有界。若下列条件之一成立，则 $f$ 在 $D$ 上可积：
 \begin{enumerate}
   \item $f$ 在 $D$ 上连续；
   \item $f$ 在 $D$ 内的间断点只落在有限条光滑曲线上（或有限个点上）。
@@ -313,7 +313,7 @@ X 型区域的边界由两条竖直线 $x=a$、$x=b$ 与两条曲线 $y=\varphi_
 \[
   D=\set{(r,\theta)\mid \alpha\le\theta\le\beta,\ r_1(\theta)\le r\le r_2(\theta)},
 \]
-其中 $r_1,r_2$ 在 $[\alpha,\beta]$ 上连续，$0\le r_1(\theta)\le r_2(\theta)$，且 $[\alpha,\beta]$ 内每条射线与 $D$ 的交为一个（或空）区间。若 $f$ 在 $D$ 上连续，则
+其中 $0<\beta-\alpha\le2\pi$，除边界与极点外不重复覆盖。$r_1,r_2$ 在 $[\alpha,\beta]$ 上连续，$0\le r_1(\theta)\le r_2(\theta)$，且 $[\alpha,\beta]$ 内每条射线与 $D$ 的交为一个（或空）区间。若 $f$ 在 $D$ 上连续，则
 \begin{equation}\label{eq:ch13-polar}
   \iint_D f(x,y)\,\dd\sigma
   =\int_\alpha^\beta\dd\theta\int_{r_1(\theta)}^{r_2(\theta)}

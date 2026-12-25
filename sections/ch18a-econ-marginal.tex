@@ -185,7 +185,7 @@
 边际量用绝对增量衡量变化，但不同商品、不同货币单位的绝对增量无法直接比较：猪肉每斤涨价一元与房价每平方米涨价一元，对需求的影响显然不同。\term{弹性}（\eng{elasticity}）用相对变化率衡量敏感程度，它不依赖计量单位，因而更适合比较。第 8 章已经引入需求价格弹性；本节把它推广到一般的点弹性，给出需求弹性、供给弹性、收入弹性与交叉弹性的定义，并推导弹性与收益、边际收益之间的定量关系。
 
 \begin{definition}[点弹性、需求价格弹性与供给价格弹性]\label{def:ch18-elasticity}
-设 $y=f(x)$ 在点 $x$ 处可导且 $f(x)\ne0$，称
+设 $y=f(x)$ 在 $x>0$ 处可导且 $f(x)>0$，称
 \[
   E_{y/x}=\frac{x}{y}\frac{\dd y}{\dd x}=\frac{\dd\ln y}{\dd\ln x}
 \]
@@ -193,7 +193,7 @@
 \[
   E_d=-\frac{P}{Q_d}\frac{\dd Q_d}{\dd P}
 \]
-为\term{需求价格弹性}，取负号使其为正；对供给函数 $Q_s=S(P)$，称
+为\term{需求价格弹性}，当 $P,Q_d>0$ 且 $D'(P)<0$ 时它为正；对供给函数 $Q_s=S(P)$，称
 \[
   E_s=\frac{P}{Q_s}\frac{\dd Q_s}{\dd P}
 \]
@@ -207,12 +207,12 @@
 点弹性的含义是：自变量增加 $1\%$ 时，函数值近似增加 $E_{y/x}\%$；$|E|$ 越大越敏感。对需求价格弹性，$E_d>1$ 称为\term{富有弹性}，$E_d=1$ 称为\term{单位弹性}，$0<E_d<1$ 称为\term{缺乏弹性}。需要强调，弹性是“点”的概念：对线性需求 $Q=a-bP$，$E_d=\dfrac{bP}{a-bP}$ 随 $P$ 递增，在 $P=\dfrac{a}{2b}$ 处 $E_d=1$；对幂需求 $Q=AP^{-\gamma}$，$E_d=\gamma$ 为常数；对指数需求 $Q=A\ee^{-kP}$，$E_d=kP$ 随价格线性递增。若使用带负号的弹性 $\eta=\dfrac{P}{Q}\dfrac{\dd Q}{\dd P}$，判断规则与 $E_d$ 相反，因此本章统一使用取正值的 $E_d$。
 
 \begin{theorem}[弹性、收益与边际收益]\label{thm:ch18-elasticity-rev}
-设需求函数 $Q=Q(P)$ 可导且 $Q>0$，收益 $R(P)=PQ(P)$。则
+设价格 $P>0$，需求函数 $Q=Q(P)>0$ 连续可导且 $Q'(P)<0$，收益 $R(P)=PQ(P)$。则
 \[
   R'(P)=Q\bigl(1-E_d\bigr),\qquad
   \mathrm{MR}(Q)=P\left(1-\frac{1}{E_d}\right).
 \]
-因此：$E_d>1$ 时 $R'(P)<0$，涨价使收益减少、降价使收益增加；$E_d<1$ 时 $R'(P)>0$，涨价使收益增加；$E_d=1$ 时 $R'(P)=0$，收益取得驻点。对产量而言，$E_d>1$ 时 $\mathrm{MR}>0$，$E_d<1$ 时 $\mathrm{MR}<0$。
+以下变化均指局部的小幅调价。$E_d>1$ 时 $R'(P)<0$，涨价使收益减少、降价使收益增加；$E_d<1$ 时 $R'(P)>0$，涨价使收益增加；$E_d=1$ 时 $R'(P)=0$，收益取得驻点。对产量而言，$E_d>1$ 时 $\mathrm{MR}>0$，$E_d<1$ 时 $\mathrm{MR}<0$。
 \end{theorem}
 \begin{proof}
 由乘积求导法则及 $Q'(P)=-\dfrac{E_dQ}{P}$，
@@ -324,7 +324,7 @@
 \]
 \end{proposition}
 \begin{proof}[证明思路]
-在 $\grad g\ne\bm{0}$ 的点附近，约束曲线可局部地写成 $y=\varphi(x)$。代入 $f$ 后化为一元函数 $h(x)=f(x,\varphi(x))$ 的极值问题；由 $h'(x^*)=0$ 及隐函数求导 $\varphi'(x^*)=-g_x/g_y$ 可得 $f_xg_y-f_yg_x=0$。取 $\lambda=f_x/g_x=f_y/g_y$（分母非零时）即得结论；$\grad g=\bm{0}$ 时结论未必成立，故需假设 $\grad g\ne\bm{0}$。
+因 $\grad g\ne\bm0$，至少有一个偏导数非零。若 $g_y\ne0$，则约束曲线在该点附近可写成 $y=\varphi(x)$。对 $h(x)=f(x,\varphi(x))$ 用费马引理，得 $0=h'(x^*)=f_x-f_y g_x/g_y$。取 $\lambda=f_y/g_y$ 即得两式。若 $g_y=0$，则 $g_x\ne0$，交换两变量并取 $\lambda=f_x/g_x$ 即可。
 \end{proof}
 
 \begin{definition}[影子价格]\label{def:ch18-shadow}

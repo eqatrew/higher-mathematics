@@ -369,16 +369,20 @@ $\dd y=f'(x_0)\Delta x$ 是 $\Delta x$ 的线性函数，$\Delta y$ 是函数的
 
 \subsection{误差估计}
 
-微分不仅能作近似计算，还能分析误差的传播。设量 $y$ 由测量值 $x$ 按 $y=f(x)$ 算得，若 $x$ 的测量误差为 $\Delta x$，则 $y$ 的误差为 $\Delta y\approx\dd y=f'(x)\Delta x$。若 $x$ 的\,绝对误差限为 $\delta_x$（即 $|\Delta x|\le\delta_x$），则 $y$ 的\term{绝对误差限}可估计为
+微分不仅能作近似计算，还能分析误差的传播。设量 $y$ 由测量值 $x$ 按 $y=f(x)$ 算得，若 $x$ 的测量误差为 $\Delta x$，则 $y$ 的误差为 $\Delta y\approx\dd y=f'(x)\Delta x$。若 $x$ 的\,绝对误差限为 $\delta_x$（即 $|\Delta x|\le\delta_x$），则 $y$ 的\term{绝对误差限}的一阶估计为
 \begin{equation}\label{eq:ch07-abserr}
   \delta_y\approx|f'(x)|\,\delta_x ,
 \end{equation}
-相应的\term{相对误差限}为
+相对于计算值 $\abs{f(x)}$ 的\term{相对误差限}的一阶估计为
 \begin{equation}\label{eq:ch07-relerr}
   \frac{\delta_y}{|f(x)|}\approx\left|\frac{f'(x)}{f(x)}\right|\delta_x
   \qquad\bigl(f(x)\ne0\bigr).
 \end{equation}
-这里的 $\delta_x$、$\delta_y$ 都是误差的\keyword{上界}，所以上述公式给出的是保守估计。实际计算时，通常把式~\eqref{eq:ch07-abserr} 的数值作为绝对误差限，把式~\eqref{eq:ch07-relerr} 的数值化为百分数作为相对误差限。
+式~\eqref{eq:ch07-abserr} 和式~\eqref{eq:ch07-relerr} 忽略了高阶项，可能低估实际误差。要求严格上界时，可在整个测量区间上估计导数。若 $f$ 在该区间上连续可导，由下一章的拉格朗日中值定理，
+\[
+  \abs{\Delta y}\le \delta_x\max_{\abs{u-x}\le\delta_x}\abs{f'(u)} .
+\]
+若 $f$ 单调，也可直接比较区间两个端点的函数值与计算值的偏差。以下相对误差均以测量值算出的结果为分母。
 
 \begin{example}[圆面积的误差]\label{ex:ch07-circle}
 测得圆的半径 $r=10\,\mathrm{cm}$，其绝对误差不超过 $0.05\,\mathrm{cm}$。求圆面积 $S=\pi r^2$ 的绝对误差限与相对误差限。
@@ -388,19 +392,19 @@ $\dd y=f'(x_0)\Delta x$ 是 $\Delta x$ 的线性函数，$\Delta y$ 是函数的
 \[
   \delta_S\approx2\pi r\,\delta_r=2\pi\times10\times0.05=\pi\approx3.14\ (\mathrm{cm}^2).
 \]
-相对误差限为
+相对误差限的一阶估计为
 \[
   \frac{\delta_S}{S}\approx\frac{2\pi r\,\delta_r}{\pi r^2}
   =\frac{2\delta_r}{r}=\frac{2\times0.05}{10}=0.01=1\% .
 \]
-也就是说，面积的相对误差不超过约 $1\%$。这也可以直接由式~\eqref{eq:ch07-relerr} 看出：面积与半径的平方成正比，半径的相对误差被放大了 $2$ 倍。
+若题目要求保证误差不超过某个值，需保留平方项。由 $\Delta S=\pi(20\Delta r+(\Delta r)^2)$ 得 $\abs{\Delta S}\le1.0025\pi\,\mathrm{cm}^2$，在 $\Delta r=0.05\,\mathrm{cm}$ 时取等号。除以 $100\pi\,\mathrm{cm}^2$，得到严格的相对误差限 $1.0025\%$。
 \end{solution}
 \begin{tip}[误差传播的经验规律]\label{tip:ch07-error}
-若 $y$ 与 $x$ 的 $n$ 次方成正比，即 $y=Cx^n$，则由式~\eqref{eq:ch07-relerr}，相对误差限满足
+若 $y$ 与 $x$ 的 $n$ 次方成正比，即 $y=Cx^n$，则由式~\eqref{eq:ch07-relerr}，当 $xy\ne0$ 时，相对误差限的一阶估计满足
 \[
   \frac{\delta_y}{|y|}\approx|n|\,\frac{\delta_x}{|x|},
 \]
-即幂次 $n$ 放大了相对误差。例如面积（$n=2$）把半径的相对误差放大到 $2$ 倍，体积（$n=3$）则放大到 $3$ 倍。
+即相对误差的一阶估计按 $\abs n$ 倍变化。例如面积（$n=2$）把半径的相对误差放大到 $2$ 倍，体积（$n=3$）则放大到 $3$ 倍。
 \end{tip}
 \begin{history}[查表时代的微分修正]\label{his:ch07-table}
 在电子计算机出现之前，航海、天文与测绘中的大量数值计算都要依靠函数表和手算。人们先从表中查得粗略结果，再用微分算出一次修正项加以改进，这正是“微分是增量的一次近似”的应用。今天，计算器可以瞬间给出高精度的小数，但用微分估计误差、判断近似值是否可信，仍然是每一门实验科学的基本功。
@@ -513,8 +517,8 @@ $\dd y=f'(x_0)\Delta x$ 是 $\Delta x$ 的线性函数，$\Delta y$ 是函数的
   2. (1) $2\sin x\cos x\,\dd x$；(2) $\dfrac{2x\,\dd x}{1+x^2}$；(3) $\ee^{-x}(2x-x^2)\,\dd x$。\quad
   3. 不可微：若可微，则 $|\Delta x|/\Delta x$ 当 $\Delta x\to0$ 时须有极限，但左、右极限分别为 $-1$ 与 $1$。\quad
   4. (1) $1.025$；(2) $-0.02$；(3) $1.02$；(4) $1-\dfrac{\pi}{90}\approx0.9651$。\quad
-  5. $\delta_V\approx3a^2\delta_a=0.75\,\mathrm{cm}^3$，相对误差限 $\dfrac{3\delta_a}{a}=0.6\%$。\quad
+5. 一阶估计为 $3a^2\delta_a=0.75\,\mathrm{cm}^3$，相对误差约 $0.6\%$。比较两端，$5.01^3-125=0.751501$，$125-4.99^3=0.748501$，故绝对误差限为 $0.751501\,\mathrm{cm}^3$，相对计算值 $125\,\mathrm{cm}^3$ 的误差限为 $0.6012008\%$。\quad
   6. (1) $(2\ln x+3)\,\dd x^2$；(2) $4\ee^{2x}\,\dd x^2$。\quad
   7. 由 $\Delta y=A\,\Delta x+o(\Delta x)\to0$ 得连续；反例 $f(x)=|x|$ 在 $0$ 处连续但不可微。\quad
-  8. 由 $\Delta(uv)=u\,\Delta v+v\,\Delta u+\Delta u\,\Delta v$ 及 $\Delta u,\Delta v\to0$ 得 $\Delta u\,\Delta v=o(\Delta x)$，故 $\dd(uv)=u\,\dd v+v\,\dd u$。
+8. 记 $u=f(x)$、$v=g(x)$。由可微性，$\Delta u=(f'(x)+o(1))\Delta x$，$\Delta v=(g'(x)+o(1))\Delta x$。故 $\Delta u\,\Delta v=o(\Delta x)$。代入 $\Delta(uv)=u\,\Delta v+v\,\Delta u+\Delta u\,\Delta v$，取线性部分即得 $\dd(uv)=u\,\dd v+v\,\dd u$。
 \end{answers}

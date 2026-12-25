@@ -30,7 +30,7 @@ A(x-x_0)+B(y-y_0)+C(z-z_0)=0.
 =\frac{\abs{A_1A_2+B_1B_2+C_1C_2}}
 {\sqrt{A_1^2+B_1^2+C_1^2}\sqrt{A_2^2+B_2^2+C_2^2}}.
 \]
-$\pi_1\parallel\pi_2\iff\bm n_1\parallel\bm n_2$；$\pi_1\perp\pi_2\iff A_1A_2+B_1B_2+C_1C_2=0$。
+法向量平行表示两平面平行或重合。任取第一个平面上一点，代入第二个方程，若成立则重合，否则平行。两平面垂直的充要条件为 $A_1A_2+B_1B_2+C_1C_2=0$。
 \end{theorem}
 
 \begin{theorem}[点到平面的距离]\label{thm:ch11-point-plane}
@@ -122,7 +122,7 @@ A_2x+B_2y+C_2z+D_2=0,
 \[
 x=x_0+mt,\qquad y=y_0+nt,\qquad z=z_0+pt\qquad(t\in\R).
 \]
-当 $m,n,p$ 中某个为零时，对称式应理解为相应的分子为零，例如 $m=0$ 时写成 $x=x_0$ 且 $\dfrac{y-y_0}{n}=\dfrac{z-z_0}{p}$。
+当 $m,n,p$ 中有零分量时，相应坐标固定。例如 $m=0$ 且 $np\ne0$ 时写成 $x=x_0$ 且 $\dfrac{y-y_0}{n}=\dfrac{z-z_0}{p}$。若 $m=n=0$，则 $p\ne0$，直接写 $x=x_0,\ y=y_0$，保留 $z$ 为自由变量。
 \end{definition}
 
 过两点 $P_1(x_1,y_1,z_1)$、$P_2(x_2,y_2,z_2)$ 的直线，可取 $P_1$ 为已知点、$\bm s=\vect{P_1P_2}$ 为方向向量，直接写出对称式。
@@ -132,7 +132,7 @@ x=x_0+mt,\qquad y=y_0+nt,\qquad z=z_0+pt\qquad(t\in\R).
 \[
 \cos\theta=\frac{\abs{\bm s_1\cdot\bm s_2}}{\abs{\bm s_1}\abs{\bm s_2}}.
 \]
-$L_1\parallel L_2\iff\bm s_1\parallel\bm s_2$；$L_1\perp L_2\iff\bm s_1\cdot\bm s_2=0$。
+方向向量平行表示直线平行或重合，可再代入一点区别。$\bm s_1\cdot\bm s_2=0$ 表示两直线方向垂直，不能由此断定它们相交。
 \end{theorem}
 
 \begin{theorem}[直线与平面的夹角]\label{thm:ch11-line-plane}

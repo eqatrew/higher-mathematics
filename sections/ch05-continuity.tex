@@ -73,7 +73,7 @@
 \end{definition}
 
 \begin{theorem}[连续的充要条件]\label{thm:ch05-side}
-$f$ 在点 $x_0$ 处连续，当且仅当 $f$ 在 $x_0$ 处既左连续又右连续。
+设 $f$ 在 $x_0$ 的某邻域内有定义。则 $f$ 在点 $x_0$ 处连续，当且仅当 $f$ 在 $x_0$ 处既左连续又右连续。
 \end{theorem}
 
 \begin{proof}
@@ -146,7 +146,7 @@ $f$ 在 $x=1$ 处有定义。当 $x\neq1$ 时 $f(x)=\dfrac{(x-1)(x+1)}{x-1}=x+1$
 \[
   \lim_{x\to0^-}f(x)=-1,\qquad \lim_{x\to0^+}f(x)=1,
 \]
-两个单侧极限都存在但不相等，故 $x=0$ 是\term{跳跃间断点}，跳跃度为 $2$。函数值 $0$ 恰好介于两个单侧极限之间，但这不影响判断：只要左右极限不相等，就一定是跳跃间断点。图象如图~\ref{fig:ch05-disc1} 右图所示。
+两个单侧极限都存在但不相等，故 $x=0$ 是\term{跳跃间断点}，跳跃度为 $2$。函数值 $0$ 恰好介于两个单侧极限之间，但这不影响判断：只要两个单侧极限都存在、有限且彼此不相等，就一定是跳跃间断点。图象如图~\ref{fig:ch05-disc1} 右图所示。
 \end{solution}
 
 \begin{example}[无穷间断点]\label{ex:ch05-infinite}
@@ -154,7 +154,7 @@ $f$ 在 $x=1$ 处有定义。当 $x\neq1$ 时 $f(x)=\dfrac{(x-1)(x+1)}{x-1}=x+1$
 \end{example}
 
 \begin{solution}
-$f$ 在 $x=0$ 处没有定义。当 $x\to0^-$ 时 $\dfrac1x\to-\infty$，当 $x\to0^+$ 时 $\dfrac1x\to+\infty$，两个单侧极限都不存在，故 $x=0$ 是\term{无穷间断点}，属于第二类间断点。函数图象以 $y$ 轴为垂直渐近线，如图~\ref{fig:ch05-disc2} 左图所示。
+$f$ 在 $x=0$ 处没有定义。当 $x\to0^-$ 时 $\dfrac1x\to-\infty$，当 $x\to0^+$ 时 $\dfrac1x\to+\infty$，两侧都没有有限极限，故 $x=0$ 是\term{无穷间断点}，属于第二类间断点。函数图象以 $y$ 轴为垂直渐近线，如图~\ref{fig:ch05-disc2} 左图所示。
 \end{solution}
 
 \begin{example}[振荡间断点]\label{ex:ch05-osc}
@@ -286,11 +286,12 @@ $f$ 在 $x=0$ 处没有定义。取 $x_n=\dfrac{1}{2n\pi}\to0^+$，$y_n=\dfrac{1
 \end{theorem}
 
 \begin{proof}[证明思路]
-严格单调保证 $f$ 是 $I$ 到 $f(I)$ 的一一对应，$f^{-1}$ 与 $f$ 同向严格单调，故只需证连续。设 $y_0=f(x_0)$ 是 $f(I)$ 的内点，任给 $\eps>0$ 使 $x_0\pm\eps\in I$。由严格单调性 $f(x_0-\eps)<y_0<f(x_0+\eps)$，令
+先证递增情形。严格单调保证 $f$ 是 $I$ 到 $f(I)$ 的一一对应，$f^{-1}$ 与 $f$ 同向严格单调，故只需证连续。设 $y_0=f(x_0)$ 是 $f(I)$ 的内点，给定 $\eps>0$，必要时将其缩小，使 $x_0\pm\eps\in I$。由严格单调性 $f(x_0-\eps)<y_0<f(x_0+\eps)$，令
 \[
   \eta=\min\bigl\{y_0-f(x_0-\eps),\,f(x_0+\eps)-y_0\bigr\}>0 .
 \]
 则当 $y\in f(I)$ 且 $\abs{y-y_0}<\eta$ 时，$y$ 介于 $f(x_0-\eps)$ 与 $f(x_0+\eps)$ 之间；若 $f^{-1}(y)\le x_0-\eps$，则由单调性 $y\le f(x_0-\eps)$，矛盾，同理 $f^{-1}(y)<x_0+\eps$，故 $\abs{f^{-1}(y)-f^{-1}(y_0)}<\eps$。值域 $f(I)$ 是区间这一结论由下一节的介值定理得到。
+若 $x_0$ 是区间中包含的端点，只取区间内一侧的比较点，按同一方法就得到单侧连续。若 $f$ 严格递减，对 $-f$ 应用上述结论，再用 $f^{-1}(y)=(-f)^{-1}(-y)$ 即可。单点区间的情形显然成立。
 \end{proof}
 
 \begin{theorem}[初等函数的连续性]\label{thm:ch05-elem}
@@ -336,7 +337,7 @@ $f$ 在 $x=0$ 处没有定义。取 $x_n=\dfrac{1}{2n\pi}\to0^+$，$y_n=\dfrac{1
 \end{theorem}
 
 \begin{proof}
-（1）反设 $f$ 无上界，则对每个 $n\in\N^*$ 存在 $x_n\in[a,b]$ 使 $f(x_n)>n$。由致密性定理（有界数列必有收敛子列），存在子列 $x_{n_k}\to x_0\in[a,b]$。由连续性 $f(x_{n_k})\to f(x_0)$ 为有限数，与 $f(x_{n_k})>n_k\to+\infty$ 矛盾。故 $f$ 有上界，对 $-f$ 同理得下界。
+（1）反设 $f$ 无上界，则对每个 $n\in\N^*$ 存在 $x_n\in[a,b]$ 使 $f(x_n)>n$。由命题~\ref{prop:nested}（有界数列必有收敛子列），存在子列 $x_{n_k}\to x_0\in[a,b]$。由连续性 $f(x_{n_k})\to f(x_0)$ 为有限数，与 $f(x_{n_k})>n_k\to+\infty$ 矛盾。故 $f$ 有上界，对 $-f$ 同理得下界。
 （2）令 $M=\sup_{[a,b]}f$，则存在 $x_n\in[a,b]$ 使 $f(x_n)>M-\dfrac1n$。由致密性定理，有子列 $x_{n_k}\to\xi\in[a,b]$，由连续性与极限的保序性 $f(\xi)=\lim f(x_{n_k})\ge M$；又由上确界意义 $f(\xi)\le M$，故 $f(\xi)=M$。对 $-f$ 同理得最小值。
 \end{proof}
 
@@ -345,11 +346,11 @@ $f$ 在 $x=0$ 处没有定义。取 $x_n=\dfrac{1}{2n\pi}\to0^+$，$y_n=\dfrac{1
 \end{theorem}
 
 \begin{proof}
-不妨设 $f(a)<0<f(b)$（否则考虑 $-f$）。取 $a_0=a$，$b_0=b$，令中点 $c_0=\dfrac{a_0+b_0}{2}$：若 $f(c_0)=0$ 则已得 $\xi=c_0$；否则 $f(a_0),f(c_0),f(b_0)$ 中恰有一对异号，取其端点为 $a_1,b_1$，使 $f(a_1)<0<f(b_1)$ 且 $b_1-a_1=\dfrac{b-a}{2}$。重复此步骤。若有限步内某中点为函数零点，结论已成立；否则得区间套
+不妨设 $f(a)<0<f(b)$（否则考虑 $-f$）。取 $a_0=a$，$b_0=b$，令中点 $c_0=\dfrac{a_0+b_0}{2}$：若 $f(c_0)=0$ 则已得 $\xi=c_0$；否则 两个半区间中恰有一个的端点函数值异号，取该半区间的左右端点为 $a_1,b_1$，使 $f(a_1)<0<f(b_1)$ 且 $b_1-a_1=\dfrac{b-a}{2}$。重复此步骤。若有限步内某中点为函数零点，结论已成立；否则得区间套
 \[
   [a_0,b_0]\supset[a_1,b_1]\supset\cdots\supset[a_n,b_n]\supset\cdots,
 \]
-其中 $f(a_n)<0<f(b_n)$，$b_n-a_n=\dfrac{b-a}{2^n}\to0$。由区间套定理，存在唯一 $\xi$ 属于所有区间，且 $a_n\to\xi$，$b_n\to\xi$。由连续性，
+其中 $f(a_n)<0<f(b_n)$，$b_n-a_n=\dfrac{b-a}{2^n}\to0$。由区间套定理（命题~\ref{prop:nested}），存在唯一 $\xi$ 属于所有区间，且 $a_n\to\xi$，$b_n\to\xi$。由连续性，
 \[
   f(\xi)=\lim_{n\to\infty}f(a_n)\le0,\qquad f(\xi)=\lim_{n\to\infty}f(b_n)\ge0,
 \]

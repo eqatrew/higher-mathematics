@@ -75,7 +75,7 @@
 计算时先把曲线参数化，再把 $x,y,z$ 用参数代入，并把 $\dd s$ 换成参数微分；由于与方向无关，参数范围总取 $\alpha<\beta$。
 
 \begin{proposition}[对称性]\label{prop:ch14-line1-sym}
-设 $L$ 关于 $y$ 轴对称，$L_1$ 是 $L$ 位于 $x\ge0$ 的部分。
+设 $L$ 关于 $y$ 轴对称，与对称轴的交集弧长为零，$L_1$ 是 $L$ 位于 $x\ge0$ 的部分。
 \begin{enumerate}[label=(\arabic*)]
   \item 若 $f(-x,y)=-f(x,y)$，则 $\displaystyle\int_L f(x,y)\,\dd s=0$；
   \item 若 $f(-x,y)=f(x,y)$，则 $\displaystyle\int_L f(x,y)\,\dd s=2\int_{L_1}f(x,y)\,\dd s$。
@@ -172,7 +172,7 @@
 \subsection{计算与两类积分的联系}
 
 \begin{theorem}[参数式计算公式]\label{thm:ch14-line2}
-设 $L$ 由参数方程 $x=\varphi(t),\ y=\psi(t)$ 给出，$\varphi,\psi$ 在 $[\alpha,\beta]$ 上有一阶连续导数；$L$ 的起点对应 $t=\alpha$，终点对应 $t=\beta$（$\alpha$ 可以大于 $\beta$）；$P,Q$ 在 $L$ 上连续。则
+设 $L$ 由参数方程 $x=\varphi(t),\ y=\psi(t)$ 给出，$\varphi,\psi$ 在以 $\alpha,\beta$ 为端点的闭区间上有一阶连续导数；$L$ 的起点对应 $t=\alpha$，终点对应 $t=\beta$（$\alpha$ 可以大于 $\beta$）；$P,Q$ 在 $L$ 上连续。则
 \begin{equation}\label{eq:ch14-line2-calc}
   \int_L P\,\dd x+Q\,\dd y
   =\int_\alpha^\beta\Bigl[P\bigl(\varphi(t),\psi(t)\bigr)\varphi'(t)+Q\bigl(\varphi(t),\psi(t)\bigr)\psi'(t)\Bigr]\dd t .
@@ -477,12 +477,12 @@ $L$ 不封闭，添加从 $B(-a,0)$ 到 $A(a,0)$ 的直线段 $L_1$（沿 $x$ �
 
 (3)$\Rightarrow$(4)：由 $\dd u=P\,\dd x+Q\,\dd y$ 得 $P=\pd ux$、$Q=\pd uy$。因为 $P,Q$ 有一阶连续偏导，$u$ 有二阶连续偏导，混合偏导相等，故 $\pd Py=\pd Qx$。
 
-(4)$\Rightarrow$(1)：任取 $G$ 内闭曲线 $C$。若 $C$ 为简单闭曲线，由单连通性其内部含于 $G$，由格林公式得 $\oint_CP\,\dd x+Q\,\dd y=\iint_D(\pd Qx-\pd Py)\,\dd\sigma=0$；一般闭曲线可分解为有限条简单闭曲线的和，积分相加仍为零。
+(4)$\Rightarrow$(1)：任取 $G$ 内闭曲线 $C$。若 $C$ 为简单闭曲线，由单连通性其内部含于 $G$，由格林公式得 $\oint_CP\,\dd x+Q\,\dd y=\iint_D(\pd Qx-\pd Py)\,\dd\sigma=0$；若仅有有限个横截自交点，可沿自交点拆成有限条简单闭曲线并相加。一般的分段光滑闭曲线可在 $G$ 内用内接闭折线逼近。分段加细，使各小段及对应弦都在 $G$ 内，因场在曲线的紧邻域上一致连续，弧与弦的积分之差的总绝对值不超过局部最大振幅乘以两倍总弧长，趋于零。闭折线拆分后积分为零，取极限即得结论。
 \end{proof}
 
-条件 (3) 中的函数 $u$ 称为\term{势函数}（或原函数），此时向量场 $\bm F=(P,Q)=\grad u$ 称为\term{保守场}，而积分值 $u(B)-u(A)$ 与路径无关。条件 (4) 只涉及偏导数，最便于检验。需要强调：\keyword{单连通条件不可去掉}。在去掉原点的平面 $G=\R^2\setminus\{(0,0)\}$ 上，例~\ref{ex:ch14-green-hole} 中的 $P,Q$ 满足 $\pd Py=\pd Qx$，但沿包围原点的闭曲线积分为 $2\pi\ne0$，原因正是这个区域有“洞”。
+条件 (3) 中的函数 $u$ 称为\term{势函数}（或原函数），此时向量场 $\bm F=(P,Q)=\grad u$ 称为\term{保守场}，而积分值 $u(B)-u(A)$ 与路径无关。条件 (4) 只涉及偏导数，最便于检验。需要强调：\keyword{单连通条件不可去掉}。在去掉原点的平面 $G=\R^2\setminus\{(0,0)\}$ 上，例~\ref{ex:ch14-green-hole} 中的 $P,Q$ 满足 $\pd Py=\pd Qx$，但沿逆时针包围原点的简单闭曲线积分为 $2\pi\ne0$，原因正是这个区域有“洞”。
 
-求势函数 $u$ 可用\keyword{凑微分}、\keyword{偏积分}（由 $\pd ux=P$ 积分后再对 $y$ 求导定出待定函数）或\keyword{折线积分}（沿 $A_0\to(x,y_0)\to(x,y)$ 积分）；下面用偏积分法。
+求势函数 $u$ 可用\keyword{凑微分}、\keyword{偏积分}（由 $\pd ux=P$ 积分后再对 $y$ 求导定出待定函数）或\keyword{折线积分}（折线须完全位于 $G$ 内，例如沿 $A_0\to(x,y_0)\to(x,y)$ 积分）；下面用偏积分法。
 
 \begin{example}[全微分求积]\label{ex:ch14-exact}
 验证 $(2xy+3x^2)\,\dd x+(x^2-4y)\,\dd y$ 是某函数的全微分，求该函数，并计算 $\displaystyle\int_{(0,0)}^{(1,1)}(2xy+3x^2)\,\dd x+(x^2-4y)\,\dd y$。

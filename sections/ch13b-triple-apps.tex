@@ -435,7 +435,7 @@ $\Omega$ 在 $xOy$ 面上的投影为 $D_{xy}=\set{(x,y)\mid x\ge0,\ y\ge0,\ x+y
   \item 计算 $\displaystyle\iiint_\Omega z\,\dd V$，其中 $\Omega=\set{(x,y,z)\mid x^2+y^2\le z\le1}$。
   \item 计算 $\displaystyle\iiint_\Omega(x^2+y^2)\,\dd V$，其中 $\Omega=\set{(x,y,z)\mid x^2+y^2\le2z,\ 0\le z\le2}$。
   \item 计算 $\displaystyle\iiint_\Omega z^2\,\dd V$，其中 $\Omega=\set{(x,y,z)\mid x^2+y^2+z^2\le R^2}$，$R>0$。
-  \item 求由旋转抛物面 $z=x^2+y^2$ 与平面 $z=2-x^2-y^2$ 围成的立体体积。
+  \item 求由旋转抛物面 $z=x^2+y^2$ 与旋转抛物面 $z=2-x^2-y^2$ 围成的立体体积。
   \item 求均匀薄片 $D=\set{(x,y)\mid x^2\le y\le x}$ 的质心。
   \item 求均匀圆盘 $x^2+y^2\le R^2$（质量为 $M$）关于直径（$x$ 轴）的转动惯量 $I_x$。
   \item 求锥面 $z=\sqrt{x^2+y^2}$ 在 $0\le z\le1$ 部分的面积。
@@ -457,6 +457,6 @@ $\Omega$ 在 $xOy$ 面上的投影为 $D_{xy}=\set{(x,y)\mid x\ge0,\ y\ge0,\ x+y
   12. 两曲面交于 $x^2+y^2=1$；$V=\iint_D\bigl[(2-x^2-y^2)-(x^2+y^2)\bigr]\dd\sigma=\int_0^{2\pi}\dd\theta\int_0^1(2-2r^2)r\,\dd r=\pi$。\quad
   13. 面积 $A=\displaystyle\int_0^1(x-x^2)\,\dd x=\frac16$，$\iint_Dx\,\dd\sigma=\int_0^1x(x-x^2)\dd x=\frac1{12}$，$\iint_Dy\,\dd\sigma=\int_0^1\frac{x^2-x^4}{2}\dd x=\frac1{15}$；故 $\bar x=\frac12$，$\bar y=\frac25$，质心为 $\left(\frac12,\frac25\right)$。\quad
   14. $I_x=\rho\iint_Dy^2\,\dd\sigma=\rho\int_0^{2\pi}\dd\theta\int_0^Rr^2\sin^2\theta\cdot r\,\dd r=\rho\cdot\pi\cdot\frac{R^4}{4}=\frac14MR^2$（$M=\rho\pi R^2$）。\quad
-  15. $z_x=\dfrac{x}{\sqrt{x^2+y^2}}$，$z_y=\dfrac{y}{\sqrt{x^2+y^2}}$，故 $\sqrt{1+z_x^2+z_y^2}=\sqrt2$；投影区域为单位圆盘，$S=\sqrt2\cdot\pi$。\quad
+  15. 除锥顶外，$z_x=\dfrac{x}{\sqrt{x^2+y^2}}$，$z_y=\dfrac{y}{\sqrt{x^2+y^2}}$，故 $\sqrt{1+z_x^2+z_y^2}=\sqrt2$；先在 $\eps\le r\le1$ 上积分，再令 $\eps\to0^+$，得到 $S=\lim_{\eps\to0^+}\sqrt2\pi(1-\eps^2)=\sqrt2\pi$。\quad
   16. 反证。若存在 $(x_0,y_0)\in D$ 使 $f(x_0,y_0)=c>0$，由连续性，存在 $\delta>0$，使在 $D$ 与 $(x_0,y_0)$ 的 $\delta$ 邻域的交集上 $f\ge c/2$；该交集含有一块面积 $A_0>0$ 的小区域，于是 $\iint_Df\,\dd\sigma\ge\frac c2A_0>0$，与已知矛盾。故 $f$ 在 $D$ 上恒为零。
 \end{answers}

@@ -306,6 +306,7 @@ $x\to0^+$ 时 $(1-x)^{q-1}\to1$，被积函数与 $x^{p-1}$ 同阶；$x\to1^-$ �
 
 取 $g\equiv1$ 就回到第 10 章的积分中值定理。若进一步 $f$ 非常数且 $g>0$，则 $m<\mu<M$，$\xi$ 可取在 $(a,b)$ 内。例如取 $f(x)=x$、$g(x)=\sqrt x$、$[a,b]=[0,1]$，由 $\int_0^1x^{3/2}\dd x=\xi\int_0^1x^{1/2}\dd x$ 得 $\xi=\frac35$。
 
+第 8 章按曲线的弯曲方向把弦在弧上方的图形称为“凹弧”。以下改用凸分析中对\emph{函数}的术语。“凸函数”满足 $f((1-t)x+ty)\le(1-t)f(x)+tf(y)$（$0\le t\le1$），即图像在弦的下方或弦上。二阶可导时对应 $f''\ge0$。第 18 章也按此约定使用凸函数与凹函数。
 \begin{proposition}[凸函数的积分不等式]\label{prop:ch17-hermite}
 设 $f$ 在 $[a,b]$ 上连续且为凸函数，则
 \begin{equation}\label{eq:ch17-hermite}
@@ -318,7 +319,7 @@ $x\to0^+$ 时 $(1-x)^{q-1}\to1$，被积函数与 $x^{p-1}$ 同阶；$x\to1^-$ �
 记 $m=\frac{a+b}{2}$。对任意 $x\in[a,b]$，点 $x$ 与 $a+b-x$ 的中点是 $m$，由凸性，$f(m)\le\frac{f(x)+f(a+b-x)}{2}$。两边积分并用区间再现公式 $\int_a^b f(a+b-x)\dd x=\int_a^b f\dd x$，得 $(b-a)f(m)\le\int_a^b f$。再由凸函数图像位于弦的下方，$f(x)\le\frac{b-x}{b-a}f(a)+\frac{x-a}{b-a}f(b)$，两边积分得 $\int_a^b f\le\frac{b-a}{2}[f(a)+f(b)]$，从而式~\eqref{eq:ch17-hermite} 成立。
 \end{proof}
 
-几何上，式~\eqref{eq:ch17-hermite} 的左端是中点处的高，右端是梯形的高，故对凸函数，中点矩形低估积分、梯形高估积分；这也解释了定理~\ref{thm:ch17-trap-error} 中 $f''>0$ 时 $T_n>\int_a^b f$。
+几何上，式~\eqref{eq:ch17-hermite} 的左端是中点处的高，右端是两个端点高度的平均值，故对凸函数，中点矩形低估积分、梯形高估积分；这也解释了定理~\ref{thm:ch17-trap-error} 中 $f''>0$ 时 $T_n>\int_a^b f$。
 
 \begin{example}[单调函数的积分不等式]\label{ex:ch17-chebyshev}
 设 $f$ 在 $[0,1]$ 上连续且单调增加。证明 $\displaystyle\int_0^1xf(x)\,\dd x\ge\frac12\int_0^1f(x)\,\dd x$。
@@ -335,8 +336,8 @@ $x\to0^+$ 时 $(1-x)^{q-1}\to1$，被积函数与 $x^{p-1}$ 同阶；$x\to1^-$ �
 本章要点：
 \begin{enumerate}
   \item 区间再现公式 $\int_a^b f(x)\dd x=\int_a^b f(a+b-x)\dd x$；若 $f(a+b-x)=f(x)$ 则积分为 $2\int_a^m f$，若 $f(a+b-x)=-f(x)$ 则为 $0$。配对求和如 $\int_0^{\pi/2}\frac{\sin^nx}{\sin^nx+\cos^nx}\dd x=\frac\pi4$；倒代换、指数代换与分部积分递推（如 $\int_0^1(1-x^2)^n\dd x=\frac{(2n)!!}{(2n+1)!!}$）是常用技巧。
-  \item 反常积分“先积分、再取极限”，混合情形必须拆开且每段都收敛；$p$-积分基准：$\int_1^{+\infty}x^{-p}\dd x$ 收敛 $\iff p>1$，$\int_0^1x^{-p}\dd x$ 收敛 $\iff p<1$。非负函数的比较判别法及极限形式；绝对收敛必收敛，反之不然；Dirichlet 判别法处理“有界振荡 $\times$ 单调衰减”，如 $\int_1^{+\infty}\frac{\sin x}{x}\dd x$ 条件收敛、$\int_0^{+\infty}\frac{\sin x}{x}\dd x=\frac{\pi}{2}$。
-  \item 含参正常积分：$f$ 连续 $\Rightarrow$ 连续；$f,f_t$ 连续 $\Rightarrow$ 可在积分号下求导；矩形上连续 $\Rightarrow$ 可交换积分次序。含参反常积分：一致收敛（$\sup_t\abs{\int_A^{+\infty}f}\to0$）；Weierstrass M-判别法；一致收敛加连续 $\Rightarrow$ 连续；$f_t$ 一致收敛 $\Rightarrow$ 可在积分号下求导。
+  \item 反常积分“先积分、再取极限”，混合情形必须拆开且每段都收敛；$p$-积分基准：$\int_1^{+\infty}x^{-p}\dd x$ 收敛 $\iff p>1$，$\int_0^1x^{-p}\dd x$ 收敛 $\iff p<1$。非负函数的比较判别法及极限形式；绝对收敛必收敛，反之不然；Dirichlet 判别法处理“原函数有界 $\times$ 单调趋于零”，如 $\int_1^{+\infty}\frac{\sin x}{x}\dd x$ 条件收敛、$\int_0^{+\infty}\frac{\sin x}{x}\dd x=\frac{\pi}{2}$。
+  \item 含参正常积分：$f$ 连续 $\Rightarrow$ 连续；$f,f_t$ 连续 $\Rightarrow$ 可在积分号下求导；矩形上连续 $\Rightarrow$ 可交换积分次序。含参反常积分：一致收敛（$\sup_t\abs{\int_A^{+\infty}f}\to0$）；Weierstrass M-判别法；一致收敛加连续 $\Rightarrow$ 连续；若 $f,f_t$ 连续、原积分在某个参数值收敛且 $\int_a^{+\infty} f_t(x,t)\,\dd x$ 关于参数一致收敛，可在积分号下求导。
   \item Euler 积分：$\Gamma(s)=\int_0^{+\infty}x^{s-1}\ee^{-x}\dd x\ (s>0)$，$\Gamma(s+1)=s\Gamma(s)$，$\Gamma(n+1)=n!$，$\Gamma(\frac12)=\sqrt\pi$；$B(p,q)=\int_0^1x^{p-1}(1-x)^{q-1}\dd x\ (p,q>0)$，$B(p,q)=B(q,p)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}=2\int_0^{\pi/2}\sin^{2p-1}\theta\cos^{2q-1}\theta\dd\theta$；$\int_0^{+\infty}\ee^{-x^2}\dd x=\frac{\sqrt\pi}{2}$，$\int_{-\infty}^{+\infty}\ee^{-x^2/2}\dd x=\sqrt{2\pi}$。
   \item 数值积分：$T_n=\frac h2[f_0+2\sum_{i=1}^{n-1}f_i+f_n]$，余项 $-\frac{b-a}{12}h^2f''(\xi)$，代数精度 $1$；$S_n=\frac h3[f_0+4(f_1+f_3+\cdots)+2(f_2+f_4+\cdots)+f_n]$（$n$ 偶），余项 $-\frac{b-a}{180}h^4f^{(4)}(\xi)$，代数精度 $3$；Romberg 外推 $R_{k,0}=T_{2^k}$，$R_{k,j}=\frac{4^jR_{k,j-1}-R_{k-1,j-1}}{4^j-1}$。
   \item 积分不等式：Cauchy--Schwarz $(\int fg)^2\le\int f^2\int g^2$；加权中值定理 $\int fg=f(\xi)\int g$（$g\ge0$）；凸函数的 Hermite--Hadamard 不等式 $f(\frac{a+b}{2})\le\frac1{b-a}\int_a^b f\le\frac{f(a)+f(b)}2$。
@@ -355,7 +356,7 @@ $x\to0^+$ 时 $(1-x)^{q-1}\to1$，被积函数与 $x^{p-1}$ 同阶；$x\to1^-$ �
   \item 计算 $\displaystyle\int_0^{+\infty}\frac{\ee^{-2x}-\ee^{-5x}}{x}\,\dd x$（可引入含参积分 $\displaystyle F(a)=\int_0^{+\infty}\frac{\ee^{-ax}-\ee^{-5x}}{x}\,\dd x$）。
   \item 计算：(1) $\Gamma\left(\dfrac52\right)$；(2) $B(2,5)$；(3) $\displaystyle\int_0^1x^2(1-x)^3\,\dd x$。
   \item 利用 Beta 函数计算：(1) $\displaystyle\int_0^{\pi/2}\sin^4x\cos^2x\,\dd x$；(2) $\displaystyle\int_0^1\frac{x^2}{\sqrt{1-x}}\,\dd x$。
-  \item 用 $n=4$ 的复化梯形公式与复化 Simpson 公式计算 $\displaystyle\int_0^1\frac{\sin x}{x}\,\dd x$，与精确值 $0.9460831\ldots$ 比较；再取 $n=8$ 并用外推公式 $S_{2n}=\dfrac{4T_{2n}-T_n}{3}$ 改善结果。
+  \item 用 $n=4$ 的复化梯形公式与复化 Simpson 公式计算 $\displaystyle\int_0^1\frac{\sin x}{x}\,\dd x$，其中 $x=0$ 处按连续延拓取值 $1$，与积分值 $0.9460831\ldots$ 比较；再取 $n=8$ 并用外推公式 $S_{2n}=\dfrac{4T_{2n}-T_n}{3}$ 改善结果。
   \item 设 $f$ 在 $[0,1]$ 上连续。证明 $\left(\int_0^1f(x)\dd x\right)^2\le\int_0^1f^2(x)\dd x$，并求等号成立条件；由此证明 $\displaystyle\int_0^1\sqrt{1+x^2}\,\dd x\le\frac2{\sqrt3}$。
   \item 设 $f\in C^1[0,1]$ 且 $f(0)=0$。证明 $\displaystyle\int_0^1f^2(x)\,\dd x\le\frac12\int_0^1\bigl[f'(x)\bigr]^2\,\dd x$。
   \item 设 $f$ 在 $[0,1]$ 上连续且 $f(x)>0$。证明 $\displaystyle\int_0^1f(x)\,\dd x\int_0^1\frac{\dd x}{f(x)}\ge1$。
@@ -369,7 +370,7 @@ $x\to0^+$ 时 $(1-x)^{q-1}\to1$，被积函数与 $x^{p-1}$ 同阶；$x\to1^-$ �
   5. 由 Dirichlet 判别法（$f=\sin x$，$g=x^{-1/2}$）知收敛；又 $\frac{\abs{\sin x}}{\sqrt x}\ge\frac{\sin^2x}{\sqrt x}=\frac1{2\sqrt x}-\frac{\cos2x}{2\sqrt x}$，第一项积分发散、第二项由 Dirichlet 判别法收敛，故非绝对收敛。\quad
   6. $I(t)=\frac1{t+1}$，故 $I'(t)=\int_0^1x^t\ln x\,\dd x=-\frac1{(t+1)^2}$，$I''(t)=\int_0^1x^t(\ln x)^2\,\dd x=\frac2{(t+1)^3}$。\quad
   7. $\frac{x^3-x}{\ln x}=\int_1^3x^y\dd y$，交换次序得 $\int_1^3\frac{\dd y}{1+y}=\ln2$。\quad
-  8. 设 $F(a)=\int_0^{+\infty}\frac{\ee^{-ax}-\ee^{-5x}}{x}\dd x$，则 $F'(a)=-\int_0^{+\infty}\ee^{-ax}\dd x=-\frac1a$，$F(5)=0$，故 $F(2)=F(5)-\int_2^5F'(a)\,\dd a=\int_2^5\frac{\dd a}{a}=\ln\frac52$。\quad
+  8. 在 $2\le a\le5$ 上，被积函数在 $x=0$ 处按极限补值，参数偏导的绝对值不超过可积的 $\ee^{-2x}$，故可在积分号下求导。设 $F(a)=\int_0^{+\infty}\frac{\ee^{-ax}-\ee^{-5x}}{x}\dd x$，则 $F'(a)=-\int_0^{+\infty}\ee^{-ax}\dd x=-\frac1a$，$F(5)=0$，故 $F(2)=F(5)-\int_2^5F'(a)\,\dd a=\int_2^5\frac{\dd a}{a}=\ln\frac52$。\quad
   9. (1) $\frac{3\sqrt\pi}{4}$；(2) $\frac1{30}$；(3) $B(3,4)=\frac{2!\,3!}{6!}=\frac1{60}$。\quad
   10. (1) $\frac12B(\frac52,\frac32)=\frac{\pi}{32}$；(2) $B(3,\frac12)=\frac{16}{15}$。\quad
   11. $T_4\approx0.944514$（误差约 $-1.57\times10^{-3}$），$S_4\approx0.946087$（误差约 $3.9\times10^{-6}$）；$T_8\approx0.945691$，$S_8=\frac{4T_8-T_4}{3}\approx0.9460833$（误差约 $2.4\times10^{-7}$）。\quad

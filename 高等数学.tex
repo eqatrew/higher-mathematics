@@ -8,6 +8,7 @@
 % ============================================================
 
 \input{preamble.tex}
+\newcommand{\withreview}{}
 
 \begin{document}
 
@@ -82,8 +83,10 @@
 % ------------------------------------------------------------
 %  附录
 % ------------------------------------------------------------
+\renewcommand{\chaptermark}[1]{\markboth{附录 \thechapter\quad #1}{}}
 \appendix
 \input{sections/appendix-formulas}
+\input{sections/appendix-review}
 
 % ------------------------------------------------------------
 %  编写信息与防伪说明

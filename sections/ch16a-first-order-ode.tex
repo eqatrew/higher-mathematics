@@ -185,7 +185,7 @@ $y'=C_1\ee^x-C_2\ee^{-x}$，$y''=C_1\ee^x+C_2\ee^{-x}=y$，故 $y''-y=0$ 对任�
 \[
   u+x\frac{\dd u}{\dd x}=\varphi(u)\quad\Longrightarrow\quad \frac{\dd u}{\varphi(u)-u}=\frac{\dd x}{x},
 \]
-这是关于 $u$ 与 $x$ 的可分离变量方程；求出 $u$ 后再用 $y=ux$ 代回。若 $\varphi(u_0)=u_0$，则 $y=u_0x$ 也是解。例如对 $y'=(y/x)^2$，令 $u=y/x$ 得 $u+xu'=u^2$，即 $xu'=u(u-1)$；分离变量积分得 $(u-1)/u=Cx$，故通解为 $y=\frac{x}{1-Cx}$，另有解 $y=0$、$y=x$。
+这是关于 $u$ 与 $x$ 的可分离变量方程；求出 $u$ 后再用 $y=ux$ 代回。若 $\varphi(u_0)=u_0$，则 $y=u_0x$ 也是解。例如对 $y'=(y/x)^2$，令 $u=y/x$ 得 $u+xu'=u^2$，即 $xu'=u(u-1)$；分离变量积分得 $(u-1)/u=Cx$，故通解为 $y=\frac{x}{1-Cx}$，另有解 $y=0$。分离时也排除了 $u=1$，它给出的 $y=x$ 已包含在 $C=0$ 的情形中。解须限制在 $x\ne0$ 且 $1-Cx\ne0$ 的区间内。
 
 \section{一阶线性方程与伯努利方程}\label{sec:ch16-linear}
 
@@ -226,11 +226,11 @@ $y'=C_1\ee^x-C_2\ee^{-x}$，$y''=C_1\ee^x+C_2\ee^{-x}=y$，故 $y''-y=0$ 对任�
 \begin{equation}\label{eq:ch16-bernoulli}
   y'+P(x)y=Q(x)y^n\qquad(n\ne0,1)
 \end{equation}
-的方程称为\term{伯努利方程}。$n=0$ 时它是一阶线性方程，$n=1$ 时可分离变量。对一般的 $n$，两边除以 $y^n$ 得 $y^{-n}y'+Py^{1-n}=Q$。令 $z=y^{1-n}$，则 $z'=(1-n)y^{-n}y'$，即 $y^{-n}y'=\frac{z'}{1-n}$。代入得
+的方程称为\term{伯努利方程}。$n=0$ 时它是一阶线性方程，$n=1$ 时可分离变量。当 $n\ne0,1$ 时，在幂有定义且 $y\ne0$ 的区间上，两边除以 $y^n$ 得 $y^{-n}y'+Py^{1-n}=Q$。令 $z=y^{1-n}$，则 $z'=(1-n)y^{-n}y'$，即 $y^{-n}y'=\frac{z'}{1-n}$。代入得
 \[
   \frac{z'}{1-n}+Pz=Q\quad\Longrightarrow\quad z'+(1-n)Pz=(1-n)Q,
 \]
-这是关于 $z$ 的一阶线性方程，求出 $z$ 后再用 $y=z^{1/(1-n)}$ 回代。当 $n>0$ 时 $y=0$ 也是解，除以 $y^n$ 时可能将其丢失。
+这是关于 $z$ 的一阶线性方程，求出 $z$ 后再解 $y^{1-n}=z$，按定义域和初值选择相应的实数分支。当 $n>0$ 时 $y=0$ 也是解，除以 $y^n$ 时可能将其丢失。
 
 \begin{example}[伯努利方程]\label{ex:ch16-bernoulli}
 求方程 $y'+y=y^2$ 满足 $y(0)=\frac12$ 的特解。
@@ -283,9 +283,10 @@ $y'=C_1\ee^x-C_2\ee^{-x}$，$y''=C_1\ee^x+C_2\ee^{-x}=y$，故 $y''-y=0$ 对任�
 
 \subsection{积分因子}
 
-若 $P_y\ne Q_x$，可乘一个非零函数 $\mu(x,y)$ 使 $\mu P\dd x+\mu Q\dd y=0$ 成为全微分方程，称 $\mu$ 为\term{积分因子}，它应满足 $\partial_y(\mu P)=\partial_x(\mu Q)$。一般情形下这是偏微分方程，不易求解；但有两种常见情形，$\mu$ 只依赖一个变量。
+若 $P_y\ne Q_x$，可尝试乘一个处处非零的函数 $\mu(x,y)$ 使 $\mu P\dd x+\mu Q\dd y=0$ 成为全微分方程，称 $\mu$ 为\term{积分因子}，它应满足 $\partial_y(\mu P)=\partial_x(\mu Q)$。一般情形下这是偏微分方程，不易求解；但有两种常见情形，$\mu$ 只依赖一个变量。
 
 \begin{proposition}[只依赖一个变量的积分因子]\label{prop:ch16-mu}
+设 $P,Q$ 在单连通区域内有连续一阶偏导数。以下各式只在相应分母非零的区域内使用。
 (1) 若 $\dfrac{P_y-Q_x}{Q}$ 只与 $x$ 有关，记为 $f(x)$，则 $\mu(x)=\ee^{\int f(x)\dd x}$ 是积分因子；
 
 (2) 若 $\dfrac{Q_x-P_y}{P}$ 只与 $y$ 有关，记为 $g(y)$，则 $\mu(y)=\ee^{\int g(y)\dd y}$ 是积分因子。
@@ -320,7 +321,8 @@ $y'=C_1\ee^x-C_2\ee^{-x}$，$y''=C_1\ee^x+C_2\ee^{-x}=y$，故 $y''-y=0$ 对任�
 
 \subsection{型三：$F(y,y',y'')=0$（缺 $x$）}
 
-令 $p=y'$，并把 $p$ 看作 $y$ 的函数，则 $y''=\frac{\dd p}{\dd x}=\frac{\dd p}{\dd y}\frac{\dd y}{\dd x}=p\frac{\dd p}{\dd y}$。代入得 $F\!\left(y,p,p\frac{\dd p}{\dd y}\right)=0$，这是关于 $p$ 与 $y$ 的一阶方程。解出 $p=\psi(y,C_1)$ 后，再由 $\frac{\dd y}{\dd x}=\psi(y,C_1)$ 分离变量求解。
+在 $y'\ne0$ 的局部取 $y$ 为自变量。令 $p=y'$，并把 $p$ 看作 $y$ 的函数，则 $y''=\frac{\dd p}{\dd x}=\frac{\dd p}{\dd y}\frac{\dd y}{\dd x}=p\frac{\dd p}{\dd y}$。代入得 $F\!\left(y,p,p\frac{\dd p}{\dd y}\right)=0$，这是关于 $p$ 与 $y$ 的一阶方程。解出 $p=\psi(y,C_1)$ 后，再由 $\frac{\dd y}{\dd x}=\psi(y,C_1)$ 分离变量求解。
+若计算中约去了 $p$，应把 $y\equiv c$ 代回原方程，检查哪些常数满足 $F(c,0,0)=0$。遇到 $y'$ 孤立地取零时，还要回到原方程检查解能否延拓。
 
 \begin{example}[可降阶方程]\label{ex:ch16-reducible}
 求下列方程的通解或特解：(1) $y''+y'=x$；(2) $yy''=(y')^2$，$y(0)=1$，$y'(0)=2$。

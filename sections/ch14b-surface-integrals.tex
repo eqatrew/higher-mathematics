@@ -236,7 +236,7 @@ $\Sigma$ 的面积为 $2\pi a^2$，故 $M=2\pi a^2\rho$。由对称性 $\bar x=\
       \node[font=\scriptsize] at (2.0,-0.35) {补面 $D$：$z=0$，取下侧};
     \end{scope}
   \end{tikzpicture}
-  \caption{高斯公式：左图为闭曲面 $\Sigma$ 及其外侧法向量；右图为开曲面 $\Sigma$（上侧）与补面 $D$（下侧）拼成闭曲面，二者外侧法向量方向相反}
+  \caption{高斯公式：左图为闭曲面 $\Sigma$ 及其外侧法向量；右图为开曲面 $\Sigma$（上侧）与补面 $D$（下侧）拼成闭曲面，两部分的外法向量分别朝外上方和正下方}
   \label{fig:ch14-gauss}
 \end{figure}
 
@@ -272,7 +272,7 @@ $\Sigma$ 不封闭。补上圆盘 $D:z=0,\ x^2+y^2\le a^2$，取下侧，则 $\S
 格林公式把平面闭曲线的环量化为二重积分；对空间闭曲线，相应的公式是斯托克斯公式：沿空间闭曲线的环量等于旋度场穿过以该曲线为边界的曲面的通量。
 
 \begin{theorem}[斯托克斯公式]\label{thm:ch14-stokes}
-设 $\Sigma$ 为分片光滑的有向曲面，其边界 $\Gamma$ 为分段光滑的简单闭曲线；$P,Q,R$ 在 $\Sigma$ 上具有一阶连续偏导数。$\Gamma$ 的方向与 $\Sigma$ 所取侧的单位法向量 $\bm n=(\cos\alpha,\cos\beta,\cos\gamma)$ 符合右手法则：右手四指沿 $\Gamma$ 的方向弯曲时，拇指指向 $\bm n$（等价地，沿 $\Gamma$ 前进时若观察者头朝 $\bm n$ 方向，则曲面在左侧；从 $\bm n$ 所在一侧看，$\Gamma$ 为逆时针方向）。则
+设 $\Sigma$ 为分片光滑的有向曲面，其边界 $\Gamma$ 为分段光滑的简单闭曲线；$P,Q,R$ 在包含 $\Sigma$ 的开集上具有一阶连续偏导数。$\Gamma$ 的方向与 $\Sigma$ 所取侧的单位法向量 $\bm n=(\cos\alpha,\cos\beta,\cos\gamma)$ 符合右手法则：右手四指沿 $\Gamma$ 的方向弯曲时，拇指指向 $\bm n$（等价地，沿 $\Gamma$ 前进时若观察者头朝 $\bm n$ 方向，则曲面在左侧；从 $\bm n$ 所在一侧看，$\Gamma$ 为逆时针方向）。则
 \begin{align}
   \oint_\Gamma P\,\dd x+Q\,\dd y+R\,\dd z
   &=\iint_\Sigma(R_y-Q_z)\,\dd y\dd z+(P_z-R_x)\,\dd z\dd x+(Q_x-P_y)\,\dd x\dd y\notag\\
@@ -348,7 +348,7 @@ $\Sigma$ 不封闭。补上圆盘 $D:z=0,\ x^2+y^2\le a^2$，取下侧，则 $\S
 其余恒等式按定义展开并整理即得。
 \end{proof}
 
-式 (1)、(2) 表明：梯度场是无旋场，旋度场是无源场。在空间单连通区域 $\Omega$ 内，若 $P,Q,R$ 具有连续一阶偏导数，则“沿任一闭曲线积分为零”“积分与路径无关”“$P\,\dd x+Q\,\dd y+R\,\dd z=\dd u$”“$\rot\bm F=\bm 0$”四者等价；证明与定理~\ref{thm:ch14-path} 平行，其中由 $\rot\bm F=\bm 0$ 推出闭曲线积分为零用斯托克斯公式。此时 $\bm F=\grad u$ 称为\term{保守场}，$u$ 称为\term{势函数}，积分值 $u(B)-u(A)$ 与路径无关。求势函数可沿折线积分：
+式 (1)、(2) 表明：梯度场是无旋场，旋度场是无源场。在空间单连通区域 $\Omega$ 内，若 $P,Q,R$ 具有连续一阶偏导数，则“沿任一闭曲线积分为零”“积分与路径无关”“$P\,\dd x+Q\,\dd y+R\,\dd z=\dd u$”“$\rot\bm F=\bm 0$”四者等价；证明与定理~\ref{thm:ch14-path} 平行，其中由 $\rot\bm F=\bm 0$ 推出闭曲线积分为零用斯托克斯公式。此时 $\bm F=\grad u$ 称为\term{保守场}，$u$ 称为\term{势函数}，积分值 $u(B)-u(A)$ 与路径无关。若下式所用的三段折线均位于 $\Omega$ 内，求势函数可沿折线积分：
 \[
   u(x,y,z)=\int_{x_0}^xP(t,y_0,z_0)\,\dd t+\int_{y_0}^yQ(x,t,z_0)\,\dd t+\int_{z_0}^zR(x,y,t)\,\dd t+C .
 \]
@@ -433,7 +433,7 @@ $\Sigma$ 不封闭。补上圆盘 $D:z=0,\ x^2+y^2\le a^2$，取下侧，则 $\S
 \begin{enumerate}
   \item 两类曲线积分：第一类 $\int_L f\,\dd s$ 对弧长累积标量，与方向无关，$\dd s=\sqrt{\varphi'^2+\psi'^2}\,\dd t$；第二类 $\int_L P\,\dd x+Q\,\dd y$ 对坐标累积向量，与方向有关，$\int_{-L}=-\int_L$，参数式为 $\int_\alpha^\beta(P\varphi'+Q\psi')\,\dd t$。两者联系：$\int_L P\,\dd x+Q\,\dd y=\int_L(P\cos\alpha+Q\cos\beta)\,\dd s$。
   \item 格林公式：$\oint_L P\,\dd x+Q\,\dd y=\iint_D(\pd Qx-\pd Py)\,\dd\sigma$，要求 $L$ 为 $D$ 的正向边界、$P,Q$ 在 $D$ 上 $C^1$；开曲线用补线法，区域有奇点用挖洞法，面积 $A=\frac12\oint_L x\,\dd y-y\,\dd x$。在单连通区域内，沿闭曲线积分为零、与路径无关、$P\,\dd x+Q\,\dd y=\dd u$、$\pd Py=\pd Qx$ 四者等价；求 $u$ 可用凑微分、偏积分或折线积分。若区域有洞，偏导相等不足以保证路径无关。
-  \item 两类曲面积分：第一类 $\iint_\Sigma f\,\dd S$ 与侧无关，$\dd S=\sqrt{1+z_x^2+z_y^2}\,\dd x\dd y$，用于质量、质心、转动惯量；第二类 $\iint_\Sigma P\,\dd y\dd z+Q\,\dd z\dd x+R\,\dd x\dd y=\iint_\Sigma(P\cos\alpha+Q\cos\beta+R\cos\gamma)\,\dd S$ 与侧有关，物理意义是通量。对 $z=z(x,y)$ 上侧，$\dd y\dd z=-z_x\dd x\dd y$、$\dd z\dd x=-z_y\dd x\dd y$、$\dd x\dd y=+\dd x\dd y$，下侧反号；口诀“一投二代三定号”。
+  \item 两类曲面积分：第一类 $\iint_\Sigma f\,\dd S$ 与侧无关，$\dd S=\sqrt{1+z_x^2+z_y^2}\,\dd x\dd y$，用于质量、质心、转动惯量；第二类 $\iint_\Sigma P\,\dd y\dd z+Q\,\dd z\dd x+R\,\dd x\dd y=\iint_\Sigma(P\cos\alpha+Q\cos\beta+R\cos\gamma)\,\dd S$ 与侧有关，物理意义是通量。对 $z=z(x,y)$ 上侧，$\dd y\dd z=-z_x\dd x\dd y$、$\dd z\dd x=-z_y\dd x\dd y$、有向投影面积元为 $+\dd\sigma_{xy}$，下侧反号；口诀“一投二代三定号”。
   \item 高斯公式：$\iint_\Sigma P\,\dd y\dd z+Q\,\dd z\dd x+R\,\dd x\dd y=\iiint_\Omega(P_x+Q_y+R_z)\,\dd V$，$\Sigma$ 为 $\Omega$ 的边界、取外侧；开曲面补面，奇点挖洞。散度 $\divg\bm F=P_x+Q_y+R_z$ 是通量密度（源汇强度）。
   \item 斯托克斯公式：$\oint_\Gamma P\,\dd x+Q\,\dd y+R\,\dd z=\iint_\Sigma(R_y-Q_z)\,\dd y\dd z+(P_z-R_x)\,\dd z\dd x+(Q_x-P_y)\,\dd x\dd y$，$\Gamma$ 与 $\Sigma$ 的侧符合右手法则；旋度 $\rot\bm F=(R_y-Q_z)\bm i+(P_z-R_x)\bm j+(Q_x-P_y)\bm k$ 是环量面密度。
   \item 场论恒等式：$\rot(\grad f)=\bm 0$，$\divg(\rot\bm F)=0$，$\divg(f\bm F)=f\divg\bm F+\bm F\cdot\grad f$，$\rot(f\bm F)=f\rot\bm F+\grad f\times\bm F$；梯度场无旋，旋度场无源。在空间单连通区域上，保守场、无旋场、有势场与路径无关的场是一回事；势函数可沿折线积分求得。
@@ -471,7 +471,7 @@ $\Sigma$ 不封闭。补上圆盘 $D:z=0,\ x^2+y^2\le a^2$，取下侧，则 $\S
   7. 圆心 $(1,0)$、半径 $2$，包围原点；由挖洞法，原式 $=\oint_{x^2+y^2=\eps^2}\dfrac{x\,\dd y-y\,\dd x}{x^2+y^2}=2\pi$。\quad
   8. $\pd Py=\ee^x\cos y+2=\pd Qx$，故 $u=\ee^x\sin y+2xy+C$；原式 $=u(1,\pi)-u(0,0)=2\pi$。\quad
   9. (1) $\dd S=\frac az\,\dd x\dd y$，原式 $=\iint_D a\sqrt{a^2-x^2-y^2}\,\dd x\dd y=\frac23\pi a^4$；(2) 在 $\Sigma$ 上 $x+y+z=1$，$\dd S=\sqrt3\,\dd x\dd y$，投影区域面积为 $\frac12$，原式 $=\frac{\sqrt3}{2}$。\quad
-  10. 下侧 $\dd x\dd y=-\dd x\dd y$，原式 $=-\iint_{x^2+y^2\le1}\sqrt{x^2+y^2}\,\dd x\dd y=-\int_0^{2\pi}\int_0^1r^2\,\dd r\dd\theta=-\dfrac{2\pi}{3}$。\quad
+  10. 取下侧时有向投影面积元为 $n_z\,\dd S=-\dd\sigma_{xy}$，其中 $\dd\sigma_{xy}$ 为正的平面面积元，原式 $=-\iint_{x^2+y^2\le1}\sqrt{x^2+y^2}\,\dd x\dd y=-\int_0^{2\pi}\int_0^1r^2\,\dd r\dd\theta=-\dfrac{2\pi}{3}$。\quad
   11. 取平面圆盘 $\Sigma$ 为以 $\Gamma$ 为边界、法向量 $\bm n=\frac1{\sqrt3}(1,1,1)$ 的圆盘；$\rot\bm F=(-1,-1,-1)$，故 $\rot\bm F\cdot\bm n=-\sqrt3$，又面积为 $\pi a^2$，原式 $=-\sqrt3\pi a^2$。\quad
   12. 取 $\Sigma$ 为圆盘 $z=0,\ x^2+y^2\le a^2$，上侧；$\rot\bm F=(-2,-2,-2)$，原式 $=\iint_\Sigma(-2)\,\dd S=-2\pi a^2$。\quad
   13. 由高斯公式，$\divg\bm F=3(x^2+y^2+z^2)$，原式 $=3\int_0^{2\pi}\int_0^\pi\int_0^a r^2\cdot r^2\sin\varphi\,\dd r\dd\varphi\dd\theta=\dfrac{12}{5}\pi a^5$。\quad
