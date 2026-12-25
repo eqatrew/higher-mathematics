@@ -1,0 +1,754 @@
+\section{有理函数的积分}
+
+前面四节介绍了不定积分的概念、基本积分表以及两类换元法与分部积分法。这些方法各有适用的场合，但都带有一定的技巧性：能否算出积分，往往取决于能否想到合适的代换或拆分。对\term{有理函数}——两个多项式之商——情况要好得多：存在一套完全机械的程序，只要按部就班地执行，任何有理函数的积分都能算出来。本节先建立这套程序（部分分式分解），再说明许多看似与有理函数无关的积分，如何通过代换化归为有理函数的积分。
+
+\subsection{有理函数与部分分式分解}
+
+先看一个熟悉的恒等式：
+\[
+  \frac{1}{x^2-1}=\frac12\left(\frac{1}{x-1}-\frac{1}{x+1}\right).
+\]
+右端每一项都能立刻积分，于是
+\[
+  \int\frac{\dd x}{x^2-1}=\frac12\ln\left|\frac{x-1}{x+1}\right|+C .
+\]
+把一个复杂的分式拆成若干简单分式之和，再逐项积分——这就是本节全部方法的核心，称为\keyword{部分分式分解}。
+
+\begin{definition}[有理函数]\label{def:ch09b-rational}
+设 $P(x)$、$Q(x)$ 是实系数多项式，且 $Q(x)$ 不恒为零。形如
+\[
+  R(x)=\frac{P(x)}{Q(x)}
+\]
+的函数称为\term{有理函数}。若 $\deg P<\deg Q$，称 $R$ 为\term{真分式}；若 $\deg P\ge\deg Q$，称为\term{假分式}。
+\end{definition}
+
+假分式不必单独研究。由多项式的带余除法，存在多项式 $q(x)$ 与真分式 $r(x)/Q(x)$，使
+\[
+  \frac{P(x)}{Q(x)}=q(x)+\frac{r(x)}{Q(x)},
+\]
+而多项式的积分就是逐项用幂函数公式，例如
+\[
+  \frac{x^2+1}{x-1}=x+1+\frac{2}{x-1},
+  \qquad
+  \int\frac{x^2+1}{x-1}\,\dd x=\frac{x^2}{2}+x+2\ln|x-1|+C .
+\]
+因此下面只讨论真分式。真分式的分解方式完全由分母的因式结构决定。
+
+\begin{theorem}[部分分式分解定理]\label{thm:ch09b-decomp}
+设 $P(x)/Q(x)$ 是真分式，且 $Q(x)$ 在实数范围内分解为
+\[
+\begin{aligned}
+  Q(x)={}&b_0(x-a_1)^{k_1}\cdots(x-a_s)^{k_s}\\
+  &\cdot(x^2+p_1x+q_1)^{m_1}\cdots(x^2+p_rx+q_r)^{m_r},
+\end{aligned}
+\]
+其中 $a_1,\ldots,a_s$ 互不相同，$p_j^2-4q_j<0$，$b_0\ne0$。则存在\keyword{唯一}的一组常数 $A_{ih}$、$B_{jh}$、$C_{jh}$，使得
+\[
+\begin{aligned}
+  \frac{P(x)}{Q(x)}={}&\sum_{i=1}^{s}\sum_{h=1}^{k_i}\frac{A_{ih}}{(x-a_i)^h}\\
+  &+\sum_{j=1}^{r}\sum_{h=1}^{m_j}\frac{B_{jh}x+C_{jh}}{(x^2+p_jx+q_j)^h}.
+\end{aligned}
+\]
+\end{theorem}
+\begin{proof}
+\textbf{存在性（逐层剥离）.} 先看实根。设 $Q(x)=(x-a)^kQ_1(x)$，其中 $Q_1(a)\ne0$。取
+\[
+  A_k=\frac{P(a)}{Q_1(a)},
+\]
+则 $P-A_kQ_1$ 在 $x=a$ 处取值为零，从而被 $x-a$ 整除，并且
+\[
+  \frac{P}{(x-a)^kQ_1}-\frac{A_k}{(x-a)^k}
+  =\frac{(P-A_kQ_1)/(x-a)}{(x-a)^{k-1}Q_1}
+\]
+仍是真分式，因为右端分子的次数小于 $\deg Q-1=\deg\bigl((x-a)^{k-1}Q_1\bigr)$。对这一真分式重复同样的动作，就能把分母中 $(x-a)^k$ 的幂次逐次降低，直至分离出全部 $\dfrac{A_h}{(x-a)^h}$。
+
+再看不可约二次因式。设 $Q(x)=(x^2+px+q)^kQ_1(x)$，其中 $Q_1$ 不含因式 $x^2+px+q$。由于 $x^2+px+q$ 不可约，它与 $Q_1$ 互素，故存在次数不超过 $1$ 的多项式 $L(x)=B_kx+C_k$，使 $P-LQ_1$ 被 $x^2+px+q$ 整除。于是
+\[
+  \frac{P}{(x^2+px+q)^kQ_1}-\frac{L}{(x^2+px+q)^k}
+  =\frac{(P-LQ_1)/(x^2+px+q)}{(x^2+px+q)^{k-1}Q_1}
+\]
+仍为真分式，重复 $k$ 次即得全部含 $(x^2+px+q)^h$ 的项。
+
+\textbf{唯一性.} 设两种分解之差为 $D(x)$，则 $D(x)\equiv0$。乘以 $Q(x)$ 得恒等于零的多项式 $Q(x)D(x)$。对实根 $a$，把这一恒等式乘以 $(x-a)^k$ 后令 $x\to a$，只有含 $(x-a)^{-k}$ 的项不消失，故其系数为 $0$；去掉这一项，再除以 $(x-a)$ 并令 $x\to a$，依次可得所有 $A_h=0$。对不可约二次因式，在其一对共轭复根处作同样的取值论证，可得所有 $B_h=C_h=0$。故分解唯一。
+\end{proof}
+
+\begin{remark}[四种部分分式]\label{rem:ch09b-fourtypes}
+按分母因式的类型，分解式中的项只有下面四种情形：
+\begin{enumerate}
+  \item 分母含\term{单实根} $x=a$：对应 $\dfrac{A}{x-a}$，一个待定系数；
+  \item 分母含\term{$k$ 重实根} $x=a$：对应
+    $\dfrac{A_1}{x-a}+\dfrac{A_2}{(x-a)^2}+\cdots+\dfrac{A_k}{(x-a)^k}$，$k$ 个待定系数；
+  \item 分母含\term{不可约二次因式} $x^2+px+q$（对应一对共轭复根）：对应 $\dfrac{Bx+C}{x^2+px+q}$，两个待定系数；
+  \item 分母含\term{$m$ 重不可约二次因式}：对应
+    $\displaystyle\sum_{h=1}^{m}\frac{B_hx+C_h}{(x^2+px+q)^h}$，$2m$ 个待定系数。
+\end{enumerate}
+每种情形中待定系数的个数恰等于所设未知数的个数，所以只要分解式写得正确，系数一定能解出来。
+\end{remark}
+
+分解只是第一步，真正的目的是积分。下面说明这四类部分分式都可以积出来。
+
+\begin{proposition}[四类部分分式的积分]\label{prop:ch09b-fourint}
+设各分母因式如注~\ref{rem:ch09b-fourtypes} 所述，$a>0$，则
+\begin{align}
+  \int\frac{A}{x-a}\,\dd x&=A\ln|x-a|+C,\label{eq:ch09b-t1}\\
+  \int\frac{A}{(x-a)^k}\,\dd x&=\frac{A}{(1-k)(x-a)^{k-1}}+C\quad(k\ge2),\label{eq:ch09b-t2}
+\end{align}
+而当 $p^2-4q<0$ 时，记 $D=4q-p^2>0$，有
+\begin{equation}\label{eq:ch09b-t3}
+  \int\frac{Bx+C}{x^2+px+q}\,\dd x
+  =\frac{B}{2}\ln(x^2+px+q)+\frac{2C-Bp}{\sqrt{D}}\arctan\frac{2x+p}{\sqrt{D}}+C .
+\end{equation}
+对于 $m$ 重不可约二次因式，则用下一节给出的递推公式逐次降低幂次。
+\end{proposition}
+\begin{proof}
+前一式与第二式由基本积分表直接得到。只证第三式。把分子拆成“分母导数的倍数”与常数：
+\[
+  Bx+C=\frac{B}{2}(2x+p)+\left(C-\frac{Bp}{2}\right).
+\]
+于是
+\[
+  \int\frac{Bx+C}{x^2+px+q}\,\dd x
+  =\frac{B}{2}\int\frac{2x+p}{x^2+px+q}\,\dd x
+  +\left(C-\frac{Bp}{2}\right)\int\frac{\dd x}{\left(x+\frac p2\right)^2+\frac D4}.
+\]
+第一项中分子恰为分母的导数，积出对数；第二项配方后由基本积分表
+\[
+  \int\frac{\dd u}{u^2+a^2}=\frac1a\arctan\frac ua+C\qquad(a>0)
+\]
+取 $u=x+\frac p2$、$a=\frac{\sqrt D}{2}$，得 $\dfrac{2}{\sqrt D}\arctan\dfrac{2x+p}{\sqrt D}$。代入即得式~\eqref{eq:ch09b-t3}。
+\end{proof}
+
+\begin{table}[htbp]
+  \centering
+  \caption{四类部分分式及其积分结果}
+  \label{tab:ch09b-partial}
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    分母因式 & 部分分式 & 积分结果 \\
+    \midrule
+    $x-a$ & $\dfrac{A}{x-a}$ & $A\ln|x-a|+C$ \\
+    $(x-a)^k$ & $\dfrac{A_1}{x-a}+\cdots+\dfrac{A_k}{(x-a)^k}$ &
+      $A_1\ln|x-a|-\displaystyle\sum_{h=2}^{k}\frac{A_h}{(h-1)(x-a)^{h-1}}+C$ \\
+    $x^2+px+q$ & $\dfrac{Bx+C}{x^2+px+q}$ & 对数 $+$ 反正切（式~\eqref{eq:ch09b-t3}） \\
+    $(x^2+px+q)^m$ & $\displaystyle\sum_{h=1}^{m}\frac{B_hx+C_h}{(x^2+px+q)^h}$ &
+      对数、反正切与有理项（用递推） \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{tip}[待定系数的两个手段]\label{tip:ch09b-coeff}
+去分母得到恒等式之后，求系数有两种常用手段。
+(1) \keyword{赋值法}：把 $x$ 取为分母的实根，使大多数项消失，一次定出一个系数，速度最快；
+(2) \keyword{比较系数法}：比较 $x$ 的各次幂的系数，列出线性方程组。
+实际计算中常把两者混用：先用赋值法定出单根对应的系数，再用比较系数法处理重根与二次因式留下的系数。此外，对重根还可以用“求导后赋值”的办法确定高次项的系数。
+\end{tip}
+
+\begin{example}[单实根：赋值法]\label{ex:ch09b-simple}
+求 $\displaystyle\int\frac{x+2}{x^2-5x+6}\,\dd x$。
+\end{example}
+\begin{solution}
+分母分解为 $x^2-5x+6=(x-2)(x-3)$。被积函数是真分式，且分母有互不相同的单根 $2$ 与 $3$，故可设
+\[
+  \frac{x+2}{(x-2)(x-3)}=\frac{A}{x-2}+\frac{B}{x-3}.
+\]
+两边乘以 $(x-2)(x-3)$，得恒等式
+\begin{equation}\label{eq:ch09b-simple}
+  x+2=A(x-3)+B(x-2).
+\end{equation}
+在式~\eqref{eq:ch09b-simple} 中令 $x=2$，左端为 $4$，右端只剩 $-A$，故 $A=-4$；令 $x=3$，左端为 $5$，右端只剩 $B$，故 $B=5$。这就是赋值法：取分母的根，使绝大多数项自动消失。
+
+于是
+\[
+  \int\frac{x+2}{x^2-5x+6}\,\dd x
+  =-4\int\frac{\dd x}{x-2}+5\int\frac{\dd x}{x-3}
+  =-4\ln|x-2|+5\ln|x-3|+C .
+\]
+求导验算：
+\[
+  \left(-4\ln|x-2|+5\ln|x-3|\right)'
+  =-\frac{4}{x-2}+\frac{5}{x-3}
+  =\frac{x+2}{x^2-5x+6},
+\]
+与原始被积函数一致，结果正确。
+\end{solution}
+
+\begin{example}[重实根]\label{ex:ch09b-multi}
+求 $\displaystyle\int\frac{x+1}{x(x-1)^2}\,\dd x$。
+\end{example}
+\begin{solution}
+分母有单根 $x=0$ 与二重根 $x=1$，按重根情形设
+\[
+  \frac{x+1}{x(x-1)^2}=\frac{A}{x}+\frac{B}{x-1}+\frac{C}{(x-1)^2}.
+\]
+去分母得
+\begin{equation}\label{eq:ch09b-multi}
+  x+1=A(x-1)^2+Bx(x-1)+Cx .
+\end{equation}
+令 $x=0$：$1=A$。令 $x=1$：$2=C$。再比较 $x^2$ 的系数：左端为 $0$，右端为 $A+B$，故 $B=-A=-1$。三个系数都已确定。
+
+于是
+\[
+  \int\frac{x+1}{x(x-1)^2}\,\dd x
+  =\int\frac{\dd x}{x}-\int\frac{\dd x}{x-1}+2\int\frac{\dd x}{(x-1)^2}
+  =\ln|x|-\ln|x-1|-\frac{2}{x-1}+C .
+\]
+求导验算：
+\[
+  \frac1x-\frac1{x-1}+\frac{2}{(x-1)^2}
+  =\frac{(x-1)^2-x(x-1)+2x}{x(x-1)^2}
+  =\frac{x+1}{x(x-1)^2},
+\]
+结果正确。
+\end{solution}
+
+\begin{example}[单实根与不可约二次因式]\label{ex:ch09b-quad}
+求 $\displaystyle\int\frac{3x+2}{x^3-1}\,\dd x$。
+\end{example}
+\begin{solution}
+分母分解为 $x^3-1=(x-1)(x^2+x+1)$，而 $x^2+x+1$ 的判别式 $1-4=-3<0$，在实数范围内不可约。按情形 1 与情形 3 设
+\[
+  \frac{3x+2}{(x-1)(x^2+x+1)}=\frac{A}{x-1}+\frac{Bx+C}{x^2+x+1}.
+\]
+去分母得
+\[
+  3x+2=A(x^2+x+1)+(Bx+C)(x-1).
+\]
+令 $x=1$：$5=3A$，故 $A=\dfrac53$。比较 $x^2$ 的系数：$0=A+B$，故 $B=-\dfrac53$。比较常数项：$2=A-C$，故 $C=A-2=-\dfrac13$。所以
+\[
+  \frac{3x+2}{x^3-1}=\frac{5}{3}\cdot\frac{1}{x-1}+\frac{-\frac53x-\frac13}{x^2+x+1}.
+\]
+对第二项用命题~\ref{prop:ch09b-fourint} 中的式~\eqref{eq:ch09b-t3}：这里 $B=-\dfrac53$，$C=-\dfrac13$，$p=1$，$q=1$，$D=4q-p^2=3$，故
+\[
+  \int\frac{-\frac53x-\frac13}{x^2+x+1}\,\dd x
+  =-\frac56\ln(x^2+x+1)+\frac{2\left(-\frac13\right)-\left(-\frac53\right)}{\sqrt3}
+   \arctan\frac{2x+1}{\sqrt3},
+\]
+分子中的系数 $2C-Bp=-\dfrac23+\dfrac53=1$。于是
+\[
+  \int\frac{3x+2}{x^3-1}\,\dd x
+  =\frac53\ln|x-1|-\frac56\ln(x^2+x+1)+\frac{1}{\sqrt3}\arctan\frac{2x+1}{\sqrt3}+C .
+\]
+求导验算：前两项求导得 $\dfrac{5}{3(x-1)}-\dfrac{5(2x+1)}{6(x^2+x+1)}$，第三项求导得
+\[
+  \frac{1}{\sqrt3}\cdot\frac{1}{1+\frac{(2x+1)^2}{3}}\cdot\frac{2}{\sqrt3}
+  =\frac{2}{3+(2x+1)^2}=\frac{1}{2(x^2+x+1)},
+\]
+合并后恰为 $\dfrac{-\frac53x-\frac13}{x^2+x+1}$，再加上 $\dfrac{5}{3(x-1)}$，与原始被积函数一致。
+\end{solution}
+
+\begin{example}[重复的二次因式]\label{ex:ch09b-repquad}
+求 $\displaystyle\int\frac{\dd x}{(x^2+1)^2}$。
+\end{example}
+\begin{solution}
+被积函数的分子是 $1$，无法直接拆成部分分式来简化，但可用“拆项 $+$ 分部积分”处理。注意
+\[
+  \frac{1}{(1+x^2)^2}=\frac{1+x^2-x^2}{(1+x^2)^2}
+  =\frac{1}{1+x^2}-\frac{x^2}{(1+x^2)^2}.
+\]
+对第二个积分用分部积分：取 $u=x$、$\dd v=\dfrac{x}{(1+x^2)^2}\,\dd x$，则 $v=-\dfrac{1}{2(1+x^2)}$，于是
+\[
+  \int\frac{x^2}{(1+x^2)^2}\,\dd x
+  =-\frac{x}{2(1+x^2)}+\frac12\int\frac{\dd x}{1+x^2}
+  =-\frac{x}{2(1+x^2)}+\frac12\arctan x .
+\]
+因此
+\[
+  \int\frac{\dd x}{(1+x^2)^2}
+  =\arctan x+\frac{x}{2(1+x^2)}-\frac12\arctan x
+  =\frac12\arctan x+\frac{x}{2(1+x^2)}+C .
+\]
+求导验算：
+\[
+  \frac{1}{2(1+x^2)}+\frac{1\cdot(1+x^2)-x\cdot2x}{2(1+x^2)^2}
+  =\frac{1+x^2+1-x^2}{2(1+x^2)^2}
+  =\frac{1}{(1+x^2)^2},
+\]
+结果正确。
+\end{solution}
+\begin{remark}[一般的重二次因式]\label{rem:ch09b-repquad}
+若分母含 $(x^2+px+q)^m$（$m\ge2$），可借助下一节的递推公式逐次降幂；部分分式分解因此把有理函数的积分彻底“标准化”为对数、幂函数与反正切三类初等函数。
+\end{remark}
+
+\subsection{可化为有理函数的积分}
+
+有不少被积函数本身不是有理函数，但经过适当的代换后可以变成有理函数，从而纳入上面的程序。这类代换的一般原则是：\keyword{把最“碍事”的部分整体设为新变量}，使根式或三角函数消失。
+
+\subsubsection{三角有理式与万能代换}
+
+\begin{definition}[三角有理式]\label{def:ch09b-trigrational}
+由 $\sin x$、$\cos x$ 与常数经过有限次加、减、乘、除运算得到的函数，称为\term{三角有理式}，记作 $R(\sin x,\cos x)$。例如 $\dfrac{\sin x}{1+\cos^2x}$、$\dfrac{1}{\sin x+\cos x}$ 都是三角有理式。
+\end{definition}
+
+三角有理式的积分有一个“万能”的办法：用 $t=\tan\dfrac x2$ 把 $\sin x$、$\cos x$ 都表示成 $t$ 的有理函数。
+
+\begin{theorem}[万能代换]\label{thm:ch09b-universal}
+设 $t=\tan\dfrac x2$，则
+\begin{equation}\label{eq:ch09b-universal}
+  \sin x=\frac{2t}{1+t^2},\qquad
+  \cos x=\frac{1-t^2}{1+t^2},\qquad
+  \dd x=\frac{2\,\dd t}{1+t^2}.
+\end{equation}
+因此任何三角有理式的积分 $\displaystyle\int R(\sin x,\cos x)\,\dd x$ 都可以化为 $t$ 的有理函数的积分。
+\end{theorem}
+\begin{proof}
+由半角公式，
+\[
+  \sin x=2\sin\frac x2\cos\frac x2
+  =\frac{2\tan\frac x2}{1+\tan^2\frac x2}=\frac{2t}{1+t^2},
+\]
+\[
+  \cos x=\cos^2\frac x2-\sin^2\frac x2
+  =\frac{1-\tan^2\frac x2}{1+\tan^2\frac x2}=\frac{1-t^2}{1+t^2}.
+\]
+又 $x=2\arctan t$，故 $\dd x=\dfrac{2}{1+t^2}\,\dd t$。在 $x\in(-\pi,\pi)$ 内 $t=\tan\dfrac x2$ 单调可导且 $\dfrac{\dd t}{\dd x}=\dfrac{1}{2}\sec^2\dfrac x2\ne0$，满足第二类换元的条件；在其他连续区间上作平移即可。
+\end{proof}
+
+这个代换有清楚的几何意义。如图~\ref{fig:ch09b-universal} 所示，在单位圆上取点 $A(-1,0)$ 与 $P(\cos x,\sin x)$，则弦 $AP$ 的斜率为
+\[
+  \frac{\sin x}{\cos x+1}=\frac{\frac{2t}{1+t^2}}{1+\frac{1-t^2}{1+t^2}}=t,
+\]
+所以 $t$ 正是弦 $AP$ 的斜率：它把单位圆“投影”成一条直线，圆上的点与直线的斜率一一对应。这也解释了为什么 $t$ 取遍全体实数时，$x$ 恰好取遍 $(-\pi,\pi)$。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.65,>=Stealth]
+    \draw[->,accent] (-1.85,0) -- (1.45,0) node[below left] {$x$};
+    \draw[->,accent] (0,-1.3) -- (0,1.42) node[left] {$y$};
+    \draw[thick,accent] (0,0) circle (1);
+    \draw[thick,pitFrame] (-1,0) -- (60:1);
+    \draw[dashed,accent!70] (0,0) -- (60:1);
+    \draw[accent!70] (0.3,0) arc (0:60:0.3);
+    \draw[accent!70] (-0.67,0) arc (0:30:0.33);
+    \fill (-1,0) circle (1.2pt);
+    \fill (60:1) circle (1.2pt);
+    \node[below left,font=\footnotesize] at (-1,-0.05) {$A(-1,0)$};
+    \node[above right,font=\footnotesize] at (60:1) {$P$};
+    \node[font=\scriptsize] at (-0.42,0.1) {$\frac{x}{2}$};
+    \node[font=\scriptsize] at (0.4,0.14) {$x$};
+    \node[above,font=\footnotesize,pitFrame] at (-0.34,0.5) {$t$};
+  \end{tikzpicture}
+  \caption{万能代换的几何意义：单位圆上点 $P(\cos x,\sin x)$ 与 $A(-1,0)$ 连线的斜率恰为 $t=\tan\frac{x}{2}$}
+  \label{fig:ch09b-universal}
+\end{figure}
+
+\begin{example}[万能代换]\label{ex:ch09b-univ}
+求 $\displaystyle\int\frac{\dd x}{3+5\cos x}$。
+\end{example}
+\begin{solution}
+令 $t=\tan\dfrac x2$，由式~\eqref{eq:ch09b-universal}，
+\[
+  3+5\cos x=3+\frac{5(1-t^2)}{1+t^2}=\frac{3(1+t^2)+5(1-t^2)}{1+t^2}=\frac{8-2t^2}{1+t^2},
+\]
+所以
+\[
+  \int\frac{\dd x}{3+5\cos x}
+  =\int\frac{1+t^2}{8-2t^2}\cdot\frac{2\,\dd t}{1+t^2}
+  =\int\frac{\dd t}{4-t^2}.
+\]
+由基本积分表（或拆成部分分式）$\displaystyle\int\frac{\dd t}{a^2-t^2}=\frac{1}{2a}\ln\left|\frac{a+t}{a-t}\right|+C$，取 $a=2$ 得
+\[
+  \int\frac{\dd x}{3+5\cos x}
+  =\frac14\ln\left|\frac{2+t}{2-t}\right|+C
+  =\frac14\ln\left|\frac{2+\tan\frac x2}{2-\tan\frac x2}\right|+C .
+\]
+求导验算：对 $t$ 求导得 $\dfrac14\left(\dfrac{1}{2+t}+\dfrac{1}{2-t}\right)=\dfrac{1}{4-t^2}$，再乘以 $\dfrac{\dd t}{\dd x}=\dfrac{1+t^2}{2}$，得 $\dfrac{1+t^2}{2(4-t^2)}$；而 $3+5\cos x=\dfrac{2(4-t^2)}{1+t^2}$，故求导结果正是 $\dfrac{1}{3+5\cos x}$，与原始被积函数一致。
+\end{solution}
+
+\begin{pitfall}[万能代换的三处易错]\label{pit:ch09b-univ}
+(1) 只换了 $\sin x$、$\cos x$ 却忘了换 $\dd x$，这是最常见的错误；(2) 算完忘记了把 $t$ 换回 $\tan\dfrac x2$，答案中不应保留 $t$；(3) 在 $x=(2k+1)\pi$ 处 $t$ 无定义，而 $\cos x$ 的这些零点处被积函数本身也可能无意义，因此结果只在使被积函数连续的区间内成立，遇到跨区间的积分要分段处理。
+\end{pitfall}
+
+\subsubsection{正弦与余弦幂次的积分}
+
+形如 $\displaystyle\int\sin^mx\cos^nx\,\dd x$（$m,n$ 为非负整数）的积分不必动用万能代换，按奇偶性处理即可。
+
+\begin{tip}[$\sin^mx\cos^nx$ 的处理原则]\label{tip:ch09b-powers}
+(1) 若 $m$ 为奇数，拆出一个 $\sin x\,\dd x=-\dd(\cos x)$，再把其余的 $\sin^{m-1}x$ 用 $1-\cos^2x$ 化为 $\cos x$ 的多项式，令 $u=\cos x$；
+(2) 若 $n$ 为奇数，同理拆出一个 $\cos x\,\dd x=\dd(\sin x)$，令 $u=\sin x$；
+(3) 若 $m,n$ 都是偶数，则用二倍角公式 $\sin^2x=\dfrac{1-\cos2x}{2}$、$\cos^2x=\dfrac{1+\cos2x}{2}$ 逐次降幂，直到出现一次幂为止；
+(4) 若 $m,n$ 中有负数（例如 $\sec^3x$），通常改用分部积分或递推公式。
+\end{tip}
+
+\begin{example}[奇次幂]\label{ex:ch09b-odd}
+求 $\displaystyle\int\sin^3x\cos^2x\,\dd x$。
+\end{example}
+\begin{solution}
+$m=3$ 是奇数，拆出一个 $\sin x$，并令 $u=\cos x$，则 $\dd u=-\sin x\,\dd x$，
+\[
+  \sin^3x\cos^2x\,\dd x=\sin^2x\cos^2x\cdot\sin x\,\dd x
+  =(1-u^2)u^2\,(-\dd u)=(u^4-u^2)\,\dd u .
+\]
+于是
+\[
+  \int\sin^3x\cos^2x\,\dd x
+  =\int(u^4-u^2)\,\dd u=\frac{u^5}{5}-\frac{u^3}{3}+C
+  =\frac{\cos^5x}{5}-\frac{\cos^3x}{3}+C .
+\]
+求导验算：
+\[
+  -\cos^4x\sin x+\cos^2x\sin x
+  =\sin x\cos^2x\left(1-\cos^2x\right)
+  =\sin^3x\cos^2x,
+\]
+结果正确。
+\end{solution}
+
+\begin{example}[偶次幂]\label{ex:ch09b-even}
+求 $\displaystyle\int\sin^2x\cos^2x\,\dd x$。
+\end{example}
+\begin{solution}
+$m=n=2$ 都是偶数，先用二倍角公式降幂：
+\[
+  \sin^2x\cos^2x=\left(\sin x\cos x\right)^2=\frac{\sin^22x}{4}
+  =\frac{1-\cos4x}{8}.
+\]
+于是
+\[
+  \int\sin^2x\cos^2x\,\dd x
+  =\frac18\int(1-\cos4x)\,\dd x
+  =\frac{x}{8}-\frac{\sin4x}{32}+C .
+\]
+求导验算：$\dfrac18-\dfrac{4\cos4x}{32}=\dfrac{1-\cos4x}{8}=\sin^2x\cos^2x$，结果正确。
+\end{solution}
+
+\subsubsection{简单无理式的积分}
+
+含根式的积分没有统一公式，但只要根式结构简单，总能通过代换把它有理化。常用的规律如下。
+
+\begin{remark}[常见的根式代换]\label{rem:ch09b-radical}
+(1) 含 $\sqrt[n]{ax+b}$ 时，令 $t=\sqrt[n]{ax+b}$；
+(2) 含 $\sqrt[n]{\dfrac{ax+b}{cx+d}}$ 时，令 $t=\sqrt[n]{\dfrac{ax+b}{cx+d}}$；
+(3) 含 $\sqrt{a^2-x^2}$、$\sqrt{x^2+a^2}$、$\sqrt{x^2-a^2}$ 时，分别令 $x=a\sin t$、$x=a\tan t$、$x=a\sec t$（第二类换元中已讨论过），有时令 $x=\dfrac1t$（倒代换）也很有效。代换后要记得把 $\dd x$ 一并换掉并在最后回代。
+\end{remark}
+
+\begin{example}[根式代换]\label{ex:ch09b-root}
+求 $\displaystyle\int\frac{\dd x}{1+\sqrt x}$（$x\ge0$）。
+\end{example}
+\begin{solution}
+令 $t=\sqrt x$，则 $x=t^2$，$\dd x=2t\,\dd t$，于是
+\[
+  \int\frac{\dd x}{1+\sqrt x}
+  =\int\frac{2t\,\dd t}{1+t}
+  =2\int\left(1-\frac{1}{1+t}\right)\dd t
+  =2t-2\ln(1+t)+C .
+\]
+回代 $t=\sqrt x$，得
+\[
+  \int\frac{\dd x}{1+\sqrt x}=2\sqrt x-2\ln(1+\sqrt x)+C .
+\]
+求导验算：
+\[
+  \frac{1}{\sqrt x}-\frac{2}{1+\sqrt x}\cdot\frac{1}{2\sqrt x}
+  =\frac{1}{\sqrt x}\left(1-\frac{1}{1+\sqrt x}\right)
+  =\frac{1}{\sqrt x}\cdot\frac{\sqrt x}{1+\sqrt x}
+  =\frac{1}{1+\sqrt x},
+\]
+结果正确。
+\end{solution}
+
+\begin{history}[“万能代换”的名字]\label{his:ch09b-universal}
+把 $t=\tan\dfrac x2$ 称为\keyword{万能代换}，是因为它能把任何三角有理式统一化为有理函数，从而纳入部分分式分解的机械程序。这一代换在欧拉（L.~Euler）的《积分学》（1768）中已有系统使用，后来常被冠以魏尔斯特拉斯（K.~Weierstrass）的名字。不过在具体计算中，它往往并不是最快的：拆项、配对、凑微分常常三两行就能算完，而万能代换却要处理一堆分式。这种“有万能公式却偏爱巧办法”的张力，正是积分学最有人情味的一面。
+\end{history}
+
+\section{积分方法与综合例题}
+
+到此为止，我们已经掌握了不定积分的全部基本工具：基本积分表、两类换元法与分部积分法，以及有理函数的系统积分程序。真正做题时，困难通常不在于某个方法本身，而在于面对一个陌生的被积函数时，判断该用哪一个方法。本节先整理选择方法的思路，再介绍两个常用技巧，最后用一组难度递进的例题作综合演练。
+
+\subsection{方法选择的思路}
+
+不定积分没有“万能的算法”：同一个积分往往有好几种做法，哪一种最省力取决于被积函数的结构。经过前面几节的训练，可以把选择顺序总结为下面几步（图~\ref{fig:ch09b-flow}）。
+
+第一，看能否直接积分。若被积函数属于基本积分表，或经代数、三角恒等变形可以化成表中的形式，就直接积。例如把 $\dfrac{x^2}{1+x^2}$ 写成 $1-\dfrac{1}{1+x^2}$，把 $\sin^2x$ 写成 $\dfrac{1-\cos2x}{2}$，把假分式先做多项式除法。
+
+第二，看能否凑微分。若被积式中出现了某个函数 $\varphi(x)$ 及其导数 $\varphi'(x)$，就把 $\varphi(x)$ 记作 $u$，用第一类换元。这是最常用的一步，值得优先检查。
+
+第三，看是否含根式或三角有理式。含 $\sqrt{a^2-x^2}$ 一类用三角代换，含 $\sqrt[n]{ax+b}$ 一类用根式代换，三角有理式则考虑万能代换或 $\sin^mx\cos^nx$ 的奇偶性技巧。
+
+第四，看是否为两类函数的乘积。对数、反三角函数与幂函数、指数函数、三角函数的乘积，通常用分部积分；单独出现的 $\ln x$、$\arctan x$ 也把它看成 $1$ 与它们的乘积来分部。
+
+若以上都不奏效，还可以尝试配对、递推、拆项，或“先换元再分部”。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,font=\small,
+    dec/.style={draw=accent,thick,fill=accentlight,rounded corners=2pt,
+      align=center,inner sep=4pt,text width=5.9cm},
+    act/.style={draw=accentdark,thick,fill=defBack,rounded corners=2pt,
+      align=center,inner sep=4pt,text width=4.6cm},
+    lab/.style={font=\scriptsize,color=accentdark}]
+    \node[dec] (d1) at (0,0) {看被积函数的结构，必要时先作恒等变形};
+    \node[dec] (d2) at (0,-1.45) {属于基本积分表的形式吗？};
+    \node[dec] (d3) at (0,-2.95) {能凑微分吗：被积式中有 $\varphi'(x)\,\dd x$ 吗？};
+    \node[dec] (d4) at (0,-4.45) {含根式或三角有理式吗？};
+    \node[dec] (d5) at (0,-6.05) {是两类不同函数之积吗（反三角、对数、指数、三角）？};
+    \node[dec] (d6) at (0,-7.55) {以上都不奏效};
+    \node[act] (a1) at (8.1,-1.45) {直接积分};
+    \node[act] (a2) at (8.1,-2.95) {第一类换元（凑微分）};
+    \node[act] (a3) at (8.1,-4.45) {第二类换元：三角代换、根式代换、有理化};
+    \node[act] (a4) at (8.1,-6.05) {分部积分};
+    \node[act] (a5) at (8.1,-7.55) {配对、递推、拆项，或先换元再分部};
+    \draw[->,thick,accent] (d1) -- (d2);
+    \draw[->,thick,accent] (d2) -- (d3);
+    \draw[->,thick,accent] (d3) -- (d4);
+    \draw[->,thick,accent] (d4) -- (d5);
+    \draw[->,thick,accent] (d5) -- (d6);
+    \draw[->,thick,accentdark] (d2.east) -- node[lab,above] {是} (a1.west);
+    \draw[->,thick,accentdark] (d3.east) -- node[lab,above] {是} (a2.west);
+    \draw[->,thick,accentdark] (d4.east) -- node[lab,above] {是} (a3.west);
+    \draw[->,thick,accentdark] (d5.east) -- node[lab,above] {是} (a4.west);
+    \draw[->,thick,accentdark] (d6.east) -- (a5.west);
+  \end{tikzpicture}
+  \caption{不定积分方法的选择流程：沿向下的箭头表示“否”，向右的箭头表示“是”，先易后难逐级尝试}
+  \label{fig:ch09b-flow}
+\end{figure}
+
+需要强调，任何方法得到的原函数都可以通过\keyword{求导验算}来检查；此外，不定积分的结果不唯一，不同方法算出的原函数可能相差一个常数，这是正常的。
+
+\subsection{两个常用技巧}
+
+除了前面那些“正规”方法，还有一些针对特定结构的小技巧，它们往往能把冗长的计算缩短为几行。
+
+\subsubsection{配对积分}
+
+有些积分单独计算很麻烦，但把它和一个形式上相近的积分放在一起，两者的和与差却都容易算出。下面是最经典的一个例子。
+
+\begin{example}[配对积分]\label{ex:ch09b-pair}
+求 $I=\displaystyle\int\frac{\sin x}{\sin x+\cos x}\,\dd x$ 与 $J=\displaystyle\int\frac{\cos x}{\sin x+\cos x}\,\dd x$。
+\end{example}
+\begin{solution}
+两个积分单独看都不容易：用万能代换可以算，但要处理相当复杂的分式。注意到
+\[
+  I+J=\int\frac{\sin x+\cos x}{\sin x+\cos x}\,\dd x=\int\dd x=x+C_1,
+\]
+\[
+  J-I=\int\frac{\cos x-\sin x}{\sin x+\cos x}\,\dd x
+  =\int\frac{\dd(\sin x+\cos x)}{\sin x+\cos x}
+  =\ln|\sin x+\cos x|+C_2,
+\]
+其中第二式正是第一类换元：分子恰为分母的导数。于是
+\[
+  I=\frac{I+J}{2}-\frac{J-I}{2}
+  =\frac12\left(x-\ln|\sin x+\cos x|\right)+C,
+\]
+\[
+  J=\frac{I+J}{2}+\frac{J-I}{2}
+  =\frac12\left(x+\ln|\sin x+\cos x|\right)+C .
+\]
+求导验算（以 $I$ 为例）：
+\[
+  \frac12\left(1-\frac{\cos x-\sin x}{\sin x+\cos x}\right)
+  =\frac12\cdot\frac{\sin x+\cos x-\cos x+\sin x}{\sin x+\cos x}
+  =\frac{\sin x}{\sin x+\cos x},
+\]
+结果正确。
+\end{solution}
+
+\begin{remark}[配对积分的一般规律]\label{rem:ch09b-pairrule}
+一般地，若分母为 $a\sin x+b\cos x$、分子为 $c\sin x+d\cos x$，把分子拆成 $\alpha(a\sin x+b\cos x)+\beta(a\cos x-b\sin x)$，其中 $\alpha=\dfrac{ac+bd}{a^2+b^2}$、$\beta=\dfrac{ad-bc}{a^2+b^2}$，则原积分等于 $\alpha x+\beta\ln|a\sin x+b\cos x|+C$。这比万能代换快得多，也避免了繁琐的回代。
+\end{remark}
+
+\subsubsection{递推公式}
+
+对于含参数的一族积分 $I_n$，可以用分部积分把 $I_n$ 用 $I_{n-1}$ 表示出来，得到一个\keyword{递推公式}，再逐级算出所需的值。这也是分部积分法的一个重要用途。
+
+\begin{example}[递推公式]\label{ex:ch09b-recursion}
+设 $I_n=\displaystyle\int\frac{\dd x}{(x^2+a^2)^n}$，其中 $a>0$，$n\ge1$。求 $I_n$ 的递推公式，并用它计算 $I_3$。
+\end{example}
+\begin{solution}
+当 $n\ge2$ 时，取 $u=(x^2+a^2)^{-n}$、$\dd v=\dd x$，则 $v=x$，
+\[
+  u'=-2nx(x^2+a^2)^{-n-1},
+\]
+由分部积分
+\[
+  I_n=\frac{x}{(x^2+a^2)^n}+2n\int\frac{x^2}{(x^2+a^2)^{n+1}}\,\dd x .
+\]
+把 $x^2=(x^2+a^2)-a^2$ 代入右端积分：
+\[
+  I_n=\frac{x}{(x^2+a^2)^n}+2nI_n-2na^2I_{n+1},
+\]
+整理得
+\[
+  I_{n+1}=\frac{1}{2na^2}\left[\frac{x}{(x^2+a^2)^n}+(2n-1)I_n\right]\qquad(n\ge1).
+\]
+把指标 $n+1$ 换成 $n$，就得到常用的形式
+\begin{equation}\label{eq:ch09b-recursion}
+  I_n=\frac{x}{2a^2(n-1)(x^2+a^2)^{n-1}}
+  +\frac{2n-3}{2a^2(n-1)}I_{n-1}\qquad(n\ge2),
+\end{equation}
+而 $I_1=\displaystyle\int\frac{\dd x}{x^2+a^2}=\frac1a\arctan\frac xa+C$。
+
+取 $a=1$、$n=2$，由式~\eqref{eq:ch09b-recursion} 得
+\[
+  I_2=\frac{x}{2(x^2+1)}+\frac12I_1
+  =\frac{x}{2(x^2+1)}+\frac12\arctan x+C,
+\]
+这正好是上一节例~\ref{ex:ch09b-repquad} 用拆项与分部积分得到的结果。再取 $n=3$：
+\[
+  I_3=\frac{x}{4(x^2+1)^2}+\frac34I_2
+  =\frac{x}{4(x^2+1)^2}+\frac{3x}{8(x^2+1)}+\frac38\arctan x+C .
+\]
+求导验算（以 $I_3$ 为例，记 $D=x^2+1$）：
+\[
+  \left(\frac{x}{4D^2}\right)'=\frac{D-4x^2}{4D^3}=\frac{1-3x^2}{4D^3},
+  \qquad
+  \left(\frac{3x}{8D}\right)'=\frac{3(D-2x^2)}{8D^2}=\frac{3-3x^2}{8D^2},
+\]
+再加上 $\dfrac{3}{8D}$，三项通分后恰为 $\dfrac{1}{D^3}=(x^2+1)^{-3}$，结果正确。
+\end{solution}
+
+\begin{tip}[常见的递推积分]\label{tip:ch09b-recursion}
+常用的递推公式还有：$\displaystyle\int\sin^nx\,\dd x=-\frac1n\sin^{n-1}x\cos x+\frac{n-1}{n}\int\sin^{n-2}x\,\dd x$，$\displaystyle\int\cos^nx\,\dd x=\frac1n\cos^{n-1}x\sin x+\frac{n-1}{n}\int\cos^{n-2}x\,\dd x$。递推公式的意义在于把高次积分化归为低次的同类积分，反复使用即可降到基本积分表。
+\end{tip}
+
+\subsection{综合例题}
+
+下面四道例题由浅入深，每题都先判断类型，再动手计算，最后作求导验算。
+
+\begin{example}[拆项与配方]\label{ex:ch09b-c1}
+求 $\displaystyle\int\frac{2x+3}{x^2+2x+5}\,\dd x$。
+\end{example}
+\begin{solution}
+先看结构：分母的导数是 $2x+2$，而分子是 $2x+3$，相差一个常数，因此先拆项：
+\[
+  2x+3=(2x+2)+1 .
+\]
+于是
+\[
+  \int\frac{2x+3}{x^2+2x+5}\,\dd x
+  =\int\frac{2x+2}{x^2+2x+5}\,\dd x+\int\frac{\dd x}{x^2+2x+5}.
+\]
+第一项凑微分得 $\ln(x^2+2x+5)$（分母恒正，不必加绝对值）；第二项配方：
+\[
+  x^2+2x+5=(x+1)^2+4,
+\]
+故
+\[
+  \int\frac{\dd x}{x^2+2x+5}=\frac12\arctan\frac{x+1}{2}.
+\]
+综上，
+\[
+  \int\frac{2x+3}{x^2+2x+5}\,\dd x
+  =\ln(x^2+2x+5)+\frac12\arctan\frac{x+1}{2}+C .
+\]
+求导验算：第一项求导得 $\dfrac{2x+2}{x^2+2x+5}$，第二项求导得 $\dfrac{1}{(x+1)^2+4}=\dfrac{1}{x^2+2x+5}$，两者之和正是被积函数。
+\end{solution}
+
+\begin{example}[分部积分]\label{ex:ch09b-c3}
+求 $\displaystyle\int\frac{x^2}{(1+x^2)^2}\,\dd x$。
+\end{example}
+\begin{solution}
+分母是二次因式的平方，若直接作部分分式分解，系数不易定；注意分子 $x^2$ 与分母中出现的 $x\,\dd x$ 有联系，改用分部积分。取 $u=x$、$\dd v=\dfrac{x}{(1+x^2)^2}\,\dd x$，则
+\[
+  v=-\frac{1}{2(1+x^2)},
+\]
+于是
+\[
+  \int\frac{x^2}{(1+x^2)^2}\,\dd x
+  =-\frac{x}{2(1+x^2)}+\frac12\int\frac{\dd x}{1+x^2}
+  =-\frac{x}{2(1+x^2)}+\frac12\arctan x+C .
+\]
+求导验算：
+\[
+  -\frac{(1+x^2)-x\cdot2x}{2(1+x^2)^2}+\frac{1}{2(1+x^2)}
+  =\frac{x^2-1+1+x^2}{2(1+x^2)^2}
+  =\frac{x^2}{(1+x^2)^2},
+\]
+结果正确。
+\end{solution}
+
+\begin{example}[万能代换]\label{ex:ch09b-c4}
+求 $\displaystyle\int\frac{\dd x}{2+\sin x}$。
+\end{example}
+\begin{solution}
+被积函数是三角有理式，分母含 $\sin x$ 的一次式，用万能代换 $t=\tan\dfrac x2$：
+\[
+  2+\sin x=2+\frac{2t}{1+t^2}=\frac{2(t^2+t+1)}{1+t^2},
+  \qquad
+  \dd x=\frac{2\,\dd t}{1+t^2}.
+\]
+于是
+\[
+  \int\frac{\dd x}{2+\sin x}
+  =\int\frac{1+t^2}{2(t^2+t+1)}\cdot\frac{2\,\dd t}{1+t^2}
+  =\int\frac{\dd t}{t^2+t+1}.
+\]
+配方得 $t^2+t+1=\left(t+\dfrac12\right)^2+\dfrac34$，由基本积分表得 $\displaystyle\int\frac{\dd t}{t^2+t+1}=\frac{2}{\sqrt3}\arctan\frac{2t+1}{\sqrt3}$。
+回代 $t=\tan\dfrac x2$：
+\[
+  \int\frac{\dd x}{2+\sin x}
+  =\frac{2}{\sqrt3}\arctan\frac{2\tan\frac x2+1}{\sqrt3}+C .
+\]
+求导验算：对 $t$ 求导得 $\dfrac{2}{\sqrt3}\cdot\dfrac{2/\sqrt3}{1+\frac{(2t+1)^2}{3}}=\dfrac{1}{t^2+t+1}$，再乘以 $\dfrac{\dd t}{\dd x}=\dfrac{1+t^2}{2}$，得 $\dfrac{1+t^2}{2(t^2+t+1)}=\dfrac{1}{2+\sin x}$，结果正确。
+\end{solution}
+
+\begin{example}[先换元再分部]\label{ex:ch09b-c5}
+求 $\displaystyle\int\arctan\sqrt x\,\dd x$（$x\ge0$）。
+\end{example}
+\begin{solution}
+根式使被积函数不像可以直接分部，先令 $t=\sqrt x$，则 $x=t^2$，$\dd x=2t\,\dd t$，于是
+\[
+  \int\arctan\sqrt x\,\dd x=\int 2t\arctan t\,\dd t .
+\]
+对后者用分部积分（也可先凑微分 $\dd(t^2)$）：取 $u=\arctan t$、$\dd v=2t\,\dd t$，则 $v=t^2$，
+\[
+  \int2t\arctan t\,\dd t
+  =t^2\arctan t-\int\frac{t^2}{1+t^2}\,\dd t
+  =t^2\arctan t-\int\left(1-\frac{1}{1+t^2}\right)\dd t .
+\]
+于是
+\[
+  \int2t\arctan t\,\dd t=t^2\arctan t-t+\arctan t+C=(t^2+1)\arctan t-t+C .
+\]
+回代 $t=\sqrt x$，得
+\[
+  \int\arctan\sqrt x\,\dd x=(x+1)\arctan\sqrt x-\sqrt x+C .
+\]
+求导验算：$\arctan\sqrt x+\dfrac{x+1}{1+x}\cdot\dfrac{1}{2\sqrt x}-\dfrac{1}{2\sqrt x}=\arctan\sqrt x$，结果正确。
+\end{solution}
+
+\newpage
+
+\begin{summary}
+本章要点：
+\begin{enumerate}
+  \item 原函数与不定积分：若 $F'(x)=f(x)$，则 $\displaystyle\int f(x)\,\dd x=F(x)+C$；区间上的连续函数必有原函数，不定积分满足线性性质 $\displaystyle\int\left(\alpha f+\beta g\right)\dd x=\alpha\int f\,\dd x+\beta\int g\,\dd x$。
+  \item 基本积分表是全部计算的出发点，它由基本导数公式反向得到；换元法与分部积分法的每一步，最终都要把积分化归为表中的形式。
+  \item 第一类换元（凑微分）：$\displaystyle\int f(\varphi(x))\varphi'(x)\,\dd x=\int f(u)\,\dd u$，关键是把 $\varphi'(x)\,\dd x$ 凑成 $\dd\varphi(x)$，再令 $u=\varphi(x)$。
+  \item 第二类换元：设 $x=\varphi(t)$ 单调可导且 $\varphi'(t)\ne0$，则 $\displaystyle\int f(x)\,\dd x=\int f(\varphi(t))\varphi'(t)\,\dd t$；三角代换处理 $\sqrt{a^2-x^2}$ 一类，倒代换处理分母次数较高的情形，最后必须回代。
+  \item 分部积分：$\displaystyle\int u\,\dd v=uv-\int v\,\dd u$，适用于两类函数之积以及单独出现的对数、反三角函数；选 $u$ 的顺序为“反、对、幂、指、三”，它也是建立递推公式的主要工具。
+  \item 有理函数的积分有固定程序：假分式先做多项式除法；真分式按单根、重根、不可约二次因式、重二次因式四种情形展开为部分分式，用赋值法与比较系数法确定系数，再逐项积出对数、幂函数与反正切。
+  \item 三角有理式可用万能代换 $t=\tan\dfrac x2$ 化为有理函数；对 $\sin^mx\cos^nx$，奇次幂凑微分、偶次幂降幂；分母为 $a\sin x+b\cos x$ 时可把分子拆成“分母的倍数与分母导数”的组合，即配对积分。
+  \item 简单无理式用根式代换（$t=\sqrt[n]{ax+b}$、$t=\sqrt[n]{\frac{ax+b}{cx+d}}$ 等）有理化，含 $\sqrt{a^2-x^2}$ 一类用三角代换。方法选择的顺序是：恒等变形与基本公式 $\to$ 凑微分 $\to$ 第二类换元、有理化、万能代换 $\to$ 分部积分 $\to$ 配对、递推、拆项；算完应求导验算，并注意 $\ln$ 中加绝对值、分母不为零等成立条件。
+  \item 不定积分的结果不唯一，不同的解法可能得到相差一个常数的原函数；此外，并不是所有初等函数都有初等原函数（例如 $\ee^{-x^2}$），因此“积不出来”也是常见而正常的现象。
+\end{enumerate}
+\end{summary}
+
+\begin{exercises}
+  \item 求 $\displaystyle\int\left(\sqrt x+\frac{1}{\sqrt x}\right)^2\dd x$。
+  \item 用凑微分法求下列积分：(1) $\displaystyle\int x^2\ee^{x^3}\,\dd x$；(2) $\displaystyle\int\frac{\sin x}{1+\cos^2x}\,\dd x$；(3) $\displaystyle\int\frac{\dd x}{x\ln x}$。
+  \item 用第二类换元法求 $\displaystyle\int\sqrt{9-x^2}\,\dd x$。
+  \item 用分部积分法求下列积分：(1) $\displaystyle\int x\ln x\,\dd x$；(2) $\displaystyle\int x\cos x\,\dd x$。
+  \item 求 $\displaystyle\int\frac{2x+1}{x^2+x-2}\,\dd x$。
+  \item 求 $\displaystyle\int\frac{\dd x}{x^2(x+1)}$。
+  \item 求下列积分：(1) $\displaystyle\int\frac{\dd x}{1+\cos x}$；(2) $\displaystyle\int\sin^3x\,\dd x$。
+  \item 求 $\displaystyle\int\frac{\dd x}{x+\sqrt x}$（$x>0$）。
+  \item 求 $\displaystyle\int\ee^{\sqrt x}\,\dd x$。
+  \item 建立 $I_n=\displaystyle\int\sin^nx\,\dd x$ 的递推公式，并求 $\displaystyle\int\sin^4x\,\dd x$。
+\end{exercises}
+
+\begin{answers}
+\begin{enumerate}[label=\arabic*.,itemsep=0.35em,topsep=0.2em,leftmargin=2.0em]
+  \item 展开后逐项积分：$\displaystyle\frac{x^2}{2}+2x+\ln|x|+C$。
+  \item (1) $\displaystyle\frac13\ee^{x^3}+C$；(2) $-\arctan(\cos x)+C$；(3) $\ln|\ln x|+C$。
+  \item 令 $x=3\sin t$，得 $\displaystyle\frac{x}{2}\sqrt{9-x^2}+\frac92\arcsin\frac x3+C$。
+  \item (1) $\displaystyle\frac{x^2}{2}\ln x-\frac{x^2}{4}+C$；(2) $x\sin x+\cos x+C$。
+  \item 分母分解为 $(x+2)(x-1)$，部分分式分解得 $\ln|x+2|+\ln|x-1|+C=\ln|(x+2)(x-1)|+C$。
+  \item 分解为 $-\dfrac1x+\dfrac{1}{x+1}+\dfrac{1}{x^2}$，得 $\displaystyle\ln\left|\frac{x+1}{x}\right|-\frac1x+C$。
+  \item (1) $\tan\dfrac x2+C$；(2) $\displaystyle-\cos x+\frac{\cos^3x}{3}+C$。
+  \item 令 $t=\sqrt x$，得 $2\ln(1+\sqrt x)+C$。
+  \item 令 $t=\sqrt x$ 后分部积分，得 $2(\sqrt x-1)\ee^{\sqrt x}+C$。
+  \item $I_n=-\dfrac1n\sin^{n-1}x\cos x+\dfrac{n-1}{n}I_{n-2}$，由此 $\displaystyle\int\sin^4x\,\dd x=-\frac14\sin^3x\cos x-\frac38\sin x\cos x+\frac{3x}{8}+C$。
+\end{enumerate}
+\end{answers}

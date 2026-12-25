@@ -1,0 +1,427 @@
+\chapter{集合与映射}\label{ch:01}
+
+本章要为后续的极限、连续与微分准备最基本的语言。我们先引入集合及其运算，用它们精确地描述“范围”与“运算”。接着讨论实数轴上的区间与邻域，把“一个点附近”这种直观说法写成不等式。然后进入本章的主角——映射，研究它的单射性、满射性、复合与求逆。最后用基数回答“集合有多大”这个问题。本章几乎没有计算，却决定了后面每一个定义能否说得清楚。
+
+
+\begin{objectives}
+  \item 会用列举法与描述法表示集合，判断子集、真子集与集合相等；
+  \item 掌握并、交、差、补运算与 De Morgan 律，能正确写出区间和邻域；
+  \item 理解映射、单射、满射、双射，以及复合映射与逆映射；
+  \item 初步理解有限集、无限集与基数，知道“集合的大小”也可以比较。
+\end{objectives}
+
+\section{集合的概念与表示}
+
+\subsection{集合与元素}
+
+\begin{definition}[集合与元素]\label{def:ch01-set}
+把一些确定的、彼此可以区分的研究对象作为一个整体来考察，所得的整体称为\term{集合}（\eng{set}），用大写字母 $A,B,X$ 等表示；组成集合的每个对象称为它的\term{元素}（\eng{element}），用小写字母 $a,b,x$ 等表示。若 $a$ 是 $A$ 的元素，称 $a$ \keyword{属于} $A$，记作 $a\in A$；否则称 $a$ \keyword{不属于} $A$，记作 $a\notin A$。
+\end{definition}
+
+集合有三个基本特征：\keyword{确定性}（任一对象是否属于该集合是确定的）、\keyword{互异性}（同一元素只算一个）、\keyword{无序性}（元素之间没有次序），因此 $\{1,2,2\}$ 与 $\{2,1\}$ 是同一个集合。本书常用的数集为
+\[
+\N=\{0,1,2,\dots\},\quad \N^*=\{1,2,3,\dots\},\quad \Z=\{0,\pm1,\pm2,\dots\},
+\]
+\[
+\Q=\set{\frac pq \mid p\in\Z,\ q\in\N^*},\qquad \R=(-\infty,+\infty),
+\]
+其中 $\N^*$ 也记作 $\N_+$，$\C=\set{a+b\ii \mid a,b\in\R}$ 为复数集；约定 $0\in\N$，但少数文献把 $\N$ 规定为正整数集，阅读时须留意。
+
+表示集合最常用\keyword{列举法}与\keyword{描述法}：前者把元素一一写出，如 $A=\{1,2,3\}$；后者写成
+\[
+A=\set{x\in\R \mid P(x)},
+\]
+其中竖线前写出元素的一般形式及其取值范围，竖线后写出元素满足的条件 $P(x)$。例如 $\set{x\in\R \mid x^2-3x+2=0}$ 表示方程 $x^2-3x+2=0$ 的实根所成的集合。
+
+\begin{example}[列举法与描述法的互化]\label{ex:ch01-describe}
+(1) 用列举法表示 $A=\set{x\in\Z \mid x^2<10}$；(2) 用描述法表示 $B=\{1,4,9,16,\dots\}$。
+\end{example}
+\begin{solution}
+(1) 由 $x^2<10$ 得 $-\sqrt{10}<x<\sqrt{10}$，即 $-3.16\cdots<x<3.16\cdots$；又 $x$ 为整数，故 $x=-3,-2,-1,0,1,2,3$，即 $A=\{-3,-2,-1,0,1,2,3\}$。
+
+(2) $B$ 中各项依次是正整数 $1,2,3,4,\dots$ 的平方，故 $B=\set{n^2 \mid n\in\N^*}$。
+\end{solution}
+
+\subsection{子集与幂集}
+
+\begin{definition}[子集与幂集]\label{def:ch01-subset}
+设 $A,B$ 是两个集合。若 $A$ 的每个元素都是 $B$ 的元素，即对任意 $x$ 有 $x\in A\Rightarrow x\in B$，则称 $A$ 是 $B$ 的\term{子集}（\eng{subset}），记作 $A\subseteq B$。若 $A\subseteq B$ 且存在 $x\in B$ 使 $x\notin A$，则称 $A$ 是 $B$ 的\term{真子集}，记作 $A\subsetneq B$；若 $A\subseteq B$ 且 $B\subseteq A$，则称 $A$ 与 $B$ \term{相等}，记作 $A=B$。不含任何元素的集合称为\term{空集}，记作 $\varnothing$，并规定 $\varnothing$ 是任何集合的子集。$A$ 的所有子集所成的集合称为 $A$ 的\term{幂集}，记作 $\mathcal{P}(A)=\set{X \mid X\subseteq A}$。
+\end{definition}
+
+子集关系满足：$A\subseteq A$；若 $A\subseteq B$ 且 $B\subseteq C$ 则 $A\subseteq C$；$\varnothing\subseteq A$；若 $A\subseteq B$ 且 $B\subseteq A$ 则 $A=B$。最后一条是集合相等的判定原则：两个集合相等当且仅当它们含有完全相同的元素。
+
+\begin{example}[幂集与子集个数]\label{ex:ch01-powerset}
+设 $A=\{a,b,c\}$，写出 $\mathcal{P}(A)$，并求 $\abs{\mathcal{P}(A)}$。
+\end{example}
+\begin{solution}
+按子集中元素的个数分类列举：
+0 个：$\varnothing$；1 个：$\{a\},\{b\},\{c\}$；2 个：$\{a,b\},\{a,c\},\{b,c\}$；3 个：$\{a,b,c\}$。共 $1+3+3+1=8$ 个，故
+\[
+\mathcal{P}(A)=\bigl\{\varnothing,\{a\},\{b\},\{c\},\{a,b\},\{a,c\},\{b,c\},\{a,b,c\}\bigr\},\qquad \abs{\mathcal{P}(A)}=2^3=8 .
+\]
+一般地，含 $n$ 个元素的集合共有 $2^n$ 个子集：构造子集时每个元素都有“取”与“不取”两种可能，由乘法原理即得。
+\end{solution}
+
+\begin{pitfall}
+不要把 $\varnothing$ 与 $\{\varnothing\}$ 混为一谈：前者没有任何元素，后者恰含一个元素 $\varnothing$。因此 $\varnothing\in\{\varnothing\}$ 而 $\varnothing\notin\varnothing$；又 $\varnothing\subseteq\{\varnothing\}$ 且 $\varnothing\subsetneq\{\varnothing\}$，所以 $\{\varnothing\}$ 不是空集。
+\end{pitfall}
+
+\section{集合的运算}
+
+\begin{definition}[并、交、差、补]\label{def:ch01-union}
+设 $A,B$ 为集合，称
+\[
+A\cup B=\set{x \mid x\in A \text{ 或 } x\in B},\qquad
+A\cap B=\set{x \mid x\in A \text{ 且 } x\in B}
+\]
+为 $A$ 与 $B$ 的\term{并集}与\term{交集}；称
+\[
+A\setminus B=\set{x \mid x\in A \text{ 且 } x\notin B}
+\]
+为 $A$ 与 $B$ 的\term{差集}，当 $A\cap B=\varnothing$ 时称 $A$ 与 $B$ \term{不相交}。若 $U$ 为全集且 $A\subseteq U$，称 $\complement_U A=U\setminus A$ 为 $A$ 在 $U$ 中的\term{补集}，全集明确时简记为 $A^{c}$；补集依赖全集的选取，凡出现补集必先明确全集。
+\end{definition}
+
+\begin{proposition}[集合运算律]\label{prop:ch01-laws}
+设 $A,B,C$ 为任意集合，则
+\begin{enumerate}
+  \item 幂等律：$A\cup A=A$，$A\cap A=A$；
+  \item 交换律：$A\cup B=B\cup A$，$A\cap B=B\cap A$；
+  \item 结合律：$(A\cup B)\cup C=A\cup(B\cup C)$，$(A\cap B)\cap C=A\cap(B\cap C)$；
+  \item 分配律：$A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$，$A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$；
+  \item 吸收律：$A\cup(A\cap B)=A$，$A\cap(A\cup B)=A$；
+  \item $A\cup\varnothing=A$，$A\cap\varnothing=\varnothing$，$A\setminus\varnothing=A$，$A\setminus A=\varnothing$。
+\end{enumerate}
+\end{proposition}
+
+这些定律都可由定义用\term{元素互推法}证明：任取 $x$，把“$x$ 属于左边”等价变形为“$x$ 属于右边”。以分配律第一式为例，
+\[
+\begin{aligned}
+x\in A\cap(B\cup C)
+&\iffdef x\in A \text{ 且 } (x\in B \text{ 或 } x\in C)\\
+&\iffdef (x\in A \text{ 且 } x\in B) \text{ 或 } (x\in A \text{ 且 } x\in C)\\
+&\iffdef x\in(A\cap B)\cup(A\cap C),
+\end{aligned}
+\]
+其中第二步用的是逻辑运算中“且”对“或”的分配律，故两边元素相同，其余各式同理可证。
+
+\begin{theorem}[De Morgan 律]\label{thm:ch01-demorgan}
+设 $U$ 为全集，$A,B\subseteq U$，则
+\[
+\complement_U(A\cup B)=\complement_U A\cap\complement_U B,\qquad
+\complement_U(A\cap B)=\complement_U A\cup\complement_U B .
+\]
+\end{theorem}
+\begin{proof}
+证明第一式，用\term{双重包含法}。任取 $x\in\complement_U(A\cup B)$，则 $x\in U$ 且 $x\notin A\cup B$；若 $x\in A$ 或 $x\in B$，则 $x\in A\cup B$，矛盾，故 $x\notin A$ 且 $x\notin B$，即 $x\in\complement_U A\cap\complement_U B$。反之，任取 $x\in\complement_U A\cap\complement_U B$，则 $x\in U$ 且 $x\notin A$、$x\notin B$，故 $x\notin A\cup B$，即 $x\in\complement_U(A\cup B)$。综合两个包含关系得第一式；第二式可由第一式把 $A,B$ 分别换成 $\complement_U A,\complement_U B$，再对两边取补得到。
+\end{proof}
+
+\begin{example}[集合的运算]\label{ex:ch01-union}
+设 $U=\{1,2,\dots,10\}$，$A=\{1,2,3,5,8\}$，$B=\{2,4,6,8,10\}$。求 $A\cup B$、$A\cap B$、$A\setminus B$ 与 $\complement_U A$。
+\end{example}
+\begin{solution}
+按定义逐个元素检查：
+\[
+A\cup B=\{1,2,3,4,5,6,8,10\},\qquad A\cap B=\{2,8\},
+\]
+\[
+A\setminus B=\{1,3,5\},\qquad \complement_U A=\{4,6,7,9,10\}.
+\]
+注意差集不满足交换律：$B\setminus A=\{4,6,10\}\neq A\setminus B$；公共元素 $2,8$ 在并集中只算一次。对有限集还有 $\abs{A\cup B}=\abs{A}+\abs{B}-\abs{A\cap B}$，因为相加时 $A\cap B$ 中每个元素恰被计算两次。
+\end{solution}
+
+\begin{definition}[笛卡尔积]\label{def:ch01-product}
+设 $A,B$ 为集合。由 $A$ 中元素与 $B$ 中元素按次序组成的\term{有序对}的全体 $A\times B=\set{(a,b) \mid a\in A,\ b\in B}$ 称为 $A$ 与 $B$ 的\term{笛卡尔积}（\eng{Cartesian product}）。两个有序对相等当且仅当对应分量相等，即 $(a,b)=(a',b')\iffdef a=a'$ 且 $b=b'$。
+\end{definition}
+
+\begin{example}[笛卡尔积]\label{ex:ch01-product}
+设 $A=\{1,2\}$，$B=\{a,b\}$，求 $A\times B$ 与 $B\times A$，并说明二者是否相等。
+\end{example}
+\begin{solution}
+按定义写出所有有序对：
+\[
+A\times B=\{(1,a),(1,b),(2,a),(2,b)\},\qquad
+B\times A=\{(a,1),(a,2),(b,1),(b,2)\}.
+\]
+两者都含 $4$ 个元素，但 $(1,a)\in A\times B$ 而 $(1,a)\notin B\times A$（其第一个分量 $1$ 不属于 $B$），故 $A\times B\neq B\times A$。当 $A,B$ 都非空时，$A\times B=B\times A$ 当且仅当 $A=B$；又 $\abs{A\times B}=\abs{A}\cdot\abs{B}$。
+\end{solution}
+
+取 $A=B=\R$，则 $\R\times\R$ 是平面直角坐标系中点的全体，记作 $\R^2$；类似地，$\R^n$ 表示 $n$ 元有序组的全体，这为用集合描述函数图象提供了框架。
+
+\section{区间与邻域}
+
+\begin{definition}[区间]\label{def:ch01-interval}
+设 $a,b\in\R$ 且 $a<b$，规定
+\[
+[a,b]=\set{x\in\R \mid a\le x\le b},\qquad
+(a,b)=\set{x\in\R \mid a<x<b},
+\]
+\[
+[a,b)=\set{x\in\R \mid a\le x<b},\qquad
+(a,b]=\set{x\in\R \mid a<x\le b},
+\]
+分别称为\term{闭区间}、\term{开区间}、\term{半开半闭区间}，$a,b$ 称为区间的\term{端点}。形如 $[a,+\infty)=\set{x\in\R \mid x\ge a}$、$(-\infty,b)=\set{x\in\R \mid x<b}$ 的集合称为\term{无穷区间}，并约定 $(-\infty,+\infty)=\R$。当 $a=b$ 时约定 $[a,a]=\{a\}$，而 $(a,a)=\varnothing$。
+\end{definition}
+
+\begin{definition}[邻域与去心邻域]\label{def:ch01-neighborhood}
+设 $x_0\in\R$，$\delta>0$。称开区间
+\[
+U(x_0,\delta)=(x_0-\delta,\,x_0+\delta)=\set{x\in\R \mid \abs{x-x_0}<\delta}
+\]
+为点 $x_0$ 的 $\delta$ \term{邻域}，$x_0$ 称为该邻域的\term{中心}，$\delta$ 称为\term{半径}；称 $\mathring{U}(x_0,\delta)=U(x_0,\delta)\setminus\{x_0\}=\set{x\in\R \mid 0<\abs{x-x_0}<\delta}$ 为 $x_0$ 的\term{去心邻域}。邻域的半径可以任意小，也可以任意大。
+\end{definition}
+
+\begin{definition}[内点、边界点与聚点]\label{def:ch01-topology}
+设 $E\subseteq\R$，$x_0\in\R$。(1) 若存在 $\delta>0$ 使 $U(x_0,\delta)\subseteq E$，则称 $x_0$ 为 $E$ 的\term{内点}；(2) 若对任意 $\delta>0$，$U(x_0,\delta)$ 中既有属于 $E$ 的点又有不属于 $E$ 的点，则称 $x_0$ 为 $E$ 的\term{边界点}；(3) 若对任意 $\delta>0$，去心邻域 $\mathring{U}(x_0,\delta)$ 中总含有 $E$ 的点，则称 $x_0$ 为 $E$ 的\term{聚点}。若 $E$ 的每个点都是内点，则称 $E$ 为\term{开集}；若 $\complement_\R E$ 是开集，则称 $E$ 为\term{闭集}。
+\end{definition}
+
+\begin{example}[求内点、边界点与聚点]\label{ex:ch01-topology}
+设 $E=(0,1]\cup\{2\}$，求 $E$ 的内点集、边界点集与聚点集，并判断 $E$ 是否为开集或闭集。
+\end{example}
+\begin{solution}
+(1) 对任意 $x\in(0,1)$，取 $\delta=\min\{x,1-x\}>0$，则 $U(x,\delta)\subseteq(0,1)\subseteq E$，故 $(0,1)$ 中每点都是内点；而 $1,2$ 的任何邻域都含不属于 $E$ 的点，不是内点。所以内点集为 $(0,1)$。
+
+(2) $0$ 的任一邻域既含 $E$ 中的点又含负点；$1$ 的任一邻域既含 $E$ 中的点又含大于 $1$ 的点；$2$ 的任一邻域既含 $2$ 又含异于 $2$ 的点；而 $(0,1)$ 中的点是内点，不是边界点。所以边界点集为 $\{0,1,2\}$。
+
+(3) 对 $x\in[0,1]$，任一 $\mathring{U}(x,\delta)$ 都含 $(0,1)$ 中的点，故 $x$ 是聚点；对 $x=2$，取 $\delta=\dfrac12$ 知 $\left(\dfrac32,\dfrac52\right)\setminus\{2\}$ 不含 $E$ 的点，区间之外的点情形相同，故聚点集为 $[0,1]$。
+
+由 $1\in E$ 而 $1$ 不是内点知 $E$ 不是开集；由 $0$ 是 $E$ 的聚点而 $0\notin E$ 知 $E$ 不是闭集。
+\end{solution}
+
+\begin{tip}[看量词，定结论]
+判断点的类型时要看清量词：\keyword{内点}要求“\textbf{存在}一个 $\delta$”，只要有一个邻域完全落在 $E$ 内即可；\keyword{边界点}与\keyword{聚点}要求“\textbf{对任意} $\delta$”，必须每个邻域都满足条件。另外，聚点只要求去心邻域含 $E$ 的点，并不要求含 $x_0$ 本身。
+\end{tip}
+
+\begin{pitfall}
+内点一定属于 $E$；边界点与聚点却可能不属于 $E$，例如 $0$ 是 $E=(0,1)$ 的边界点与聚点，但 $0\notin E$。此外开集与闭集不是对立的：$\R$ 与 $\varnothing$ 既开又闭，而 $\Q$ 既不是开集也不是闭集。
+\end{pitfall}
+
+\section{映射的概念}
+
+\subsection{映射的定义}
+
+集合只说明“有哪些对象”，而数学更关心对象之间的“对应”。映射就是这种对应的精确化，也是全书所有函数概念的原型。
+
+\begin{definition}[映射]\label{def:ch01-map}
+设 $A,B$ 为非空集合。若存在法则 $f$，使得对每个 $x\in A$ 都有 $B$ 中\keyword{唯一确定}的元素 $y$ 与之对应，则称 $f$ 为从 $A$ 到 $B$ 的\term{映射}（\eng{mapping}），记作 $f:A\to B$，$x\mapsto y=f(x)$。$y$ 称为 $x$ 在 $f$ 下的\term{像}，$x$ 称为 $y$ 在 $f$ 下的一个\term{原像}。$A$ 称为 $f$ 的\term{定义域}，$B$ 称为 $f$ 的\term{陪域}（或目标集），而 $A$ 中所有元素的像所成的集合 $f(A)=\set{f(x) \mid x\in A}\subseteq B$ 称为 $f$ 的\term{值域}，记作 $R_f$。映射由\keyword{定义域、陪域、对应法则}三要素唯一确定。
+\end{definition}
+
+由定义，每个 $x\in A$ 只能有一个像，但不同的 $x$ 可以有相同的像；同时 $f(A)\subseteq B$，却不要求 $f(A)=B$。例如 $f:\R\to\R$，$f(x)=x^2$ 的值域是 $[0,+\infty)$，它是陪域 $\R$ 的真子集。记号 $f:A\to B$ 只说明“$f$ 把 $A$ 映入 $B$”，并不保证“映满 $B$”。
+
+\subsection{单射、满射与双射}
+
+\begin{definition}[单射、满射与双射]\label{def:ch01-injsurj}
+设 $f:A\to B$ 为映射。(1) 若由 $f(x_1)=f(x_2)$ 总能推出 $x_1=x_2$，则称 $f$ 为\term{单射}（\eng{injection}）；(2) 若 $f(A)=B$，即对每个 $y\in B$ 都存在 $x\in A$ 使 $f(x)=y$，则称 $f$ 为\term{满射}（\eng{surjection}）；(3) 若 $f$ 既是单射又是满射，则称 $f$ 为\term{双射}，或称 $A$ 与 $B$ 之间\term{一一对应}（\eng{bijection}）。
+\end{definition}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=0.78]
+    \draw[thick,accent!60,fill=accentlight] (0,0) ellipse (1.05 and 1.75);
+    \draw[thick,accent!60,fill=accentlight] (2.85,0) ellipse (1.15 and 1.95);
+    \foreach \x/\y/\k in {-0.45/1.05/1, -0.45/0/2, -0.45/-1.05/3}
+      \node (a\k) at (\x,\y) {$x_{\k}$};
+    \foreach \x/\y/\k in {2.9/1.3/1, 2.9/0.35/2, 2.9/-0.6/3, 2.9/-1.5/4}
+      \node (b\k) at (\x,\y) {$y_{\k}$};
+    \foreach \k in {1,2,3} \draw[->,accent] (a\k) -- (b\k);
+    \node[font=\small,below=2pt] at (1.4,-2.15) {(a) 单射非满射};
+  \end{tikzpicture}
+  \hspace{0.4em}
+  \begin{tikzpicture}[>=Stealth,scale=0.78]
+    \draw[thick,accent!60,fill=accentlight] (0,0) ellipse (1.05 and 1.75);
+    \draw[thick,accent!60,fill=accentlight] (2.85,0) ellipse (1.05 and 1.2);
+    \foreach \x/\y/\k in {-0.45/1.05/1, -0.45/0/2, -0.45/-1.05/3}
+      \node (a\k) at (\x,\y) {$x_{\k}$};
+    \foreach \x/\y/\k in {2.9/0.55/1, 2.9/-0.55/2}
+      \node (b\k) at (\x,\y) {$y_{\k}$};
+    \foreach \p/\q in {1/1, 2/1, 3/2} \draw[->,accent] (a\p) -- (b\q);
+    \node[font=\small,below=2pt] at (1.4,-2.15) {(b) 满射非单射};
+  \end{tikzpicture}
+  \hspace{0.4em}
+  \begin{tikzpicture}[>=Stealth,scale=0.78]
+    \draw[thick,accent!60,fill=accentlight] (0,0) ellipse (1.05 and 1.75);
+    \draw[thick,accent!60,fill=accentlight] (2.85,0) ellipse (1.05 and 1.75);
+    \foreach \x/\y/\k in {-0.45/1.05/1, -0.45/0/2, -0.45/-1.05/3}
+      \node (a\k) at (\x,\y) {$x_{\k}$};
+    \foreach \x/\y/\k in {2.9/1.05/1, 2.9/0/2, 2.9/-1.05/3}
+      \node (b\k) at (\x,\y) {$y_{\k}$};
+    \foreach \k in {1,2,3} \draw[->,accent] (a\k) -- (b\k);
+    \node[font=\small,below=2pt] at (1.4,-2.15) {(c) 双射};
+  \end{tikzpicture}
+  \caption{单射（左）、满射（中）与双射（右）的对比}
+  \label{fig:ch01-injsurj}
+\end{figure}
+
+由图~\ref{fig:ch01-injsurj} 可直观理解：单射是“不撞车”，满射是“不剩球”，双射则是“恰好一一配对”。但单射性与满射性不是法则本身的属性，而是带上定义域与陪域之后整个映射的属性。
+
+\begin{example}[同一法则、不同陪域]\label{ex:ch01-injsurj}
+讨论 $f(x)=x^2$ 在三种情形下的单射性与满射性：(1) $f_1:\R\to\R$；(2) $f_2:\R\to[0,+\infty)$；(3) $f_3:[0,+\infty)\to[0,+\infty)$，法则均为 $x\mapsto x^2$。
+\end{example}
+\begin{solution}
+(1) 因 $f_1(-1)=f_1(1)=1$，故 $f_1$ 不是单射；又值域为 $[0,+\infty)\neq\R$，故 $f_1$ 不是满射。因此 $f_1$ 既非单射又非满射。
+
+(2) 值域 $f_2(\R)=[0,+\infty)$ 恰等于陪域，故 $f_2$ 是满射；但 $f_2(-1)=f_2(1)$，故不是单射。
+
+(3) 若 $x_1,x_2\ge0$ 且 $x_1^2=x_2^2$，则 $x_1=x_2$，故是单射；对每个 $y\ge0$，取 $x=\sqrt y$，则 $f_3(x)=y$，故是满射。因此 $f_3$ 是双射。
+
+同理，$f:\R\to[0,+\infty)$，$f(x)=\abs{x}$ 是满射而非单射；$f:\R\to\R$，$f(x)=2x+1$ 是双射。
+\end{solution}
+
+设 $A$ 非空，映射 $\mathrm{id}_A(x)=x$ 称为 $A$ 上的\term{恒等映射}，它是最基本的双射；若 $c\in B$ 固定，$f(x)\equiv c$ 称为\term{常值映射}。
+
+\begin{example}[平移映射]\label{ex:ch01-translation}
+设 $a\in\R$，$T_a:\R\to\R$，$T_a(x)=x+a$。证明 $T_a$ 是双射并写出它的逆映射。
+\end{example}
+\begin{solution}
+若 $T_a(x_1)=T_a(x_2)$，则 $x_1+a=x_2+a$，故 $x_1=x_2$，$T_a$ 是单射；对任意 $y\in\R$，取 $x=y-a$，则 $T_a(x)=y$，故 $T_a$ 是满射。因此 $T_a$ 是双射，且 $T_a^{-1}=T_{-a}$，因为 $T_{-a}\bigl(T_a(x)\bigr)=(x+a)-a=x$ 且 $T_a\bigl(T_{-a}(y)\bigr)=(y-a)+a=y$。特别地 $T_0=\mathrm{id}_\R$；一般地，$\phi(x)=kx+b$（$k\neq0$）都是 $\R$ 上的双射。
+\end{solution}
+
+\section{映射的复合与逆映射}
+
+\begin{definition}[复合映射]\label{def:ch01-compose}
+设 $f:A\to B$，$g:B\to C$。定义 $g\circ f:A\to C$ 为 $(g\circ f)(x)=g\bigl(f(x)\bigr)$，$x\in A$，称 $g\circ f$ 为 $f$ 与 $g$ 的\term{复合映射}。这里要求 $f$ 的陪域正好是 $g$ 的定义域；若只有 $f(A)\subseteq D_g$，复合同样有意义。
+\end{definition}
+
+如图~\ref{fig:ch01-compose} 所示，复合映射的实质是“先 $f$ 后 $g$”，与记号 $g(f(x))$ 的读法一致，但与书写顺序 $g\circ f$ 相反。另外，复合一般\keyword{不满足交换律}：取 $f(x)=2x$，$g(x)=x+1$，则 $(g\circ f)(x)=2x+1$ 而 $(f\circ g)(x)=2x+2$。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=1]
+    \node[circle,draw=accent,fill=accentlight,inner sep=2.5pt] (A) at (0,0) {$A$};
+    \node[circle,draw=accent,fill=accentlight,inner sep=2.5pt] (B) at (3.2,0) {$B$};
+    \node[circle,draw=accent,fill=accentlight,inner sep=2.5pt] (C) at (6.4,0) {$C$};
+    \draw[->,thick,accent] (A) to[bend left=20] node[above] {$f$} (B);
+    \draw[->,thick,accent] (B) to[bend left=20] node[above] {$g$} (C);
+    \draw[->,thick,accent,dashed] (A) to[bend right=25] node[below] {$g\circ f$} (C);
+  \end{tikzpicture}
+  \caption{复合映射 $g\circ f$：先施行 $f$，再施行 $g$}
+  \label{fig:ch01-compose}
+\end{figure}
+
+\begin{proposition}[复合的结合律]\label{prop:ch01-assoc}
+设 $f:A\to B$，$g:B\to C$，$h:C\to D$，则 $h\circ(g\circ f)=(h\circ g)\circ f$。
+\end{proposition}
+\begin{proof}
+两边定义域都是 $A$、陪域都是 $D$。对任意 $x\in A$，
+\[
+\bigl(h\circ(g\circ f)\bigr)(x)=h\bigl(g(f(x))\bigr)=\bigl((h\circ g)\circ f\bigr)(x),
+\]
+故两边在每点取值相同，两映射相等。
+\end{proof}
+
+\begin{definition}[逆映射]\label{def:ch01-inverse}
+设 $f:A\to B$。若存在映射 $g:B\to A$ 使得 $g\circ f=\mathrm{id}_A$ 且 $f\circ g=\mathrm{id}_B$，则称 $f$ \term{可逆}，$g$ 称为 $f$ 的\term{逆映射}，记作 $f^{-1}$。
+\end{definition}
+
+\begin{theorem}[可逆的充要条件]\label{thm:ch01-invertible}
+映射 $f:A\to B$ 可逆的充分必要条件是 $f$ 为双射。当 $f$ 可逆时，其逆映射唯一，且 $f^{-1}:B\to A$ 也是双射。
+\end{theorem}
+\begin{proof}
+必要性。设 $g$ 是 $f$ 的逆映射。若 $f(x_1)=f(x_2)$，两边作用 $g$ 得 $x_1=x_2$，故 $f$ 是单射；又对任意 $y\in B$，取 $x=g(y)$ 得 $f(x)=y$，故 $f$ 是满射。
+
+充分性。设 $f$ 是双射。对每个 $y\in B$，由满射性存在原像、由单射性原像唯一，记此唯一原像为 $g(y)$，则 $f(g(y))=y$ 对一切 $y\in B$ 成立。再对 $x\in A$，$g(f(x))$ 是 $f(x)$ 的唯一原像，而 $x$ 本身是 $f(x)$ 的一个原像，故 $g(f(x))=x$。所以 $g$ 是 $f$ 的逆映射。
+
+唯一性。设 $g_1,g_2$ 都是 $f$ 的逆映射，则 $g_1=g_1\circ\mathrm{id}_B=g_1\circ(f\circ g_2)=(g_1\circ f)\circ g_2=\mathrm{id}_A\circ g_2=g_2$，故逆映射唯一；又 $f$ 与 $f^{-1}$ 互为逆映射，对 $f^{-1}$ 用已证结论知它也是双射。
+\end{proof}
+
+\begin{example}[求逆映射]\label{ex:ch01-inverse}
+设 $f:\R\to\R$，$f(x)=2x+1$。证明 $f$ 可逆，求 $f^{-1}$，并验证 $f^{-1}\circ f=\mathrm{id}_\R$。
+\end{example}
+\begin{solution}
+若 $2x_1+1=2x_2+1$ 则 $x_1=x_2$，故 $f$ 是单射；对任意 $y\in\R$，取 $x=\dfrac{y-1}{2}$，则 $f(x)=y$，故 $f$ 是满射。所以 $f$ 是双射，由定理~\ref{thm:ch01-invertible} 可逆，且 $f^{-1}(y)=\dfrac{y-1}{2}$。验证：$(f^{-1}\circ f)(x)=f^{-1}(2x+1)=\dfrac{(2x+1)-1}{2}=x$，即 $f^{-1}\circ f=\mathrm{id}_\R$；同理 $(f\circ f^{-1})(y)=y$。
+\end{solution}
+
+\begin{pitfall}
+记号 $f^{-1}$ 有两种用法：(1) 当 $f$ 是双射时，$f^{-1}:B\to A$ 表示\term{逆映射}，是一个映射；(2) 对任意映射 $f:A\to B$ 与子集 $D\subseteq B$，$f^{-1}(D)=\set{x\in A \mid f(x)\in D}$ 表示 $D$ 的\term{原像集}，它是 $A$ 的子集，即使 $f$ 不可逆也有意义。当 $f$ 不是双射时，$f^{-1}$ 只能作第二种理解。
+\end{pitfall}
+
+\section{基数简介}
+
+有限集合可以数出元素个数，无限集合却无法“数完”。怎样比较两个无限集合的大小？康托尔给出的回答是用一一对应来比较。
+
+\begin{definition}[等势与基数]\label{def:ch01-equipotent}
+设 $A,B$ 为集合。若存在从 $A$ 到 $B$ 的双射，则称 $A$ 与 $B$ \term{等势}（或具有相同的基数），记作 $\abs{A}=\abs{B}$。所有与 $A$ 等势的集合共同具有的“大小”特征称为 $A$ 的\term{基数}，仍记作 $\abs{A}$。
+\end{definition}
+
+\begin{definition}[有限集、无限集与可数集]\label{def:ch01-countable}
+若存在正整数 $n$ 与双射 $f:\{1,2,\dots,n\}\to A$，则称 $A$ 为\term{有限集}，记 $\abs{A}=n$，并规定 $\abs{\varnothing}=0$；不是有限集的集合称为\term{无限集}。若集合 $A$ 是有限集，或存在 $\N$ 到 $A$ 的双射，则称 $A$ 为\term{可数集}（或可列集）；不是可数集的集合称为\term{不可数集}。
+\end{definition}
+
+\begin{example}[无限集与真子集等势]\label{ex:ch01-countable}
+证明正偶数集 $2\N^*=\{2,4,6,\dots\}$ 与 $\N^*$ 等势。
+\end{example}
+\begin{solution}
+令 $f:\N^*\to2\N^*$，$f(n)=2n$。若 $2n_1=2n_2$ 则 $n_1=n_2$，$f$ 是单射；对任意正偶数 $2k$，取 $n=k$ 得 $f(k)=2k$，故 $f$ 是满射。因此 $f$ 是双射，两集合等势。注意 $2\N^*\subsetneq\N^*$：无限集可以与自己的真子集等势，有限集则不能。
+\end{solution}
+
+\begin{theorem}[可数集]\label{thm:ch01-countable}
+$\N$、$\N^*$、$\Z$、$\Q$ 都是可数集。
+\end{theorem}
+\begin{proof}
+(1) $\N$ 与自身的恒等映射是双射；$n\mapsto n-1$ 给出 $\N^*$ 与 $\N$ 的双射。(2) 把 $\Z$ 中元素排成 $0,1,-1,2,-2,3,-3,\dots$，即得 $\N$ 到 $\Z$ 的双射。(3) 记 $\Q^*_+$ 为正有理数集，把正有理数 $p/q$（$p,q\in\N^*$）排成无穷方阵，第 $p$ 行第 $q$ 列写 $p/q$，再沿对角线（$p+q$ 为常数的格子）逐层读取：
+\[
+\frac11;\quad \frac12,\frac21;\quad \frac31,\frac22,\frac13;\quad \frac14,\frac23,\frac32,\frac41;\quad \dots
+\]
+每层格子数有限，逐层读完即可遍历整个方阵，故每个正有理数至少被读到一次；删去已出现过的数（同一有理数可能以不同分数形式重复出现），便得到 $\Q^*_+$ 的一个排列，所以 $\Q^*_+$ 可数。再按 $0,\,r_1,\,-r_1,\,r_2,\,-r_2,\dots$ 排列 $\Q$，其中 $r_1,r_2,\dots$ 是 $\Q^*_+$ 的枚举，即得 $\N$ 与 $\Q$ 的双射。
+\end{proof}
+
+\begin{theorem}[Cantor 对角线法]\label{thm:ch01-uncountable}
+开区间 $(0,1)$ 与实数集 $\R$ 都是不可数集。
+\end{theorem}
+\begin{proof}
+先证 $(0,1)$ 不可数。用反证法，假设 $(0,1)$ 可数，则可将其中元素排成一列 $x_1,x_2,\dots$。把每个 $x_n$ 写成十进制小数；为避免同一数有两种表示（$0.4999\cdots=0.5000\cdots$），约定一律取不以无限多个 $9$ 结尾的表示。于是
+\[
+x_1=0.a_{11}a_{12}a_{13}\cdots,\quad x_2=0.a_{21}a_{22}a_{23}\cdots,\quad \dots,
+\]
+其中 $a_{ij}\in\{0,1,\dots,9\}$。构造函数
+\[
+y=0.b_1b_2b_3\cdots\in(0,1),\qquad
+b_n=\begin{cases} 2, & a_{nn}\neq 2,\\ 3, & a_{nn}=2,\end{cases}\qquad n=1,2,\dots
+\]
+则对每个 $n$，$y$ 的第 $n$ 位小数 $b_n$ 与 $x_n$ 的第 $n$ 位小数 $a_{nn}$ 不同，故 $y\neq x_n$ 对一切 $n$ 成立。于是 $y\in(0,1)$ 却不在这一列中，与 $\{x_1,x_2,\dots\}=(0,1)$ 矛盾。因此 $(0,1)$ 不可数。
+
+再证 $\R$ 不可数。若 $\R$ 可数，设其元素排成一列，则把 $(0,1)$ 中的元素按它们在这一列中出现的先后次序排列，即得 $(0,1)$ 的元素的无限序列，故 $(0,1)$ 可数，与已证结论矛盾。
+\end{proof}
+
+\begin{history}[康托尔与无穷]
+集合论由德国数学家康托尔（Georg Cantor，1845--1918）在 19 世纪 70 年代创立。1874 年他证明了实数集不可数，1891 年又给出了著名的“对角线方法”，即本节的证明。康托尔指出：无穷集合之间也可以比较大小，自然数、整数、有理数“一样多”，而实数比它们“更多”。这一结论在当时引起激烈争论，但最终成为现代数学的基础。$\abs{\N}$ 记作 $\aleph_0$，$\abs{\R}$ 记作 $\mathfrak{c}$；连续统假设断言不存在基数严格介于两者之间的集合，它被希尔伯特列为 23 个问题的第一个。
+\end{history}
+
+\begin{summary}
+本章要点：
+\begin{enumerate}
+  \item 集合由确定的、互异的元素组成；含 $n$ 个元素的集合共有 $2^n$ 个子集；$\varnothing$ 是任何集合的子集，但 $\varnothing\neq\{\varnothing\}$。
+  \item 并、交、差、补由“元素属于结果集合”的条件定义，满足幂等律、交换律、结合律、分配律、吸收律与 De Morgan 律；证明集合等式常用元素互推法与双重包含法。
+  \item 笛卡尔积 $A\times B$ 是有序对的集合，一般 $A\times B\neq B\times A$；$\R^2=\R\times\R$ 是平面点的全体。
+  \item 区间是 $\R$ 的特殊子集；邻域与去心邻域是描述“点附近”的工具；内点、边界点、聚点的差别在于量词“存在”与“任意”。
+  \item 映射 $f:A\to B$ 由定义域、陪域、对应法则确定，值域 $f(A)\subseteq B$；单射、满射、双射分别刻画“不撞车”“不剩球”“一一配对”。
+  \item 复合 $g\circ f$ 表示“先 $f$ 后 $g$”，满足结合律但不满足交换律；$f$ 可逆当且仅当 $f$ 是双射，逆映射唯一。
+  \item 用双射比较无限集的大小：$\N,\Z,\Q$ 可数，而 $(0,1)$ 与 $\R$ 不可数（Cantor 对角线法）。
+\end{enumerate}
+\end{summary}
+
+\begin{exercises}
+  \item 设 $A=\{1,2,3\}$，$B=\set{x\in\R \mid x^2-3x+2=0}$。求 $A\cap B$、$A\setminus B$ 与幂集 $\mathcal{P}(A\cap B)$。
+  \item 证明 $A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C)$。
+  \item 设有限集 $A,B$ 满足 $\abs{A}=10$，$\abs{B}=8$，$\abs{A\cap B}=3$。求 $\abs{A\cup B}$、$\abs{A\setminus B}$ 与 $\abs{B\setminus A}$。
+  \item 设 $E=\set{\dfrac1n \mid n\in\N^*}$。求 $E$ 的内点集、边界点集与聚点集，并判断 $E$ 是否为开集或闭集。
+  \item 判断下列映射的类型（单射、满射、双射），并说明理由：
+    (1) $f:\R\to\R$，$f(x)=x^3$；(2) $f:\R\to\R$，$f(x)=\abs{x}$；(3) $f:[0,+\infty)\to[0,+\infty)$，$f(x)=x^2$。
+  \item 设 $f:\R\setminus\{1\}\to\R\setminus\{1\}$，$f(x)=\dfrac{x}{x-1}$。证明 $f$ 可逆，求 $f^{-1}$，并计算 $f\circ f$。
+  \item 证明区间 $(0,1)$ 与 $(0,+\infty)$ 等势，并说明 $(0,+\infty)$ 不可数。
+\end{exercises}
+
+\begin{answers}
+1. $B=\{1,2\}$，故 $A\cap B=\{1,2\}$，$A\setminus B=\{3\}$，$\mathcal{P}(A\cap B)=\bigl\{\varnothing,\{1\},\{2\},\{1,2\}\bigr\}$。
+
+2. 提示：任取 $x$，把“$x\in A\setminus(B\cap C)$”等价改写为“$x\in A$ 且（$x\notin B$ 或 $x\notin C$）”，再用“且”对“或”的分配律展开。
+
+3. $\abs{A\cup B}=10+8-3=15$，$\abs{A\setminus B}=10-3=7$，$\abs{B\setminus A}=8-3=5$。
+
+4. 内点集为 $\varnothing$；边界点集为 $E\cup\{0\}$；聚点集为 $\{0\}$。$E$ 无内点故不是开集；$0$ 是 $E$ 的聚点而 $0\notin E$，故 $E$ 不是闭集。
+
+5. (1) 双射：$x^3$ 严格递增且值域为 $\R$；(2) 既非单射又非满射：$f(-1)=f(1)=1$，而 $-1$ 无原像；(3) 双射：$x^2$ 在 $[0,+\infty)$ 上严格递增，值域为 $[0,+\infty)$。
+
+6. 若 $\dfrac{x_1}{x_1-1}=\dfrac{x_2}{x_2-1}$，交叉相乘化简得 $x_1=x_2$，故 $f$ 是单射；对任意 $y\neq1$，取 $x=\dfrac{y}{y-1}\neq1$，则 $f(x)=y$，故 $f$ 是满射。所以 $f^{-1}(y)=\dfrac{y}{y-1}=f(y)$，且 $f\bigl(f(x)\bigr)=\dfrac{x/(x-1)}{x/(x-1)-1}=x$，即 $f\circ f=\mathrm{id}$。
+
+7. 取 $f(x)=\dfrac{x}{1-x}$。若 $f(x_1)=f(x_2)$，交叉相乘得 $x_1(1-x_2)=x_2(1-x_1)$，化简得 $x_1=x_2$，故 $f$ 是单射；对任意 $y>0$，取 $x=\dfrac{y}{1+y}\in(0,1)$，则 $f(x)=y$，故 $f$ 是满射。因此两者等势；而 $(0,1)$ 不可数，故 $(0,+\infty)$ 不可数。
+\end{answers}

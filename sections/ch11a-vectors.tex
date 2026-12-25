@@ -1,0 +1,493 @@
+\chapter{向量代数与空间解析几何}\label{ch:11}
+
+前面各章讨论的函数只有一个自变量，它们的图形是平面上的曲线；从下一章起，我们要研究定义在平面区域或空间区域上的多元函数，其图形是空间中的曲面或曲面围成的立体。要把“方向”“倾斜”“投影”“面积”“体积”这些几何直观变成可以计算的式子，需要两套互相配合的语言：一套是用三个数确定位置的\term{坐标}，另一套是同时记录大小与方向的\term{向量}。本章先建立空间直角坐标系与向量的代数运算（线性运算、数量积、向量积、混合积），再用它们刻画平面、空间直线与常见的二次曲面，并讨论空间曲线在坐标面上的投影。这一章是第 12 章多元函数微分学、第 13 章重积分以及后续场论内容的几何准备：有了向量，梯度、法向量、切平面与定向才有着落。
+
+\begin{objectives}
+  \item 理解空间直角坐标系、坐标面与卦限，掌握两点间距离公式、球面方程与方向余弦；
+  \item 掌握向量的线性运算与坐标表示，会用坐标判断共线、求单位向量、中点与定比分点；
+  \item 理解数量积的定义、运算律与坐标公式，会求两向量的夹角、投影与垂直条件，并解释变力做功；
+  \item 理解向量积与混合积的定义、坐标行列式和几何意义，会求面积、体积、判断共面并求垂直于两向量的向量；
+  \item 掌握平面、空间直线的方程及夹角、距离公式，能识别常见曲面并求空间曲线在坐标面上的投影。
+\end{objectives}
+
+\section{空间直角坐标系}\label{sec:ch11-coords}
+
+平面解析几何用一个有序数对 $(x,y)$ 表示平面上的点，从而把曲线与方程对应起来。空间中的点需要三个数才能确定位置：要描述一个位置，需要知道它沿左右、前后、上下三个方向的偏移。为了把这种“三个数”的定位方式固定下来，先引入空间直角坐标系。
+
+\begin{definition}[空间直角坐标系]\label{def:ch11-coord}
+在空间中取定一点 $O$，过 $O$ 作三条两两垂直的数轴，依次称为 $x$ 轴、$y$ 轴、$z$ 轴，并规定它们的正向使右手四指从 $x$ 轴正向以小于 $\pi$ 的角转向 $y$ 轴正向时，拇指指向 $z$ 轴正向（\term{右手系}）。这样的三条数轴构成一个\term{空间直角坐标系}，记作 $Oxyz$，点 $O$ 称为\term{坐标原点}。三条坐标轴两两确定的平面称为\term{坐标面}，分别记作 $xOy$ 面、$yOz$ 面、$zOx$ 面；三个坐标面把空间分成八个部分，称为八个\term{卦限}。
+\end{definition}
+
+设 $P$ 为空间中一点，过 $P$ 分别向三条坐标轴作垂线，垂足在 $x$ 轴、$y$ 轴、$z$ 轴上的坐标分别为 $x,y,z$，称有序数组 $(x,y,z)$ 为点 $P$ 的\term{坐标}，记作 $P(x,y,z)$。点 $P$ 到 $yOz$ 面、$zOx$ 面、$xOy$ 面的距离分别为 $\abs{x}$、$\abs{y}$、$\abs{z}$；第一卦限中的点满足 $x>0$、$y>0$、$z>0$。
+
+\begin{theorem}[两点间的距离]\label{thm:ch11-distance}
+设 $P_1(x_1,y_1,z_1)$、$P_2(x_2,y_2,z_2)$，则
+\begin{equation}\label{eq:ch11-distance}
+\abs{P_1P_2}=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+以 $P_1P_2$ 为体对角线，作各棱平行于坐标轴的长方体，三组棱长分别为 $\abs{x_2-x_1}$、$\abs{y_2-y_1}$、$\abs{z_2-z_1}$。底面对角线长为 $\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$，再与竖直棱构成直角三角形，由勾股定理即得式~\eqref{eq:ch11-distance}。
+\end{proof}
+
+由距离公式立刻得到球面的方程。以 $M_0(x_0,y_0,z_0)$ 为球心、$R$ 为半径的球面方程为
+\begin{equation}\label{eq:ch11-sphere}
+(x-x_0)^2+(y-y_0)^2+(z-z_0)^2=R^2.
+\end{equation}
+展开得 $x^2+y^2+z^2+Dx+Ey+Fz+G=0$，配方后为
+\[
+\left(x+\frac D2\right)^2+\left(y+\frac E2\right)^2+\left(z+\frac F2\right)^2
+=\frac{D^2+E^2+F^2-4G}{4};
+\]
+右端大于零时表示球面，等于零时表示一个点，小于零时表示空集。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.98,>=Stealth]
+    \coordinate (O) at (0,0);
+    \draw[->,accent] (O) -- (-2.3,-1.265) node[below left] {$x$};
+    \draw[->,accent] (O) -- (2.7,0.405) node[below right] {$y$};
+    \draw[->,accent] (O) -- (0,2.75) node[left] {$z$};
+    \node[below left,font=\footnotesize] at (O) {$O$};
+    \coordinate (A) at (-1.4,-0.77);
+    \coordinate (B) at (2.0,0.30);
+    \coordinate (C) at (0,1.7);
+    \coordinate (Pxy) at (0.6,-0.47);
+    \coordinate (Pxz) at (-1.4,0.93);
+    \coordinate (Pyz) at (2.0,2.0);
+    \coordinate (P) at (0.6,1.23);
+    \draw[densely dashed,accent!55] (A) -- (Pxy) -- (B);
+    \draw[densely dashed,accent!55] (A) -- (Pxz) -- (P);
+    \draw[densely dashed,accent!55] (B) -- (Pyz) -- (P);
+    \draw[densely dashed,accent!55] (C) -- (Pxz);
+    \draw[densely dashed,accent!55] (C) -- (Pyz);
+    \draw[densely dashed,accent!55] (Pxy) -- (P);
+    \fill[accentdark] (P) circle (1.6pt);
+    \node[above right,font=\footnotesize] at (P) {$P(x,y,z)$};
+    \fill[accent] (A) circle (1.2pt);
+    \fill[accent] (B) circle (1.2pt);
+    \fill[accent] (C) circle (1.2pt);
+  \end{tikzpicture}
+  \caption{空间直角坐标系与点 $P(x,y,z)$：虚线长方体的三条棱长分别为 $\abs{x}$、$\abs{y}$、$\abs{z}$，它把 $P$ 的坐标与三条轴上的投影联系起来}
+  \label{fig:ch11-axes}
+\end{figure}
+
+\begin{definition}[方向角与方向余弦]\label{def:ch11-dircos}
+设 $M(x,y,z)\ne O$，记 $r=\abs{\vect{OM}}=\sqrt{x^2+y^2+z^2}$。有向线段 $\vect{OM}$ 与 $x$ 轴、$y$ 轴、$z$ 轴正向的夹角 $\alpha,\beta,\gamma$ 称为 $\vect{OM}$ 的\term{方向角}，它们的余弦称为\term{方向余弦}。由坐标与模的关系，
+\[
+\cos\alpha=\frac{x}{r},\qquad \cos\beta=\frac{y}{r},\qquad \cos\gamma=\frac{z}{r},
+\]
+从而
+\begin{equation}\label{eq:ch11-dircos}
+\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1.
+\end{equation}
+\end{definition}
+
+方向余弦的符号与对应坐标的符号一致，且 $\vect{OM}$ 的单位向量恰为 $(\cos\alpha,\cos\beta,\cos\gamma)$；因此，方向余弦与模合起来完全确定一个向量。
+
+\begin{example}[球面、距离与方向余弦]\label{ex:ch11-sphere}
+（1）将方程 $x^2+y^2+z^2-2x+4y-4z-7=0$ 化为标准方程，并指出它表示什么曲面；\\
+（2）已知 $A(2,-1,3)$、$B(0,1,-2)$，求 $\abs{AB}$ 及 $\vect{AB}$ 的方向余弦。
+\end{example}
+\begin{solution}
+（1）配方得
+\[
+(x-1)^2+(y+2)^2+(z-2)^2=16,
+\]
+由式~\eqref{eq:ch11-sphere}，这是以 $(1,-2,2)$ 为球心、$4$ 为半径的球面。
+
+（2）$\vect{AB}=(-2,2,-5)$，$\abs{AB}=\sqrt{(-2)^2+2^2+(-5)^2}=\sqrt{33}$，故方向余弦为
+\[
+\cos\alpha=-\frac{2}{\sqrt{33}},\qquad
+\cos\beta=\frac{2}{\sqrt{33}},\qquad
+\cos\gamma=-\frac{5}{\sqrt{33}},
+\]
+且 $\dfrac{4+4+25}{33}=1$，与式~\eqref{eq:ch11-dircos} 相符。
+\end{solution}
+
+\begin{history}[从坐标到空间解析几何]\label{his:ch11-descartes}
+1637 年，笛卡儿（\eng{Descartes}）在《几何学》中把变量引入几何，用方程表示曲线；费马（\eng{Fermat}）也独立地提出了用坐标研究曲线的方法。此后，平面上的点与有序数对、曲线与方程之间建立了对应，几何问题可以化为代数问题。18 世纪，欧拉（\eng{Euler}）等人把坐标方法用于空间曲线与曲面，空间解析几何逐步形成。
+\end{history}
+
+\section{向量及其线性运算}\label{sec:ch11-vectors}
+
+既有大小又有方向的量在物理中随处可见：位移、速度、加速度、力都是向量，而质量、温度、时间只有大小，称为数量（标量）。几何上，向量可用有向线段表示；代数上，选定坐标系后它又可用三个有序数表示。
+
+\begin{definition}[向量及其模]\label{def:ch11-vector}
+既有大小又有方向的量称为\term{向量}（\eng{vector}），也称矢量。向量可用有向线段表示：线段长度表示大小，箭头指向表示方向。向量 $\bm a$ 的大小称为\term{模}，记作 $\abs{\bm a}$。模为 $1$ 的向量称为\term{单位向量}；模为 $0$ 的向量称为\term{零向量}，记作 $\bm 0$，其方向任意。本书只考虑大小与方向、不考虑起点的\term{自由向量}，因此模相等且方向相同的向量就认为相等。与 $\bm a$ 模相等、方向相反的向量称为\term{相反向量}，记作 $-\bm a$。方向相同或相反的两个向量称为\term{共线向量}（或\term{平行向量}），记作 $\bm a\parallel\bm b$；规定零向量与任何向量共线。
+\end{definition}
+
+\begin{definition}[向量的线性运算]\label{def:ch11-linear}
+（1）\term{加法}：以 $\bm a$ 的终点为起点作 $\bm b$，从 $\bm a$ 的起点指向 $\bm b$ 的终点的向量称为 $\bm a$ 与 $\bm b$ 的和 $\bm a+\bm b$（三角形法则）；等价地，以 $\bm a,\bm b$ 为邻边作平行四边形，同起点的对角线向量就是 $\bm a+\bm b$。\\
+（2）\term{减法}：$\bm a-\bm b=\bm a+(-\bm b)$。\\
+（3）\term{数乘}：实数 $\lambda$ 与 $\bm a$ 的乘积 $\lambda\bm a$ 的模为 $\abs{\lambda}\abs{\bm a}$；$\lambda>0$ 时与 $\bm a$ 同向，$\lambda<0$ 时反向，$\lambda=0$ 时为零向量。
+\end{definition}
+
+由几何定义可直接验证加法与数乘的运算律：
+\[
+\begin{gathered}
+\bm a+\bm b=\bm b+\bm a,\qquad
+(\bm a+\bm b)+\bm c=\bm a+(\bm b+\bm c),\\
+\lambda(\mu\bm a)=(\lambda\mu)\bm a,\qquad
+(\lambda+\mu)\bm a=\lambda\bm a+\mu\bm a,\qquad
+\lambda(\bm a+\bm b)=\lambda\bm a+\lambda\bm b.
+\end{gathered}
+\]
+在空间直角坐标系中，取与三条坐标轴正向同向的单位向量 $\bm i,\bm j,\bm k$（\term{基本单位向量}）。把向量 $\bm a$ 平移使其起点为原点 $O$，终点为 $M(a_x,a_y,a_z)$，则
+\begin{equation}\label{eq:ch11-vectorcoord}
+\bm a=a_x\bm i+a_y\bm j+a_z\bm k=(a_x,a_y,a_z),
+\end{equation}
+称 $(a_x,a_y,a_z)$ 为 $\bm a$ 的坐标。若 $\bm b=(b_x,b_y,b_z)$，则
+\[
+\bm a\pm\bm b=(a_x\pm b_x,a_y\pm b_y,a_z\pm b_z),\qquad
+\lambda\bm a=(\lambda a_x,\lambda a_y,\lambda a_z).
+\]
+若 $A(x_1,y_1,z_1)$、$B(x_2,y_2,z_2)$，则 $\vect{AB}=(x_2-x_1,y_2-y_1,z_2-z_1)$，且
+\[
+\abs{\bm a}=\sqrt{a_x^2+a_y^2+a_z^2},\qquad
+\bm a^{\circ}=\frac{\bm a}{\abs{\bm a}}\quad(\bm a\ne\bm 0).
+\]
+
+\begin{theorem}[共线条件]\label{thm:ch11-collinear}
+设 $\bm a\ne\bm 0$，则 $\bm b$ 与 $\bm a$ 共线的充分必要条件是存在唯一实数 $\lambda$，使 $\bm b=\lambda\bm a$。用坐标表示，即存在实数 $\lambda$ 使
+\[
+b_x=\lambda a_x,\quad b_y=\lambda a_y,\quad b_z=\lambda a_z
+\]
+\end{theorem}
+\begin{proof}
+若 $\bm b=\lambda\bm a$，由数乘定义，$\bm b$ 与 $\bm a$ 同向或反向（或为零向量），故共线。反之，若 $\bm b$ 与 $\bm a$ 共线，当 $\bm b=\bm 0$ 时取 $\lambda=0$；当 $\bm b\ne\bm 0$ 时令 $\lambda=\abs{\bm b}/\abs{\bm a}$ 或 $-\abs{\bm b}/\abs{\bm a}$（视同向或反向），便有 $\bm b=\lambda\bm a$。若又有 $\bm b=\mu\bm a$，则 $(\lambda-\mu)\bm a=\bm 0$，因 $\bm a\ne\bm 0$ 得 $\lambda=\mu$。
+\end{proof}
+
+当 $a_x,a_y,a_z$ 都不为零时，共线条件可写成 $\dfrac{b_x}{a_x}=\dfrac{b_y}{a_y}=\dfrac{b_z}{a_z}=\lambda$；若某个 $a$ 的分量为零，则对应的 $b$ 分量也必须为零，不能把比例式当作普通分数随意约分。
+
+若 $\bm a,\bm b$ 不共线，则 $\bm c$ 与 $\bm a,\bm b$ 共面的充分必要条件是存在唯一的一对实数 $\lambda,\mu$，使 $\bm c=\lambda\bm a+\mu\bm b$。事实上，取 $\bm a,\bm b$ 所在平面为 $xOy$ 面，由 $\bm a,\bm b$ 不共线知 $a_xb_y-a_yb_x\ne0$，解方程组 $a_x\lambda+b_x\mu=c_x$、$a_y\lambda+b_y\mu=c_y$ 即得唯一解；反之，线性组合显然与 $\bm a,\bm b$ 共面。
+
+设 $A(x_1,y_1,z_1)$、$B(x_2,y_2,z_2)$。线段 $AB$ 的中点坐标为
+\[
+\left(\frac{x_1+x_2}{2},\ \frac{y_1+y_2}{2},\ \frac{z_1+z_2}{2}\right).
+\]
+一般地，若 $P$ 在直线 $AB$ 上且 $\vect{AP}=\lambda\vect{PB}$（$\lambda\ne-1$），则
+\[
+P\left(\frac{x_1+\lambda x_2}{1+\lambda},\
+\frac{y_1+\lambda y_2}{1+\lambda},\
+\frac{z_1+\lambda z_2}{1+\lambda}\right);
+\]
+$\lambda=1$ 时为中点，$\lambda>0$ 时 $P$ 在线段 $AB$ 上，$\lambda<0$ 时 $P$ 在线段 $AB$ 的延长线上。这一公式称为\term{定比分点公式}。
+
+\begin{example}[线性运算与单位向量]\label{ex:ch11-linear}
+已知 $\bm a=(2,-1,3)$、$\bm b=(1,2,-2)$，求 $2\bm a-3\bm b$、$\abs{\bm a-\bm b}$ 以及与 $\bm a$ 同向的单位向量。
+\end{example}
+\begin{solution}
+由坐标运算，
+\[
+2\bm a-3\bm b=(4,-2,6)-(3,6,-6)=(1,-8,12),\qquad
+\bm a-\bm b=(1,-3,5),
+\]
+故 $\abs{\bm a-\bm b}=\sqrt{1^2+(-3)^2+5^2}=\sqrt{35}$。又 $\abs{\bm a}=\sqrt{14}$，所以
+\[
+\bm a^{\circ}=\frac{1}{\sqrt{14}}(2,-1,3)
+=\left(\frac{2}{\sqrt{14}},-\frac{1}{\sqrt{14}},\frac{3}{\sqrt{14}}\right).
+\]
+\end{solution}
+
+\section{向量的数量积}\label{sec:ch11-dot}
+
+设物体在恒力 $\bm F$ 作用下沿直线移动了位移 $\bm s$，力做的功为 $W=\abs{\bm F}\abs{\bm s}\cos\theta$，其中 $\theta$ 是 $\bm F$ 与 $\bm s$ 的夹角。这里起作用的是一个向量在另一个向量方向上的分量与另一个向量模的乘积。把这种运算抽象出来，就得到数量积。
+
+\begin{definition}[数量积]\label{def:ch11-dot}
+设 $\bm a,\bm b$ 为两个向量，$\theta\in[0,\pi]$ 为它们的夹角（平移到同一起点后所成的角）。称数
+\[
+\bm a\cdot\bm b=\abs{\bm a}\abs{\bm b}\cos\theta
+\]
+为 $\bm a$ 与 $\bm b$ 的\term{数量积}（或\term{点积}、\term{内积}）。若 $\bm a=\bm 0$ 或 $\bm b=\bm 0$，规定 $\bm a\cdot\bm b=0$。
+\end{definition}
+
+由定义，$\bm a\cdot\bm a=\abs{\bm a}^2$，故 $\abs{\bm a}=\sqrt{\bm a\cdot\bm a}$；当 $\bm a,\bm b$ 为非零向量时，$\bm a\cdot\bm b=0\iff\bm a\perp\bm b$，$\bm a\cdot\bm b>0$ 时夹角为锐角，$\bm a\cdot\bm b<0$ 时夹角为钝角。
+
+\begin{theorem}[数量积的坐标公式]\label{thm:ch11-dot-coord}
+设 $\bm a=(a_x,a_y,a_z)$、$\bm b=(b_x,b_y,b_z)$，则
+\begin{equation}\label{eq:ch11-dotcoord}
+\bm a\cdot\bm b=a_xb_x+a_yb_y+a_zb_z.
+\end{equation}
+\end{theorem}
+\begin{proof}
+设 $\bm a=\vect{OA}$、$\bm b=\vect{OB}$，则 $\vect{AB}=\bm b-\bm a$。由余弦定理，
+\[
+\abs{\bm a-\bm b}^2=\abs{\bm a}^2+\abs{\bm b}^2-2\abs{\bm a}\abs{\bm b}\cos\theta
+=\abs{\bm a}^2+\abs{\bm b}^2-2\,\bm a\cdot\bm b.
+\]
+另一方面，$(a_x-b_x)^2+(a_y-b_y)^2+(a_z-b_z)^2
+=\abs{\bm a}^2+\abs{\bm b}^2-2(a_xb_x+a_yb_y+a_zb_z)$。比较两式即得式~\eqref{eq:ch11-dotcoord}。
+\end{proof}
+
+\begin{proposition}[数量积的运算律]\label{prop:ch11-dot-props}
+对任意向量 $\bm a,\bm b,\bm c$ 与实数 $\lambda$，有\\
+（1）$\bm a\cdot\bm b=\bm b\cdot\bm a$；（2）$(\lambda\bm a)\cdot\bm b=\lambda(\bm a\cdot\bm b)$；\\
+（3）$(\bm a+\bm b)\cdot\bm c=\bm a\cdot\bm c+\bm b\cdot\bm c$；（4）$\bm a\cdot\bm a\ge0$，等号成立当且仅当 $\bm a=\bm 0$。
+\end{proposition}
+\begin{proof}
+（1）（2）（4）由坐标公式直接验证。（3）设 $\bm c=(c_x,c_y,c_z)$，则
+\[
+(\bm a+\bm b)\cdot\bm c
+=\sum_{i=x,y,z}(a_i+b_i)c_i
+=\sum_{i=x,y,z}a_ic_i+\sum_{i=x,y,z}b_ic_i
+=\bm a\cdot\bm c+\bm b\cdot\bm c.
+\]
+\end{proof}
+
+当 $\bm a,\bm b$ 为非零向量时，由定义解出夹角：
+\begin{equation}\label{eq:ch11-angle}
+\cos\theta=\frac{\bm a\cdot\bm b}{\abs{\bm a}\abs{\bm b}}
+=\frac{a_xb_x+a_yb_y+a_zb_z}
+{\sqrt{a_x^2+a_y^2+a_z^2}\sqrt{b_x^2+b_y^2+b_z^2}}.
+\end{equation}
+由 $\abs{\cos\theta}\le1$ 得柯西–施瓦茨不等式 $\abs{\bm a\cdot\bm b}\le\abs{\bm a}\abs{\bm b}$；进而由 $\abs{\bm a+\bm b}^2=\abs{\bm a}^2+2\bm a\cdot\bm b+\abs{\bm b}^2\le(\abs{\bm a}+\abs{\bm b})^2$ 得三角不等式 $\abs{\bm a+\bm b}\le\abs{\bm a}+\abs{\bm b}$。
+
+\begin{definition}[向量在向量上的投影]\label{def:ch11-proj}
+设 $\bm b\ne\bm 0$，$\theta$ 为 $\bm a$ 与 $\bm b$ 的夹角。称数 $\abs{\bm a}\cos\theta$ 为 $\bm a$ 在 $\bm b$ 方向上的\term{投影}（标量投影），记作 $\operatorname{Prj}_{\bm b}\bm a$。由数量积定义，
+\[
+\operatorname{Prj}_{\bm b}\bm a=\frac{\bm a\cdot\bm b}{\abs{\bm b}},
+\]
+而向量 $\dfrac{\bm a\cdot\bm b}{\abs{\bm b}^2}\bm b$ 称为 $\bm a$ 在 $\bm b$ 上的\term{投影向量}。
+\end{definition}
+
+投影是代数量：夹角为锐角时为正，为钝角时为负，夹角为直角时为零。投影向量等于标量投影乘以 $\bm b$ 的单位向量。恒力做功正是数量积的应用：$W=\bm F\cdot\bm s$；力与位移垂直时功为零，夹角为钝角时功为负。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.0,>=Stealth]
+    \coordinate (O) at (0,0);
+    \coordinate (B) at (4.2,0);
+    \coordinate (A) at (2.4,1.9);
+    \coordinate (H) at (2.4,0);
+    \draw[->,thick,accent] (O) -- (B) node[below] {$\bm b$};
+    \draw[->,thick,accent] (O) -- (A) node[above left] {$\bm a$};
+    \draw[->,very thick,pitFrame] (O) -- (H);
+    \draw[densely dashed,accent!60] (A) -- (H);
+    \draw[accent!70] (2.4,0) -- (2.4,0.16) -- (2.24,0.16);
+    \draw[->,accent!70] (0.62,0) arc (0:38.4:0.62);
+    \node[font=\footnotesize] at (0.86,0.30) {$\theta$};
+    \draw[decorate,decoration={brace,amplitude=4pt,mirror},pitFrame]
+      (0,-0.35) -- (2.4,-0.35)
+      node[midway,below=6pt,font=\scriptsize]
+      {$\operatorname{Prj}_{\bm b}\bm a=\abs{\bm a}\cos\theta$};
+    \node[above right,font=\scriptsize] at (H) {$H$};
+    \node[left,font=\scriptsize] at (0,0.06) {$O$};
+  \end{tikzpicture}
+  \caption{向量 $\bm a$ 在 $\bm b$ 方向上的投影：$\operatorname{Prj}_{\bm b}\bm a=\bm a\cdot\bm b/\abs{\bm b}$，可正可负；图中投影为正，$OH$ 就是投影的大小}
+  \label{fig:ch11-proj}
+\end{figure}
+
+\begin{example}[夹角与投影]\label{ex:ch11-angle-proj}
+已知 $\bm a=(1,1,0)$、$\bm b=(1,0,1)$，求 $\bm a$ 与 $\bm b$ 的夹角，以及 $\bm a$ 在 $\bm b$ 上的投影与投影向量。
+\end{example}
+\begin{solution}
+$\bm a\cdot\bm b=1$，$\abs{\bm a}=\abs{\bm b}=\sqrt2$，故 $\cos\theta=\frac12$，$\theta=\frac{\pi}{3}$。于是
+\[
+\operatorname{Prj}_{\bm b}\bm a=\frac{1}{\sqrt2}=\frac{\sqrt2}{2},\qquad
+\text{投影向量}=\frac{\bm a\cdot\bm b}{\abs{\bm b}^2}\bm b=\frac12(1,0,1)=\left(\frac12,0,\frac12\right).
+\]
+投影向量的模为 $\sqrt{1/4+1/4}=1/\sqrt2$，与标量投影一致。
+\end{solution}
+
+\begin{example}[变力做功]\label{ex:ch11-work}
+设力 $\bm F=2\bm i+\bm j-\bm k$（单位：$\mathrm{N}$）作用在质点上，质点沿直线从 $A(1,0,1)$ 移动到 $B(3,2,0)$（单位：$\mathrm{m}$），求 $\bm F$ 做的功。
+\end{example}
+\begin{solution}
+位移 $\bm s=\vect{AB}=(2,2,-1)$，故
+\[
+W=\bm F\cdot\bm s=2\cdot2+1\cdot2+(-1)\cdot(-1)=7\ (\mathrm{J}).
+\]
+\end{solution}
+
+\section{向量积与混合积}\label{sec:ch11-cross}
+
+数量积是一个数，只反映两个向量的“同向程度”。许多问题还需要一个同时垂直于 $\bm a$ 与 $\bm b$ 的向量：由两个边向量求三角形面积、由两条相交直线求平面法向量、由力和力臂求力矩。这类运算由向量积刻画；三个向量的混合积则与体积和共面性有关。
+
+\begin{definition}[向量积]\label{def:ch11-cross}
+设 $\bm a,\bm b$ 为两个向量，$\theta\in[0,\pi]$ 为它们的夹角。若向量 $\bm c$ 满足：（1）$\abs{\bm c}=\abs{\bm a}\abs{\bm b}\sin\theta$；（2）$\bm c\perp\bm a$ 且 $\bm c\perp\bm b$；（3）$\bm a,\bm b,\bm c$ 构成右手系，即右手四指从 $\bm a$ 以小于 $\pi$ 的角转向 $\bm b$ 时拇指指向 $\bm c$，则称 $\bm c$ 为 $\bm a$ 与 $\bm b$ 的\term{向量积}（\eng{cross product}），记作 $\bm a\times\bm b$。当 $\bm a$ 或 $\bm b$ 为零向量，或 $\bm a\parallel\bm b$ 时，规定 $\bm a\times\bm b=\bm 0$。
+\end{definition}
+
+当 $\bm a,\bm b$ 不共线时，满足（1）（2）的向量有两个且方向相反，右手定则恰好选出唯一的一个。因此 $\bm a\times\bm b$ 唯一确定，且对非零向量有
+\[
+\bm a\times\bm b=\bm 0\iffdef \bm a\parallel\bm b,
+\]
+这与数量积“为零判定垂直”正好形成对照。
+
+由定义可直接得到向量积的运算律：$\bm a\times\bm a=\bm 0$，$\bm a\times\bm b=-\bm b\times\bm a$（交换后模不变、方向反转）；$(\lambda\bm a)\times\bm b=\bm a\times(\lambda\bm b)=\lambda(\bm a\times\bm b)$；以及分配律
+\[
+(\bm a+\bm b)\times\bm c=\bm a\times\bm c+\bm b\times\bm c,\qquad
+\bm a\times(\bm b+\bm c)=\bm a\times\bm b+\bm a\times\bm c.
+\]
+分配律的证明思路是：把 $\bm c$ 的方向取为 $z$ 轴，在垂直于 $\bm c$ 的平面内，映射 $\bm u\mapsto\bm u\times\bm c$ 是把 $\bm u$ 旋转 $90^{\circ}$（转向由右手定则确定）再乘以 $\abs{\bm c}$ 的线性变换，因而保持加法；另一式由反交换律推出。
+
+\begin{theorem}[向量积的坐标公式]\label{thm:ch11-cross-coord}
+设 $\bm a=(a_x,a_y,a_z)$、$\bm b=(b_x,b_y,b_z)$，则
+\begin{equation}\label{eq:ch11-crosscoord}
+\bm a\times\bm b=
+\begin{vmatrix}
+\bm i&\bm j&\bm k\\
+a_x&a_y&a_z\\
+b_x&b_y&b_z
+\end{vmatrix}
+=(a_yb_z-a_zb_y,\ a_zb_x-a_xb_z,\ a_xb_y-a_yb_x).
+\end{equation}
+\end{theorem}
+\begin{proof}
+由分配律与数乘运算律展开：
+\[
+\bm a\times\bm b
+=a_xb_y(\bm i\times\bm j)+a_xb_z(\bm i\times\bm k)
++a_yb_x(\bm j\times\bm i)+a_yb_z(\bm j\times\bm k)
++a_zb_x(\bm k\times\bm i)+a_zb_y(\bm k\times\bm j).
+\]
+由定义，$\bm i\times\bm i=\bm j\times\bm j=\bm k\times\bm k=\bm 0$，且
+\[
+\bm i\times\bm j=\bm k,\qquad \bm j\times\bm k=\bm i,\qquad \bm k\times\bm i=\bm j,
+\]
+反序相乘则变号。代入整理即得式~\eqref{eq:ch11-crosscoord}，它也正是行列式按第一行的展开式。
+\end{proof}
+
+由定义与坐标公式可得向量积的几何意义：$\abs{\bm a\times\bm b}=\abs{\bm a}\abs{\bm b}\sin\theta$ 等于以 $\bm a,\bm b$ 为邻边的平行四边形的面积，因而以 $\bm a,\bm b$ 为两边的三角形面积为 $\frac12\abs{\bm a\times\bm b}$；当 $\bm a,\bm b$ 不共线时，$\pm\dfrac{\bm a\times\bm b}{\abs{\bm a\times\bm b}}$ 是与 $\bm a,\bm b$ 都垂直的单位向量；而 $\bm a\times\bm b$ 本身是求平面法向量的常用工具。计算时按第一行 $\bm i,\bm j,\bm k$ 展开行列式，注意第二项的负号；拉格朗日恒等式
+\[
+\abs{\bm a\times\bm b}^2+(\bm a\cdot\bm b)^2=\abs{\bm a}^2\abs{\bm b}^2
+\]
+可用于检验点积与叉积的计算。
+
+\begin{definition}[混合积]\label{def:ch11-mixed}
+三个向量 $\bm a,\bm b,\bm c$ 的\term{混合积}定义为
+\[
+(\bm a,\bm b,\bm c)=\bm a\cdot(\bm b\times\bm c).
+\]
+由坐标公式可验证 $\bm a\cdot(\bm b\times\bm c)=(\bm a\times\bm b)\cdot\bm c$，故混合积也可写成 $(\bm a\times\bm b)\cdot\bm c$。
+\end{definition}
+
+\begin{theorem}[混合积的坐标公式与几何意义]\label{thm:ch11-mixed}
+设 $\bm a=(a_x,a_y,a_z)$、$\bm b=(b_x,b_y,b_z)$、$\bm c=(c_x,c_y,c_z)$，则
+\begin{equation}\label{eq:ch11-mixedcoord}
+(\bm a,\bm b,\bm c)=
+\begin{vmatrix}
+a_x&a_y&a_z\\
+b_x&b_y&b_z\\
+c_x&c_y&c_z
+\end{vmatrix}.
+\end{equation}
+混合积的绝对值等于以 $\bm a,\bm b,\bm c$ 为棱的平行六面体的体积；$\bm a,\bm b,\bm c$ 构成右手系时为正、构成左手系时为负；$\bm a,\bm b,\bm c$ 共面的充分必要条件是 $(\bm a,\bm b,\bm c)=0$。
+\end{theorem}
+\begin{proof}
+由 $\bm b\times\bm c$ 的坐标公式与数量积的坐标公式，直接展开即得式~\eqref{eq:ch11-mixedcoord}。下面说明几何意义：当 $\bm a,\bm b$ 不共线时，以它们为邻边的平行四边形面积为 $\abs{\bm a\times\bm b}$；设 $\varphi$ 为 $\bm a\times\bm b$ 与 $\bm c$ 的夹角，则平行六面体的高为 $\abs{\bm c}\abs{\cos\varphi}$，故
+\[
+V=\abs{\bm a\times\bm b}\abs{\bm c}\abs{\cos\varphi}
+=\abs{(\bm a\times\bm b)\cdot\bm c}=\abs{(\bm a,\bm b,\bm c)}.
+\]
+三向量构成右手系时 $\cos\varphi>0$，混合积为正，构成左手系时为负。若三向量共面，则 $\bm c$ 与 $\bm a\times\bm b$ 垂直（$\bm a,\bm b$ 不共线时），混合积为零；反之，若混合积为零，则 $\bm c\perp\bm a\times\bm b$ 或 $\bm c=\bm 0$，即 $\bm c$ 平行于 $\bm a,\bm b$ 所确定的平面，三向量共面。$\bm a,\bm b$ 共线时 $\bm a\times\bm b=\bm 0$，混合积为零且三向量显然共面。
+\end{proof}
+
+由行列式的性质，混合积满足轮换对称性
+\[
+(\bm a,\bm b,\bm c)=(\bm b,\bm c,\bm a)=(\bm c,\bm a,\bm b),
+\]
+交换任意两个位置则变号：$(\bm a,\bm b,\bm c)=-(\bm b,\bm a,\bm c)$；它对每个位置都是线性的。以 $\bm a,\bm b,\bm c$ 为棱的四面体体积为 $\frac16\abs{(\bm a,\bm b,\bm c)}$。
+
+\begin{pitfall}[数量积、向量积与混合积不要混淆]\label{pit:ch11-dot-cross}
+$\bm a\cdot\bm b$ 与 $(\bm a,\bm b,\bm c)$ 都是数，$\bm a\times\bm b$ 是向量。对非零向量，$\bm a\cdot\bm b=0\iff\bm a\perp\bm b$，而 $\bm a\times\bm b=\bm 0\iff\bm a\parallel\bm b$，两者的几何条件恰好相反。由 $\bm a\cdot\bm b=\bm a\cdot\bm c$ 不能推出 $\bm b=\bm c$，由 $\bm a\times\bm b=\bm a\times\bm c$ 也消不去 $\bm a$；$(\bm a\cdot\bm b)\bm c$ 与 $\bm a(\bm b\cdot\bm c)$ 一般是不同的向量。求体积时混合积要取绝对值，且 $(\bm a,\bm b,\bm c)=-(\bm b,\bm a,\bm c)$。
+\end{pitfall}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.86,>=Stealth]
+    % 左图：向量积与平行四边形面积
+    \begin{scope}
+      \fill[accentlight] (0,0) -- (1.55,0.28) -- (2.30,-0.34) -- (0.75,-0.62) -- cycle;
+      \draw[accent!35] (0,0) -- (1.55,0.28) -- (2.30,-0.34) -- (0.75,-0.62) -- cycle;
+      \coordinate (O) at (0,0);
+      \coordinate (A) at (1.55,0.28);
+      \coordinate (B) at (0.75,-0.62);
+      \coordinate (AB) at (2.30,-0.34);
+      \draw[->,thick,accent] (O) -- (A) node[above right] {$\bm a$};
+      \draw[->,thick,accent] (O) -- (B) node[below] {$\bm b$};
+      \draw[accent!60] (A) -- (AB) -- (B);
+      \draw[->,very thick,pitFrame] (O) -- (0,1.85) node[left] {$\bm a\times\bm b$};
+      \draw[->,accent!70] (0.42,0.08) arc (10:-39:0.42);
+      \node[font=\scriptsize] at (0.62,-0.02) {$\theta$};
+      \node[font=\scriptsize,align=center] at (2.25,0.55)
+        {面积 $=\abs{\bm a\times\bm b}$};
+    \end{scope}
+    % 右图：混合积与平行六面体体积
+    \begin{scope}[xshift=6.2cm]
+      \coordinate (O) at (0,0);
+      \coordinate (A) at (1.55,0.28);
+      \coordinate (B) at (-0.9,0.75);
+      \coordinate (C) at (0,1.35);
+      \coordinate (AB) at (0.65,1.03);
+      \coordinate (AC) at (1.55,1.63);
+      \coordinate (BC) at (-0.9,2.10);
+      \coordinate (ABC) at (0.65,2.38);
+      \draw[accent!65] (O) -- (A);
+      \draw[accent!65] (O) -- (B);
+      \draw[accent!65] (A) -- (AB) -- (B);
+      \draw[accent!65] (O) -- (C);
+      \draw[accent!65] (A) -- (AC);
+      \draw[accent!65] (B) -- (BC);
+      \draw[accent!65] (AB) -- (ABC);
+      \draw[accent!65] (C) -- (AC) -- (ABC) -- (BC) -- cycle;
+      \draw[->,thick,accent] (O) -- (A) node[below right] {$\bm a$};
+      \draw[->,thick,accent] (O) -- (B) node[left] {$\bm b$};
+      \draw[->,thick,pitFrame] (O) -- (C) node[left] {$\bm c$};
+      \node[font=\scriptsize,align=center] at (1.55,2.55)
+        {体积 $=\abs{(\bm a,\bm b,\bm c)}$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{向量积与混合积的几何意义：左图 $\bm a\times\bm b$ 垂直于 $\bm a,\bm b$ 所在平面，模等于平行四边形面积；右图混合积的绝对值等于以 $\bm a,\bm b,\bm c$ 为棱的平行六面体体积}
+  \label{fig:ch11-cross}
+\end{figure}
+
+\begin{example}[向量积与面积]\label{ex:ch11-area}
+已知 $\bm a=(1,2,-1)$、$\bm b=(0,1,3)$，求 $\bm a\times\bm b$，以 $\bm a,\bm b$ 为邻边的平行四边形与三角形的面积，以及同时垂直于 $\bm a,\bm b$ 的单位向量。
+\end{example}
+\begin{solution}
+\[
+\bm a\times\bm b=
+\begin{vmatrix}
+\bm i&\bm j&\bm k\\
+1&2&-1\\
+0&1&3
+\end{vmatrix}
+=(7,-3,1).
+\]
+故平行四边形面积 $S=\sqrt{7^2+(-3)^2+1^2}=\sqrt{59}$，三角形面积为 $\frac12\sqrt{59}$；与 $\bm a,\bm b$ 都垂直的单位向量为
+\[
+\pm\frac{1}{\sqrt{59}}(7,-3,1).
+\]
+检验：$\bm a\cdot(7,-3,1)=7-6-1=0$，$\bm b\cdot(7,-3,1)=0-3+3=0$。
+\end{solution}
+
+\begin{example}[混合积、体积与共面判定]\label{ex:ch11-volume}
+（1）已知 $A(1,0,1)$、$B(2,1,0)$、$C(0,2,1)$、$D(1,1,2)$，求以 $\vect{AB},\vect{AC},\vect{AD}$ 为棱的平行六面体体积与四面体 $ABCD$ 的体积；\\
+（2）判断 $\bm a=(1,-1,2)$、$\bm b=(2,1,-1)$、$\bm c=(1,-4,7)$ 是否共面；若共面，将 $\bm c$ 用 $\bm a,\bm b$ 线性表示。
+\end{example}
+\begin{solution}
+（1）$\vect{AB}=(1,1,-1)$，$\vect{AC}=(-1,2,0)$，$\vect{AD}=(0,1,1)$。由式~\eqref{eq:ch11-mixedcoord}，
+\[
+(\vect{AB},\vect{AC},\vect{AD})=
+\begin{vmatrix}
+1&1&-1\\
+-1&2&0\\
+0&1&1
+\end{vmatrix}
+=2+1+1=4,
+\]
+故平行六面体体积为 $4$，四面体 $ABCD$ 的体积为 $\frac16\cdot4=\frac23$。
+
+（2）
+\[
+(\bm a,\bm b,\bm c)=
+\begin{vmatrix}
+1&-1&2\\
+2&1&-1\\
+1&-4&7
+\end{vmatrix}
+=3+15-18=0,
+\]
+故三向量共面。由 11.2 节的共面条件，可设 $\bm c=\lambda\bm a+\mu\bm b$，解得 $\lambda=3$、$\mu=-1$，即 $\bm c=3\bm a-\bm b$；直接验证 $3\bm a-\bm b=(3-2,-3-1,6+1)=(1,-4,7)=\bm c$。
+\end{solution}

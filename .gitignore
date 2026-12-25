@@ -1,0 +1,27 @@
+# LaTeX build outputs / caches
+_build/
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.lof
+*.lot
+*.bbl
+*.blg
+*.run.xml
+*.bcf
+*.nav
+*.snm
+*.vrb
+
+# Local-only internal notes
+防伪说明.md
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.tmp

@@ -1,0 +1,502 @@
+\chapter{曲线积分与曲面积分}\label{ch:14}
+
+第 13 章把积分推广到了平面与空间区域上，那里积分变量在区域上“铺开”；但很多问题的累积只发生在一条曲线或一张曲面上：细丝的质量、变力沿路径所做的功、流体穿过曲面的流量。本章先讨论沿曲线的两类积分，再借助格林公式把平面闭曲线积分化为二重积分，并回答“积分何时与路径无关”；随后把同样的想法推广到曲面，得到两类曲面积分、高斯公式与斯托克斯公式。格林、高斯、斯托克斯三条公式把“边界上的积分”与“内部导数（散度、旋度）的积分”联系起来，是场论的数学主干，也是后续学习偏微分方程与电磁学的基础。
+
+\begin{objectives}
+  \item 理解第一类与第二类曲线积分的定义与物理背景，掌握参数方程、直角坐标、极坐标下的计算以及两类曲线积分的联系；
+  \item 熟练运用格林公式计算闭曲线积分与平面面积，理解边界正向与复连通区域的处理方法；
+  \item 掌握路径无关的等价条件，会判断并计算全微分的原函数（势函数），理解单连通条件的作用；
+  \item 理解第一类与第二类曲面积分的定义、定向与计算，掌握两类曲面积分的联系；
+  \item 掌握高斯公式与斯托克斯公式的条件、定向及补面、补线技巧，了解散度、旋度与场论恒等式的意义。
+\end{objectives}
+
+\section{第一类曲线积分（对弧长）}\label{sec:ch14-line1}
+
+定积分在区间上累加，二重积分在区域上累加；如果累积只发生在一条曲线上，就得到曲线积分。曲线积分有两类：一类把曲线看作一条有质量的细丝，对弧长累加标量；另一类把曲线看作质点运动的轨迹，对坐标累加向量。本节先讨论第一类。
+
+\subsection{引例与定义}
+
+设 $L$ 为 $xOy$ 面内一段光滑曲线弧，其上每一点有连续的线密度 $\mu(x,y)$，求细丝的质量 $M$。若线密度为常数，质量等于密度乘弧长；线密度不均匀时，仍用“分割、近似、求和、取极限”四步。沿 $L$ 从 $A$ 到 $B$ 依次插入分点 $A=P_0,P_1,\dots,P_n=B$，第 $i$ 小段弧长记为 $\Delta s_i$；在每小段上任取一点 $(\xi_i,\eta_i)$。当小段足够短时，其质量近似为 $\mu(\xi_i,\eta_i)\Delta s_i$，于是
+\[
+  M\approx\sum_{i=1}^{n}\mu(\xi_i,\eta_i)\,\Delta s_i .
+\]
+记 $\lambda=\max_{1\le i\le n}\Delta s_i$。当 $\lambda\to0$ 时，若右端的和趋于一个与分法、取点都无关的数，这个数就是细丝的质量。把线密度 $\mu$ 换成一般的函数 $f$，便得到如下定义。
+
+\begin{definition}[第一类曲线积分]\label{def:ch14-line1}
+设 $L$ 为平面光滑曲线弧（或分段光滑曲线弧），$f(x,y)$ 在 $L$ 上有界。把 $L$ 任意分成 $n$ 个小弧段，第 $i$ 段的弧长记为 $\Delta s_i$，在其上任取一点 $(\xi_i,\eta_i)$，作和
+\[
+  \sum_{i=1}^{n}f(\xi_i,\eta_i)\,\Delta s_i,
+\]
+记 $\lambda=\max_{1\le i\le n}\Delta s_i$。若当 $\lambda\to0$ 时此和式的极限存在，且与分法及取点都无关，则称此极限为 $f$ 沿 $L$ 的\term{第一类曲线积分}（或\term{对弧长的曲线积分}），记作
+\[
+  \int_L f(x,y)\,\dd s .
+\]
+若 $L$ 是空间曲线，同理定义 $\displaystyle\int_L f(x,y,z)\,\dd s$。
+\end{definition}
+
+当 $f$ 在光滑曲线 $L$ 上连续时，第一类曲线积分一定存在；以下总假定被积函数连续。弧长微元 $\dd s$ 恒为正。特别地，取 $f\equiv1$，得
+\[
+  \int_L \dd s=s(L),
+\]
+即第一类曲线积分在 $f\equiv1$ 时给出曲线弧长，这与第 10 章的弧长公式一致。
+
+\begin{proposition}[基本性质]\label{prop:ch14-line1}
+设 $f,g$ 在 $L$ 上连续，$k_1,k_2$ 为常数，则：
+\begin{enumerate}[label=(\arabic*)]
+  \item （线性）$\displaystyle\int_L(k_1f+k_2g)\,\dd s=k_1\int_L f\,\dd s+k_2\int_L g\,\dd s$；
+  \item （可加性）若 $L=L_1\cup L_2$ 且二者只在端点处相接，则 $\displaystyle\int_L f\,\dd s=\int_{L_1}f\,\dd s+\int_{L_2}f\,\dd s$；
+  \item （弧长）$\displaystyle\int_L 1\,\dd s=s(L)$；
+  \item （与方向无关）第一类曲线积分与曲线 $L$ 的走向无关；
+  \item （比较与估值）若在 $L$ 上 $f\le g$，则 $\displaystyle\int_L f\,\dd s\le\int_L g\,\dd s$，且 $\displaystyle\Bigl|\int_L f\,\dd s\Bigr|\le\int_L\abs{f}\,\dd s$。
+\end{enumerate}
+\end{proposition}
+
+这些性质都可以由定义直接验证：和式中每一项都是“函数值乘正的长度”，因此与走向无关。
+
+\subsection{计算与对称性}
+
+\begin{theorem}[参数式计算公式]\label{thm:ch14-line1}
+设曲线 $L$ 由参数方程
+\[
+  x=\varphi(t),\qquad y=\psi(t),\qquad \alpha\le t\le\beta
+\]
+给出，其中 $\varphi,\psi$ 在 $[\alpha,\beta]$ 上有一阶连续导数，且 $\varphi'^2(t)+\psi'^2(t)\ne0$；$f$ 在 $L$ 上连续。则
+\begin{equation}\label{eq:ch14-line1-calc}
+  \int_L f(x,y)\,\dd s=\int_\alpha^\beta f\bigl(\varphi(t),\psi(t)\bigr)\sqrt{\varphi'^2(t)+\psi'^2(t)}\,\dd t .
+\end{equation}
+\end{theorem}
+
+由弧长微元 $\dd s=\sqrt{\dd x^2+\dd y^2}=\sqrt{\varphi'^2+\psi'^2}\,\dd t$ 及第一类曲线积分与方向无关，即得式~\eqref{eq:ch14-line1-calc}。常用的几种表示是：
+\begin{itemize}
+  \item 直角坐标 $y=y(x)$，$a\le x\le b$：$\displaystyle \dd s=\sqrt{1+y'^2}\,\dd x$，积分从 $a$ 到 $b$；
+  \item 极坐标 $r=r(\theta)$，$\alpha\le\theta\le\beta$：$\displaystyle \dd s=\sqrt{r^2+r'^2}\,\dd\theta$；
+  \item 空间曲线 $x=\varphi(t),y=\psi(t),z=\omega(t)$：$\displaystyle \dd s=\sqrt{\varphi'^2+\psi'^2+\omega'^2}\,\dd t$。
+\end{itemize}
+计算时先把曲线参数化，再把 $x,y,z$ 用参数代入，并把 $\dd s$ 换成参数微分；由于与方向无关，参数范围总取 $\alpha<\beta$。
+
+\begin{proposition}[对称性]\label{prop:ch14-line1-sym}
+设 $L$ 关于 $y$ 轴对称，$L_1$ 是 $L$ 位于 $x\ge0$ 的部分。
+\begin{enumerate}[label=(\arabic*)]
+  \item 若 $f(-x,y)=-f(x,y)$，则 $\displaystyle\int_L f(x,y)\,\dd s=0$；
+  \item 若 $f(-x,y)=f(x,y)$，则 $\displaystyle\int_L f(x,y)\,\dd s=2\int_{L_1}f(x,y)\,\dd s$。
+\end{enumerate}
+关于 $x$ 轴对称时有完全类似的结论（把 $x,y$ 的角色互换）。
+\end{proposition}
+\begin{proof}
+设 $L_2$ 为 $L$ 位于 $x\le0$ 的部分。在 $L_2$ 的积分中作代换 $x\mapsto-x$，弧长微元不变，故 $\int_{L_2}f\,\dd s=\int_{L_1}f(-x,y)\,\dd s$。于是
+\[
+  \int_L f\,\dd s=\int_{L_1}\bigl[f(x,y)+f(-x,y)\bigr]\dd s,
+\]
+按 $f$ 关于 $x$ 的奇偶性即得 (1)、(2)。
+\end{proof}
+
+\begin{example}[抛物线弧上的对弧长积分]\label{ex:ch14-parabola1}
+计算 $\displaystyle\int_L x\,\dd s$，其中 $L$ 为抛物线 $y=x^2$ 从 $(0,0)$ 到 $(1,1)$ 的一段。
+\end{example}
+\begin{solution}
+由 $y=x^2$ 得 $\dd s=\sqrt{1+y'^2}\,\dd x=\sqrt{1+4x^2}\,\dd x$，积分下限为 $0$、上限为 $1$：
+\[
+  \int_L x\,\dd s=\int_0^1x\sqrt{1+4x^2}\,\dd x
+  =\frac1{8}\int_1^5\sqrt u\,\dd u
+  =\frac1{12}\bigl(5\sqrt5-1\bigr).
+\]
+\end{solution}
+
+\subsection{应用举例}
+
+第一类曲线积分可直接用于求曲线形构件的质量、质心与转动惯量。设曲线 $L$ 的线密度为 $\mu(x,y)$，则
+\[
+  M=\int_L\mu\,\dd s,\qquad
+  \bar x=\frac1M\int_L x\mu\,\dd s,\qquad
+  \bar y=\frac1M\int_L y\mu\,\dd s,
+\]
+\[
+  I_z=\int_L(x^2+y^2)\mu\,\dd s .
+\]
+（$I_x=\int_Ly^2\mu\,\dd s$、$I_y=\int_Lx^2\mu\,\dd s$ 同理。）
+
+\begin{example}[均匀半圆弧的质心与转动惯量]\label{ex:ch14-centroid1}
+设 $L$ 为上半圆周 $x^2+y^2=a^2\ (y\ge0)$，线密度为常数 $\rho$。求其质量、质心与对 $z$ 轴的转动惯量。
+\end{example}
+\begin{solution}
+弧长为 $\pi a$，故质量 $M=\rho\pi a$。曲线关于 $y$ 轴对称，而 $x$ 是奇函数，由对称性 $\bar x=0$。又
+\[
+  \int_L y\,\dd s=\int_0^\pi a\sin t\cdot a\,\dd t=2a^2,
+\]
+故
+\[
+  \bar y=\frac1M\int_L y\rho\,\dd s=\frac{\rho\cdot2a^2}{\rho\pi a}=\frac{2a}{\pi},
+\]
+质心为 $\bigl(0,\frac{2a}{\pi}\bigr)$。对 $z$ 轴的转动惯量为
+\[
+  I_z=\int_L(x^2+y^2)\rho\,\dd s=\rho a^2\cdot\pi a=\pi\rho a^3 .
+\]
+\end{solution}
+
+\section{第二类曲线积分（对坐标）}\label{sec:ch14-line2}
+
+第一类曲线积分对弧长累加标量，不区分方向；但功、环量等量不仅与路径有关，还与沿路径行进的方向有关。这类累积由第二类曲线积分描述。
+
+\subsection{引例与定义}
+
+设质点在力场 $\bm F(x,y)=(P(x,y),Q(x,y))$ 的作用下，沿光滑曲线 $L$ 从 $A$ 移动到 $B$，求力所做的功。若力是常向量 $\bm F=(P_0,Q_0)$ 且路径为直线段 $\vect{AB}$，功等于
+\[
+  W=\bm F\cdot\vect{AB}=P_0\Delta x+Q_0\Delta y .
+\]
+一般情形下，把 $L$ 从 $A$ 到 $B$ 依次插入分点 $A=P_0,P_1,\dots,P_n=B$，第 $i$ 小段上的位移向量近似为弦向量 $\Delta\bm r_i=(\Delta x_i,\Delta y_i)=(x_i-x_{i-1},y_i-y_{i-1})$，该段上的力近似取 $\bm F(\xi_i,\eta_i)$，则该段做功
+\[
+  \Delta W_i\approx P(\xi_i,\eta_i)\Delta x_i+Q(\xi_i,\eta_i)\Delta y_i .
+\]
+求和并令 $\lambda=\max\Delta s_i\to0$，得
+\[
+  W=\lim_{\lambda\to0}\sum_{i=1}^{n}\bigl[P(\xi_i,\eta_i)\Delta x_i+Q(\xi_i,\eta_i)\Delta y_i\bigr].
+\]
+把这一极限抽象出来，就是第二类曲线积分。
+
+\begin{definition}[第二类曲线积分]\label{def:ch14-line2}
+设 $L$ 为 $xOy$ 面内从 $A$ 到 $B$ 的有向光滑曲线，$P(x,y),Q(x,y)$ 在 $L$ 上有界。沿 $L$ 的方向依次插入分点 $A=P_0,P_1,\dots,P_n=B$，记 $\Delta x_i=x_i-x_{i-1}$、$\Delta y_i=y_i-y_{i-1}$，在第 $i$ 小段上任取一点 $(\xi_i,\eta_i)$，作和
+\[
+  \sum_{i=1}^{n}\bigl[P(\xi_i,\eta_i)\Delta x_i+Q(\xi_i,\eta_i)\Delta y_i\bigr],
+\]
+记 $\lambda=\max_{1\le i\le n}\Delta s_i$。若当 $\lambda\to0$ 时此和式的极限存在，且与分法、取点无关，则称此极限为 $P,Q$ 沿 $L$ 的\term{第二类曲线积分}（或\term{对坐标的曲线积分}），记作
+\[
+  \int_L P(x,y)\,\dd x+Q(x,y)\,\dd y .
+\]
+对空间有向曲线 $L$，同理定义 $\displaystyle\int_L P\,\dd x+Q\,\dd y+R\,\dd z$。
+\end{definition}
+
+这里 $\Delta x_i$、$\Delta y_i$ 是坐标的增量，可正可负，因此积分与 $L$ 的方向有关。若 $L$ 为闭曲线，常记作 $\oint_L$；未特别说明时，平面闭曲线取逆时针方向为正。若把 $L$ 的方向反过来记为 $-L$，则 $\dd x,\dd y$ 同时变号，故 $\int_{-L}P\,\dd x+Q\,\dd y=-\int_LP\,\dd x+Q\,\dd y$。
+
+此外，第二类曲线积分沿路径可加（$L$ 由 $A$ 到 $C$ 的 $L_1$ 与 $C$ 到 $B$ 的 $L_2$ 组成时，$\int_L=\int_{L_1}+\int_{L_2}$），并对场线性。
+
+\subsection{计算与两类积分的联系}
+
+\begin{theorem}[参数式计算公式]\label{thm:ch14-line2}
+设 $L$ 由参数方程 $x=\varphi(t),\ y=\psi(t)$ 给出，$\varphi,\psi$ 在 $[\alpha,\beta]$ 上有一阶连续导数；$L$ 的起点对应 $t=\alpha$，终点对应 $t=\beta$（$\alpha$ 可以大于 $\beta$）；$P,Q$ 在 $L$ 上连续。则
+\begin{equation}\label{eq:ch14-line2-calc}
+  \int_L P\,\dd x+Q\,\dd y
+  =\int_\alpha^\beta\Bigl[P\bigl(\varphi(t),\psi(t)\bigr)\varphi'(t)+Q\bigl(\varphi(t),\psi(t)\bigr)\psi'(t)\Bigr]\dd t .
+\end{equation}
+\end{theorem}
+
+式~\eqref{eq:ch14-line2-calc} 由 $\dd x=\varphi'(t)\,\dd t$、$\dd y=\psi'(t)\,\dd t$ 直接得到。计算时务必记住：\keyword{下限对应起点、上限对应终点}。若 $\alpha>\beta$，照式~\eqref{eq:ch14-line2-calc} 积分即可；若把 $\alpha,\beta$ 对调，就相当于把路径反向，结果要变号。特别地，若 $L:y=y(x)$，$x$ 从 $a$ 变到 $b$，则
+\[
+  \int_L P\,\dd x+Q\,\dd y=\int_a^b\bigl[P(x,y(x))+Q(x,y(x))\,y'(x)\bigr]\dd x .
+\]
+
+\begin{proposition}[两类曲线积分的联系]\label{prop:ch14-link}
+设 $L$ 为有向光滑曲线，$\bm\tau=(\cos\alpha,\cos\beta)$ 是与 $L$ 的方向一致的\term{单位切向量}，则
+\begin{equation}\label{eq:ch14-link}
+  \int_L P\,\dd x+Q\,\dd y=\int_L(P\cos\alpha+Q\cos\beta)\,\dd s .
+\end{equation}
+对空间有向曲线，$\bm\tau=(\cos\alpha,\cos\beta,\cos\gamma)$，右端为 $\int_L(P\cos\alpha+Q\cos\beta+R\cos\gamma)\,\dd s$。
+\end{proposition}
+\begin{proof}
+以 $L$ 的弧长 $s$ 为参数，取 $s$ 增加的方向与 $L$ 的方向一致。沿曲线有 $\dd\bm r=\bm\tau\,\dd s$，即 $\dd x=\cos\alpha\,\dd s$、$\dd y=\cos\beta\,\dd s$。代入左端即得右端。
+\end{proof}
+
+式~\eqref{eq:ch14-link} 说明：第一类曲线积分可以看作“标量沿弧长累积”，第二类曲线积分则是“向量 $\bm F=(P,Q)$ 在切向量上的投影沿弧长累积”。
+
+\begin{figure}[htbp]
+  \centering
+\begin{tikzpicture}[>=Stealth,scale=0.86]
+    % 左图：第一类曲线积分（对弧长）
+    \begin{scope}
+      \draw[->,accent] (-0.2,0) -- (4.2,0) node[below] {$x$};
+      \draw[->,accent] (0,-0.2) -- (0,3.0) node[left] {$y$};
+      \draw[thick,accent,domain=0.35:3.75,samples=80] plot (\x,{0.7+0.72*\x-0.13*\x*\x});
+      \foreach \x in {0.45,1.05,1.65,2.3,2.95,3.65}{
+        \fill[accent] (\x,{0.7+0.72*\x-0.13*\x*\x}) circle (1.4pt);
+      }
+      \draw[very thick,pitFrame,domain=1.65:2.3,samples=30] plot (\x,{0.7+0.72*\x-0.13*\x*\x});
+      \fill[pitFrame] (1.975,1.615) circle (1.6pt);
+      \node[below,font=\scriptsize,pitFrame] at (1.975,1.32) {$(\xi_i,\eta_i)$};
+      \draw[decorate,decoration={brace,amplitude=3pt},pitFrame]
+        (1.65,1.534) -- (2.3,1.668) node[midway,above=3pt,font=\scriptsize] {$\Delta s_i$};
+      \node[above left,font=\scriptsize] at (0.42,1.0) {$A=P_0$};
+      \node[above right,font=\scriptsize] at (3.68,1.62) {$B=P_n$};
+      \node[accent,font=\footnotesize] at (3.15,2.15) {$L$};
+    \end{scope}
+    % 右图：第二类曲线积分（对坐标）
+    \begin{scope}[xshift=6.4cm]
+      \draw[->,accent] (-0.2,0) -- (4.2,0) node[below] {$x$};
+      \draw[->,accent] (0,-0.2) -- (0,3.0) node[left] {$y$};
+      \draw[thick,accent,domain=0.35:3.75,samples=80,
+        postaction={decorate,decoration={markings,
+          mark=at position 0.22 with {\arrow{Stealth}},
+          mark=at position 0.5 with {\arrow{Stealth}},
+          mark=at position 0.78 with {\arrow{Stealth}}}}]
+        plot (\x,{0.7+0.72*\x-0.13*\x*\x});
+      \fill[accent] (0.45,0.998) circle (1.5pt);
+      \fill[accent] (3.65,1.596) circle (1.5pt);
+      \node[above left,font=\scriptsize] at (0.42,1.02) {$A$};
+      \node[above right,font=\scriptsize] at (3.68,1.62) {$B$};
+      \fill[pitFrame] (2.0,1.62) circle (1.7pt);
+      \node[below left,font=\scriptsize] at (1.98,1.58) {$M$};
+      \draw[->,thick,pitFrame] (2.0,1.62) -- (2.55,2.42)
+        node[above right,font=\scriptsize] {$\bm F=(P,Q)$};
+      \draw[->,thick,exFrame] (2.0,1.62) -- (2.78,1.78)
+        node[above right,font=\scriptsize] {$\bm\tau$};
+      \draw[dashed,exFrame] (2.0,1.62) -- (2.686,1.62) -- (2.686,1.757);
+      \node[below,font=\tiny] at (2.36,1.58) {$\Delta x$};
+      \node[right,font=\tiny] at (2.70,1.69) {$\Delta y$};
+      \node[accent,font=\footnotesize] at (3.15,2.15) {$L$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{两类曲线积分：左图把弧段 $\Delta s_i$ 上的质量近似为 $\mu(\xi_i,\eta_i)\Delta s_i$；右图中力 $\bm F$ 沿有向曲线 $L$ 做功，位移 $\Delta\bm r=(\Delta x,\Delta y)$ 的投影给出 $P\,\dd x+Q\,\dd y$}
+  \label{fig:ch14-line}
+\end{figure}
+
+\begin{example}[沿抛物线的第二类曲线积分]\label{ex:ch14-work-parabola}
+计算 $\displaystyle I=\int_L(x^2-y^2)\,\dd x+2xy\,\dd y$，其中 $L$ 为抛物线 $y=x^2$ 从 $(0,0)$ 到 $(1,1)$ 的一段。若 $L$ 反向，积分值如何变化？
+\end{example}
+\begin{solution}
+取参数 $x=t$、$y=t^2$，$t$ 从 $0$ 到 $1$，则 $\dd x=\dd t$、$\dd y=2t\,\dd t$。由式~\eqref{eq:ch14-line2-calc}，
+\[
+  I=\int_0^1\bigl[(t^2-t^4)\cdot1+2t\cdot t^2\cdot2t\bigr]\dd t
+  =\int_0^1(t^2+3t^4)\,\dd t
+  =\frac13+\frac35=\frac{14}{15}.
+\]
+若 $L$ 反向，起点对应 $t=1$、终点对应 $t=0$，积分变为 $\int_1^0(t^2+3t^4)\dd t=-\frac{14}{15}$，与方向性一致。
+\end{solution}
+
+\section{格林公式与路径无关}\label{sec:ch14-green}
+
+第二类曲线积分一般与路径有关：例~\ref{ex:ch14-work-parabola} 中沿抛物线从 $(0,0)$ 到 $(1,1)$ 的积分为 $\frac{14}{15}$，而沿直线 $y=x$ 的积分为 $\frac23$。自然要问：闭曲线上的积分何时为零？积分何时只依赖起点和终点？格林公式给出了平面上的完整回答。
+
+\subsection{格林公式}
+
+先约定区域与边界的方向。若区域 $G$ 内任意一条简单闭曲线所围成的内部都含于 $G$，则称 $G$ 为\term{单连通区域}；否则称为\term{复连通区域}。直观上，单连通区域没有“洞”，复连通区域有“洞”；全平面、圆盘、矩形都是单连通的，圆环与去掉原点的平面都是复连通的。设 $D$ 为有界闭区域，其边界由有限条分段光滑的简单闭曲线组成；若沿边界前进时 $D$ 始终在左侧，则称此方向为边界的\term{正向}。于是单连通区域的边界正向为逆时针；复连通区域的外边界正向为逆时针、内边界正向为顺时针，因为沿内边界顺时针走时，区域仍在左侧。
+
+\begin{theorem}[格林公式]\label{thm:ch14-green}
+设 $D$ 为由分段光滑闭曲线 $L$ 围成的有界闭区域，$P(x,y),Q(x,y)$ 在 $D$ 上具有一阶连续偏导数，$L$ 取正向。则
+\begin{equation}\label{eq:ch14-green}
+  \oint_L P\,\dd x+Q\,\dd y=\iint_D\Bigl(\pd Qx-\pd Py\Bigr)\dd\sigma .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+先设 $D$ 同时可表示为 $X$ 型与 $Y$ 型区域：
+\begin{align*}
+  D&=\set{(x,y)\mid a\le x\le b,\ y_1(x)\le y\le y_2(x)}\\
+   &=\set{(x,y)\mid c\le y\le d,\ x_1(y)\le x\le x_2(y)},
+\end{align*}
+其中 $y_1,y_2$ 与 $x_1,x_2$ 都连续。由 $X$ 型表示，下曲线从 $x=a$ 到 $b$、上曲线从 $x=b$ 到 $a$，竖直边上 $\dd x=0$，故
+\begin{align*}
+  \oint_L P\,\dd x
+  &=\int_a^bP(x,y_1)\,\dd x+\int_b^aP(x,y_2)\,\dd x\\
+  &=-\int_a^b\bigl[P(x,y_2)-P(x,y_1)\bigr]\dd x
+  =-\iint_D\pd Py\,\dd\sigma .
+\end{align*}
+对 $Q$ 项，把 $D$ 看成 $Y$ 型区域：右边界从 $y=c$ 到 $d$、左边界从 $y=d$ 到 $c$，水平边上 $\dd y=0$，同理可得 $\oint_LQ\,\dd y=\iint_D\pd Qx\,\dd\sigma$。
+两式相加即得式~\eqref{eq:ch14-green}。一般区域可分割为有限个同时为 $X$ 型与 $Y$ 型的区域，公共边界上的积分方向相反而抵消；复连通区域沿所有边界按正向积分，同样由辅助线分割后相加。故公式对一般区域成立。
+\end{proof}
+
+\begin{corollary}[用曲线积分表示面积]\label{cor:ch14-area}
+设 $D$ 的边界 $L$ 取正向，面积为 $A$，则
+\begin{equation}\label{eq:ch14-area}
+  A=\iint_D\dd\sigma=\oint_L x\,\dd y=-\oint_L y\,\dd x
+  =\frac12\oint_L x\,\dd y-y\,\dd x .
+\end{equation}
+\end{corollary}
+\begin{proof}
+在格林公式中分别取 $P=0,Q=x$；$P=-y,Q=0$；$P=-\frac y2,Q=\frac x2$，即得三式。
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=0.86]
+    % 左图：单连通区域与正向边界
+    \begin{scope}
+      \fill[accent!12] (2.0,1.5) ellipse (1.5 and 1.0);
+      \draw[thick,accent,
+        postaction={decorate,decoration={markings,
+          mark=at position 0.12 with {\arrow{Stealth}},
+          mark=at position 0.37 with {\arrow{Stealth}},
+          mark=at position 0.62 with {\arrow{Stealth}},
+          mark=at position 0.87 with {\arrow{Stealth}}}}]
+        (3.5,1.5) arc[start angle=0,end angle=360,x radius=1.5,y radius=1.0];
+      \node[font=\footnotesize] at (2.0,1.5) {$D$};
+      \node[accent,font=\footnotesize] at (2.0,2.85) {$L$：正向};
+    \end{scope}
+    % 右图：复连通区域（挖洞）
+    \begin{scope}[xshift=6.3cm]
+      \fill[accent!12] (3.6,1.5) arc[start angle=0,end angle=360,x radius=1.5,y radius=1.0];
+      \fill[white] (2.1,1.5) circle (0.52);
+      \draw[thick,accent,
+        postaction={decorate,decoration={markings,
+          mark=at position 0.12 with {\arrow{Stealth}},
+          mark=at position 0.37 with {\arrow{Stealth}},
+          mark=at position 0.62 with {\arrow{Stealth}},
+          mark=at position 0.87 with {\arrow{Stealth}}}}]
+        (3.6,1.5) arc[start angle=0,end angle=360,x radius=1.5,y radius=1.0];
+      \draw[thick,pitFrame,
+        postaction={decorate,decoration={markings,
+          mark=at position 0.15 with {\arrow{Stealth}},
+          mark=at position 0.45 with {\arrow{Stealth}},
+          mark=at position 0.75 with {\arrow{Stealth}}}}]
+        (2.62,1.5) arc[start angle=0,end angle=-360,radius=0.52];
+      \node[font=\footnotesize] at (1.3,2.2) {$D$};
+      \node[font=\scriptsize,pitFrame] at (2.1,0.75) {内边界顺时针};
+      \node[font=\scriptsize,accent] at (2.7,2.85) {外边界：逆时针};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{格林公式中的边界正向：沿边界前进时区域恒在左侧。左图为单连通区域，边界取逆时针；右图为复连通区域，外边界取逆时针、内边界取顺时针}
+  \label{fig:ch14-green}
+\end{figure}
+
+例如，对椭圆 $x=a\cos t,\ y=b\sin t\ (0\le t\le2\pi)$，由式~\eqref{eq:ch14-area} 得
+$A=\dfrac12\int_0^{2\pi}\bigl[a\cos t\cdot b\cos t-b\sin t(-a\sin t)\bigr]\dd t=\pi ab$。
+
+当曲线不封闭时，可以添加辅助曲线使其封闭，再用格林公式，最后减去辅助曲线上的积分，这就是\term{补线法}。下面看一个典型例子。
+
+\begin{example}[补线法]\label{ex:ch14-green-close}
+计算 $\displaystyle I=\int_L(\ee^x\sin y-2y)\,\dd x+(\ee^x\cos y-1)\,\dd y$，其中 $L$ 为上半圆周 $x^2+y^2=a^2\ (y\ge0)$，从 $A(a,0)$ 沿逆时针方向到 $B(-a,0)$。
+\end{example}
+\begin{solution}
+$L$ 不封闭，添加从 $B(-a,0)$ 到 $A(a,0)$ 的直线段 $L_1$（沿 $x$ 轴），则 $L+L_1$ 是上半圆盘 $D$ 的正向边界。这里
+\[
+  P=\ee^x\sin y-2y,\qquad Q=\ee^x\cos y-1,
+\]
+\[
+  \pd Qx=\ee^x\cos y,\qquad \pd Py=\ee^x\cos y-2,\qquad \pd Qx-\pd Py=2 .
+\]
+由格林公式，
+\[
+  \oint_{L+L_1}P\,\dd x+Q\,\dd y=\iint_D2\,\dd\sigma=2\cdot\frac{\pi a^2}{2}=\pi a^2 .
+\]
+在 $L_1$ 上 $y=0$、$\dd y=0$，且 $P=\ee^x\cdot0-0=0$，故 $\int_{L_1}=0$。于是
+\[
+  I=\oint_{L+L_1}-\int_{L_1}=\pi a^2 .
+\]
+\end{solution}
+
+当区域内部有奇点（被积函数在奇点处无定义）时，不能直接对整块区域使用格林公式，而要挖去奇点附近的小区域，这就是\term{挖洞法}。
+
+\begin{example}[挖洞法]\label{ex:ch14-green-hole}
+计算 $\displaystyle I=\oint_L\frac{x\,\dd y-y\,\dd x}{x^2+y^2}$，其中 $L$ 取逆时针方向：
+(1) $L:x^2+y^2=1$；(2) $L:(x-2)^2+y^2=1$。
+\end{example}
+\begin{solution}
+记
+\[
+  P=-\frac{y}{x^2+y^2},\qquad Q=\frac{x}{x^2+y^2}.
+\]
+在原点之外，直接计算得
+\[
+  \pd Qx=\frac{y^2-x^2}{(x^2+y^2)^2}=\pd Py .
+\]
+
+(1) 原点位于 $L$ 内部，$P,Q$ 在原点无定义，不能对圆盘直接用格林公式。取充分小的 $\eps>0$，作小圆 $C_\eps:x^2+y^2=\eps^2$，记 $D_\eps$ 为圆环 $\eps^2\le x^2+y^2\le1$。在 $D_\eps$ 上 $P,Q$ 有一阶连续偏导且 $\pd Qx=\pd Py$，由格林公式（外边界 $L$ 逆时针、内边界 $C_\eps$ 顺时针）
+\[
+  \oint_L-\oint_{C_\eps}=\iint_{D_\eps}\Bigl(\pd Qx-\pd Py\Bigr)\dd\sigma=0,
+\]
+故 $\oint_L=\oint_{C_\eps}$。在 $C_\eps$ 上取 $x=\eps\cos t,y=\eps\sin t$，$t$ 从 $0$ 到 $2\pi$，
+\[
+  \oint_{C_\eps}\frac{x\,\dd y-y\,\dd x}{x^2+y^2}
+  =\int_0^{2\pi}\frac{\eps^2(\cos^2t+\sin^2t)}{\eps^2}\,\dd t=2\pi .
+\]
+所以 $I=2\pi$。
+
+(2) 圆 $(x-2)^2+y^2=1$ 所围的圆盘不含原点（圆心 $(2,0)$ 到原点的距离为 $2>1$），$P,Q$ 在圆盘上有一阶连续偏导且 $\pd Qx=\pd Py$，由格林公式得 $I=0$。
+\end{solution}
+
+这个例子说明：在去掉原点的复连通区域上，虽然有 $\pd Qx=\pd Py$，但沿包围原点的闭曲线积分并不为零；“洞”正是单连通条件失效的地方。
+
+\begin{pitfall}[格林公式的四个检查点]\label{pit:ch14-green}
+使用格林公式前，依次检查四点：(1) $L$ 是闭曲线吗？不是则补线，并记得减去辅助曲线上的积分；(2) $L$ 取正向吗？反向要加负号；(3) $P,Q$ 在 $D$ 上有一阶连续偏导吗？区域内有奇点则挖洞；(4) $\pd Qx-\pd Py$ 的符号算对了吗？常见错误是把被积函数写成 $\pd Py-\pd Qx$，或在复连通区域把内边界也取成逆时针。
+\end{pitfall}
+
+\begin{history}[格林与他的小册子]\label{his:ch14-green}
+格林（\eng{George Green}，1793--1841）是英国诺丁汉一位磨坊主的儿子，少年时只受过很少的正规教育，在磨坊劳动之余自学数学。1828 年，他自费出版《论数学分析在电磁理论中的应用》，其中包含了后来以他命名的公式，并用来研究静电学；这本小册子起初几乎无人注意，直到 1850 年代经开尔文等人介绍重印于《克雷尔杂志》，才逐渐为人所知。格林公式把“沿边界的环量”与“区域内部的旋转总量”联系起来，高斯公式与斯托克斯公式正是这一思想在高维的推广。
+\end{history}
+
+\subsection{路径无关与全微分求积}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=0.86]
+    % 左图：单连通区域中积分与路径无关
+    \begin{scope}
+      \fill[accent!8] plot[domain=0:360,samples=80]
+        ({2.1+1.55*cos(\x)},{1.5+1.05*sin(\x)});
+      \draw[thick,accent!60] plot[domain=0:360,samples=80]
+        ({2.1+1.55*cos(\x)},{1.5+1.05*sin(\x)});
+      \draw[thick,exFrame,->] (0.8,0.9) .. controls (1.3,2.3) and (2.8,2.3) .. (3.4,1.0);
+      \draw[thick,pitFrame,->] (0.8,0.9) .. controls (1.5,0.3) and (2.7,0.3) .. (3.4,1.0);
+      \fill (0.8,0.9) circle (1.6pt); \fill (3.4,1.0) circle (1.6pt);
+      \node[left,font=\scriptsize] at (0.78,0.9) {$A$};
+      \node[right,font=\scriptsize] at (3.42,1.0) {$B$};
+      \node[exFrame,font=\scriptsize] at (2.5,2.35) {$L_1$};
+      \node[pitFrame,font=\scriptsize] at (2.6,0.35) {$L_2$};
+      \node[font=\scriptsize,align=center] at (2.1,3.35) {单连通区域 $G$};
+    \end{scope}
+    % 右图：有洞区域中偏导相等但不路径无关
+    \begin{scope}[xshift=6.4cm]
+      \draw[->,accent!70] (-0.1,1.2) -- (4.0,1.2) node[below] {$x$};
+      \draw[->,accent!70] (0.8,0.0) -- (0.8,2.8) node[left] {$y$};
+      \fill[pitFrame!20] (0.8,1.2) circle (0.17);
+      \draw[thick,pitFrame] (0.8,1.2) circle (0.17);
+      \node[below left,font=\scriptsize] at (0.78,1.05) {$O$};
+      \draw[thick,exFrame,
+        postaction={decorate,decoration={markings,
+          mark=at position 0.18 with {\arrow{Stealth}},
+          mark=at position 0.55 with {\arrow{Stealth}},
+          mark=at position 0.85 with {\arrow{Stealth}}}}]
+        (1.7,1.2) arc[start angle=0,end angle=360,radius=0.9];
+      \node[exFrame,font=\scriptsize] at (1.7,2.35) {$L_1$：包围 $O$};
+      \node[exFrame,font=\scriptsize] at (1.7,1.95) {$\oint=2\pi$};
+      \draw[thick,accent,
+        postaction={decorate,decoration={markings,
+          mark=at position 0.2 with {\arrow{Stealth}},
+          mark=at position 0.6 with {\arrow{Stealth}}}}]
+        (3.35,1.35) arc[start angle=0,end angle=360,radius=0.55];
+      \node[accent,font=\scriptsize] at (3.35,2.15) {$L_2$：不包围 $O$};
+      \node[accent,font=\scriptsize] at (3.35,0.55) {$\oint=0$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{路径无关与单连通性：左图在单连通区域中，从 $A$ 到 $B$ 的两条路径给出相同积分；右图的区域有洞，绕洞一周的积分不为零（$2\pi$），不绕洞的闭曲线积分为零}
+  \label{fig:ch14-path}
+\end{figure}
+
+设 $G$ 为平面区域，$P,Q$ 在 $G$ 内连续。若对 $G$ 内任意两点 $A,B$，积分 $\int_LP\,\dd x+Q\,\dd y$ 沿 $G$ 内从 $A$ 到 $B$ 的任意一条分段光滑曲线都有相同的值，则称该积分在 $G$ 内\term{与路径无关}。
+
+\begin{theorem}[路径无关的等价条件]\label{thm:ch14-path}
+设 $G$ 为单连通区域，$P,Q$ 在 $G$ 内具有一阶连续偏导数。则以下四个条件等价：
+\begin{enumerate}[label=(\arabic*)]
+  \item 对 $G$ 内任一闭曲线 $C$，$\displaystyle\oint_CP\,\dd x+Q\,\dd y=0$；
+  \item 积分 $\displaystyle\int_LP\,\dd x+Q\,\dd y$ 在 $G$ 内与路径无关；
+  \item $P\,\dd x+Q\,\dd y$ 是 $G$ 内某个函数 $u(x,y)$ 的全微分，即 $\dd u=P\,\dd x+Q\,\dd y$；
+  \item 在 $G$ 内处处有 $\displaystyle\pd Py=\pd Qx$。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1)$\Rightarrow$(2)：设 $L_1,L_2$ 是从 $A$ 到 $B$ 的两条路径，则 $L_1$ 与 $L_2$ 的反向组成闭曲线，由 (1) 得 $\int_{L_1}-\int_{L_2}=0$，故 $\int_{L_1}=\int_{L_2}$。
+
+(2)$\Rightarrow$(3)：任取 $A_0\in G$，令 $u(x,y)=\int_{A_0}^{(x,y)}P\,\dd x+Q\,\dd y$，由 (2) 它与路径无关。对充分小的 $\Delta x$，取从 $(x,y)$ 到 $(x+\Delta x,y)$ 的水平线段，则 $u(x+\Delta x,y)-u(x,y)=\int_x^{x+\Delta x}P(t,y)\,\dd t$；除以 $\Delta x$ 并令 $\Delta x\to0$，由 $P$ 的连续性得 $\pd ux=P$。同理 $\pd uy=Q$，故 $\dd u=P\,\dd x+Q\,\dd y$。
+
+(3)$\Rightarrow$(4)：由 $\dd u=P\,\dd x+Q\,\dd y$ 得 $P=\pd ux$、$Q=\pd uy$。因为 $P,Q$ 有一阶连续偏导，$u$ 有二阶连续偏导，混合偏导相等，故 $\pd Py=\pd Qx$。
+
+(4)$\Rightarrow$(1)：任取 $G$ 内闭曲线 $C$。若 $C$ 为简单闭曲线，由单连通性其内部含于 $G$，由格林公式得 $\oint_CP\,\dd x+Q\,\dd y=\iint_D(\pd Qx-\pd Py)\,\dd\sigma=0$；一般闭曲线可分解为有限条简单闭曲线的和，积分相加仍为零。
+\end{proof}
+
+条件 (3) 中的函数 $u$ 称为\term{势函数}（或原函数），此时向量场 $\bm F=(P,Q)=\grad u$ 称为\term{保守场}，而积分值 $u(B)-u(A)$ 与路径无关。条件 (4) 只涉及偏导数，最便于检验。需要强调：\keyword{单连通条件不可去掉}。在去掉原点的平面 $G=\R^2\setminus\{(0,0)\}$ 上，例~\ref{ex:ch14-green-hole} 中的 $P,Q$ 满足 $\pd Py=\pd Qx$，但沿包围原点的闭曲线积分为 $2\pi\ne0$，原因正是这个区域有“洞”。
+
+求势函数 $u$ 可用\keyword{凑微分}、\keyword{偏积分}（由 $\pd ux=P$ 积分后再对 $y$ 求导定出待定函数）或\keyword{折线积分}（沿 $A_0\to(x,y_0)\to(x,y)$ 积分）；下面用偏积分法。
+
+\begin{example}[全微分求积]\label{ex:ch14-exact}
+验证 $(2xy+3x^2)\,\dd x+(x^2-4y)\,\dd y$ 是某函数的全微分，求该函数，并计算 $\displaystyle\int_{(0,0)}^{(1,1)}(2xy+3x^2)\,\dd x+(x^2-4y)\,\dd y$。
+\end{example}
+\begin{solution}
+这里 $P=2xy+3x^2$，$Q=x^2-4y$，且 $\pd Py=2x=\pd Qx$ 在全平面成立；全平面单连通，故由定理~\ref{thm:ch14-path}，$P\,\dd x+Q\,\dd y$ 为全微分。
+
+由 $\pd ux=2xy+3x^2$ 得 $u=x^2y+x^3+\varphi(y)$；再由 $\pd uy=x^2+\varphi'(y)=x^2-4y$ 得 $\varphi'(y)=-4y$，故 $\varphi(y)=-2y^2+C$，即
+\[
+  u(x,y)=x^2y+x^3-2y^2+C
+\]
+（用折线法同样可得）。于是
+\[
+  \int_{(0,0)}^{(1,1)}(2xy+3x^2)\,\dd x+(x^2-4y)\,\dd y
+  =u(1,1)-u(0,0)=(1+1-2)-0=0 .
+\]
+\end{solution}

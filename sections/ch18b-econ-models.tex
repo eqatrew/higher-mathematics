@@ -1,0 +1,459 @@
+\section{积分在经济中的应用}\label{sec:ch18-integral}
+
+导数把总量变成边际量，积分则把边际量还原为总量。前面第 9、10 章建立了定积分的计算方法与元素法；本节把积分用于三类经济问题：由边际函数求总成本、总收益与总利润；用需求曲线与供给曲线计算消费者剩余与生产者剩余；用连续复利计算现金流现值与资本存量。
+
+\subsection{由边际函数求总量}
+
+若已知边际成本 $\mathrm{MC}(Q)$ 与固定成本 $C(0)$，则总成本为
+\[
+  C(Q)=C(0)+\int_0^Q \mathrm{MC}(t)\,\dd t .
+\]
+同理，若 $R(0)=0$，则 $R(Q)=\int_0^Q\mathrm{MR}(t)\,\dd t$，而利润
+\[
+  L(Q)=L(0)+\int_0^Q\bigl[\mathrm{MR}(t)-\mathrm{MC}(t)\bigr]\dd t
+  =-C(0)+\int_0^Q\bigl[\mathrm{MR}(t)-\mathrm{MC}(t)\bigr]\dd t .
+\]
+这正是牛顿--莱布尼茨公式的直接应用：边际函数是总量的导数，总量是边际函数的原函数。
+
+例如 $\mathrm{MC}(Q)=0.6Q^2-4Q+50$、$C(0)=200$ 时，
+\[
+  C(Q)=200+\int_0^Q(0.6t^2-4t+50)\,\dd t
+  =200+0.2Q^3-2Q^2+50Q.
+\]
+于是 $C(10)=700$、$\mathrm{AC}(10)=70$，而 $\mathrm{MC}(10)=0.6\times100-40+50=70$，恰好等于平均成本；一般地，$\mathrm{AC}$ 的最低点满足 $\mathrm{MC}=\mathrm{AC}$，这里 $\mathrm{AC}'(10)=0.4\times10-2-200/100=0$，且 $\mathrm{AC}''>0$，故 $Q=10$ 正是平均成本最低点，最小平均成本为 $70$。
+
+\subsection{消费者剩余与生产者剩余}
+
+消费者愿意为前 $Q_0$ 单位商品支付的总金额，等于需求曲线 $P=P_d(Q)$ 在 $[0,Q_0]$ 上的曲边梯形面积；但消费者实际只支付了 $P_0Q_0$。两者之差就是消费者从交易中得到的净收益，称为消费者剩余。类似地，生产者实际得到的收入 $P_0Q_0$ 减去其愿意接受的最低收入（供给曲线下的面积），就是生产者剩余。
+
+\begin{definition}[消费者剩余与生产者剩余]\label{def:ch18-surplus}
+设市场均衡为 $(P_0,Q_0)$，反需求函数为 $P=P_d(Q)$，反供给函数为 $P=P_s(Q)$。称
+\[
+  \mathrm{CS}=\int_0^{Q_0}P_d(Q)\,\dd Q-P_0Q_0
+\]
+为\term{消费者剩余}（\eng{consumer surplus}）；称
+\[
+  \mathrm{PS}=P_0Q_0-\int_0^{Q_0}P_s(Q)\,\dd Q
+\]
+为\term{生产者剩余}（\eng{producer surplus}）。
+\end{definition}
+
+若需求函数以 $Q=Q_d(P)$ 的形式给出，设 $P_{\max}$ 为需求量为零时的价格，$P_{\min}$ 为供给量为零时的价格，则由分部积分可得另一组等价表达式
+\[
+  \mathrm{CS}=\int_{P_0}^{P_{\max}}Q_d(P)\,\dd P,\qquad
+  \mathrm{PS}=\int_{P_{\min}}^{P_0}Q_s(P)\,\dd P.
+\]
+图~\ref{fig:ch18-cs-ps} 画出了两条曲线与两块剩余区域：$CS$ 是价格线以上、需求曲线以下的面积，$PS$ 是价格线以下、供给曲线以上的面积；两者之和为总剩余。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.0,>=Stealth]
+    \fill[accent!18] (0,4) -- plot[domain=0:4,samples=80] (\x,{4-0.2*\x*\x}) -- (4,0.8) -- (0,0.8) -- cycle;
+    \fill[solFrame!20] (0,0) -- (4,0.8) -- (0,0.8) -- cycle;
+    \draw[->,accent] (-0.1,0) -- (6.5,0) node[below left] {$Q$};
+    \draw[->,accent] (0,-0.1) -- (0,4.55) node[left] {$P$};
+    \foreach \x/\lab in {1/2,2/4,3/6,4/8,5/10,6/12}
+      \draw[accent!70] (\x,0.045) -- (\x,-0.045) node[below,font=\scriptsize] {\lab};
+    \foreach \y/\lab in {1/20,2/40,3/60,4/80}
+      \draw[accent!70] (0.045,\y) -- (-0.045,\y) node[left,font=\scriptsize] {\lab};
+    \draw[thick,accent,domain=0:4.472,samples=80] plot (\x,{4-0.2*\x*\x});
+    \draw[thick,exFrame,domain=0:6.3] plot (\x,{0.2*\x});
+    \draw[dashed,accent!70] (4,0) -- (4,0.8) -- (0,0.8);
+    \fill[pitFrame] (4,0.8) circle (1.6pt);
+    \node[pitFrame,font=\scriptsize,above right] at (4,0.8) {$E(8,16)$};
+    \node[accent,font=\footnotesize,anchor=west] at (0.12,4.08) {$P=80-Q^2$};
+    \node[exFrame,font=\footnotesize] at (2.75,0.25) {$P=2Q$};
+    \node[font=\footnotesize] at (1.9,2.85) {$CS$};
+    \node[font=\footnotesize] at (2.15,0.52) {$PS$};
+    \node[font=\scriptsize,below] at (4,0) {$Q_0=8$};
+    \node[font=\scriptsize,left] at (0,0.8) {$P_0=16$};
+  \end{tikzpicture}
+  \caption{消费者剩余 $CS$ 与生产者剩余 $PS$：均衡 $(Q_0,P_0)=(8,16)$，需求曲线为 $P=80-Q^2$，供给曲线为 $P=2Q$}
+  \label{fig:ch18-cs-ps}
+\end{figure}
+
+\begin{example}[消费者剩余与生产者剩余]\label{ex:ch18-csps}
+已知反需求函数为 $P=80-Q^2$（$0\le Q\le\sqrt{80}$），反供给函数为 $P=2Q$。求市场均衡价格与数量，以及消费者剩余与生产者剩余。
+\end{example}
+\begin{solution}
+由 $80-Q^2=2Q$ 得 $Q^2+2Q-80=0$，即 $(Q+10)(Q-8)=0$，取正根 $Q_0=8$，$P_0=2\times8=16$。于是
+\[
+  \begin{aligned}
+    \mathrm{CS}&=\int_0^8(80-Q^2)\,\dd Q-16\times8
+    =\left[80Q-\frac{Q^3}{3}\right]_0^8-128\\
+    &=640-\frac{512}{3}-128=\frac{1024}{3}\approx341.33 .
+  \end{aligned}
+\]
+\[
+  \mathrm{PS}=16\times8-\int_0^8 2Q\,\dd Q
+  =128-\Bigl[Q^2\Bigr]_0^8=128-64=64.
+\]
+也可用价格积分验证：$\mathrm{CS}=\int_{16}^{80}\sqrt{80-P}\,\dd P=\frac{1024}{3}$（$Q=0$ 时 $P_{\max}=80$），$\mathrm{PS}=\int_0^{16}\frac P2\,\dd P=64$。
+\end{solution}
+
+\subsection{连续现金流与现值}
+
+若年连续复利率为 $r$，则本金 $A$ 经过 $T$ 年变为 $A\ee^{rT}$；反过来，$T$ 年后的金额 $F$ 折合到今天的价值为 $F\ee^{-rT}$。当现金流以连续流率 $f(t)$ 在 $[0,T]$ 上发生时，把区间切成小段：在 $[t,t+\dd t]$ 内的现金流约为 $f(t)\,\dd t$，折现到时刻 $0$ 约为 $f(t)\ee^{-rt}\,\dd t$，累加取极限便得到现值公式。
+
+\begin{definition}[连续复利与连续现金流现值]\label{def:ch18-pv}
+设年连续复利率为 $r>0$。在 $[0,T]$ 内流率为 $f(t)$ 的连续现金流，其\term{现值}与时刻 $T$ 的\term{终值}分别定义为
+\[
+  \mathrm{PV}=\int_0^T f(t)\ee^{-rt}\,\dd t,\qquad
+  \mathrm{FV}=\int_0^T f(t)\ee^{r(T-t)}\,\dd t.
+\]
+特别地，常数流率 $f(t)\equiv A$ 时，
+\[
+  \mathrm{PV}=A\int_0^T\ee^{-rt}\,\dd t
+  =A\,\frac{1-\ee^{-rT}}{r},
+\]
+当 $T\to+\infty$ 时 $\mathrm{PV}\to A/r$，称为\term{永续年金}的现值。
+\end{definition}
+
+例如，某项目在 $10$ 年内每年产生连续现金流 $100$ 万元，年连续复利率 $r=5\%$，则
+\[
+  \mathrm{PV}=100\int_0^{10}\ee^{-0.05t}\,\dd t
+  =2000\bigl(1-\ee^{-0.5}\bigr)\approx786.94\ (\text{万元}).
+\]
+若初始投资为 $800$ 万元，净现值 $\mathrm{NPV}\approx-13.06<0$，不应投资；若现金流持续 $15$ 年，则 $\mathrm{PV}=2000(1-\ee^{-0.75})\approx1055.27$ 万元，应投资。可见投资决策不仅取决于年现金流，还取决于持续时间与折现率。
+
+积分还可用于计算资本存量与收入分配指标。若资本存量为 $K(t)$、投资流为 $I(t)$、折旧率为 $\delta>0$，则 $K'(t)=I(t)-\delta K(t)$，由一阶线性微分方程的解（第 16 章）得
+\[
+  K(T)=K_0\ee^{-\delta T}+\int_0^T I(t)\ee^{-\delta(T-t)}\,\dd t.
+\]
+例如 $K_0=100$、$I\equiv20$、$\delta=0.1$、$T=10$ 时，$K(10)=100\ee^{-1}+200(1-\ee^{-1})\approx163.21$。若用 $\Lambda(x)$ 表示洛伦兹曲线（避免与利润记号 $L$ 混淆），则基尼系数 $G=1-2\int_0^1\Lambda(x)\,\dd x$；例如 $\Lambda(x)=x^2$ 时 $G=1/3$。
+
+\begin{pitfall}[剩余与现值计算中的常见错误]\label{pit:ch18-surplus}
+(1) 消费者剩余不是需求曲线下的总面积，而是 $\int_0^{Q_0}P_d(Q)\dd Q-P_0Q_0$；用 $\int_{P_0}^{P_{\max}}Q_d(P)\dd P$ 计算时上下限不要写反，且要用均衡数量与均衡价格。
+
+(2) 连续复利的折现因子是 $\ee^{-rt}$，离散年复利的折现因子是 $(1+i)^{-t}$，二者不能混用；若等价，应满足 $\ee^r=1+i$。
+\end{pitfall}
+
+\section{多元经济模型：Cobb--Douglas 生产函数}\label{sec:ch18-multivar}
+
+前面的模型只有一个投入或一个产品；现实中的生产通常需要多种要素。设产量 $Q$ 由资本 $K$ 与劳动 $L$ 共同决定，最常用的生产函数是 Cobb--Douglas 型 $Q=AK^\alpha L^\beta$，其中 $A>0$ 为技术水平，$\alpha,\beta>0$ 为资本与劳动的产出弹性。本节用偏导数、等产量线与拉格朗日乘数法研究这种生产函数：先计算边际产量、平均产量与边际技术替代率，再讨论规模报酬，最后解决成本约束下产量最大与产量约束下成本最小这两个对偶问题，并讨论要素需求与利润最大化。本节以 $K$ 记资本、$L$ 记劳动；由于 $L$ 已表示劳动，本节把利润改记作 $\Pi$（其余各节的 $L$ 表示利润）。
+
+\begin{definition}[Cobb--Douglas 生产函数]\label{def:ch18-cobb}
+称
+\[
+  Q=AK^\alpha L^\beta\qquad(A>0,\ \alpha>0,\ \beta>0)
+\]
+为\term{Cobb--Douglas 生产函数}，其中 $K$ 为资本投入，$L$ 为劳动投入，$A$ 为技术水平，$\alpha,\beta$ 为资本与劳动的产出弹性。对固定的产量 $Q_0$，方程 $AK^\alpha L^\beta=Q_0$ 在 $(K,L)$ 平面上确定的曲线称为\term{等产量线}。在等产量线上，称
+\[
+  \mathrm{MRTS}_{L,K}=-\frac{\dd K}{\dd L}=\frac{\mathrm{MP}_L}{\mathrm{MP}_K}
+\]
+为劳动对资本的\term{边际技术替代率}，其中 $\mathrm{MP}_K=\pd{Q}{K}$、$\mathrm{MP}_L=\pd{Q}{L}$ 为边际产量。若 $Q(\lambda K,\lambda L)=\lambda^{\alpha+\beta}Q(K,L)$，则称生产函数具有\term{规模报酬}：$\alpha+\beta>1$ 为规模报酬递增，$\alpha+\beta=1$ 为规模报酬不变，$\alpha+\beta<1$ 为规模报酬递减。
+\end{definition}
+
+在等产量线上取对数得 $\ln A+\alpha\ln K+\beta\ln L=\ln Q_0$，对 $L$ 求导得 $\frac{\alpha}{K}\frac{\dd K}{\dd L}+\frac{\beta}{L}=0$，于是
+\[
+  \mathrm{MRTS}_{L,K}=-\frac{\dd K}{\dd L}=\frac{\beta K}{\alpha L}.
+\]
+沿等产量线 $K\propto L^{-\beta/\alpha}$，故 $K/L\propto L^{-(\alpha+\beta)/\alpha}$ 随 $L$ 递减，即边际技术替代率递减；这等价于等产量线凸向原点。
+
+\begin{proposition}[边际产量与欧拉定理]\label{prop:ch18-euler}
+对 $Q=AK^\alpha L^\beta$，有
+\[
+  \mathrm{MP}_K=\alpha\frac{Q}{K},\qquad
+  \mathrm{MP}_L=\beta\frac{Q}{L},\qquad
+  K\,\mathrm{MP}_K+L\,\mathrm{MP}_L=(\alpha+\beta)Q.
+\]
+特别地，当 $\alpha+\beta=1$ 时，$K\,\mathrm{MP}_K+L\,\mathrm{MP}_L=Q$：全部产出恰好按要素的边际产量分配给资本与劳动，这就是规模报酬不变时的“产品分配净尽”性质。
+\end{proposition}
+\begin{proof}
+由偏导数定义直接计算：$\pd{Q}{K}=A\alpha K^{\alpha-1}L^\beta=\alpha Q/K$，同理 $\pd{Q}{L}=\beta Q/L$。于是
+\[
+  K\,\mathrm{MP}_K+L\,\mathrm{MP}_L=\alpha Q+\beta Q=(\alpha+\beta)Q.
+\]
+当 $\alpha+\beta=1$ 时即得 $K\mathrm{MP}_K+L\mathrm{MP}_L=Q$。又 $Q(\lambda K,\lambda L)=\lambda^{\alpha+\beta}Q(K,L)$，故规模报酬类型由 $\alpha+\beta$ 与 $1$ 的大小决定。
+\end{proof}
+
+\begin{proposition}[Cobb--Douglas 的对偶问题]\label{prop:ch18-cobb-dual}
+设 $w,r>0$ 分别为劳动与资本的价格。
+(1) 在 $AK^\alpha L^\beta=Q_0$ 下最小化 $wL+rK$，最优投入满足
+\[
+  \frac{K}{L}=\frac{\alpha w}{\beta r},
+\]
+即 $\mathrm{MRTS}_{L,K}=w/r$，且
+\[
+  K^*=\left[\frac{Q_0}{A}\left(\frac{\alpha w}{\beta r}\right)^{\beta}\right]^{\frac{1}{\alpha+\beta}},\qquad
+  L^*=\left[\frac{Q_0}{A}\left(\frac{\beta r}{\alpha w}\right)^{\alpha}\right]^{\frac{1}{\alpha+\beta}}.
+\]
+(2) 在 $wL+rK=C_0$ 下最大化 $AK^\alpha L^\beta$，最优投入为
+\[
+  K^*=\frac{\alpha}{\alpha+\beta}\frac{C_0}{r},\qquad
+  L^*=\frac{\beta}{\alpha+\beta}\frac{C_0}{w},
+\]
+最大产量为
+\[
+  Q^*=A\left(\frac{C_0}{\alpha+\beta}\right)^{\alpha+\beta}
+  \left(\frac{\alpha}{r}\right)^\alpha\left(\frac{\beta}{w}\right)^\beta.
+\]
+\end{proposition}
+\begin{proof}
+(1) 构造 $\mathcal{L}=wL+rK-\lambda(AK^\alpha L^\beta-Q_0)$。一阶条件为 $w=\lambda\mathrm{MP}_L$、$r=\lambda\mathrm{MP}_K$，两式相除得 $\mathrm{MRTS}_{L,K}=\mathrm{MP}_L/\mathrm{MP}_K=w/r$，即 $K/L=\alpha w/(\beta r)$。记 $c=\alpha w/(\beta r)$，则 $K=cL$；代入约束 $A(cL)^\alpha L^\beta=Q_0$ 得 $L^*=[Q_0/(Ac^\alpha)]^{1/(\alpha+\beta)}$，$K^*=cL^*$，化简即得上述公式。
+
+(2) 构造 $\mathcal{L}=AK^\alpha L^\beta-\lambda(wL+rK-C_0)$。一阶条件 $\mathrm{MP}_L=\lambda w$、$\mathrm{MP}_K=\lambda r$ 同样给出 $K/L=\alpha w/(\beta r)$。代入预算 $wL+rK=C_0$ 解得 $K^*=\frac{\alpha}{\alpha+\beta}\frac{C_0}{r}$、$L^*=\frac{\beta}{\alpha+\beta}\frac{C_0}{w}$；再代入生产函数即得 $Q^*$。
+\end{proof}
+
+当 $\alpha=\beta=\frac12$ 时，成本最小化的解为 $K^*=\frac{Q_0}{A}\sqrt{\frac wr}$、$L^*=\frac{Q_0}{A}\sqrt{\frac rw}$，最小成本为 $C^*(Q_0)=\frac{2Q_0\sqrt{wr}}{A}$；预算约束下产量最大时 $K^*=\frac{C_0}{2r}$、$L^*=\frac{C_0}{2w}$。图~\ref{fig:ch18-isoquant} 画出了例~\ref{ex:ch18-cobb-dual} 中预算线与等产量线的切点。
+
+\begin{example}[成本最小化与产量最大化]\label{ex:ch18-cobb-dual}
+设生产函数为 $Q=K^{1/2}L^{1/2}$，要素价格 $w=1$、$r=4$。
+(1) 求产量 $Q=100$ 时的成本最小投入组合与最小成本；
+(2) 若预算为 $C=400$，求产量最大化的投入组合、最大产量与乘子 $\lambda$。
+\end{example}
+\begin{solution}
+(1) 由 $K/L=\alpha w/(\beta r)=1/4$ 得 $L=4K$。代入 $Q=\sqrt{KL}=\sqrt{4K^2}=2K=100$，得 $K^*=50$、$L^*=200$，成本 $C=wL+rK=200+200=400$。
+
+(2) 对偶条件仍为 $K/L=1/4$；预算 $L+4K=400$ 即 $4K+4K=400$，故 $K^*=50$、$L^*=200$，$Q^*=100$。乘子 $\lambda=\mathrm{MP}_L/w$；此时 $\mathrm{MP}_L=\frac12\sqrt{K/L}=\frac12\times\frac12=\frac14$，故 $\lambda=\frac14$，表示预算再增加 $1$ 个单位，产量约增加 $\frac14$ 个单位。
+\end{solution}
+
+对利润最大化，一阶条件为 $P\,\mathrm{MP}_L=w$、$P\,\mathrm{MP}_K=r$，即每种要素的边际收益产品等于其价格。例如 $Q=K^{1/3}L^{1/3}$、$P=6$、$w=r=1$ 时，一阶条件给出 $K=L$，代回得 $K=L=8$、$Q=4$，利润 $\Pi=6\times4-8-8=8$；由于 $\alpha+\beta=2/3<1$，利润函数在正象限内有有限最大值，二阶条件也满足。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.0,>=Stealth]
+    \draw[->,accent] (-0.1,0) -- (6.6,0) node[below left] {$L$};
+    \draw[->,accent] (0,-0.1) -- (0,5.8) node[left] {$K$};
+    \foreach \x/\lab in {1/50,2/100,3/150,4/200,5/250,6/300}
+      \draw[accent!70] (\x,0.06) -- (\x,-0.06) node[below,font=\scriptsize] {\lab};
+    \foreach \y/\lab in {1/20,2/40,3/60,4/80,5/100}
+      \draw[accent!70] (0.06,\y) -- (-0.06,\y) node[left,font=\scriptsize] {\lab};
+    \draw[thick,accent,domain=4.45:6.2,samples=80] plot (\x,{22.5/\x});
+    \draw[thick,accent,domain=2:6.2,samples=80] plot (\x,{10/\x});
+    \draw[thick,accent,domain=1.2:6.2,samples=80] plot (\x,{2.5/\x});
+    \draw[thick,exFrame,domain=0:6.2] plot (\x,{5-0.625*\x});
+    \draw[thick,pitFrame,dashed,domain=0:6.2] plot (\x,{0.625*\x});
+    \draw[dashed,accent!70] (4,0) -- (4,2.5) -- (0,2.5);
+    \fill[pitFrame] (4,2.5) circle (1.5pt);
+    \node[pitFrame,font=\scriptsize,above right] at (4,2.5) {$(L,K)=(200,50)$};
+    \node[accent,font=\footnotesize] at (5.35,4.35) {$Q=150$};
+    \node[accent,font=\footnotesize] at (5.55,1.85) {$Q=100$};
+    \node[accent,font=\footnotesize] at (4.25,0.68) {$Q=50$};
+    \node[exFrame,font=\footnotesize,anchor=south west] at (1.15,4.45) {$L+4K=400$};
+    \node[pitFrame,font=\footnotesize,anchor=south west] at (5.0,3.35) {$K=L/4$};
+  \end{tikzpicture}
+  \caption{等产量线与成本约束：$Q=K^{1/2}L^{1/2}$ 的等产量线中，只有 $Q=100$ 的等产量线与预算线 $L+4K=400$ 相切于 $(L,K)=(200,50)$（成本最小）；$Q=150$ 在预算下不可行，$Q=50$ 与预算线相交于两点；射线 $K=L/4$ 为扩展线}
+  \label{fig:ch18-isoquant}
+\end{figure}
+
+\begin{history}[Cobb--Douglas 生产函数的由来]\label{his:ch18-cobb}
+1928 年，美国数学家柯布（\eng{C. W. Cobb}）与经济学者道格拉斯（\eng{P. H. Douglas}）在《美国经济评论》上发表《生产理论》一文，用 1899--1922 年美国制造业的数据拟合出 $Q=bL^kC^{1-k}$ 型生产函数（原文以 $C$ 记资本，即今之 $K$），并估计劳动份额约为 $0.75$、资本份额约为 $0.25$，与当时美国劳动收入所占的比重大致吻合。此后，这类函数被称为 Cobb--Douglas 生产函数，成为经济增长、要素分配与生产率分析的基本工具；$\alpha+\beta$ 是否等于 $1$ 也成了检验规模报酬的重要经验问题。
+\end{history}
+
+\section{差分方程与离散经济模型}\label{sec:ch18-difference}
+
+经济数据往往按年、按季或按月采集，变量的调整是逐期发生的；描述这种“离散时间”中变量演化的工具是差分方程。它与第 16 章的微分方程平行：微分方程用导数描述连续变化，差分方程用相邻两期的差描述离散变化。本节先给出一阶常系数线性差分方程的解法与稳定性条件，再建立两个经典模型：乘数模型与蛛网模型，最后把离散模型与连续模型作一对照。
+
+\begin{definition}[差分方程与一阶线性差分方程]\label{def:ch18-diffeq}
+设 $y_t$ 是变量在第 $t$ 期的取值，$t=0,1,2,\ldots$。含有 $y_t,y_{t+1},\ldots$ 的等式称为\term{差分方程}；其中最高下标与最低下标之差称为方程的\term{阶}。形如
+\[
+  y_{t+1}=a y_t+b\qquad(a,b\ \text{为常数})
+\]
+的方程称为\term{一阶常系数线性差分方程}。若 $y^*$ 满足 $y^*=a y^*+b$，则称 $y^*$ 为\term{均衡值}（或\term{不动点}）；若对任意初值 $y_0$，当 $t\to\infty$ 时 $y_t\to y^*$，则称 $y^*$ 是\term{稳定}的。
+\end{definition}
+
+\begin{theorem}[一阶线性差分方程的解]\label{thm:ch18-diffsol}
+(1) 若 $a\ne1$，则 $y_{t+1}=ay_t+b$ 的通解为
+\[
+  y_t=y^*+a^t(y_0-y^*),\qquad y^*=\frac{b}{1-a}.
+\]
+(2) 若 $a=1$，则 $y_t=y_0+tb$。
+
+当 $a=0$ 时 $y_t=y^*$（$t\ge1$），一步到达均衡；当 $a\ne1$ 时，均衡值 $y^*$ 稳定当且仅当 $|a|<1$：$0<a<1$ 时单调收敛，$-1<a<0$ 时振荡收敛；$|a|>1$ 时（除初值恰为 $y^*$ 外）发散。
+\end{theorem}
+\begin{proof}
+(1) 令 $z_t=y_t-y^*$，则
+\[
+  z_{t+1}=y_{t+1}-y^*=ay_t+b-y^*=a(y_t-y^*)=az_t,
+\]
+故 $z_t=a^tz_0$，即 $y_t=y^*+a^t(y_0-y^*)$。当 $a=1$ 时，$y_{t+1}=y_t+b$，逐次累加得 $y_t=y_0+tb$。
+
+关于稳定性：当 $a\ne1$ 时，若 $|a|<1$，则 $a^t\to0$，故 $y_t\to y^*$；若 $|a|>1$，除 $y_0=y^*$ 外 $a^t$ 不收敛，故 $y_t$ 发散；$a=-1$ 时在两点间振荡，也不收敛。$a=1$ 且 $b\ne0$ 时 $y_t$ 线性增长，不收敛；$a=0$ 时由通解 $y_t=y^*$（$t\ge1$）知一步到达均衡。
+\end{proof}
+
+例如 $y_{t+1}=0.8y_t+20$、$y_0=50$ 时，$y^*=20/(1-0.8)=100$，通解 $y_t=100-50\times0.8^t$，故 $y_1=60$、$y_2=68$、$y_3=74.4$，单调收敛到 $100$。
+
+\subsection{乘数模型}
+
+设国民收入为 $Y_t$、消费为 $C_t$、投资为常数 $I$，消费函数为 $C_t=cY_{t-1}+C_0$，其中 $0<c<1$ 为边际消费倾向，$C_0>0$ 为自发消费。由 $Y_t=C_t+I$ 得
+\[
+  Y_t=cY_{t-1}+C_0+I .
+\]
+这是 $a=c$、$b=C_0+I$ 的一阶线性差分方程。由于 $0<c<1$，均衡值 $Y^*=\dfrac{C_0+I}{1-c}$ 稳定，通解为
+\[
+  Y_t=Y^*+c^t(Y_0-Y^*).
+\]
+系数 $\dfrac{1}{1-c}$ 称为\term{投资乘数}：投资每增加 $1$ 单位，均衡收入增加 $\dfrac{1}{1-c}$ 单位。例如 $c=0.8$、$C_0=100$、$I=50$ 时，$Y^*=750$，投资乘数为 $5$；若 $Y_0=600$，则 $Y_t=750-150\times0.8^t$，$Y_1=630$、$Y_2=654$，逐步收敛到 $750$。若投资由 $50$ 增加到 $60$，均衡收入由 $750$ 增加到 $800$，增量 $50$ 正是投资增量 $10$ 的 $5$ 倍。
+
+\subsection{蛛网模型}
+
+农产品等生产存在时滞：本期产量由上一期价格决定，而本期价格由本期需求决定。设需求与供给分别为
+\[
+  Q_t^d=a-bP_t,\qquad Q_t^s=-c+dP_{t-1}\qquad(a,b,c,d>0),
+\]
+且每期市场出清 $Q_t^d=Q_t^s$，这一模型称为\term{蛛网模型}（\eng{cobweb model}）。由 $a-bP_t=-c+dP_{t-1}$ 得
+\[
+  P_t=\frac{a+c}{b}-\frac{d}{b}P_{t-1}.
+\]
+令 $P_t=P_{t-1}=P^*$ 得均衡价格与均衡数量
+\[
+  P^*=\frac{a+c}{b+d},\qquad Q^*=a-bP^*=\frac{ad-bc}{b+d}\quad(\text{需 }ad>bc\text{ 使 }Q^*>0).
+\]
+由定理~\ref{thm:ch18-diffsol}，价格通解为
+\[
+  P_t=P^*+\left(-\frac{d}{b}\right)^t(P_0-P^*).
+\]
+因此，当 $d<b$ 时 $P_t\to P^*$，蛛网向内收缩而收敛；当 $d>b$ 时发散，蛛网向外扩张；当 $d=b$ 时在两点间振荡。收敛时 $Q_t=a-bP_t\to Q^*$。直观上，$d<b$ 表示供给曲线比需求曲线更陡（在 $(Q,P)$ 平面上斜率的绝对值更大），价格与产量的调整才会逐步收敛。图~\ref{fig:ch18-cobweb} 画出了 $d<b$ 时蛛网向内收缩的过程。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.0,>=Stealth]
+    \draw[->,accent] (-0.1,0) -- (6.5,0) node[below left] {$Q$};
+    \draw[->,accent] (0,-0.1) -- (0,8.4) node[left] {$P$};
+    \foreach \x/\lab in {1/10,2/20,3/30,4/40,5/50,6/60}
+      \draw[accent!70] (\x,0.06) -- (\x,-0.06) node[below,font=\scriptsize] {\lab};
+    \foreach \y/\lab in {1/10,2/20,3/30,4/40,5/50,6/60,7/70,8/80}
+      \draw[accent!70] (0.06,\y) -- (-0.06,\y) node[left,font=\scriptsize] {\lab};
+    \draw[thick,accent,domain=0:6.3] plot (\x,{5-0.5*\x});
+    \draw[thick,exFrame,domain=0:6.3] plot (\x,{2+\x});
+    \draw[dashed,accent!70] (2,0) -- (2,4) -- (0,4);
+    \fill[pitFrame] (2,4) circle (1.5pt);
+    \node[pitFrame,font=\scriptsize,above right] at (2,4) {$E(20,40)$};
+    \node[accent,font=\footnotesize] at (4.55,2.5) {$D$};
+    \node[exFrame,font=\footnotesize] at (5.0,7.4) {$S$};
+    \node[font=\scriptsize,above left] at (0,7) {$P_0$};
+    \node[font=\scriptsize,below right] at (5,2.5) {$P_1$};
+    \draw[->,>=Stealth,accent!85] (0,7) -- (5,7);
+    \draw[->,>=Stealth,accent!85] (5,7) -- (5,2.5);
+    \draw[->,>=Stealth,accent!85] (5,2.5) -- (0.5,2.5);
+    \draw[->,>=Stealth,accent!85] (0.5,2.5) -- (0.5,4.75);
+    \draw[->,>=Stealth,accent!85] (0.5,4.75) -- (2.75,4.75);
+    \draw[->,>=Stealth,accent!85] (2.75,4.75) -- (2.75,3.625);
+    \draw[->,>=Stealth,accent!85] (2.75,3.625) -- (1.625,3.625);
+    \draw[->,>=Stealth,accent!85] (1.625,3.625) -- (1.625,4.1875);
+    \draw[->,>=Stealth,accent!85] (1.625,4.1875) -- (2.1875,4.1875);
+    \draw[->,>=Stealth,accent!85] (2.1875,4.1875) -- (2.1875,3.90625);
+  \end{tikzpicture}
+  \caption{蛛网模型（$d<b$ 的收敛情形）：从 $P_0=70$ 出发，经 $Q_1=50$、$P_1=25$、$\cdots$ 逐步盘旋收敛到均衡点 $(Q^*,P^*)=(20,40)$}
+  \label{fig:ch18-cobweb}
+\end{figure}
+
+\begin{example}[蛛网模型：收敛与发散]\label{ex:ch18-cobweb}
+(1) 设 $Q_t^d=100-2P_t$，$Q_t^s=-20+P_{t-1}$，$P_0=70$。求均衡价格与数量、价格通解，并计算 $P_1,P_2,P_3$。
+
+(2) 若供给改为 $Q_t^s=-20+3P_{t-1}$，$P_0=30$，判断稳定性并计算 $P_1,P_2,P_3$。
+\end{example}
+\begin{solution}
+(1) 这里 $a=100$、$b=2$、$c=20$、$d=1$，故
+\[
+  P^*=\frac{120}{3}=40,\qquad Q^*=\frac{100\times1-2\times20}{3}=20.
+\]
+递推式与通解为
+\[
+  P_t=60-\frac12P_{t-1},\qquad P_t=40+30\left(-\frac12\right)^t,
+\]
+于是 $P_1=25$、$P_2=47.5$、$P_3=36.25$，逐步收敛到 $P^*=40$；由于 $d=1<2=b$，蛛网收敛。
+
+(2) 此时 $d=3$，$P^*=\frac{120}{5}=24$、$Q^*=52$，递推式为 $P_t=60-\frac32P_{t-1}$，通解为 $P_t=24+6\left(-\frac32\right)^t$。计算得 $P_1=15$、$P_2=37.5$、$P_3=3.75$，振荡发散；由于 $d=3>2=b$，蛛网不稳定。
+\end{solution}
+
+从差分方程到微分方程可以看作步长趋于零的极限：若 $y_{t+1}-y_t=-kh(y_t-y^*)$，则 $a=1-kh$，当 $h\to0$ 时 $a\to1^-$，解的极限为 $y^*+(y_0-y^*)\ee^{-kt}$。离散模型还可能出现 $a<0$ 的振荡，而一阶连续模型不会；连续复利与离散复利的关系同理：$(1+r/m)^{mt}\to\ee^{rt}$（$m\to\infty$），这是第 3 章重要极限的应用。
+
+\section{综合案例：垄断厂商的定价与福利}\label{sec:ch18-case}
+
+本节把前面各节的方法串起来，分析一个垄断厂商的定价问题。案例虽小，却完整地包含了建立模型、求最优解、检验条件、计算剩余与讨论政策含义这几个步骤；所用的工具分别是需求与成本函数、边际条件、消费者与生产者剩余、以及比较静态思想。
+
+\begin{example}[垄断厂商的定价、利润与消费者剩余]\label{ex:ch18-monopoly}
+设某垄断厂商面对的需求函数为 $Q=100-2P$（$Q$ 以万件计，$P$ 以元/件计），总成本函数为 $C(Q)=0.5Q^2+10Q+200$（万元）。求：
+(1) 利润最大时的产量、价格与利润；
+(2) 此时的消费者剩余与生产者剩余；
+(3) 若政府规定最高限价 $P=36$ 元/件，厂商的最优产量、利润、消费者剩余与市场短缺各为多少？
+\end{example}
+\begin{solution}
+\textbf{第一步：建立模型与利润最大化。} 由需求函数解出反需求函数 $P=50-\frac Q2$，于是
+\[
+  R(Q)=PQ=50Q-\frac12Q^2,\qquad
+  L(Q)=R(Q)-C(Q)=40Q-Q^2-200.
+\]
+求导得 $\mathrm{MR}(Q)=50-Q$、$\mathrm{MC}(Q)=Q+10$。令 $\mathrm{MR}=\mathrm{MC}$ 得 $50-Q=Q+10$，故 $Q^*=20$，$P^*=40$。又 $L''(Q)=-2<0$，故 $Q=20$ 是极大值点；由于 $L$ 是凹函数，它也是最大值点（端点 $L(0)=-200$）。最大利润为
+\[
+  L^*=L(20)=40\times20-20^2-200=200\ (\text{万元}).
+\]
+
+\textbf{第二步：消费者剩余与生产者剩余。} 由定义
+\[
+  \mathrm{CS}=\int_0^{20}\left(50-\frac Q2\right)\dd Q-40\times20
+  =\left[50Q-\frac{Q^2}{4}\right]_0^{20}-800=900-800=100\ (\text{万元}),
+\]
+\[
+  \mathrm{PS}=40\times20-\int_0^{20}(Q+10)\,\dd Q
+  =800-\left[\frac{Q^2}{2}+10Q\right]_0^{20}=800-400=400\ (\text{万元}).
+\]
+总剩余为 $100+400=500$（万元）。注意 $\mathrm{PS}$ 减去固定成本 $200$ 恰为利润 $200$，这与 $\mathrm{PS}=R-\text{可变成本}$、$L=\mathrm{PS}-C(0)$ 一致。若改以收益最大为目标，则 $R'(Q)=50-Q=0$ 给出 $Q=50$、$P=25$、$R_{\max}=1250$ 万元，但此时 $C(50)=1950$、$L(50)=-700$ 万元；可见收益最大并不等于利润最大。
+
+\textbf{第三步：限价的影响。} 若政府规定 $P=36$，厂商在价格 $36$ 下按 $\mathrm{MC}=36$ 决定供给：$Q+10=36$，得 $Q_s=26$；而市场需求 $Q_d=100-2\times36=28$，故出现 $2$ 万件的短缺，实际交易量为 $Q=26$。按支付意愿配给时，
+\[
+  \mathrm{CS}=\int_0^{26}\left(50-\frac Q2\right)\dd Q-36\times26
+  =\left[50Q-\frac{Q^2}{4}\right]_0^{26}-936=1131-936=195\ (\text{万元}),
+\]
+\[
+  \mathrm{PS}=36\times26-\int_0^{26}(Q+10)\,\dd Q
+  =936-598=338\ (\text{万元}),
+\]
+利润为 $L=36\times26-C(26)=936-798=138$（万元）。与垄断情形相比，消费者剩余由 $100$ 增至 $195$，生产者剩余由 $400$ 降至 $338$，利润由 $200$ 降至 $138$，总剩余由 $500$ 增至 $533$（万元）。
+
+\textbf{结论。} 垄断厂商按 $\mathrm{MR}=\mathrm{MC}$ 把产量限制在 $20$ 万件，价格定为 $40$ 元/件，获得 $200$ 万元利润；此时消费者剩余只有 $100$ 万元。收益最大化会进一步扩大产量并压低价格，却造成亏损，因此不能作为厂商的目标。限定最高价 $36$ 元可以扩大产量、提高消费者剩余与总剩余，但会造成短缺并降低厂商利润。这个案例说明：边际条件决定“最优在哪里”，积分决定“福利如何分配”，而比较静态与政策分析则回答“改变规则会怎样”。
+\end{solution}
+
+\begin{summary}
+本章要点：
+\begin{enumerate}
+  \item 基本经济函数：需求 $Q_d=D(P)$（一般单调减少）、供给 $Q_s=S(P)$（一般单调增加），市场均衡由 $D(P^*)=S(P^*)$ 决定；总成本 $C(Q)$、总收益 $R(Q)=PQ$、利润 $L(Q)=R(Q)-C(Q)$，平均成本 $\mathrm{AC}=C/Q$、平均收益 $\mathrm{AR}=R/Q$。
+  \item 边际分析：$\mathrm{MC}=C'$、$\mathrm{MR}=R'$、$\mathrm{ML}=L'$；内部利润最大满足 $\mathrm{MR}=\mathrm{MC}$，并用二阶条件与边界比较确认；$\mathrm{AC}'=(\mathrm{MC}-\mathrm{AC})/Q$，$\mathrm{AR}'=(\mathrm{MR}-\mathrm{AR})/Q$，$\mathrm{AC}$ 最低点处 $\mathrm{MC}=\mathrm{AC}$。
+  \item 弹性分析：点弹性 $E_{y/x}=\dfrac{x}{y}\dfrac{\dd y}{\dd x}$；需求价格弹性 $E_d=-\dfrac{P}{Q}\dfrac{\dd Q}{\dd P}$（取正值）；$R'(P)=Q(1-E_d)$，$\mathrm{MR}=P(1-1/E_d)$；$E_d>1$ 时降价增收，$E_d<1$ 时涨价增收，$E_d=1$ 时 $R'(P)=0$（收益取得驻点；对本章的线性需求为最大点，一般情形还需结合二阶条件判断）。收入弹性判断正常品/低档品，交叉弹性判断替代品/互补品。
+  \item 最优化：无约束问题令 $f'=0$ 并检查二阶条件与边界；约束问题用拉格朗日函数 $\mathcal{L}=f-\lambda(g-c)$，内部极值满足 $\grad f=\lambda\grad g$；乘子 $\lambda=\dfrac{\dd f^*}{\dd c}$ 是约束的影子价格；比较静态通过隐函数求导完成。
+  \item 积分应用：$C(Q)=C(0)+\int_0^Q\mathrm{MC}(t)\,\dd t$；消费者剩余 $\mathrm{CS}=\int_0^{Q_0}P_d(Q)\,\dd Q-P_0Q_0$，生产者剩余 $\mathrm{PS}=P_0Q_0-\int_0^{Q_0}P_s(Q)\,\dd Q$，也可写成对价格的反向积分。连续现金流现值 $\mathrm{PV}=\int_0^T f(t)\ee^{-rt}\,\dd t$，永续年金 $A/r$；资本存量 $K(T)=K_0\ee^{-\delta T}+\int_0^T I(t)\ee^{-\delta(T-t)}\,\dd t$；基尼系数 $G=1-2\int_0^1\Lambda(x)\,\dd x$（$\Lambda$ 为洛伦兹曲线）。
+  \item Cobb--Douglas：$Q=AK^\alpha L^\beta$，$\mathrm{MP}_K=\alpha Q/K$、$\mathrm{MP}_L=\beta Q/L$，$\mathrm{MRTS}_{L,K}=\dfrac{\beta K}{\alpha L}$，规模报酬由 $\alpha+\beta$ 与 $1$ 的大小决定，且 $K\mathrm{MP}_K+L\mathrm{MP}_L=(\alpha+\beta)Q$。成本最小化满足 $\mathrm{MRTS}=w/r$，即 $K/L=\alpha w/(\beta r)$；预算约束下产量最大时 $K=\dfrac{\alpha}{\alpha+\beta}\dfrac{C}{r}$、$L=\dfrac{\beta}{\alpha+\beta}\dfrac{C}{w}$。
+  \item 差分方程：$y_{t+1}=ay_t+b$ 的通解为 $y_t=y^*+a^t(y_0-y^*)$（$a\ne1$），$y^*=b/(1-a)$；稳定当且仅当 $|a|<1$。乘数模型 $Y_t=cY_{t-1}+C_0+I$ 的乘数为 $1/(1-c)$；蛛网模型 $P_t=\dfrac{a+c}{b}-\dfrac{d}{b}P_{t-1}$ 在 $d<b$ 时收敛、$d>b$ 时发散。
+  \item 易错点：$E_d$ 的正负约定要统一；$\mathrm{MR}=\mathrm{MC}$ 只是必要条件；平均成本最低不等于利润最大；拉格朗日乘子不是目标函数值；消费者剩余不是需求曲线下的总面积；连续复利用 $\ee^{-rt}$，离散复利用 $(1+i)^{-t}$；Cobb--Douglas 一节中 $L$ 表示劳动、$\Pi$ 表示利润，注意与其余各节的记号区分。
+\end{enumerate}
+\end{summary}
+
+\begin{exercises}
+  \item 已知某商品的需求函数为 $Q_d=120-3P$，供给函数为 $Q_s=30+2P$。求均衡价格与均衡数量；并求 $P=20$ 时的需求量、供给量以及市场过剩或短缺的数量。
+  \item 已知某产品的总成本为 $C(Q)=Q^2+16Q+64$，需求函数为 $P=70-Q$。求总收益 $R(Q)$、总利润 $L(Q)$、平均成本 $\mathrm{AC}(Q)$ 与边际成本 $\mathrm{MC}(Q)$；计算 $Q=8$ 时的 $R,L,\mathrm{AC},\mathrm{MC}$；并求平均成本的最低点。
+  \item 已知需求函数 $P=100-2Q$，总成本 $C(Q)=0.5Q^2+10Q+200$。求利润最大时的产量、价格与利润；求平均成本最低时的产量与平均成本；求收益最大时的产量、价格与收益，并比较利润最大与收益最大两种目标。
+  \item 设需求函数为 $Q=120-3P$（$0<P<40$）。求 $P=10,20,30$ 时的需求价格弹性；求收益最大时的价格、产量与收益；并说明 $P=10$ 与 $P=30$ 时提价对收益的影响。
+  \item (1) 需求函数 $Q=800P^{-3}$，求 $E_d$；若价格上升 $1\%$，需求量与收益各约变化百分之几？(2) 若 $Q=50+0.5Y$，在 $Y=400$、$Q=250$ 时求收入弹性，判断商品类型；(3) 若 $Q_x=100-2P_x-0.5P_y$，在 $P_x=20$、$P_y=40$ 时求交叉弹性，判断关系。
+  \item 完全竞争市场中产品价格 $P=30$，总成本 $C(Q)=Q^3-9Q^2+30Q+20$（$Q\ge0$）。求利润最大产量与最大利润；并说明为什么必须比较停产方案 $Q=0$。
+  \item 市场 $Q_d=120-3P$、$Q_s=30+2P$。政府对每单位商品向卖方征收 $t$ 元从量税，供给变为 $Q_s=30+2(P-t)$。求均衡价格、数量关于 $t$ 的表达式及 $\dfrac{\dd P}{\dd t}$、$\dfrac{\dd Q}{\dd t}$；当 $t=5$ 时，消费者与生产者各负担多少税？
+  \item 已知边际成本 $\mathrm{MC}(Q)=0.3Q^2-2Q+40$，固定成本 $C(0)=100$。求总成本函数 $C(Q)$、$C(10)$、$\mathrm{AC}(10)$；验证 $Q=10$ 时 $\mathrm{MC}=\mathrm{AC}$，并求最小平均成本。
+  \item 已知需求函数 $P=48-Q^2$（$0\le Q\le\sqrt{48}$），供给函数 $P=2Q$。求均衡价格与数量，以及消费者剩余与生产者剩余。
+  \item 某项目在 $8$ 年内每年产生连续现金流 $80$ 万元，年连续复利率 $r=6\%$。求该现金流现值；若初始投资 $500$ 万元，是否应投资？若现金流为 $f(t)=80+2t$，现值是多少？
+  \item 设生产函数 $Q=K^{1/2}L^{1/2}$，要素价格 $w=4$、$r=1$。求产量 $Q=80$ 时的成本最小投入组合与最小成本；若预算为 $C=320$，求产量最大化的投入组合、最大产量与乘子 $\lambda$。
+  \item 设生产函数 $Q=K^{1/3}L^{1/3}$，产品价格 $P=9$，要素价格 $w=r=1$。求利润最大化的 $K,L,Q$ 与利润（记作 $\Pi$）。
+  \item (1) 解差分方程 $y_{t+1}=0.6y_t+40$，$y_0=50$，并判断均衡值的稳定性；(2) 设消费函数 $C_t=0.75Y_{t-1}+80$，投资 $I=40$，求国民收入 $Y_t$ 的通解、均衡值与投资乘数；若 $Y_0=400$，求 $Y_1,Y_2$。
+  \item 蛛网模型 $Q_t^d=120-2P_t$，$Q_t^s=-30+P_{t-1}$，$P_0=70$。求均衡价格与数量、价格通解，判断稳定性，并计算 $P_1,P_2,P_3$。
+  \item 垄断厂商需求 $Q=80-2P$，成本 $C(Q)=0.25Q^2+10Q+100$（万元；$Q$ 以万件计，$P$ 以元/件计）。(1) 求利润最大时的产量、价格与利润；(2) 求消费者剩余与生产者剩余；(3) 求收益最大时的产量、价格与利润，并比较；(4) 若限价 $P=25$，求产量、利润与消费者剩余。
+  \item 设需求函数 $Q=Q(P)$ 可导且单调减少，收益 $R(P)=PQ(P)$，需求价格弹性 $E_d=-\dfrac{P}{Q}Q'(P)>0$。证明 $R'(P)=Q(1-E_d)$ 以及 $\mathrm{MR}(Q)=P(1-1/E_d)$，并说明 $E_d>1$ 时降价能增加收益。
+\end{exercises}
+
+\begin{answers}
+  1. 令 $120-3P=30+2P$，得 $P^*=18$、$Q^*=66$；$P=20$ 时 $Q_d=60$、$Q_s=70$，过剩 $10$。\quad
+  2. $R=70Q-Q^2$，$L=54Q-2Q^2-64$，$\mathrm{AC}=Q+16+64/Q$，$\mathrm{MC}=2Q+16$；$Q=8$ 时 $R=496$、$C=256$、$L=240$、$\mathrm{AC}=\mathrm{MC}=32$；平均成本在 $Q=8$ 处最小，最小值为 $32$。\quad
+  3. 利润最大：$Q^*=18$、$P^*=64$、$L^*=610$；平均成本最小：$Q=20$、$\mathrm{AC}=30$（此时利润 $600$）；收益最大：$Q=25$、$P=50$、$R=1250$，但利润仅 $487.5$，小于 $610$。\quad
+  4. $E_d=\dfrac{3P}{120-3P}=\dfrac{P}{40-P}$；$P=10,20,30$ 时 $E_d=\frac13,1,3$。收益 $R=120P-3P^2$ 在 $P=20$、$Q=60$ 处最大，$R_{\max}=1200$；$P=10$ 时 $R'(10)=60>0$，提价增收；$P=30$ 时 $R'(30)=-60<0$，提价减收。\quad
+  5. (1) $E_d=3$；价格上升 $1\%$ 时需求量约下降 $3\%$，收益 $R=800P^{-2}$ 约下降 $2\%$。(2) $E_Y=\frac{400}{250}\times0.5=0.8$，为必需品。(3) $Q_x=40$，$E_{xy}=\frac{40}{40}\times(-0.5)=-\frac12<0$，二者为互补品。\quad
+  6. $L=30Q-C=-Q^3+9Q^2-20Q-20$，$L'=-3Q(Q-6)$，驻点为 $Q=0,6$；$L''(6)=-18<0$，$L(6)=88$；$L(0)=-20$。故 $Q^*=6$、$L^*=88$；$Q=0$ 对应停产、利润为 $-C(0)=-20$，必须与驻点比较。\quad
+  7. 均衡条件 $120-3P=30+2(P-t)$ 给出 $P=18+0.4t$、$Q=66-1.2t$，故 $\frac{\dd P}{\dd t}=0.4$、$\frac{\dd Q}{\dd t}=-1.2$；$t=5$ 时 $P=20$、$Q=60$，卖方实得 $15$，消费者多付 $2$、生产者少收 $3$，税负分别为 $120$ 与 $180$（税收总额 $300$）。\quad
+  8. $C(Q)=100+0.1Q^3-Q^2+40Q$；$C(10)=500$、$\mathrm{AC}(10)=50$、$\mathrm{MC}(10)=50$；$\mathrm{AC}'=0.2Q-1-100/Q^2$，$Q=10$ 时为零，且 $\mathrm{AC}''>0$，故最小平均成本为 $50$。\quad
+  9. $48-Q^2=2Q$ 得 $Q_0=6$、$P_0=12$；$\mathrm{CS}=\int_0^6(48-Q^2)\dd Q-72=144$，$\mathrm{PS}=72-\int_0^6 2Q\dd Q=36$。\quad
+  10. (1) $\mathrm{PV}=80\cdot\frac{1-\ee^{-0.48}}{0.06}\approx508.29$ 万元，$\mathrm{NPV}\approx8.29>0$，可以投资；(2) $\mathrm{PV}\approx508.29+2\int_0^8t\ee^{-0.06t}\dd t\approx555.07$ 万元。\quad
+  11. 由 $K/L=w/r=4$ 得 $K=4L$，代入 $Q=\sqrt{KL}=2L=80$ 得 $L=40$、$K=160$、$C=320$；预算为 $320$ 时对偶解仍为 $K=160$、$L=40$、$Q=80$，$\lambda=\mathrm{MP}_L/w=\frac14$。\quad
+  12. 一阶条件 $9\cdot\frac13\frac QK=1$、$9\cdot\frac13\frac QL=1$（即 $\frac{3Q}{K}=\frac{3Q}{L}=1$）给出 $K=L$，进而 $K=L=27$、$Q=9$、$\Pi=9\times9-27-27=27$。\quad
+  13. (1) $y^*=100$，$y_t=100-50\times0.6^t$，$y_1=70$、$y_2=82$，稳定；(2) $Y_t=0.75Y_{t-1}+120$，$Y^*=480$，$Y_t=480-80\times0.75^t$（$Y_0=400$），$Y_1=420$、$Y_2=435$，乘数 $\frac{1}{1-0.75}=4$。\quad
+  14. $P^*=50$、$Q^*=20$；$P_t=75-0.5P_{t-1}$，$P_t=50+20(-0.5)^t$；$P_1=40$、$P_2=55$、$P_3=47.5$；因 $d=1<2=b$，蛛网收敛。\quad
+  15. (1) $P=40-\frac Q2$，利润最大 $Q=20$、$P=30$、$L=200$；(2) $\mathrm{CS}=100$、$\mathrm{PS}=300$；(3) 收益最大 $Q=40$、$P=20$、$R=800$，但 $L=-100$；(4) 限价 $25$ 时 $Q=30$、$L=125$、$\mathrm{CS}=225$。\quad
+  16. $R'=Q+PQ'=Q(1-E_d)$；又 $\frac{\dd P}{\dd Q}=1/Q'=-P/(E_dQ)$，故 $\mathrm{MR}=P+Q\frac{\dd P}{\dd Q}=P(1-1/E_d)$。当 $E_d>1$ 时 $R'<0$，价格下降（$\dd P<0$）使 $\dd R=R'\dd P>0$，收益增加。\quad
+\end{answers}

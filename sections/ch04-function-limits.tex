@@ -1,0 +1,800 @@
+\chapter{函数的极限}\label{ch:04}
+
+第~3 章把极限理解为一种“逼近”：一个按自然数编号的数列，随着编号无限增大，其取值能否稳定地接近某个常数。然而在实际问题中，大量变化的量并不按自然数编号，而是随一个连续变化的量而变：自由落体在时刻 $t$ 的速度、曲线上动点处切线的斜率，刻画它们的是“$x$ 无限接近 $x_0$ 时”的局部行为，而不是“第 $n$ 项”。本章把极限的思想从数列搬到函数上，用 $\eps$-$\delta$ 与 $\eps$-$X$ 语言把“无限接近”写成可以逐字验证的逻辑命题，讨论极限的性质与运算法则，说明函数极限与数列极限的归结原则，认识无穷小与无穷大，并证明两个重要极限。本章是下一章“函数的连续性”的直接前提，也是导数与微分得以建立的基础。
+
+
+\begin{objectives}
+  \item 会用 $\eps$-$\delta$ 与 $\eps$-$X$ 语言叙述并证明函数极限；
+  \item 理解函数极限与数列极限的关系（归结原则），会用点列判定函数极限不存在；
+  \item 理解无穷小、无穷大及其与极限的关系，掌握无穷小与无穷大的运算规则，会区分确定结论与未定式；
+  \item 掌握两个重要极限、等价无穷小替换的条件与常见公式；
+  \item 能综合运用四则法则、夹逼准则和等价替换计算极限。
+\end{objectives}
+
+\section{函数极限的定义}
+
+讨论函数的极限，先要明确两件事：自变量怎样变化，以及函数值趋向什么。按自变量的变化方式，可以分成 $x\to x_0$ 与 $x\to\infty$ 两大类；先处理前者。
+
+\subsection{自变量趋于有限值：$\eps$-$\delta$ 定义}
+
+\begin{definition}[$x\to x_0$ 时的极限]\label{def:ch04-limx0}
+设函数 $f$ 在点 $x_0$ 的某个去心邻域内有定义，$A$ 是常数．若对任意给定的 $\eps>0$，总存在正数 $\delta$，使得当 $0<\abs{x-x_0}<\delta$ 时恒有 $\abs{f(x)-A}<\eps$，则称当 $x\to x_0$ 时 $f(x)$ 的\term{极限}存在，$A$ 称为它的极限值，记作
+\begin{equation}\label{eq:ch04-epsdelta}
+  \lim_{x\to x_0}f(x)=A ,
+\end{equation}
+并称当 $x\to x_0$ 时 $f(x)$ \term{收敛}于 $A$．这个定义称为函数极限的 $\eps$-$\delta$ 定义，它的逻辑结构是
+\begin{equation}\label{eq:ch04-epsdelta-logic}
+  \lim_{x\to x_0}f(x)=A \iffdef \forall\eps>0,\ \exists\delta>0,\ 0<\abs{x-x_0}<\delta \imp \abs{f(x)-A}<\eps .
+\end{equation}
+\end{definition}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=1.1]
+    \fill[pitFrame!8] (0,1.24) rectangle (5.2,2.24);
+    \fill[defFrame!8] (2.35,0) rectangle (3.05,3.95);
+    \draw[pitFrame!60,dashed] (0,1.24) -- (5.2,1.24);
+    \draw[pitFrame!60,dashed] (0,2.24) -- (5.2,2.24);
+    \draw[gray!70,dotted] (0,1.74) -- (5.2,1.74);
+    \draw[defFrame!70,dashed] (2.35,0) -- (2.35,3.95);
+    \draw[defFrame!70,dashed] (3.05,0) -- (3.05,3.95);
+    \draw[->,thick] (0,0) -- (5.2,0) node[below left] {$x$};
+    \draw[->,thick] (0,0) -- (0,3.95) node[left] {$y$};
+    \draw[very thick,accent,domain=0.05:4.1,samples=160,smooth]
+      plot (\x,{0.3+0.25*(\x-0.3)^2});
+    \fill[white] (2.7,1.74) circle (1.8pt);
+    \draw[accent,thick] (2.7,1.74) circle (1.8pt);
+    \node[left,font=\small] at (0,1.74) {$A$};
+    \draw[<->,thin,pitFrame] (0.62,1.24) -- (0.62,2.24)
+      node[midway,right,font=\small] {$\eps$};
+    \draw[<->,thin,defFrame] (2.35,3.55) -- (3.05,3.55)
+      node[midway,above=2pt,font=\small] {$\delta$};
+    \node[below,font=\small] at (2.7,0) {$x_0$};
+  \end{tikzpicture}
+  \caption{$\eps$-$\delta$ 定义的几何意义：任给 $\eps>0$ 的横带，总存在 $\delta>0$ 的竖条，使竖条内（除空心点外）的图像全部落入横带}
+  \label{fig:ch04-epsdelta}
+\end{figure}
+
+\begin{remark}
+式~\eqref{eq:ch04-epsdelta-logic} 有三点值得注意．第一，$\eps$ 任意给定，$\delta$ 随 $\eps$ 而变，故 $\delta$ 一般是 $\eps$ 的函数．第二，$0<\abs{x-x_0}<\delta$ 把 $x_0$ 挖掉，故极限只取决于去心邻域内的函数值，与 $f(x_0)$ 无关．第三，几何上，任给以 $y=A$ 为心、宽 $2\eps$ 的横带，总能找到以 $x_0$ 为心、宽 $2\delta$ 的竖条，使其内除 $(x_0,A)$ 外的图像全在带内（图~\ref{fig:ch04-epsdelta}）．
+\end{remark}
+
+\begin{example}[用定义证明极限]\label{ex:ch04-defproof}
+（1）证明 $\dlim_{x\to2}(2x+1)=5$；（2）证明 $\dlim_{x\to1}x^2=1$．
+\end{example}
+
+\begin{solution}
+（1）任给 $\eps>0$．要使 $\abs{(2x+1)-5}=2\abs{x-2}<\eps$，只需 $\abs{x-2}<\dfrac{\eps}{2}$，故取 $\delta=\dfrac{\eps}{2}$．当 $0<\abs{x-2}<\delta$ 时 $\abs{(2x+1)-5}=2\abs{x-2}<2\delta=\eps$，按定义得 $\dlim_{x\to2}(2x+1)=5$．
+
+（2）任给 $\eps>0$．先把 $\abs{x^2-1}$ 放大为 $\abs{x-1}$ 的倍数：限制 $\abs{x-1}<1$，则 $0<x<2$，$\abs{x+1}=x+1<3$，于是 $\abs{x^2-1}=\abs{x-1}\abs{x+1}<3\abs{x-1}$．取 $\delta=\min\set{1,\dfrac{\eps}{3}}$，则当 $0<\abs{x-1}<\delta$ 时 $\abs{x-1}<1$ 且 $3\abs{x-1}<3\delta\leqslant\eps$，故 $\abs{x^2-1}<\eps$，即 $\dlim_{x\to1}x^2=1$．
+\end{solution}
+
+\begin{tip}[怎样寻找 $\delta$]
+证明通常分两步：先“分析”，从 $\abs{f(x)-A}<\eps$ 解出 $\abs{x-x_0}$ 应满足的估计，得到 $\delta$ 的候选值；再“综合”，按定义格式写出来．当 $\abs{f(x)-A}$ 中还含有 $\abs{x-x_0}$ 以外的因子时，常用手法是先限定 $\abs{x-x_0}<1$，把多余因子放大为常数，再取 $\delta=\min\set{\delta_0,\eps/M}$．
+\end{tip}
+
+\subsection{自变量趋于无穷大：$\eps$-$X$ 定义}
+
+\begin{definition}[$x\to\infty$ 时的极限]\label{def:ch04-liminf}
+设函数 $f$ 当 $\abs{x}$ 充分大时有定义，$A$ 是常数．若对任意给的 $\eps>0$，总存在正数 $X$，使得当 $\abs{x}>X$ 时恒有 $\abs{f(x)-A}<\eps$，则称当 $x\to\infty$ 时 $f(x)$ 的极限为 $A$，记作
+\begin{equation}\label{eq:ch04-epsX}
+  \lim_{x\to\infty}f(x)=A .
+\end{equation}
+把 $\abs{x}>X$ 换成 $x>X$（或 $x<-X$）便得到 $x\to+\infty$（或 $x\to-\infty$）时的极限，分别记作 $\dlim_{x\to+\infty}f(x)=A$ 与 $\dlim_{x\to-\infty}f(x)=A$，且
+\begin{equation}\label{eq:ch04-inflim}
+  \lim_{x\to\infty}f(x)=A \iffdef \lim_{x\to+\infty}f(x)=\lim_{x\to-\infty}f(x)=A .
+\end{equation}
+\end{definition}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=0.95]
+    \fill[pitFrame!8] (0,1.55) rectangle (8.1,2.45);
+    \fill[defFrame!8] (3.2,0) rectangle (8.1,3.6);
+    \draw[pitFrame!60,dashed] (0,1.55) -- (8.1,1.55);
+    \draw[pitFrame!60,dashed] (0,2.45) -- (8.1,2.45);
+    \draw[gray!70,dotted] (0,2.0) -- (8.1,2.0);
+    \draw[defFrame!70,dashed] (3.2,0) -- (3.2,3.6);
+    \draw[->,thick] (0,0) -- (8.1,0) node[below left] {$x$};
+    \draw[->,thick] (0,0) -- (0,3.6) node[left] {$y$};
+    \draw[very thick,accent,domain=0.78:7.9,samples=160,smooth]
+      plot (\x,{2.0+1.2/\x});
+    \node[left,font=\small] at (0,2.0) {$A$};
+    \draw[<->,thin,pitFrame] (0.55,1.55) -- (0.55,2.45)
+      node[midway,right,font=\small] {$\eps$};
+    \node[below,font=\small] at (3.2,0) {$X$};
+  \end{tikzpicture}
+  \caption{$\eps$-$X$ 定义的几何意义：当 $x>X$ 时，函数的图像全部落在 $A-\eps<y<A+\eps$ 的横带内}
+  \label{fig:ch04-epsX}
+\end{figure}
+
+\begin{remark}
+两个定义的逻辑结构完全一样，只是用 $\delta$ 刻画“$x_0$ 附近”、用 $X$ 刻画“充分远处”；式~\eqref{eq:ch04-inflim} 又把双向问题化归为两个单向问题，证明时常常只需处理 $x\to+\infty$．
+\end{remark}
+
+\begin{example}[用定义证明无穷远处的极限]\label{ex:ch04-recip}
+证明 $\dlim_{x\to\infty}\dfrac1x=0$．
+\end{example}
+
+\begin{solution}
+任给 $\eps>0$．要使 $\left|\dfrac1x\right|=\dfrac{1}{\abs{x}}<\eps$，只需 $\abs{x}>\dfrac1\eps$，取 $X=\dfrac1\eps$．当 $\abs{x}>X$ 时 $\left|\dfrac1x-0\right|=\dfrac{1}{\abs{x}}<\dfrac1X=\eps$，按定义得 $\dlim_{x\to\infty}\dfrac1x=0$．
+\end{solution}
+
+\subsection{单侧极限}
+
+\begin{definition}[左极限与右极限]\label{def:ch04-onesided}
+设 $f$ 在 $x_0$ 的左侧邻域 $(x_0-\rho,x_0)$ 内有定义，$A$ 为常数．若对任意 $\eps>0$，存在 $\delta>0$，使得当 $x_0-\delta<x<x_0$ 时恒有 $\abs{f(x)-A}<\eps$，则称 $A$ 为 $f$ 在 $x_0$ 处的\term{左极限}，记作 $\dlim_{x\to x_0^-}f(x)=f(x_0^-)=A$；若当 $0<x-x_0<\delta$ 时恒有 $\abs{f(x)-A}<\eps$，则称 $A$ 为\term{右极限}，记作 $\dlim_{x\to x_0^+}f(x)=f(x_0^+)=A$．
+\end{definition}
+
+\begin{theorem}[极限存在的充要条件]\label{thm:ch04-onesided}
+设 $f$ 在 $x_0$ 的某去心邻域内有定义，则
+\begin{equation}\label{eq:ch04-onesided}
+  \lim_{x\to x_0}f(x)=A \iffdef f(x_0^-)=f(x_0^+)=A .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+必要性：在极限定义中只考察 $x<x_0$ 或只考察 $x>x_0$ 的情形，即得两个单侧极限都等于 $A$．充分性：任给 $\eps>0$，由 $f(x_0^-)=A$ 存在 $\delta_1>0$，当 $x_0-\delta_1<x<x_0$ 时 $\abs{f(x)-A}<\eps$；由 $f(x_0^+)=A$ 存在 $\delta_2>0$，当 $x_0<x<x_0+\delta_2$ 时 $\abs{f(x)-A}<\eps$．取 $\delta=\min\set{\delta_1,\delta_2}$，则当 $0<\abs{x-x_0}<\delta$ 时或 $x<x_0$ 或 $x>x_0$，两种情形都有 $\abs{f(x)-A}<\eps$，故 $\dlim_{x\to x_0}f(x)=A$．
+\end{proof}
+
+\begin{example}[用单侧极限判断极限不存在]\label{ex:ch04-onesided}
+设 $f(x)=\begin{cases} x+1, & x<0,\\ x^2, & x\geqslant 0,\end{cases}$ 讨论 $\dlim_{x\to0}f(x)$ 是否存在．
+\end{example}
+
+\begin{solution}
+先求左极限．任给 $\eps>0$，取 $\delta=\eps$，则当 $-\delta<x<0$ 时 $\abs{f(x)-1}=\abs{x}<\eps$，故 $f(0^-)=1$．再求右极限：取 $\delta=\sqrt{\eps}$，则当 $0<x<\delta$ 时 $\abs{f(x)-0}=x^2<\delta^2=\eps$，故 $f(0^+)=0$．两个单侧极限存在但不相等，由定理~\ref{thm:ch04-onesided}，$\dlim_{x\to0}f(x)$ 不存在．
+\end{solution}
+
+\begin{pitfall}[极限与函数值无关]
+函数在 $x_0$ 处的极限只由去心邻域内的函数值决定，与 $f(x_0)$ 是否有定义、等于多少无关．例如 $f(x)=\dfrac{x^2-1}{x-1}$ 在 $x=1$ 处没有定义，但 $\dlim_{x\to1}f(x)=2$；又如 $g(x)=\begin{cases}2, & x\neq1,\\ 0, & x=1,\end{cases}$ 与 $f$ 在 $x\neq1$ 处取值相同，极限同样等于 $2$，却不等于 $g(1)=0$．“$\dlim_{x\to x_0}f(x)=f(x_0)$”是下一章连续性的内容．
+\end{pitfall}
+
+\begin{history}[从“最终比”到 $\eps$-$\delta$]
+极限的思想在 17 世纪已经出现：牛顿称之为“最终比”，莱布尼茨用无穷小量刻画变化．但这些说法长期遭到质疑，贝克莱主教曾嘲讽无穷小是“消失量的鬼魂”．柯西在 1821 年的《分析教程》中开始用“无限小”的语言规定极限，魏尔斯特拉斯在 19 世纪 70 年代的讲义中把 $\eps$ 与 $\delta$ 引入定义，使分析学第一次建立在纯粹的算术概念之上．今天通行的 $\eps$-$\delta$ 语言，正是这场“分析的算术化”运动的产物．
+\end{history}
+
+\section{函数极限的性质}
+
+极限一旦存在，就在 $x_0$ 附近表现出很好的性质：它唯一、局部有界，并把函数值的符号与大小关系“传递”到极限上．它们的证明只用到定义与绝对值不等式．
+
+\begin{theorem}[极限的唯一性]\label{thm:ch04-unique}
+若 $\dlim_{x\to x_0}f(x)$ 存在，则它的极限值唯一．
+\end{theorem}
+
+\begin{proof}
+设 $\dlim_{x\to x_0}f(x)=A$ 且 $\dlim_{x\to x_0}f(x)=B$．若 $A\neq B$，取 $\eps=\dfrac{\abs{A-B}}{2}>0$，存在 $\delta_1,\delta_2>0$，使当 $0<\abs{x-x_0}<\delta_1$ 时 $\abs{f(x)-A}<\eps$，当 $0<\abs{x-x_0}<\delta_2$ 时 $\abs{f(x)-B}<\eps$．取 $\delta=\min\set{\delta_1,\delta_2}$，则当 $0<\abs{x-x_0}<\delta$ 时 $\abs{A-B}\leqslant\abs{A-f(x)}+\abs{f(x)-B}<\eps+\eps=\abs{A-B}$，矛盾．故 $A=B$．
+\end{proof}
+
+\begin{theorem}[局部有界性与局部保号性]\label{thm:ch04-local}
+（1）若 $\dlim_{x\to x_0}f(x)=A$，则存在 $\delta>0$ 与 $M>0$，使当 $0<\abs{x-x_0}<\delta$ 时 $\abs{f(x)}\leqslant M$．
+
+（2）若 $\dlim_{x\to x_0}f(x)=A$ 且 $A>0$，则存在 $\delta>0$，使当 $0<\abs{x-x_0}<\delta$ 时 $f(x)>\dfrac{A}{2}>0$；若 $A<0$，则 $f(x)<\dfrac{A}{2}<0$．
+\end{theorem}
+
+\begin{proof}
+（1）在定义中取 $\eps=1$，存在 $\delta>0$，当 $0<\abs{x-x_0}<\delta$ 时 $\abs{f(x)-A}<1$，于是 $\abs{f(x)}\leqslant\abs{f(x)-A}+\abs{A}<1+\abs{A}$，取 $M=1+\abs{A}$ 即可．
+
+（2）设 $A>0$，在定义中取 $\eps=\dfrac{A}{2}$，存在 $\delta>0$，当 $0<\abs{x-x_0}<\delta$ 时 $\abs{f(x)-A}<\dfrac{A}{2}$，从而 $f(x)>A-\dfrac{A}{2}=\dfrac{A}{2}>0$．$A<0$ 的情形对 $-f$ 用已证结论即可．
+\end{proof}
+
+\begin{corollary}[极限的保号性]\label{cor:ch04-sign}
+若在 $x_0$ 的某去心邻域内 $f(x)\geqslant0$，且 $\dlim_{x\to x_0}f(x)=A$ 存在，则 $A\geqslant0$．
+\end{corollary}
+
+\begin{proof}
+反设 $A<0$，由局部保号性，在 $x_0$ 的某去心邻域内 $f(x)<\dfrac{A}{2}<0$，与 $f(x)\geqslant0$ 矛盾．
+\end{proof}
+
+\begin{theorem}[保不等式性]\label{thm:ch04-order}
+设在 $x_0$ 的某去心邻域内 $f(x)\leqslant g(x)$，且 $\dlim_{x\to x_0}f(x)=A$，$\dlim_{x\to x_0}g(x)=B$ 都存在，则 $A\leqslant B$．
+\end{theorem}
+
+\begin{proof}
+反设 $A>B$，取 $\eps=\dfrac{A-B}{2}>0$．存在 $\delta_1,\delta_2>0$，使当 $0<\abs{x-x_0}<\delta_1$ 时 $f(x)>\dfrac{A+B}{2}$，当 $0<\abs{x-x_0}<\delta_2$ 时 $g(x)<\dfrac{A+B}{2}$．取 $\delta=\min\set{\delta_0,\delta_1,\delta_2}$（$\delta_0$ 来自 $f\leqslant g$ 的邻域），则当 $0<\abs{x-x_0}<\delta$ 时 $f(x)>\dfrac{A+B}{2}>g(x)$，与 $f(x)\leqslant g(x)$ 矛盾．
+\end{proof}
+
+注意，即使去心邻域内处处有 $f(x)<g(x)$，极限也只能得到 $A\leqslant B$，例如 $f(x)=0$，$g(x)=\abs{x}$ 在 $x\neq0$ 处严格小于，但两者极限都等于 $0$．把保不等式性用于 $g\leqslant f\leqslant h$ 且 $\dlim g=\dlim h=A$ 的情形，即得下一节的夹逼准则．
+
+\begin{example}[极限与绝对值]\label{ex:ch04-abs}
+设 $\dlim_{x\to x_0}f(x)=A$，证明 $\dlim_{x\to x_0}\abs{f(x)}=\abs{A}$．
+\end{example}
+
+\begin{solution}
+任给 $\eps>0$，由 $\dlim_{x\to x_0}f(x)=A$ 存在 $\delta>0$，当 $0<\abs{x-x_0}<\delta$ 时 $\abs{f(x)-A}<\eps$．由绝对值不等式 $\bigl|\abs{f(x)}-\abs{A}\bigr|\leqslant\abs{f(x)-A}$，此时也有 $\bigl|\abs{f(x)}-\abs{A}\bigr|<\eps$，故 $\dlim_{x\to x_0}\abs{f(x)}=\abs{A}$．反之不成立：$\abs{f(x)}\to\abs{A}$ 推不出 $f(x)\to A$，例如 $f(x)=\sgn x$ 时 $\abs{f(x)}=1$，而 $\dlim_{x\to0}\sgn x$ 不存在．
+\end{solution}
+
+\subsection{函数极限与数列极限的关系}\label{subsec:ch04-heine}
+
+函数极限描述的是 $x$ 沿一个连续范围趋于 $x_0$ 时 $f(x)$ 的行为，数列极限描述的则是 $n\to\infty$ 时 $f(x_n)$ 的行为．把点列 $\{x_n\}$ 取在 $x_0$ 的去心邻域内并让它趋于 $x_0$，就得到一种用离散点“逼近” $x_0$ 的方式．下面的定理说明：如果函数极限存在，那么沿任何这样的点列逼近都得到同一个值；反过来，如果沿每一条这样的点列都得到同一个值，那么函数极限也存在且等于该值．因此，函数极限可以完全用数列极限来刻画；这个定理称为\textbf{归结原则}，也称\textbf{海涅（Heine）定理}．
+
+\begin{theorem}[归结原则]\label{thm:ch04-heine}
+设 $f$ 在 $x_0$ 的某去心邻域 $\mathring{U}(x_0,\rho)$ 内有定义，则
+\[
+\dlim_{x\to x_0}f(x)=A
+\iffdef
+\forall\{x_n\}\subset\mathring{U}(x_0,\rho),\quad x_n\to x_0\ \imp\ f(x_n)\to A .
+\]
+\end{theorem}
+\begin{proof}
+必要性．设 $\dlim_{x\to x_0}f(x)=A$．任给 $\eps>0$，由定义存在 $\delta>0$（不妨设 $\delta\leqslant\rho$），当 $0<\abs{x-x_0}<\delta$ 时 $\abs{f(x)-A}<\eps$．现在设 $\{x_n\}\subset\mathring{U}(x_0,\rho)$ 且 $x_n\to x_0$．对上述 $\delta$ 存在 $N$，当 $n>N$ 时 $0<\abs{x_n-x_0}<\delta$，从而 $\abs{f(x_n)-A}<\eps$．由 $\eps$ 的任意性，$f(x_n)\to A$．
+
+充分性．用反证法．若 $\dlim_{x\to x_0}f(x)=A$ 不成立，则按极限定义的否定，存在 $\eps_0>0$，使得对每个 $\delta>0$，总有 $x$ 满足 $0<\abs{x-x_0}<\delta$ 而 $\abs{f(x)-A}\geqslant\eps_0$．取 $\delta=\min\set{\dfrac1n,\rho}$（$n=1,2,\dots$），便可选得 $x_n\in\mathring{U}(x_0,\rho)$，使
+\[
+0<\abs{x_n-x_0}<\frac1n,\qquad \abs{f(x_n)-A}\geqslant\eps_0 .
+\]
+于是 $x_n\to x_0$ 且 $x_n\neq x_0$，但 $f(x_n)$ 不收敛于 $A$：$\abs{f(x_n)-A}\geqslant\eps_0$ 对一切 $n$ 成立．这与假设“沿任意满足条件的点列都有 $f(x_n)\to A$”矛盾，故 $\dlim_{x\to x_0}f(x)=A$．
+\end{proof}
+
+\begin{remark}[其他情形的归结原则]
+把 $x\to x_0$ 换成 $x\to x_0^+$、$x\to x_0^-$、$x\to\infty$ 或 $x\to+\infty$ 时，定理仍然成立，只需把点列的趋近方式作相应改变：
+\[
+\begin{array}{c|c}
+\text{函数极限} & \text{对点列的要求}\\ \hline
+x\to x_0 & x_n\to x_0,\ x_n\neq x_0\\
+x\to x_0^+ & x_n\to x_0,\ x_n>x_0\\
+x\to x_0^- & x_n\to x_0,\ x_n<x_0\\
+x\to\infty & \abs{x_n}\to\infty\\
+x\to+\infty & x_n\to+\infty
+\end{array}
+\]
+证明完全平行：在必要性中把 $\delta$ 换成相应的邻域条件或 $X$，在充分性中把否定定义所得到的 $x_n$ 限制在相应的范围内．下面用到的主要是 $x\to x_0$ 与 $x\to+\infty$ 两种情形．
+\end{remark}
+
+由归结原则立即得到判断函数极限不存在的一个常用方法．
+
+\begin{corollary}[用点列判定极限不存在]\label{cor:ch04-heine-neg}
+设 $f$ 在 $x_0$ 的某去心邻域内有定义．若存在点列 $\{x_n\}$ 在此去心邻域内，满足 $x_n\to x_0$，但 $\{f(x_n)\}$ 发散；或存在两个这样的点列 $\{x_n\}$、$\{y_n\}$，使
+\[
+f(x_n)\to A,\qquad f(y_n)\to B,\qquad A\neq B,
+\]
+则 $\dlim_{x\to x_0}f(x)$ 不存在．
+\end{corollary}
+\begin{proof}
+若 $\dlim_{x\to x_0}f(x)=L$ 存在，则由归结原则的必要性，$f(x_n)\to L$ 且 $f(y_n)\to L$．由数列极限的唯一性，$A=L=B$，与 $A\neq B$ 矛盾．若某个 $\{f(x_n)\}$ 发散，也同样与 $f(x_n)\to L$ 矛盾．
+\end{proof}
+
+\begin{example}[用两个点列证明极限不存在]\label{ex:ch04-heine-sin}
+讨论 $\dlim_{x\to0}\sin\dfrac1x$ 是否存在．
+\end{example}
+\begin{solution}
+取 $x_n=\dfrac1{n\pi}\to0$，则 $\sin\dfrac1{x_n}=\sin n\pi=0\to0$；再取 $y_n=\dfrac1{2n\pi+\frac\pi2}\to0$，则
+\[
+\sin\frac1{y_n}=\sin\Bigl(2n\pi+\frac\pi2\Bigr)=1\to1.
+\]
+两个点列都满足 $x_n\to0$、$y_n\to0$ 且都不等于 $0$，但对应的函数值分别趋于 $0$ 与 $1$．由推论~\ref{cor:ch04-heine-neg}，$\dlim_{x\to0}\sin\dfrac1x$ 不存在．
+\end{solution}
+
+归结原则也可以从“数列极限”一侧使用：把数列极限的已知方法用于 $f(x_n)$，再回到函数极限．
+
+\begin{example}[用归结原则证明极限存在]\label{ex:ch04-heine-exists}
+用归结原则证明 $\dlim_{x\to0}x\sin\dfrac1x=0$．
+\end{example}
+\begin{solution}
+任取 $\{x_n\}$ 使 $x_n\to0$ 且 $x_n\neq0$．由 $\abs{\sin\frac1{x_n}}\leqslant1$，
+\[
+0\leqslant\left|x_n\sin\frac1{x_n}\right|\leqslant\abs{x_n}\to0 .
+\]
+由数列极限的夹逼准则，$x_n\sin\dfrac1{x_n}\to0$；再由归结原则，$\dlim_{x\to0}x\sin\dfrac1x=0$．这与例~\ref{ex:ch04-bddinf} 的“有界函数乘无穷小”证法一致，但这里只用到数列极限的夹逼准则．
+\end{solution}
+
+\begin{tip}[归结原则的用法]
+\begin{enumerate}[label=（\arabic*）,leftmargin=3.2em,itemsep=0.2em,topsep=0.25em]
+  \item 证明函数极限\textbf{不存在}：找两个都趋于 $x_0$ 的点列，使对应的函数值趋于不同的值；或找一个点列使 $\{f(x_n)\}$ 发散．
+  \item 证明函数极限\textbf{存在}：对任意满足 $x_n\to x_0$、$x_n\neq x_0$ 的点列，用数列极限的方法证明 $f(x_n)$ 趋于同一个常数 $A$，再由归结原则判定极限为 $A$．
+  \item 注意量词：不是“有一个点列”或“有几个点列”，而是“\textbf{任意}满足条件的点列”；只验证某一个点列不能推出函数极限存在．
+\end{enumerate}
+\end{tip}
+
+\begin{pitfall}[“$x_n\neq x_0$”不能省]
+在归结原则中必须要求 $x_n\neq x_0$．例如 $f(x)=\begin{cases}1,&x\neq0,\\ 2,&x=0,\end{cases}$ 有 $\dlim_{x\to0}f(x)=1$，但常值点列 $x_n\equiv0$ 给出 $f(x_n)\equiv2$，不趋于 $1$．这是因为函数极限只与去心邻域内的函数值有关，与 $f(x_0)$ 无关；取点列时也必须避开 $x_0$ 本身（函数在 $x_0$ 处甚至可以没有定义）．
+\end{pitfall}
+
+\section{无穷小与无穷大}
+
+极限 $\dlim_{x\to x_0}f(x)=A$ 说的是“$f(x)$ 与 $A$ 的差趋于 $0$”．把这块差单独拿出来研究，就得到无穷小；它是极限运算中最好用的语言．
+
+\begin{definition}[无穷小]\label{def:ch04-infinitesimal}
+若 $\dlim_{x\to x_0}f(x)=0$，则称 $f(x)$ 当 $x\to x_0$ 时为\term{无穷小}．类似地可定义 $x\to x_0^\pm$ 与 $x\to\infty$ 时的无穷小．要注意无穷小是变量而不是很小的数，任何非零常数都不是无穷小，只有常数 $0$ 例外．
+\end{definition}
+
+\begin{theorem}[极限与无穷小的关系]\label{thm:ch04-lim-inf}
+$\dlim_{x\to x_0}f(x)=A$ 的充分必要条件是 $f(x)=A+\alpha(x)$，其中 $\alpha(x)$ 当 $x\to x_0$ 时为无穷小．
+\end{theorem}
+
+\begin{proof}
+必要性：令 $\alpha(x)=f(x)-A$，则任给 $\eps>0$，当 $0<\abs{x-x_0}<\delta$ 时 $\abs{\alpha(x)}=\abs{f(x)-A}<\eps$，故 $\alpha$ 是无穷小．充分性：设 $f(x)=A+\alpha(x)$，任给 $\eps>0$，存在 $\delta>0$，当 $0<\abs{x-x_0}<\delta$ 时 $\abs{\alpha(x)}<\eps$，于是 $\abs{f(x)-A}=\abs{\alpha(x)}<\eps$，故极限为 $A$．
+\end{proof}
+
+\begin{proposition}[无穷小的运算性质]\label{prop:ch04-infinitesimal}
+设 $\alpha,\beta$ 当 $x\to x_0$ 时都是无穷小，则 $\alpha\pm\beta$、$\alpha\beta$ 仍是无穷小；若 $g(x)$ 在 $x_0$ 的某去心邻域内有界，则 $g(x)\alpha(x)$ 也是无穷小．特别地，有限个无穷小之和、之积仍为无穷小，常数与无穷小之积仍为无穷小．
+\end{proposition}
+
+\begin{proof}
+由 $\alpha,\beta$ 是无穷小，对任意 $\eps>0$，存在 $\delta>0$，当 $0<\abs{x-x_0}<\delta$ 时 $\abs{\alpha(x)}<\eps$、$\abs{\beta(x)}<\eps$．于是 $\abs{\alpha(x)\pm\beta(x)}\leqslant\abs{\alpha(x)}+\abs{\beta(x)}<2\eps$，$\abs{\alpha(x)\beta(x)}<\eps^2$，故 $\alpha\pm\beta$、$\alpha\beta$ 是无穷小．若再有 $\abs{g(x)}\leqslant M$，则 $\abs{g(x)\alpha(x)}\leqslant M\abs{\alpha(x)}<M\eps$，故 $g\alpha$ 是无穷小．
+\end{proof}
+
+\begin{example}[有界函数与无穷小之积]\label{ex:ch04-bddinf}
+求 $\dlim_{x\to0}x\sin\dfrac1x$．
+\end{example}
+
+\begin{solution}
+当 $x\neq0$ 时 $\left|\sin\dfrac1x\right|\leqslant1$，即 $\sin\dfrac1x$ 在 $0$ 的去心邻域内有界，而 $x$ 当 $x\to0$ 时是无穷小．由命题~\ref{prop:ch04-infinitesimal}，$x\sin\dfrac1x$ 是无穷小，故 $\dlim_{x\to0}x\sin\dfrac1x=0$．
+\end{solution}
+
+\begin{definition}[无穷大]\label{def:ch04-infinity}
+设 $f$ 在 $x_0$ 的某去心邻域内有定义．若对任意给定的 $M>0$，总存在 $\delta>0$，使得当 $0<\abs{x-x_0}<\delta$ 时恒有 $\abs{f(x)}>M$，则称 $f(x)$ 当 $x\to x_0$ 时为\term{无穷大}，记作 $\dlim_{x\to x_0}f(x)=\infty$．若把 $\abs{f(x)}>M$ 换成 $f(x)>M$（或 $f(x)<-M$），则记作 $\dlim_{x\to x_0}f(x)=+\infty$（或 $-\infty$）．类似地可定义 $x\to x_0^\pm$ 与 $x\to\infty$ 时的无穷大．
+\end{definition}
+
+\begin{remark}
+记号 $\dlim_{x\to x_0}f(x)=\infty$ 只表示函数值的绝对值无限增大，并不意味着极限存在；无穷大不是数，不能不加分析地把它当作实数套用四则法则：有些形式有确定的结论，有些则是未定式（详见本节末的运算表）．要注意“无界”与“无穷大”不同：例如 $f(x)=x\sin x$ 当 $x\to+\infty$ 时无界（取 $x_k=2k\pi+\frac{\pi}{2}$ 得 $f(x_k)\to+\infty$），却不是无穷大（取 $y_k=2k\pi$ 得 $f(y_k)=0$）．
+\end{remark}
+
+\begin{theorem}[无穷大与无穷小的关系]\label{thm:ch04-inf-inf}
+设 $f$ 在 $x_0$ 的某去心邻域内恒不为零，则 $f$ 当 $x\to x_0$ 时为无穷大的充分必要条件是 $\dfrac{1}{f(x)}$ 当 $x\to x_0$ 时为无穷小．
+\end{theorem}
+
+\begin{proof}
+必要性：任给 $\eps>0$，取 $M=\dfrac1\eps$，存在 $\delta>0$，当 $0<\abs{x-x_0}<\delta$ 时 $\abs{f(x)}>M=\dfrac1\eps$，从而 $\left|\dfrac{1}{f(x)}\right|<\eps$．充分性：任给 $M>0$，取 $\eps=\dfrac1M$，存在 $\delta>0$，当 $0<\abs{x-x_0}<\delta$ 时 $\left|\dfrac{1}{f(x)}\right|<\dfrac1M$，即 $\abs{f(x)}>M$．
+\end{proof}
+
+\subsection{无穷小与无穷大的运算}\label{subsec:ch04-inf-algebra}
+
+无穷小与无穷大都是变量，不是数，它们的“四则运算”不能不加分析地照搬实数的运算律．先看无穷小．设 $\alpha,\beta$ 当 $x\to x_0$ 时都是无穷小，则
+\[
+\alpha\pm\beta,\qquad \alpha\beta,\qquad g\alpha\ (g\ \text{有界})
+\]
+仍是无穷小；有限个无穷小之和、之积仍是无穷小．但两个无穷小之商 $\alpha/\beta$ 不一定是无穷小：它可能是无穷小、非零常数、无穷大，也可能不存在．例如当 $x\to0$ 时，
+\[
+\frac{x^2}{x}=x\to0,\qquad
+\frac{x}{2x}=\frac12,\qquad
+\frac{x}{x^2}=\frac1x\to\infty,\qquad
+\frac{x\sin\frac1x}{x}=\sin\frac1x\ \text{不存在}.
+\]
+所以“$\dfrac00$”型是未定式，必须比较无穷小的阶（见 §4.7）或先变形，不能因为分子、分母都趋于零就断言商趋于零．
+
+对无穷大，先约定：$\infty$ 只表示 $\abs{f(x)}\to\infty$（符号未定）；$+\infty$、$-\infty$ 表示带符号的无穷大．由定义可以验证下表（“未定式”指结果不能只凭运算形式确定，必须看具体的函数）．
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{形式} & \textbf{结论} \\
+\midrule
+$(+\infty)+(+\infty)$ & $+\infty$ \\
+$(-\infty)+(-\infty)$ & $-\infty$ \\
+$\infty+\infty$、$(+\infty)+(-\infty)$ & 未定式 \\
+$\infty-\infty$、$(+\infty)-(+\infty)$、$(-\infty)-(-\infty)$ & 未定式 \\
+$\infty\cdot\infty$（即 $\abs{f}\to\infty,\ \abs{g}\to\infty$） & $\infty$（绝对值无穷大） \\
+$(+\infty)(+\infty)$、$(-\infty)(-\infty)$ & $+\infty$ \\
+$(+\infty)(-\infty)$ & $-\infty$ \\
+$\infty/\infty$、$\dfrac{+\infty}{+\infty}$、$\dfrac{-\infty}{-\infty}$ & 未定式 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+表中的“未定式”不是“没有答案”，而是说答案取决于具体的函数．例如当 $x\to+\infty$ 时，
+\[
+(x+1)-x=1,\qquad x^2-x\to+\infty,\qquad x-x^2\to-\infty,\qquad x-x=0
+\]
+都呈“$\infty-\infty$”的形式，却得到不同的结果；又如
+\[
+\frac{x}{x}=1,\qquad \frac{x^2}{x}=x\to+\infty,\qquad \frac{x}{x^2}=\frac1x\to0
+\]
+都呈“$\infty/\infty$”的形式．异号相减可以化为同号相加，例如 $(+\infty)-(-\infty)=+\infty$；而有限常数与无穷大相加仍是无穷大：$c+(+\infty)=+\infty$，$c+(-\infty)=-\infty$；非零常数 $c$ 与 $+\infty$ 或 $-\infty$ 相乘仍是无穷大（绝对值为 $\infty$），正负号按“同号得正、异号得负”确定．此外，当两个因子分别趋于 $0$ 与 $\infty$ 时，乘积（$0\cdot\infty$ 型）也是未定式，不能直接判为 $0$ 或 $\infty$．这些未定式的具体计算手法见 §4.8 的归纳．
+
+\section{极限的运算法则}
+
+有了无穷小的语言，极限的四则运算就归结为“无穷小的运算”．本节把常用法则一次建立起来．
+
+\begin{theorem}[四则运算法则]\label{thm:ch04-algebra}
+设 $\dlim_{x\to x_0}f(x)=A$，$\dlim_{x\to x_0}g(x)=B$，则（1）$\dlim_{x\to x_0}\bigl[f(x)\pm g(x)\bigr]=A\pm B$；（2）$\dlim_{x\to x_0}\bigl[f(x)g(x)\bigr]=AB$，特别地 $\dlim_{x\to x_0}\bigl[cf(x)\bigr]=cA$；（3）若 $B\neq0$，则 $\dlim_{x\to x_0}\dfrac{f(x)}{g(x)}=\dfrac{A}{B}$．
+\end{theorem}
+
+\begin{proof}
+由定理~\ref{thm:ch04-lim-inf}，可设 $f(x)=A+\alpha(x)$，$g(x)=B+\beta(x)$，其中 $\alpha,\beta$ 是无穷小．
+
+（1）$f(x)\pm g(x)=A\pm B+(\alpha\pm\beta)$，而 $\alpha\pm\beta$ 是无穷小，故极限为 $A\pm B$．
+
+（2）$f(x)g(x)=AB+(A\beta+B\alpha+\alpha\beta)$，由命题~\ref{prop:ch04-infinitesimal}，括号内各项都是无穷小，其和也是无穷小，故极限为 $AB$．
+
+（3）由 $B\neq0$ 及局部保号性，在 $x_0$ 的某去心邻域内 $\abs{g(x)}>\dfrac{\abs{B}}{2}$，从而 $\left|\dfrac{1}{g(x)B}\right|<\dfrac{2}{\abs{B}^2}$，即 $\dfrac{1}{g(x)B}$ 局部有界．又 $\dfrac{f(x)}{g(x)}-\dfrac{A}{B}=\dfrac{B\alpha-A\beta}{g(x)B}$，其中 $B\alpha-A\beta$ 是无穷小，它与局部有界的 $\dfrac{1}{g(x)B}$ 之积是无穷小，故 $\dlim_{x\to x_0}\dfrac{f(x)}{g(x)}=\dfrac{A}{B}$．
+\end{proof}
+
+\begin{corollary}[有理式的极限]\label{cor:ch04-poly}
+设 $P(x),Q(x)$ 为多项式，若 $Q(x_0)\neq0$，则 $\dlim_{x\to x_0}\dfrac{P(x)}{Q(x)}=\dfrac{P(x_0)}{Q(x_0)}$．
+\end{corollary}
+
+\begin{proof}
+由定义易证 $\dlim_{x\to x_0}x=x_0$、$\dlim_{x\to x_0}c=c$，对多项式的项数归纳并用四则法则即得 $P(x)\to P(x_0)$，同理 $Q(x)\to Q(x_0)\neq0$，再由商的法则得结论．
+\end{proof}
+
+\begin{theorem}[复合函数的极限]\label{thm:ch04-composite}
+设 $\dlim_{x\to x_0}g(x)=u_0$，且存在 $\delta_0>0$，使当 $0<\abs{x-x_0}<\delta_0$ 时 $g(x)\neq u_0$；又设 $\dlim_{u\to u_0}f(u)=A$，则 $\dlim_{x\to x_0}f\bigl(g(x)\bigr)=A$．
+\end{theorem}
+
+\begin{proof}
+任给 $\eps>0$，由 $\dlim_{u\to u_0}f(u)=A$ 存在 $\eta>0$，使当 $0<\abs{u-u_0}<\eta$ 时 $\abs{f(u)-A}<\eps$．对此 $\eta$，由 $\dlim_{x\to x_0}g(x)=u_0$ 存在 $\delta_1>0$，使当 $0<\abs{x-x_0}<\delta_1$ 时 $\abs{g(x)-u_0}<\eta$．取 $\delta=\min\set{\delta_0,\delta_1}$，则当 $0<\abs{x-x_0}<\delta$ 时 $0<\abs{g(x)-u_0}<\eta$，从而 $\abs{f(g(x))-A}<\eps$．
+\end{proof}
+
+\begin{remark}
+条件 $g(x)\neq u_0$ 不可少：取 $f(u)=\dfrac{u^2-1}{u-1}$（$u\neq1$），则 $\dlim_{u\to1}f(u)=2$；若 $g(x)\equiv1$，则 $f(g(x))$ 无定义．若 $f$ 在 $u_0$ 处连续（见下一章），此条件可去掉，此时 $\dlim f(g(x))=f\bigl(\dlim g(x)\bigr)$．
+\end{remark}
+
+\begin{example}[约去零因子与变量代换]\label{ex:ch04-rational}
+求（1）$\dlim_{x\to2}\dfrac{x^3-8}{x^2-4}$；（2）$\dlim_{x\to1}\dfrac{x-1}{\sqrt{x}-1}$．
+\end{example}
+
+\begin{solution}
+（1）当 $x\neq2$ 时 $\dfrac{x^3-8}{x^2-4}=\dfrac{(x-2)(x^2+2x+4)}{(x-2)(x+2)}=\dfrac{x^2+2x+4}{x+2}$，由推论~\ref{cor:ch04-poly}，极限为 $\dfrac{4+4+4}{2+2}=3$．
+
+（2）先说明 $x\to1$ 时 $\sqrt{x}\to1$：当 $x>0$ 且 $x\neq1$ 时 $\abs{\sqrt{x}-1}=\dfrac{\abs{x-1}}{\sqrt{x}+1}\leqslant\abs{x-1}$，故由定义得 $\dlim_{x\to1}\sqrt{x}=1$．令 $u=\sqrt{x}$，则 $x\to1$ 时 $u\to1$，且 $x\neq1$ 时 $u\neq1$，满足定理~\ref{thm:ch04-composite} 的条件，于是
+\[
+  \dlim_{x\to1}\frac{x-1}{\sqrt{x}-1}=\dlim_{u\to1}\frac{u^2-1}{u-1}=\dlim_{u\to1}(u+1)=2 .
+\]
+\end{solution}
+
+\begin{pitfall}[商的法则不能滥用]
+商的极限法则要求分母极限 $B\neq0$．若 $B=0$，不能套用该法则，更不能把 $\dfrac00$ 直接算成 $1$ 或 $0$：此时极限可能存在（如 $\dlim_{x\to0}\dfrac{x^2}{x}=0$、$\dlim_{x\to0}\dfrac{\sin x}{x}=1$），可能为无穷大（如 $\dlim_{x\to0}\dfrac{1}{x^2}=+\infty$），也可能不存在．此外，四则法则只适用于两个极限都存在的情形，不能把一个极限拆成两个不存在的极限之和或差．
+\end{pitfall}
+
+\section{极限存在准则}
+
+前面的法则都以“极限已经存在”为前提．判断极限是否存在，常用两条准则．
+
+\subsection{夹逼准则}
+
+\begin{theorem}[夹逼准则]\label{thm:ch04-squeeze}
+设存在 $\delta_0>0$，使当 $0<\abs{x-x_0}<\delta_0$ 时 $g(x)\leqslant f(x)\leqslant h(x)$，且 $\dlim_{x\to x_0}g(x)=\dlim_{x\to x_0}h(x)=A$，则 $\dlim_{x\to x_0}f(x)=A$．对 $x\to x_0^\pm$、$x\to\pm\infty$ 等情形有完全类似的结论．
+\end{theorem}
+
+\begin{proof}
+任给 $\eps>0$，存在 $\delta_1,\delta_2>0$，使当 $0<\abs{x-x_0}<\delta_1$ 时 $\abs{g(x)-A}<\eps$，当 $0<\abs{x-x_0}<\delta_2$ 时 $\abs{h(x)-A}<\eps$．取 $\delta=\min\set{\delta_0,\delta_1,\delta_2}$，则当 $0<\abs{x-x_0}<\delta$ 时 $A-\eps<g(x)\leqslant f(x)\leqslant h(x)<A+\eps$，故 $\abs{f(x)-A}<\eps$．
+\end{proof}
+
+\begin{example}[用夹逼准则求极限]\label{ex:ch04-squeeze}
+求 $\dlim_{x\to0}x^2\left(2+\sin\dfrac1x\right)$．
+\end{example}
+
+\begin{solution}
+当 $x\neq0$ 时 $-1\leqslant\sin\dfrac1x\leqslant1$，且 $x^2>0$，故 $x^2\leqslant x^2\left(2+\sin\dfrac1x\right)\leqslant3x^2$．而 $\dlim_{x\to0}x^2=\dlim_{x\to0}3x^2=0$，由夹逼准则，$\dlim_{x\to0}x^2\left(2+\sin\dfrac1x\right)=0$．
+\end{solution}
+
+\subsection{单调有界准则}
+
+\begin{theorem}[单调有界准则]\label{thm:ch04-monotone}
+（1）若 $f$ 在 $(a,b)$ 内单调递增且有上界，则 $\dlim_{x\to b^-}f(x)$ 存在且等于 $\sup_{x\in(a,b)}f(x)$；若 $f$ 在 $(a,b)$ 内单调递减且有下界，则 $\dlim_{x\to b^-}f(x)$ 也存在．（2）若 $f$ 在 $[a,+\infty)$ 上单调递增且有上界，则 $\dlim_{x\to+\infty}f(x)$ 存在；单调递减且有下界时同样存在．$x\to a^+$ 与 $x\to-\infty$ 的情形类似．
+\end{theorem}
+
+\begin{proof}
+只证（1）中递增的情形．由确界原理，$A=\sup_{x\in(a,b)}f(x)$ 存在且有限．任给 $\eps>0$，由上确界的定义存在 $x_1\in(a,b)$，使 $f(x_1)>A-\eps$．取 $\delta=b-x_1>0$，则当 $x_1<x<b$ 时 $A-\eps<f(x_1)\leqslant f(x)\leqslant A<A+\eps$，故 $\abs{f(x)-A}<\eps$，即极限为 $A$．其余情形对 $-f$ 或 $f(-x)$ 应用已证结论即可．
+\end{proof}
+
+\begin{example}[用单调有界准则证明极限存在]\label{ex:ch04-monotone}
+设 $f(x)=\dfrac{x}{1+x}$，证明 $\dlim_{x\to+\infty}f(x)$ 存在并求其值．
+\end{example}
+
+\begin{solution}
+当 $x>0$ 时 $f(x)=1-\dfrac{1}{1+x}$ 单调递增且 $0<f(x)<1$，由单调有界准则极限 $A$ 存在，且由保不等式性 $A\leqslant1$．另一方面，任给 $\eps>0$，当 $x>\dfrac1\eps-1$ 时 $f(x)>1-\eps$，仍由保不等式性得 $A\geqslant1-\eps$．由 $\eps$ 的任意性 $A\geqslant1$，故 $A=1$．
+\end{solution}
+
+数列的单调有界准则是定理~\ref{thm:ch04-monotone} 的特例：把 $\set{a_n}$ 看成定义在自然数上的函数即可．下一节将先用它建立 $\set{(1+1/n)^n}$ 的收敛性，再用夹逼准则过渡到连续变量的情形．
+
+\section{两个重要极限}
+
+\subsection{第一个重要极限}
+
+\begin{theorem}[第一个重要极限]\label{thm:ch04-sin}
+当角 $x$ 以弧度为单位时，
+\begin{equation}\label{eq:ch04-sin}
+  \lim_{x\to0}\frac{\sin x}{x}=1 .
+\end{equation}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=2.9]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (1,0);
+    \coordinate (B) at (40:1);
+    \coordinate (D) at (1,{tan(40)});
+    \fill[pitFrame!8] (O) -- (A) -- (D) -- cycle;
+    \fill[accent!7] (O) -- (A) arc (0:40:1) -- cycle;
+    \fill[solFrame!12] (O) -- (A) -- (B) -- cycle;
+    \draw[gray!35] (O) circle (1);
+    \draw[semithick] (O) -- (A);
+    \draw[semithick] (O) -- (B) -- (D);
+    \draw[semithick] (A) -- (D);
+    \draw[thick] (A) arc (0:40:1);
+    \draw[dashed] (B) -- ({cos(40)},0);
+    \draw[dashed] (B) -- (0,{sin(40)});
+    \draw (0.9,0) -- (0.9,0.1) -- (1,0.1);
+    \draw[->] (0.42,0) arc (0:40:0.42);
+    \node at (20:0.58) {$x$};
+    \node[below left,font=\small] at (O) {$O$};
+    \node[below,font=\small] at (A) {$A$};
+    \node[above left,font=\small] at (B) {$B$};
+    \node[right,font=\small] at (D) {$D$};
+    \node[left,font=\small] at (0,{sin(40)}) {$\sin x$};
+    \node[right,font=\small] at (1,{tan(40)/2}) {$\tan x$};
+    \draw[->,thick] (-0.12,0) -- (1.25,0) node[below] {$x$};
+    \draw[->,thick] (0,-0.12) -- (0,1.05) node[left] {$y$};
+  \end{tikzpicture}
+  \caption{第一个重要极限的几何证明（$0<x<\frac{\pi}{2}$）}
+  \label{fig:ch04-sin}
+\end{figure}
+
+\begin{proof}
+先设 $0<x<\dfrac{\pi}{2}$．在单位圆中（图~\ref{fig:ch04-sin}），$O$ 为圆心，$A=(1,0)$，$B=(\cos x,\sin x)$，过 $A$ 作圆的切线与射线 $OB$ 交于 $D=(1,\tan x)$．比较三块图形的面积：
+\[
+  S_{\triangle OAB}=\frac12\sin x,\qquad
+  S_{\text{扇形 }OAB}=\frac12x,\qquad
+  S_{\triangle OAD}=\frac12\tan x ,
+\]
+由 $\triangle OAB\subset$ 扇形 $OAB\subset\triangle OAD$（这里用到 $x$ 为弧度，扇形面积为 $\frac12x$）得
+\begin{equation}\label{eq:ch04-sin-squeeze}
+  \sin x<x<\tan x .
+\end{equation}
+在式~\eqref{eq:ch04-sin-squeeze} 中除以 $\sin x>0$ 得 $\cos x<\dfrac{\sin x}{x}<1$．又由 $1-\cos x=2\sin^2\dfrac x2$ 及式~\eqref{eq:ch04-sin-squeeze} 中的 $\sin\dfrac x2<\dfrac x2$，得
+\[
+  0\leqslant1-\cos x=2\sin^2\frac x2<2\left(\frac x2\right)^2=\frac{x^2}{2}\to0 ,
+\]
+故 $\cos x\to1$，由夹逼准则得 $\dlim_{x\to0^+}\dfrac{\sin x}{x}=1$．最后设 $-\dfrac{\pi}{2}<x<0$：此时 $\dfrac{\sin x}{x}=\dfrac{\sin(-x)}{-x}$，令 $t=-x\to0^+$ 即知左极限也等于 $1$，于是由定理~\ref{thm:ch04-onesided} 得式~\eqref{eq:ch04-sin}．
+\end{proof}
+
+\begin{example}[第一个重要极限的应用]\label{ex:ch04-trig}
+求（1）$\dlim_{x\to0}\dfrac{\sin3x}{x}$；（2）$\dlim_{x\to0}\dfrac{1-\cos x}{x^2}$．
+\end{example}
+
+\begin{solution}
+（1）当 $x\neq0$ 时 $\dfrac{\sin3x}{x}=3\cdot\dfrac{\sin3x}{3x}$．令 $u=3x$，则 $x\to0$ 时 $u\to0$ 且 $u\neq0$，由复合函数极限定理与式~\eqref{eq:ch04-sin} 得原极限为 $3\cdot1=3$．
+
+（2）由 $1-\cos x=2\sin^2\dfrac x2$ 得 $\dfrac{1-\cos x}{x^2}=\dfrac12\left(\dfrac{\sin(x/2)}{x/2}\right)^2$．令 $u=\dfrac x2\to0$，由式~\eqref{eq:ch04-sin} 及乘积法则得原极限为 $\dfrac12\cdot1^2=\dfrac12$．
+\end{solution}
+
+\begin{pitfall}[第一个重要极限不能张冠李戴]
+式~\eqref{eq:ch04-sin} 的本质是“同角的正弦与角之比”，即当 $\Box\to0$ 时 $\dfrac{\sin\Box}{\Box}\to1$，分子分母的“角”必须完全一致．例如 $\dlim_{x\to0}\dfrac{\sin3x}{x}=3$ 而不是 $1$；又如 $\dlim_{x\to\infty}\dfrac{\sin x}{x}=0$（有界函数与无穷小之积），与重要极限无关．使用前务必检查自变量趋向与角的对应关系．
+\end{pitfall}
+
+\subsection{第二个重要极限}
+
+\begin{theorem}[第二个重要极限]\label{thm:ch04-e}
+\begin{equation}\label{eq:ch04-e1}
+  \lim_{x\to\infty}\left(1+\frac1x\right)^x=\ee ,
+\end{equation}
+并且
+\begin{equation}\label{eq:ch04-e2}
+  \lim_{x\to0}(1+x)^{\frac1x}=\ee .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\textbf{第一步：$\set{a_n}$ 收敛，其中 $a_n=\left(1+\frac1n\right)^n$．}由二项式定理，
+\[
+  a_n=\sum_{k=0}^{n}\binom{n}{k}\frac{1}{n^k}
+  =\sum_{k=0}^{n}\frac{1}{k!}\prod_{j=1}^{k-1}\Bigl(1-\frac{j}{n}\Bigr) .
+\]
+固定 $k$ 时每个因子 $1-\frac jn$ 随 $n$ 增大而增大，且 $a_{n+1}$ 比 $a_n$ 多一个正项，故 $\set{a_n}$ 单调递增；又每个乘积小于 $1$，故
+\[
+  a_n<\sum_{k=0}^{n}\frac{1}{k!}\leqslant1+1+\frac12+\cdots+\frac{1}{2^{n-1}}<3 ,
+\]
+即 $\set{a_n}$ 有上界．由数列的单调有界准则，$\dlim_{n\to\infty}\left(1+\frac1n\right)^n=\ee$ 存在．
+
+\textbf{第二步：$x\to+\infty$ 时极限为 $\ee$．}设 $x\geqslant1$，$n=\lfloor x\rfloor$，则 $n\leqslant x<n+1$，且 $\dfrac{1}{n+1}<\dfrac1x\leqslant\dfrac1n$，于是
+\[
+  \Bigl(1+\frac{1}{n+1}\Bigr)^{n}\leqslant\Bigl(1+\frac1x\Bigr)^{x}\leqslant\Bigl(1+\frac1n\Bigr)^{n+1} .
+\]
+左右两端分别为 $\dfrac{a_{n+1}}{1+\frac1{n+1}}\to\ee$ 与 $a_n\left(1+\dfrac1n\right)\to\ee$（$x\to+\infty$ 时 $n\to+\infty$），由夹逼准则得结论．
+
+\textbf{第三步：$x\to-\infty$ 时极限为 $\ee$．}令 $t=-x\to+\infty$，则
+\[
+  \Bigl(1+\frac1x\Bigr)^{x}=\Bigl(1-\frac1t\Bigr)^{-t}
+  =\Bigl(1+\frac{1}{t-1}\Bigr)^{t-1}\Bigl(1+\frac{1}{t-1}\Bigr)\longrightarrow\ee\cdot1=\ee .
+\]
+
+\textbf{第四步：式~\eqref{eq:ch04-e2}．}令 $t=\dfrac1x$，则 $x\to0^\pm$ 时 $t\to\pm\infty$，且 $(1+x)^{1/x}=\Bigl(1+\dfrac1t\Bigr)^t\to\ee$，由定理~\ref{thm:ch04-onesided} 即得．
+\end{proof}
+
+\begin{example}[第二个重要极限的应用]\label{ex:ch04-e2}
+求 $\dlim_{x\to\infty}\left(1+\dfrac2x\right)^x$．
+\end{example}
+
+\begin{solution}
+令 $u=\dfrac x2$，则 $x\to\infty$ 时 $u\to\infty$，且 $x=2u$，由复合函数极限定理与式~\eqref{eq:ch04-e1}，
+\[
+  \dlim_{x\to\infty}\left(1+\frac2x\right)^x
+  =\dlim_{u\to\infty}\left[\Bigl(1+\frac1u\Bigr)^{u}\right]^{2}=\ee^2 .
+\]
+\end{solution}
+
+式~\eqref{eq:ch04-e1} 可以推广为：若 $\dlim_{x\to x_0}\alpha(x)=0$ 且 $\alpha(x)\neq0$，则 $\dlim_{x\to x_0}\bigl(1+\alpha(x)\bigr)^{1/\alpha(x)}=\ee$，即把底数凑成“$1+$ 无穷小”、指数凑成该无穷小的倒数即可．
+
+\section{无穷小的比较}
+
+虽然无穷小都趋于零，但两个无穷小之商可能趋于 $0$、为无穷大或不存在，说明它们趋于零的“快慢”可以相差很远：$x\to0$ 时 $x^2$ 比 $x$ 更快地趋于零，而 $\sin x$ 与 $x$ 几乎“同步”．把这种快慢差异定量化，就得到无穷小的阶，它是简化极限计算的有力工具．
+
+\begin{definition}[无穷小的阶]\label{def:ch04-order}
+设 $\alpha(x),\beta(x)$ 当 $x\to x_0$ 时都是无穷小，且在 $x_0$ 的某去心邻域内 $\beta(x)\neq0$．（1）若 $\dlim_{x\to x_0}\dfrac{\alpha(x)}{\beta(x)}=0$，则称 $\alpha$ 是比 $\beta$ \term{高阶}的无穷小，记作 $\alpha=o(\beta)$；（2）若 $\dlim_{x\to x_0}\dfrac{\alpha(x)}{\beta(x)}=c\neq0$（$c$ 为常数），则称 $\alpha$ 与 $\beta$ 是\term{同阶}无穷小，特别当 $c=1$ 时称 $\alpha$ 与 $\beta$ \term{等价}，记作 $\alpha\sim\beta$；（3）若该比为 $\infty$，则称 $\alpha$ 是比 $\beta$ \term{低阶}的无穷小；（4）若 $\dlim_{x\to x_0}\dfrac{\alpha(x)}{[\beta(x)]^k}=c\neq0$（$k>0$），则称 $\alpha$ 是关于 $\beta$ 的 $k$ 阶无穷小．
+\end{definition}
+
+\begin{theorem}[等价无穷小替换]\label{thm:ch04-replace}
+设当 $x\to x_0$ 时 $\alpha\sim\alpha'$，$\beta\sim\beta'$，且 $\alpha',\beta,\beta'$ 在去心邻域内不为零．若 $\dlim_{x\to x_0}\dfrac{\alpha'}{\beta'}=c$（$c$ 为常数或 $\infty$），则 $\dlim_{x\to x_0}\dfrac{\alpha}{\beta}=c$．
+\end{theorem}
+
+\begin{proof}
+由 $\alpha\sim\alpha'$、$\beta\sim\beta'$ 得 $\dlim\dfrac{\alpha}{\alpha'}=1$，$\dlim\dfrac{\beta'}{\beta}=1$．当 $c$ 为常数时，由乘积法则，
+\[
+  \frac{\alpha}{\beta}=\frac{\alpha}{\alpha'}\cdot\frac{\alpha'}{\beta'}\cdot\frac{\beta'}{\beta}\longrightarrow1\cdot c\cdot1=c .
+\]
+当 $c=\infty$ 时，$\left|\dfrac{\alpha'}{\beta'}\right|\to+\infty$，而另两个因子趋于 $1$，故乘积的绝对值也趋于 $+\infty$．
+\end{proof}
+
+\begin{remark}
+由此可知，求 $\dfrac{\alpha}{\beta}$ 型极限时，分子、分母中的\keyword{乘除因子}都可以换成等价的无穷小；但\keyword{加减项}不能随意替换，因为两个等价无穷小之差可能是更高阶的无穷小（见下面的易错点）．
+\end{remark}
+
+\begin{table}[htbp]
+  \centering
+  \caption{常用等价无穷小（$x\to0$）}
+  \label{tab:ch04-equiv}
+  \small
+  \begin{tabular}{lll}
+    \toprule
+    等价关系 & 常见推广 & 依据 \\
+    \midrule
+    $\sin x\sim x$ & $\sin ax\sim ax$ & 第一个重要极限 \\
+    $\tan x\sim x$ & $\tan ax\sim ax$ & $\tan x=\dfrac{\sin x}{\cos x}$ \\
+    $\arcsin x\sim x$ & $\arcsin ax\sim ax$ & 变量代换 \\
+    $\arctan x\sim x$ & $\arctan ax\sim ax$ & 变量代换 \\
+    $1-\cos x\sim\dfrac12x^2$ & $1-\cos ax\sim\dfrac12a^2x^2$ & 半角公式 \\
+    $\ln(1+x)\sim x$ & $\ln(1+ax)\sim ax$ & 对数函数的连续性 \\
+    $\ee^x-1\sim x$ & $\ee^{ax}-1\sim ax$ & 指数函数的连续性 \\
+    $(1+x)^{a}-1\sim ax$ & $\sqrt[n]{1+x}-1\sim\dfrac xn$ & $a\neq0$ \\
+    $\log_a(1+x)\sim\dfrac{x}{\ln a}$ & $a>0,\ a\neq1$ & 换底公式 \\
+    $x-\sin x\sim\dfrac{x^3}{6}$ & $\arcsin x-x\sim\dfrac{x^3}{6}$ & 高阶等价 \\
+    $\tan x-x\sim\dfrac{x^3}{3}$ & $x-\arctan x\sim\dfrac{x^3}{3}$ & 高阶等价 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+表~\ref{tab:ch04-equiv} 中前五项由两个重要极限直接得到，后几项用到对数函数与指数函数的连续性（下一章将证明），这里先列作结论使用．这些等价关系是极限计算中最常用的工具，应当熟记．
+
+\begin{pitfall}[加减项不能随意替换]
+在 $\dlim_{x\to0}\dfrac{\tan x-\sin x}{x^3}$ 中，若把分子两项分别替换为 $x-x=0$，会得到错误的 $0$．正确做法是先变形为乘积：$\tan x-\sin x=\tan x(1-\cos x)$，再用 $\tan x\sim x$、$1-\cos x\sim\dfrac{x^2}{2}$，得极限为 $\dfrac12$．原因是 $\tan x$ 与 $\sin x$ 是等价无穷小，它们的差是更高阶的无穷小，替换后这一阶的信息就丢失了．一般地，只有当分子（分母）中的各项替换后不会相互抵消时，才能逐项替换．
+\end{pitfall}
+
+\begin{example}[等价无穷小替换]\label{ex:ch04-replace}
+求 $\dlim_{x\to0}\dfrac{\tan x-\sin x}{x^3}$，并证明当 $x\to0$ 时 $\arcsin x\sim x$．
+\end{example}
+
+\begin{solution}
+（1）先提取公因式，把差化为积：$\tan x-\sin x=\tan x(1-\cos x)$．当 $x\to0$ 时 $\tan x\sim x$，$1-\cos x\sim\dfrac{x^2}{2}$，由替换定理，
+\[
+  \dlim_{x\to0}\frac{\tan x-\sin x}{x^3}
+  =\dlim_{x\to0}\frac{\tan x}{x}\cdot\frac{1-\cos x}{x^2}
+  =1\cdot\frac12=\frac12 .
+\]
+
+（2）令 $u=\arcsin x$，则 $x=\sin u$，且 $x\to0$ 时 $u\to0$，$x\neq0$ 时 $u\neq0$，于是由复合函数极限定理与式~\eqref{eq:ch04-sin}，
+\[
+  \dlim_{x\to0}\frac{\arcsin x}{x}=\dlim_{u\to0}\frac{u}{\sin u}=1 ,
+\]
+故 $\arcsin x\sim x$；同理 $\arctan x\sim x$．
+\end{solution}
+
+\section{极限计算的综合举例}
+
+计算函数极限的工具已经齐备：四则法则、复合函数极限、夹逼准则、两个重要极限与等价替换．实际计算时先直接代入；若出现未定式，再按类型选择变形手法．下表是常见未定式的归纳．
+
+\begin{table}[htbp]
+  \centering
+  \caption{常见未定式及其处理手法}
+  \label{tab:ch04-indeterminate}
+  \small
+  \begin{tabular}{llp{6.4cm}}
+    \toprule
+    类型 & 示例 & 常用手法 \\
+    \midrule
+    $\dfrac00$ & $\dlim_{x\to0}\dfrac{\sin x}{x}$ & 约去零因子、有理化、等价替换、用重要极限 \\
+    $\dfrac{\infty}{\infty}$ & $\dlim_{x\to\infty}\dfrac{3x^2+1}{2x^2-x}$ & 分子分母同除以最高次幂 \\
+    $\infty-\infty$ & $\dlim_{x\to\infty}\bigl(\sqrt{x^2+x}-x\bigr)$ & 有理化、通分、提取主部 \\
+    $0\cdot\infty$ & $\dlim_{x\to+\infty}x\sin\dfrac1x$ & 变形为商，再用等价替换 \\
+    $1^\infty$ & $\dlim_{x\to0}(1+3x)^{1/x}$ & 凑成 $1+$ 无穷小，用第二个重要极限 \\
+    $0^0$、$\infty^0$ & & 先取对数化为 $0\cdot\infty$ 型 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{tip}[计算极限的一般流程]
+先直接代入：得到确定的数即为极限；分母为零而分子不为零时考虑无穷大或单侧极限．再识别未定式类型（表~\ref{tab:ch04-indeterminate}）并选择变形：能约分先约分，有根式先有理化，见三角函数或指数函数用等价替换，见 $1^\infty$ 凑第二个重要极限．最后用四则法则收尾，并检查每一步所依据的条件是否满足．
+\end{tip}
+
+\begin{example}[$\infty/\infty$ 与 $\infty-\infty$ 型]\label{ex:ch04-infty}
+求（1）$\dlim_{x\to\infty}\dfrac{3x^3+2x-1}{x^3-x^2+1}$；（2）$\dlim_{x\to+\infty}\bigl(\sqrt{x^2+x}-x\bigr)$．
+\end{example}
+
+\begin{solution}
+（1）分子分母同除以 $x^3$：
+\[
+  \frac{3x^3+2x-1}{x^3-x^2+1}=\frac{3+\dfrac{2}{x^2}-\dfrac{1}{x^3}}{1-\dfrac1x+\dfrac{1}{x^3}} ,
+\]
+由 $\dlim_{x\to\infty}\dfrac1x=0$ 及四则法则，分子趋于 $3$，分母趋于 $1$，故极限为 $3$．
+
+（2）先有理化：$\sqrt{x^2+x}-x=\dfrac{x}{\sqrt{x^2+x}+x}=\dfrac{1}{\sqrt{1+\frac1x}+1}$，当 $x\to+\infty$ 时 $\dfrac1x\to0$，由复合函数极限得 $\sqrt{1+\frac1x}\to1$，故极限为 $\dfrac12$．
+\end{solution}
+
+\begin{example}[$1^\infty$ 型]\label{ex:ch04-oneinf}
+求 $\dlim_{x\to0}(\cos x)^{1/x^2}$．
+\end{example}
+
+\begin{solution}
+由例~\ref{ex:ch04-trig} 之（2）得 $\dlim_{x\to0}\dfrac{\cos x-1}{x^2}=-\dfrac12$．记 $\beta=\cos x-1$，则 $x\to0$ 时 $\beta\to0$，且在 $0$ 的充分小去心邻域内 $\beta\neq0$．由第二个重要极限，$(1+\beta)^{1/\beta}\to\ee$，而指数部分 $\dfrac{\beta}{x^2}=\dfrac{\cos x-1}{x^2}\to-\dfrac12$，故
+\[
+  \dlim_{x\to0}(\cos x)^{1/x^2}
+  =\dlim_{x\to0}\left[(1+\beta)^{1/\beta}\right]^{\beta/x^2}
+  =\ee^{-1/2}=\frac{1}{\sqrt{\ee}}
+\]
+（这里用到幂函数在正底数处关于指数的连续性，下一章将给出）．
+\end{solution}
+
+\begin{example}[$0\cdot\infty$ 型]\label{ex:ch04-zerotime}
+求 $\dlim_{x\to+\infty}x\sin\dfrac1x$．
+\end{example}
+
+\begin{solution}
+令 $u=\dfrac1x$，则 $x\to+\infty$ 时 $u\to0^+$，且 $x=\dfrac1u$，于是 $x\sin\dfrac1x=\dfrac{\sin u}{u}\to1$，由复合函数极限定理，原极限为 $1$．
+\end{solution}
+
+\begin{summary}
+本章要点：
+\begin{enumerate}[label=（\arabic*）,leftmargin=3.2em,itemsep=0.2em,topsep=0.25em]
+  \item 函数极限的两种定义：$x\to x_0$ 的 $\eps$-$\delta$ 定义与 $x\to\infty$ 的 $\eps$-$X$ 定义；单侧极限，且 $\dlim_{x\to x_0}f(x)=A\iffdef f(x_0^-)=f(x_0^+)=A$．
+  \item 极限的四条性质（唯一、局部有界、局部保号、保不等式）与四则法则、复合函数极限法则（注意分母极限非零、代换条件 $g(x)\neq u_0$）．
+  \item 函数极限与数列极限的归结原则：$\dlim_{x\to x_0}f(x)=A$ 当且仅当对任意满足 $x_n\to x_0$、$x_n\neq x_0$ 的点列都有 $f(x_n)\to A$；若两个点列给出的函数值极限不同，则函数极限不存在．
+  \item 无穷小与无穷大：$\dlim f=A\iffdef f=A+\alpha$（$\alpha$ 为无穷小）；有界函数与无穷小之积是无穷小；无穷大与无穷小互为倒数；无穷大一定无界，反之不然．无穷小之和、差、积仍是无穷小，但两个无穷小之商不一定；无穷大的和、差、积、商中有些有确定结论（如 $(+\infty)+(+\infty)=+\infty$、$\infty\cdot\infty=\infty$），有些是未定式（如 $\infty-\infty$、$\infty/\infty$）．
+  \item 两个准则（夹逼、单调有界）与两个重要极限 $\dlim_{x\to0}\dfrac{\sin x}{x}=1$、$\dlim_{x\to\infty}\bigl(1+\dfrac1x\bigr)^x=\ee$．
+  \item 无穷小的比较：高阶、同阶、等价与 $k$ 阶；等价替换只对乘除因子成立，加减项替换前必须先变形．计算时先判断未定式类型，再选相应方法．
+\end{enumerate}
+\end{summary}
+
+\begin{exercises}
+  \item 用 $\eps$-$\delta$ 定义证明 $\dlim_{x\to3}(2x-1)=5$．
+  \item 用 $\eps$-$\delta$ 定义证明 $\dlim_{x\to-1}\dfrac{x^2-1}{x+1}=-2$．
+  \item 用 $\eps$-$X$ 定义证明 $\dlim_{x\to\infty}\dfrac{x+1}{x-1}=1$．
+  \item 设 $f(x)=\begin{cases}x+2, & x<1,\\ x^2+1, & x\geqslant1,\end{cases}$ 求 $f(1^-)$ 与 $f(1^+)$，并讨论 $\dlim_{x\to1}f(x)$ 是否存在．
+  \item 证明 $f(x)=x\cos x$ 当 $x\to+\infty$ 时无界，但不是无穷大．
+  \item 计算：（1）$\dlim_{x\to0}\dfrac{\sin2x}{\tan3x}$；（2）$\dlim_{x\to0}\dfrac{1-\cos2x}{x^2}$；（3）$\dlim_{x\to\infty}\Bigl(1-\dfrac1x\Bigr)^{2x}$．
+  \item 用夹逼准则证明 $\dlim_{x\to0^+}x\left\lfloor\dfrac1x\right\rfloor=1$．
+  \item 设 $\dlim_{x\to x_0}f(x)=A>0$，证明存在 $\delta>0$，使当 $0<\abs{x-x_0}<\delta$ 时 $f(x)>\dfrac{A}{2}$．
+  \item 求 $\dlim_{x\to+\infty}\bigl(\sqrt{x^2+x+1}-\sqrt{x^2-x+1}\bigr)$．
+  \item 用两个点列证明 $\dlim_{x\to0}\cos\dfrac1x$ 不存在．
+  \item 用归结原则证明 $\dlim_{x\to+\infty}\dfrac{\sin x}{x}=0$．
+  \item 举例说明“$\infty-\infty$”与“$\infty/\infty$”都是未定式；并说明为什么 $(+\infty)+(+\infty)$ 与 $\infty\cdot\infty$ 不是未定式（这里 $\infty$ 表示绝对值无穷大）．
+  \item 当 $x\to0$ 时，$\alpha=x$、$\beta=x^2$、$\gamma=x\sin\dfrac1x$ 都是无穷小．分别讨论 $\dfrac{\alpha}{\beta}$、$\dfrac{\beta}{\alpha}$、$\dfrac{\gamma}{\alpha}$ 的极限，并说明“两个无穷小之商仍是无穷小”为什么不成立．
+\end{exercises}
+
+\begin{answers}
+  1. 取 $\delta=\dfrac{\eps}{2}$，则 $0<\abs{x-3}<\delta$ 时 $\abs{(2x-1)-5}=2\abs{x-3}<\eps$．
+
+  2. 当 $x\neq-1$ 时 $\dfrac{x^2-1}{x+1}=x-1$，故 $\left|\dfrac{x^2-1}{x+1}-(-2)\right|=\abs{x+1}$，取 $\delta=\eps$ 即可．
+
+  3. $\left|\dfrac{x+1}{x-1}-1\right|=\dfrac{2}{\abs{x-1}}$；当 $\abs{x}>2$ 时 $\abs{x-1}>\dfrac{\abs{x}}{2}$，故取 $X=\max\set{2,\dfrac{4}{\eps}}$ 即可．
+
+  4. $f(1^-)=3$，$f(1^+)=2$，左右极限不相等，故极限不存在．
+
+  5. 取 $x_k=2k\pi$ 得 $f(x_k)=2k\pi\to+\infty$，故无界；取 $y_k=2k\pi+\dfrac{\pi}{2}$ 得 $f(y_k)=0$，故不是无穷大．
+
+  6. （1）$\dfrac23$（$\sin2x\sim2x$，$\tan3x\sim3x$）；（2）$2$（$1-\cos2x\sim\dfrac{(2x)^2}{2}$）；（3）$\ee^{-2}$（令 $u=-\dfrac1x$）．
+
+  7. 记 $\theta=\dfrac1x-\left\lfloor\dfrac1x\right\rfloor$，则 $0\leqslant\theta<1$，且 $\left|x\left\lfloor\dfrac1x\right\rfloor-1\right|=\abs{\theta x}\leqslant\abs{x}$，故 $1-\abs{x}\leqslant x\left\lfloor\dfrac1x\right\rfloor\leqslant1+\abs{x}$，两端趋于 $1$，由夹逼准则得证．
+
+  8. 由局部保号性，取 $\eps=\dfrac{A}{2}$ 即得．
+
+  9. 原式 $=\dlim_{x\to+\infty}\dfrac{2x}{\sqrt{x^2+x+1}+\sqrt{x^2-x+1}}=\dlim_{x\to+\infty}\dfrac{2}{\sqrt{1+\frac1x+\frac1{x^2}}+\sqrt{1-\frac1x+\frac1{x^2}}}=1$．
+
+  10. 取 $x_n=\dfrac1{2n\pi}\to0$，则 $\cos\dfrac1{x_n}=1$；取 $y_n=\dfrac1{(2n+1)\pi}\to0$，则 $\cos\dfrac1{y_n}=-1$．两个极限不同，故 $\dlim_{x\to0}\cos\dfrac1x$ 不存在．
+
+  11. 任给 $x_n\to+\infty$，有 $0\leqslant\left|\dfrac{\sin x_n}{x_n}\right|\leqslant\dfrac1{x_n}\to0$，由夹逼准则 $\dfrac{\sin x_n}{x_n}\to0$；由归结原则，$\dlim_{x\to+\infty}\dfrac{\sin x}{x}=0$．
+
+  12. 当 $x\to+\infty$ 时，$(x+1)-x=1$、$x^2-x\to+\infty$、$x-x^2\to-\infty$，说明 $\infty-\infty$ 是未定式；$x/x=1$、$x^2/x\to+\infty$、$x/x^2\to0$，说明 $\infty/\infty$ 是未定式．若 $f\to+\infty$、$g\to+\infty$，则 $f+g\to+\infty$，故 $(+\infty)+(+\infty)=+\infty$ 确定；若 $\abs{f}\to\infty$、$\abs{g}\to\infty$，则 $\abs{fg}=\abs{f}\abs{g}\to\infty$，故 $\infty\cdot\infty=\infty$ 确定．
+
+  13. $\alpha/\beta=x/x^2=1/x\to\infty$；$\beta/\alpha=x^2/x=x\to0$；$\gamma/\alpha=(x\sin\frac1x)/x=\sin\frac1x$ 的极限不存在．三个商中一个为无穷大、一个为无穷小、一个不存在，所以两个无穷小之商不一定是无穷小．
+\end{answers}

@@ -1,0 +1,868 @@
+\section{反常积分}
+
+定积分的定义有两个前提：积分区间是\keyword{有限区间}，被积函数在区间上\keyword{有界}。但在实际问题中，这两个前提常常被打破：我们可能需要在无穷远处求和，例如求无界区域 $\set{(x,y)\mid x\ge1,\ 0\le y\le 1/x^2}$ 的面积；也可能遇到被积函数在区间端点附近无界的情形，例如 $\displaystyle\int_0^1\frac{\dd x}{\sqrt x}$。这类“越出定积分适用范围”的积分不能再按黎曼和直接定义，却都可以用\keyword{极限}来处理：先在一段有限区间上作定积分，再让区间的端点或瑕点按确定的方式趋近目标位置。这样得到的积分称为\term{反常积分}（\eng{improper integral}），也称广义积分。反常积分的全部内容可以概括为一句话：\textbf{先积分，再取极限；极限存在则收敛，否则发散}。
+
+\subsection{无穷限的反常积分}
+
+先看一个具体的例子。设 $f(x)=\dfrac1{x^2}$，考虑曲线 $y=f(x)$、$x$ 轴与直线 $x=1$ 所围成的、向右侧无限延伸的区域。它显然是无界区域，不能直接谈面积。但若在 $x=b\ (b>1)$ 处先截断，则在有限区间 $[1,b]$ 上曲边梯形的面积可以算出来：
+\[
+  A(b)=\int_1^b\frac{\dd x}{x^2}=\left[-\frac1x\right]_1^b=1-\frac1b .
+\]
+当 $b\to+\infty$ 时，$A(b)\to1$，于是可以自然地把这块无界区域的面积规定为 $1$。作为对比，用同样的办法处理 $y=\dfrac1x$：
+\[
+  \int_1^b\frac{\dd x}{x}=\ln b\longrightarrow+\infty\qquad(b\to+\infty),
+\]
+这时无论 $b$ 取得多大，面积都随 $b$ 无限增大，谈“面积”就没有意义了。图~\ref{fig:ch10b-improper} 画出了这两种情形的对照。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.25,>=Stealth]
+    \draw[->,accent] (-0.28,0) -- (6.25,0) node[below left] {$x$};
+    \draw[->,accent] (0,-0.28) -- (0,1.95) node[left] {$y$};
+    \fill[accent!20] (1,0) -- plot[domain=1:5.6,samples=120] (\x,{1/(\x*\x)}) -- (5.6,0) -- cycle;
+    \draw[thick,accent,domain=0.72:6.1,samples=140] plot (\x,{1/(\x*\x)});
+    \draw[thick,pitFrame,densely dashed,domain=1:6.1,samples=140] plot (\x,{1/\x});
+    \draw[accent] (1,0) -- (1,0.06) node[below,font=\scriptsize] {$1$};
+    \draw[accent] (2,0) -- (2,0.045) node[below,font=\scriptsize] {$2$};
+    \draw[accent] (3,0) -- (3,0.04) node[below,font=\scriptsize] {$3$};
+    \draw[accent] (4,0) -- (4,0.035) node[below,font=\scriptsize] {$4$};
+    \draw[accent] (-0.05,1) -- (0.05,1) node[left,font=\scriptsize] {$1$};
+    \draw[dashed,accent!70] (5.6,0) -- (5.6,{1/(5.6*5.6)});
+    \node[below,font=\scriptsize] at (5.6,0) {$b$};
+    \draw[->,accent] (5.75,0.42) -- (6.15,0.42) node[right,font=\scriptsize] {$+\infty$};
+    \node[accent,font=\footnotesize] at (2.55,0.62) {$y=\dfrac1{x^2}$};
+    \node[pitFrame,font=\footnotesize] at (2.05,1.53) {$y=\dfrac1x$};
+    \node[font=\footnotesize,fill=white,inner sep=1.5pt] at (4.15,1.12)
+      {阴影面积 $=1-\dfrac1b\to1$};
+  \end{tikzpicture}
+  \caption{无穷限反常积分的几何意义：$y=1/x^2$ 下方的无界区域面积为 $1$，而 $y=1/x$ 下方的无界区域面积为无穷}
+  \label{fig:ch10b-improper}
+\end{figure}
+
+由此引出下面的定义。
+
+\begin{definition}[无穷限的反常积分]\label{def:ch10b-inf}
+设函数 $f$ 在 $[a,+\infty)$ 上连续（或在该区间的任意有限部分上可积）。若极限
+\[
+  \lim_{b\to+\infty}\int_a^b f(x)\,\dd x
+\]
+存在且为有限数，则称反常积分 $\displaystyle\int_a^{+\infty}f(x)\,\dd x$ \term{收敛}，并把这个极限值定义为该反常积分的值，即
+\begin{equation}\label{eq:ch10b-inf}
+  \int_a^{+\infty}f(x)\,\dd x=\lim_{b\to+\infty}\int_a^b f(x)\,\dd x ;
+\end{equation}
+若上述极限不存在（包括极限为 $\pm\infty$ 的情形），则称该反常积分\term{发散}。类似地定义
+\[
+  \int_{-\infty}^b f(x)\,\dd x=\lim_{a\to-\infty}\int_a^b f(x)\,\dd x,
+\]
+以及
+\[
+  \int_{-\infty}^{+\infty}f(x)\,\dd x
+  =\int_{-\infty}^{c}f(x)\,\dd x+\int_c^{+\infty}f(x)\,\dd x,
+\]
+其中 $c$ 为任意实数；当右端两个积分都收敛时，才称左端的反常积分收敛，其值等于二者之和。
+\end{definition}
+
+\begin{remark}[几何意义与记号]\label{rem:ch10b-inf}
+收敛时，式~\eqref{eq:ch10b-inf} 的几何意义是：无界的区域也可以有有限的面积，面积的值由截断面积的极限给出。记号 $\displaystyle\int_a^{+\infty}$ 只是对定积分记号的沿用，它的真正含义是一个极限，因此书写时应当像式~\eqref{eq:ch10b-inf} 那样先取有限上限、再令其趋于 $+\infty$，而不能把 $+\infty$ 当作普通的数直接代入。
+\end{remark}
+
+\begin{tip}[反常积分的计算格式]\label{tip:ch10b-calc}
+计算反常积分通常分两步：先求出原函数 $F$，按牛顿–莱布尼茨公式算出 $\displaystyle\int_a^b f=F(b)-F(a)$，再对 $b$ 取极限。为省事常把两步合写成 $\Bigl[F(x)\Bigr]_a^{+\infty}$，但其中的“$F(+\infty)$”必须理解为极限 $\displaystyle\lim_{b\to+\infty}F(b)$，不能把 $+\infty$ 代进 $F$ 里算。
+\end{tip}
+
+\begin{example}[$p$-积分]\label{ex:ch10b-pinf}
+讨论反常积分 $\displaystyle\int_1^{+\infty}\frac{\dd x}{x^p}$ 的收敛性，其中 $p$ 为实常数。
+\end{example}
+\begin{solution}
+当 $p\ne1$ 时，$\dfrac{1}{x^p}=x^{-p}$ 的一个原函数是 $\dfrac{x^{1-p}}{1-p}$，于是
+\[
+  \int_1^b\frac{\dd x}{x^p}
+  =\left[\frac{x^{1-p}}{1-p}\right]_1^b
+  =\frac{b^{1-p}-1}{1-p}.
+\]
+若 $p>1$，则 $1-p<0$，从而 $b^{1-p}=\dfrac{1}{b^{p-1}}\to0$，积分值趋于 $\dfrac{1}{p-1}$，反常积分收敛；若 $p<1$，则 $1-p>0$，$b^{1-p}\to+\infty$，极限不存在，反常积分发散。
+
+当 $p=1$ 时，$\displaystyle\int_1^b\frac{\dd x}{x}=\ln b\longrightarrow+\infty$，同样发散。综上，
+\[
+  \int_1^{+\infty}\frac{\dd x}{x^p}=
+  \begin{cases}
+    \dfrac{1}{p-1}, & p>1,\\[2mm]
+    \text{发散}, & p\le1.
+  \end{cases}
+\]
+\end{solution}
+
+\begin{remark}[$p$-积分的结论]\label{rem:ch10b-p}
+例~\ref{ex:ch10b-pinf} 的结论值得记住：$\displaystyle\int_1^{+\infty}\frac{\dd x}{x^p}$ 当且仅当 $p>1$ 时收敛。临界值 $p=1$ 处，$\dfrac1x$ 的积分恰好发散，这说明被积函数趋于零的速度只要稍慢一点，面积就会变成无穷。后面的判别法将反复以 $p$-积分作为比较的“标尺”。
+\end{remark}
+
+\begin{example}[分部积分求反常积分]\label{ex:ch10b-xe}
+计算 $\displaystyle\int_0^{+\infty}x\ee^{-x}\,\dd x$。
+\end{example}
+\begin{solution}
+先求有限区间上的积分。取 $u=x$，$\dd v=\ee^{-x}\dd x$，则 $\dd u=\dd x$，$v=-\ee^{-x}$，由分部积分
+\[
+  \int_0^b x\ee^{-x}\,\dd x
+  =\Bigl[-x\ee^{-x}\Bigr]_0^b+\int_0^b\ee^{-x}\,\dd x
+  =-b\ee^{-b}+\Bigl[-\ee^{-x}\Bigr]_0^b
+  =-b\ee^{-b}+1-\ee^{-b}.
+\]
+当 $b\to+\infty$ 时，$\ee^{-b}\to0$，而
+\[
+  b\ee^{-b}=\frac{b}{\ee^b}\longrightarrow0,
+\]
+这一步可由洛必达法则得到（$\ee^b$ 比 $b$ 高阶地增长）。于是 $\displaystyle\int_0^{+\infty}x\ee^{-x}\,\dd x=1$。
+\end{solution}
+
+\subsection{无界函数的反常积分}
+
+另一类越界来自被积函数本身。例如 $\displaystyle\int_0^1\frac{\dd x}{\sqrt x}$，函数 $\dfrac{1}{\sqrt x}$ 在 $x=0$ 附近无界，黎曼和的定义失效。但在 $x=0$ 处“切掉”一小段后，积分照样可以算：
+\[
+  \int_{\eps}^{1}\frac{\dd x}{\sqrt x}
+  =\Bigl[2\sqrt x\Bigr]_\eps^1=2-2\sqrt\eps\longrightarrow2\qquad(\eps\to0^+).
+\]
+于是同样可以把 $2$ 规定为原积分的值。为了说清“切掉”的位置，需要先给出发散点的名称。
+
+\begin{definition}[瑕点与无界函数的反常积分]\label{def:ch10b-unbounded}
+设函数 $f$ 在点 $x_0$ 的任一去心邻域内无界，则称 $x_0$ 为 $f$ 的\term{瑕点}。设 $f$ 在 $(a,b]$ 上连续，且 $a$ 是瑕点。若极限
+\[
+  \lim_{\eps\to0^+}\int_{a+\eps}^{b}f(x)\,\dd x
+\]
+存在且为有限数，则称瑕积分 $\displaystyle\int_a^b f(x)\,\dd x$ \term{收敛}，并把这个极限定义为该瑕积分的值；否则称其\term{发散}。若瑕点是右端点 $b$，则用 $\displaystyle\lim_{\eps\to0^+}\int_a^{b-\eps}f(x)\,\dd x$ 定义。若瑕点 $c$ 在区间内部，则把积分拆成 $\displaystyle\int_a^c f+\int_c^b f$，仅当两个瑕积分都收敛时，才称原反常积分收敛，其值为二者之和。
+\end{definition}
+
+\begin{remark}[内部瑕点必须两边都收敛]\label{rem:ch10b-defect}
+内部瑕点处不能只取一个“整体”的极限。例如 $\displaystyle\int_{-1}^{1}\frac{\dd x}{x}$，按对称方式切除时
+\[
+  \lim_{\eps\to0^+}\left(\int_{-1}^{-\eps}\frac{\dd x}{x}+\int_{\eps}^{1}\frac{\dd x}{x}\right)
+  =\lim_{\eps\to0^+}\bigl(\ln\eps-\ln\eps\bigr)=0,
+\]
+这个值称为\term{柯西主值}。但两段瑕积分 $\displaystyle\int_0^1\frac{\dd x}{x}$ 与 $\displaystyle\int_{-1}^0\frac{\dd x}{x}$ 实际上都发散，所以按定义原反常积分\keyword{发散}。主值只是一个补充规定的数，不能代替积分本身的值。
+\end{remark}
+
+\begin{pitfall}[忽略瑕点会得出荒谬结果]\label{pit:ch10b-defect}
+考虑 $\displaystyle\int_{-1}^1\frac{\dd x}{x^2}$。被积函数在 $x=0$ 处无界，$0$ 是内部瑕点。若无视瑕点、硬套牛顿–莱布尼茨公式，会得到
+\[
+  \int_{-1}^{1}\frac{\dd x}{x^2}=\left[-\frac1x\right]_{-1}^1=-1-1=-2,
+\]
+面积竟然是负数，显然荒谬。正确做法是拆成两段：
+\[
+  \int_0^1\frac{\dd x}{x^2}
+  =\lim_{\eps\to0^+}\left[-\frac1x\right]_\eps^1=+\infty,
+\]
+故原积分发散。凡遇到无界的被积函数，都要先找瑕点、再分段取极限。
+\end{pitfall}
+
+\begin{example}[$p$-积分（瑕积分版）]\label{ex:ch10b-pdef}
+讨论瑕积分 $\displaystyle\int_0^1\frac{\dd x}{x^p}$ 的收敛性，其中 $p$ 为实常数。
+\end{example}
+\begin{solution}
+瑕点为 $x=0$。当 $p\ne1$ 时，
+\[
+  \int_\eps^1\frac{\dd x}{x^p}
+  =\left[\frac{x^{1-p}}{1-p}\right]_\eps^1
+  =\frac{1-\eps^{1-p}}{1-p}.
+\]
+若 $p<1$，则 $1-p>0$，$\eps^{1-p}\to0$，积分值趋于 $\dfrac{1}{1-p}$，瑕积分收敛；若 $p>1$，则 $1-p<0$，$\eps^{1-p}=\dfrac{1}{\eps^{p-1}}\to+\infty$，极限不存在，瑕积分发散。
+
+当 $p=1$ 时，$\displaystyle\int_\eps^1\frac{\dd x}{x}=-\ln\eps\longrightarrow+\infty$，瑕积分发散。综上，
+\[
+  \int_0^1\frac{\dd x}{x^p}=
+  \begin{cases}
+    \dfrac{1}{1-p}, & p<1,\\[2mm]
+    \text{发散}, & p\ge1.
+  \end{cases}
+\]
+\end{solution}
+
+\begin{example}[对数型瑕积分]\label{ex:ch10b-ln}
+计算 $\displaystyle\int_0^1\ln x\,\dd x$。
+\end{example}
+\begin{solution}
+瑕点为 $x=0$（$\ln x\to-\infty$）。取 $u=\ln x$，$\dd v=\dd x$，则 $\dd u=\dfrac{\dd x}{x}$，$v=x$，由分部积分
+\[
+  \int_\eps^1\ln x\,\dd x
+  =\Bigl[x\ln x\Bigr]_\eps^1-\int_\eps^1 x\cdot\frac{\dd x}{x}
+  =-\eps\ln\eps-1+\eps .
+\]
+由洛必达法则 $\displaystyle\lim_{\eps\to0^+}\eps\ln\eps
+=\lim_{\eps\to0^+}\frac{\ln\eps}{1/\eps}
+=\lim_{\eps\to0^+}\frac{1/\eps}{-1/\eps^2}
+=\lim_{\eps\to0^+}(-\eps)=0$，于是 $\displaystyle\int_0^1\ln x\,\dd x=-1$。
+几何上，$y=\ln x$ 在 $(0,1)$ 上与 $x$ 轴之间的无界区域面积为 $1$（取绝对值）。
+\end{solution}
+
+\begin{remark}[两类反常积分可以互化]\label{rem:ch10b-relation}
+在 $\displaystyle\int_1^{+\infty}f(x)\,\dd x$ 中令 $x=\dfrac1t$，则 $\dd x=-\dfrac{\dd t}{t^2}$；当 $x$ 从 $1$ 增到 $+\infty$ 时，$t$ 从 $1$ 减到 $0^+$，于是
+\[
+  \int_1^{+\infty}f(x)\,\dd x=\int_0^1\frac{1}{t^2}f\!\left(\frac1t\right)\dd t,
+\]
+右端是以 $t=0$ 为瑕点的瑕积分。所以“无穷限”与“无界函数”两种反常积分并没有本质区别，只是同一现象在变量替换下的两种面貌。例如取 $f(x)=\dfrac{1}{x^p}$ 时右端为 $\displaystyle\int_0^1t^{p-2}\,\dd t$，其收敛条件是 $p-2>-1$，即 $p>1$，与例~\ref{ex:ch10b-pinf} 的结论完全一致。
+\end{remark}
+
+\subsection{反常积分的收敛判别法}
+
+实际遇到的被积函数大多没有初等原函数，例如 $\ee^{-x^2}$、$\dfrac{\sin x}{x}$，此时无法通过求原函数来判断收敛性。基本想法是\keyword{比较}：把一个陌生的反常积分与已知敛散性的积分作比较，而 $p$-积分正是最常用的标尺。
+
+\begin{theorem}[比较判别法]\label{thm:ch10b-compare}
+设 $f,g$ 在 $[a,+\infty)$ 上连续，且
+\[
+  0\le f(x)\le g(x),\qquad x\ge a .
+\]
+则
+\begin{enumerate}
+  \item[(i)] 若 $\displaystyle\int_a^{+\infty}g(x)\,\dd x$ 收敛，则 $\displaystyle\int_a^{+\infty}f(x)\,\dd x$ 收敛，且
+  $\displaystyle\int_a^{+\infty}f\le\int_a^{+\infty}g$；
+  \item[(ii)] 若 $\displaystyle\int_a^{+\infty}f(x)\,\dd x$ 发散，则 $\displaystyle\int_a^{+\infty}g(x)\,\dd x$ 发散。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+记 $F(b)=\displaystyle\int_a^b f(x)\,\dd x$，$G(b)=\displaystyle\int_a^b g(x)\,\dd x$。由 $f\ge0$ 知 $F(b)$ 关于 $b$ 单调不减；由 $f\le g$ 知 $F(b)\le G(b)$ 对一切 $b\ge a$ 成立。若 $\displaystyle\int_a^{+\infty}g$ 收敛，则 $G(b)$ 有上界，从而 $F(b)$ 也有上界。由单调有界准则，$F(b)$ 收敛，即 $\displaystyle\int_a^{+\infty}f$ 收敛，并且 $F(b)\le G(b)$ 取极限得 $\displaystyle\int_a^{+\infty}f\le\int_a^{+\infty}g$。这就证明了 (i)。(ii) 是 (i) 的逆否命题。
+\end{proof}
+
+\begin{theorem}[极限比较判别法]\label{thm:ch10b-limit-cmp}
+设 $f,g$ 在 $[a,+\infty)$ 上连续，$f(x)\ge0$，$g(x)>0$，且
+\[
+  \lim_{x\to+\infty}\frac{f(x)}{g(x)}=L\qquad(0\le L\le+\infty).
+\]
+则
+\begin{enumerate}
+  \item[(i)] 若 $0<L<+\infty$，则 $\displaystyle\int_a^{+\infty}f$ 与 $\displaystyle\int_a^{+\infty}g$ 同时收敛或同时发散；
+  \item[(ii)] 若 $L=0$，则当 $\displaystyle\int_a^{+\infty}g$ 收敛时 $\displaystyle\int_a^{+\infty}f$ 收敛；
+  \item[(iii)] 若 $L=+\infty$，则当 $\displaystyle\int_a^{+\infty}g$ 发散时 $\displaystyle\int_a^{+\infty}f$ 发散。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+只证 (i)，其余同理。取 $\eps=\dfrac{L}{2}>0$，由极限定义，存在 $X\ge a$，使当 $x>X$ 时
+\[
+  \left|\frac{f(x)}{g(x)}-L\right|<\frac{L}{2},
+  \qquad\text{即}\qquad
+  \frac{L}{2}\,g(x)<f(x)<\frac{3L}{2}\,g(x).
+\]
+于是在 $[X,+\infty)$ 上 $f$ 与 $g$ 互相控制，由比较判别法，$\displaystyle\int_X^{+\infty}f$ 与 $\displaystyle\int_X^{+\infty}g$ 同时收敛或同时发散。而在 $[a,X]$ 上二者都是正常的定积分，反常积分的敛散性只由无穷远处的部分决定，故 (i) 成立。
+\end{proof}
+
+若把定理~\ref{thm:ch10b-compare} 与定理~\ref{thm:ch10b-limit-cmp} 中的 $[a,+\infty)$ 换成以 $x_0$ 为瑕点的区间，并把 $x\to+\infty$ 换成 $x\to x_0$，就得到\keyword{瑕积分}的相应判别法，证明完全一样。此外，被积函数变号时还可以借助绝对值。
+
+若 $\displaystyle\int_a^{+\infty}\abs{f(x)}\,\dd x$ 收敛，则称 $\displaystyle\int_a^{+\infty}f(x)\,\dd x$ \term{绝对收敛}；若 $\displaystyle\int_a^{+\infty}f(x)\,\dd x$ 收敛而 $\displaystyle\int_a^{+\infty}\abs{f(x)}\,\dd x$ 发散，则称其\term{条件收敛}。绝对收敛的反常积分必定收敛，这就是下面的定理。
+
+\begin{theorem}[绝对收敛蕴含收敛]\label{thm:ch10b-abs}
+若 $\displaystyle\int_a^{+\infty}\abs{f(x)}\,\dd x$ 收敛，则 $\displaystyle\int_a^{+\infty}f(x)\,\dd x$ 也收敛，且
+\[
+  \abs{\int_a^{+\infty}f(x)\,\dd x}\le\int_a^{+\infty}\abs{f(x)}\,\dd x .
+\]
+\end{theorem}
+\begin{proof}
+由 $0\le f+\abs f\le2\abs f$ 及比较判别法，$\displaystyle\int_a^{+\infty}\bigl(f+\abs f\bigr)\dd x$ 收敛。于是
+\[
+  \int_a^{+\infty}f(x)\,\dd x
+  =\int_a^{+\infty}\bigl(f+\abs f\bigr)\dd x-\int_a^{+\infty}\abs{f(x)}\,\dd x
+\]
+作为两个收敛积分之差也收敛。又由 $\abs{\displaystyle\int_a^b f}\le\displaystyle\int_a^b\abs f$，令 $b\to+\infty$ 即得绝对值不等式。
+\end{proof}
+
+\begin{example}[用比较判别法]\label{ex:ch10b-cmp}
+判断下列反常积分的收敛性：
+(1) $\displaystyle\int_1^{+\infty}\frac{2+\sin x}{x^2}\,\dd x$；
+(2) $\displaystyle\int_1^{+\infty}\frac{\dd x}{\sqrt{x^3+1}}$。
+\end{example}
+\begin{solution}
+(1) 对一切 $x\ge1$ 有 $0\le2+\sin x\le3$，故
+\[
+  0\le\frac{2+\sin x}{x^2}\le\frac{3}{x^2}.
+\]
+而 $\displaystyle\int_1^{+\infty}\frac{3\,\dd x}{x^2}=3\int_1^{+\infty}\frac{\dd x}{x^2}$ 收敛（$p=2>1$），由比较判别法，原积分收敛。
+
+(2) 当 $x\ge1$ 时 $\sqrt{x^3+1}\ge\sqrt{x^3}=x^{3/2}$，故
+\[
+  0<\frac{1}{\sqrt{x^3+1}}\le\frac{1}{x^{3/2}},
+\]
+而 $\displaystyle\int_1^{+\infty}x^{-3/2}\,\dd x$ 收敛（$p=\frac32>1$），故原积分收敛。也可以直接用极限比较法：取 $g(x)=x^{-3/2}$，则
+\[
+  \lim_{x\to+\infty}\frac{f(x)}{g(x)}
+  =\lim_{x\to+\infty}\frac{x^{3/2}}{\sqrt{x^3+1}}
+  =\lim_{x\to+\infty}\frac{1}{\sqrt{1+x^{-3}}}=1,
+\]
+同样得到收敛的结论。
+\end{solution}
+
+\begin{example}[瑕积分的收敛性]\label{ex:ch10b-cmpdef}
+判断下列瑕积分的收敛性：
+(1) $\displaystyle\int_0^1\frac{\dd x}{\sqrt{x+x^3}}$；
+(2) $\displaystyle\int_0^1\frac{\dd x}{\sqrt{x^2+x^3}}$。
+\end{example}
+\begin{solution}
+两题的瑕点都是 $x=0$，关键在于比较被积函数与 $x$ 的幂次。
+
+(1) 当 $0<x\le1$ 时 $\sqrt{x+x^3}\ge\sqrt x$，故
+\[
+  0<\frac{1}{\sqrt{x+x^3}}\le\frac{1}{\sqrt x}=x^{-1/2},
+\]
+而 $\displaystyle\int_0^1x^{-1/2}\,\dd x$ 收敛（$p=\frac12<1$），由比较判别法，原积分收敛。
+
+(2) 当 $0<x\le1$ 时
+\[
+  \sqrt{x^2+x^3}=x\sqrt{1+x}\le\sqrt2\,x,
+  \qquad\text{故}\qquad
+  \frac{1}{\sqrt{x^2+x^3}}\ge\frac{1}{\sqrt2\,x}.
+\]
+而 $\displaystyle\int_0^1\frac{\dd x}{x}$ 发散（$p=1$），由比较判别法，原积分发散。
+\end{solution}
+
+\begin{example}[绝对收敛]
+判断 $\displaystyle\int_1^{+\infty}\frac{\sin x}{x^2}\,\dd x$ 与 $\displaystyle\int_1^{+\infty}\frac{\sin x}{x}\,\dd x$ 的收敛性，并指出二者的区别。
+\end{example}
+\begin{solution}
+对第一个积分，有
+\[
+  \abs{\frac{\sin x}{x^2}}\le\frac{1}{x^2},
+\]
+而 $\displaystyle\int_1^{+\infty}\frac{\dd x}{x^2}$ 收敛，故由比较判别法 $\displaystyle\int_1^{+\infty}\frac{\sin x}{x^2}\,\dd x$ 绝对收敛，再由定理~\ref{thm:ch10b-abs} 知它本身收敛。
+
+对第二个积分，先用分部积分：
+\[
+  \int_1^b\frac{\sin x}{x}\,\dd x
+  =\left[-\frac{\cos x}{x}\right]_1^b-\int_1^b\frac{\cos x}{x^2}\,\dd x
+  =\cos1-\frac{\cos b}{b}-\int_1^b\frac{\cos x}{x^2}\,\dd x .
+\]
+由 $\abs{\cos b/b}\le1/b\to0$ 及 $\displaystyle\int_1^{+\infty}\frac{\cos x}{x^2}\,\dd x$ 绝对收敛知，右端当 $b\to+\infty$ 时极限存在，故第二个积分收敛。但它的绝对值积分发散：在 $\left[k\pi+\frac{\pi}{4},k\pi+\frac{3\pi}{4}\right]$ 上 $\abs{\sin x}\ge\dfrac{\sqrt2}{2}$，诸区间长度均为 $\dfrac{\pi}{2}$ 且其中 $x\le(k+1)\pi$，故
+\[
+  \int_1^{+\infty}\frac{\abs{\sin x}}{x}\,\dd x
+  \ge\frac{\sqrt2}{4}\sum_{k=1}^{+\infty}\frac{1}{k+1}=+\infty .
+\]
+所以第二个积分\keyword{条件收敛}：它本身收敛，但绝对值积分发散。
+\end{solution}
+
+\begin{tip}[判别反常积分的流程]\label{tip:ch10b-flow}
+判别一个反常积分通常按四步走：(1) 化成标准形，找出所有“危险点”——无穷远的端点与瑕点，内部瑕点要先把积分拆开；(2) 用等价无穷小或泰勒公式找出被积函数在危险点附近的主部，形如 $\dfrac{C}{(x-a)^p}$ 或 $\dfrac{C}{x^p}$；(3) 用 $p$-积分的两个结论定出收敛的临界指数；(4) 需要严格书写时，用比较判别法或极限比较判别法给出不等式。例如 $\dfrac{\ln(1+x)}{x^{3/2}}\sim x^{-1/2}\ (x\to0^+)$，故 $\displaystyle\int_0^1\frac{\ln(1+x)}{x^{3/2}}\,\dd x$ 收敛；而 $\dfrac{1}{\sqrt{x(1-x)}}$ 在两端的主部都是 $x^{-1/2}$ 型，故 $\displaystyle\int_0^1\frac{\dd x}{\sqrt{x(1-x)}}$ 也收敛。
+\end{tip}
+
+\section{定积分的应用}
+
+定积分起源于曲边梯形的面积，但它的价值远不止于面积。凡是可以“分割、近似、求和、取极限”的量，原则上都能写成定积分。本节先用\term{元素法}（微元法）把这一想法提炼成可以操作的步骤，再依次讨论平面图形的面积、立体的体积、曲线的弧长、几类物理量，最后介绍定积分的近似计算。
+
+\subsection{元素法}
+
+设某个量 $U$ 分布在区间 $[a,b]$ 上，并且对区间具有\keyword{可加性}：把 $[a,b]$ 分成若干小区间，各部分对应的量之和等于 $U$。取一个典型的小区间 $[x,x+\Delta x]$，若能把对应的部分量 $\Delta U$ 写成
+\[
+  \Delta U=f(x)\,\Delta x+o(\Delta x)\qquad(\Delta x\to0),
+\]
+那么 $f(x)\Delta x$ 就是 $\Delta U$ 的线性主部，也就是 $U$ 作为上限函数的微分：$\dd U=f(x)\,\dd x$。把所有这些微分沿区间“累加”，就得到 $U$。这一想法之所以严格成立，依据的是牛顿–莱布尼茨公式。
+
+\begin{proposition}[元素法原理]\label{prop:ch10b-element}
+设量 $U$ 在 $[a,b]$ 上具有可加性，记 $U(x)$ 为 $U$ 在 $[a,x]$ 上的部分量，则 $U(a)=0$。若 $U$ 在 $[a,b]$ 上可导，且 $\dd U=f(x)\,\dd x$（即 $U'(x)=f(x)$），则
+\[
+  U=U(b)=\int_a^b f(x)\,\dd x .
+\]
+\end{proposition}
+\begin{proof}
+由 $U'(x)=f(x)$ 及牛顿–莱布尼茨公式，
+\[
+  U(b)-U(a)=\int_a^b U'(x)\,\dd x=\int_a^b f(x)\,\dd x .
+\]
+又 $U(a)=0$，故 $U=\displaystyle\int_a^b f(x)\,\dd x$。
+\end{proof}
+
+命题~\ref{prop:ch10b-element} 表明：元素法并不是新的积分技巧，而是“微分是增量的线性主部”这一事实在求总量时的应用——只要写对了微分 $\dd U=f(x)\dd x$，剩下的就是算一个定积分。
+
+\begin{tip}[元素法的四个步骤]\label{tip:ch10b-element}
+(1) 选定积分变量 $x$ 与积分区间 $[a,b]$；\quad
+(2) 在小区间 $[x,x+\dd x]$ 上“以常代变、以直代曲”，写出部分量的近似值；\quad
+(3) 略去比 $\dd x$ 高阶的无穷小，得到微元 $\dd U=f(x)\,\dd x$；\quad
+(4) 从 $a$ 到 $b$ 积分，$U=\displaystyle\int_a^b f(x)\,\dd x$。
+其中第 (3) 步是关键：微元 $\dd U$ 必须与被求量 $U$ 同量纲。比如此后求面积时 $\dd A$ 的单位是 $\mathrm{m}^2$，求功时 $\dd W$ 的单位是 $\mathrm{J}$，量纲不符就说明微元写错了。
+\end{tip}
+
+\begin{example}[线密度与细杆质量]\label{ex:ch10b-rod}
+一根长为 $2\,\mathrm{m}$ 的细杆，其线密度（单位长度的质量）为 $\rho(x)=1+x^2\,\mathrm{kg/m}$，其中 $x$ 为到杆一端的距离（$\mathrm{m}$）。求杆的质量。
+\end{example}
+\begin{solution}
+在距离端点 $x$ 处取长为 $\dd x$ 的小段，在这一小段上密度可视为常数 $\rho(x)$，故质量微元
+\[
+  \dd m=\rho(x)\,\dd x=(1+x^2)\,\dd x\qquad(\mathrm{kg}),
+\]
+这正是“以常代变”的做法。于是杆的质量为
+\[
+  m=\int_0^2(1+x^2)\,\dd x
+  =\left[x+\frac{x^3}{3}\right]_0^2
+  =2+\frac83=\frac{14}{3}\approx4.67\ (\mathrm{kg}).
+\]
+\end{solution}
+
+\subsection{平面图形的面积}
+
+设 $f,g$ 在 $[a,b]$ 上连续且 $f(x)\ge g(x)$。由曲线 $y=f(x)$、$y=g(x)$ 与直线 $x=a$、$x=b$ 围成的图形，在 $x$ 处取宽为 $\dd x$ 的竖条，其上端在 $y=f(x)$、下端在 $y=g(x)$，高为 $f(x)-g(x)$，故面积微元为 $\dd A=[f(x)-g(x)]\dd x$。积分得
+\begin{equation}\label{eq:ch10b-area}
+  A=\int_a^b\bigl[f(x)-g(x)\bigr]\dd x .
+\end{equation}
+这就是“\keyword{上曲线减下曲线}”的公式。若两曲线在区间内部有交点，则应分区间计算，或统一写成 $A=\displaystyle\int_a^b\abs{f(x)-g(x)}\,\dd x$，以保证面积非负。
+
+若图形由左右两段曲线 $x=\varphi(y)$、$x=\psi(y)$（$\varphi(y)\le\psi(y)$，$c\le y\le d$）围成，则把 $y$ 作为积分变量，面积微元是水平窄条，$\dd A=[\psi(y)-\varphi(y)]\dd y$，于是
+\[
+  A=\int_c^d\bigl[\psi(y)-\varphi(y)\bigr]\dd y\qquad(\text{右减左}).
+\]
+
+当曲线由参数方程 $x=x(t)$、$y=y(t)$ 给出时，由换元公式 $\dd x=x'(t)\,\dd t$ 得
+\begin{equation}\label{eq:ch10b-area-param}
+  A=\int_{t_1}^{t_2}y(t)\,x'(t)\,\dd t
+  \qquad\bigl(y(t)\ge0,\ x'(t)\ \text{不变号}\bigr),
+\end{equation}
+其中 $t_1,t_2$ 分别对应曲线的左右端点；若右端为负，取绝对值即可。
+
+当曲线由极坐标方程 $r=r(\theta)$ 给出时，用射线 $\theta$ 与 $\theta+\dd\theta$ 截出一个小曲边扇形，它近似于半径为 $r(\theta)$、圆心角为 $\dd\theta$ 的扇形，面积微元为
+\[
+  \dd A=\frac12r^2(\theta)\,\dd\theta,
+\]
+于是
+\begin{equation}\label{eq:ch10b-area-polar}
+  A=\frac12\int_\alpha^\beta r^2(\theta)\,\dd\theta .
+\end{equation}
+
+\begin{example}[两曲线围成的面积]\label{ex:ch10b-area1}
+求由抛物线 $y=x^2$ 与直线 $y=x$ 所围成的图形面积。
+\end{example}
+\begin{solution}
+由 $x^2=x$ 得交点 $(0,0)$ 与 $(1,1)$。在 $(0,1)$ 内 $x>x^2$，故直线在上、抛物线在下（图~\ref{fig:ch10b-area}）。取 $x$ 为积分变量，竖条的高为 $x-x^2$、宽为 $\dd x$，面积微元 $\dd A=(x-x^2)\,\dd x$，于是
+\[
+  A=\int_0^1(x-x^2)\,\dd x
+  =\left[\frac{x^2}{2}-\frac{x^3}{3}\right]_0^1
+  =\frac12-\frac13=\frac16 .
+\]
+用 $y$ 作积分变量检验：图形的左边界为 $x=y$，右边界为 $x=\sqrt y$，故
+$A=\displaystyle\int_0^1(\sqrt y-y)\,\dd y=\frac23-\frac12=\frac16$，一致。
+\end{solution}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.55,>=Stealth]
+    \fill[accent!20] plot[domain=0:1,samples=60] (\x,\x) -- plot[domain=1:0,samples=60] (\x,{\x*\x}) -- cycle;
+    \draw[->,accent] (-0.14,0) -- (1.5,0) node[below left] {$x$};
+    \draw[->,accent] (0,-0.14) -- (0,1.5) node[left] {$y$};
+    \draw[thick,accent,domain=0:1.32,samples=2] plot (\x,\x);
+    \draw[thick,exFrame,domain=0:1.22,samples=90] plot (\x,{\x*\x});
+    \draw[dashed,accent!80] (0.55,0) -- (0.55,0.55);
+    \draw[dashed,accent!80] (0.55,0.3025) -- (0.72,0.3025);
+    \fill (1,1) circle (1.4pt);
+    \node[font=\scriptsize,above left] at (1,1) {$(1,1)$};
+    \node[font=\scriptsize,below] at (0.55,0) {$x$};
+    \draw[decorate,decoration={brace,amplitude=3.5pt},accent]
+      (0.62,0.3025) -- (0.62,0.55) node[midway,right=4pt,font=\tiny] {$x-x^2$};
+    \draw[decorate,decoration={brace,amplitude=3.5pt,mirror},accent]
+      (0.5,-0.05) -- (0.6,-0.05) node[midway,below=3pt,font=\tiny] {$\dd x$};
+    \node[accent,font=\footnotesize,above left] at (1.18,1.12) {$y=x$};
+    \node[exFrame,font=\footnotesize,right] at (1.02,0.86) {$y=x^2$};
+    \node[font=\footnotesize,align=left] at (1.16,0.28) {面积\\ $A=\dfrac16$};
+  \end{tikzpicture}
+  \caption{曲线 $y=x$ 与 $y=x^2$ 围成的图形及其竖条面积微元 $\dd A=(x-x^2)\,\dd x$}
+  \label{fig:ch10b-area}
+\end{figure}
+
+\begin{example}[极坐标表示的面积：心形线]\label{ex:ch10b-cardioid-area}
+求心形线 $r=a(1+\cos\theta)\ (a>0)$ 所围图形的面积。
+\end{example}
+\begin{solution}
+曲线关于极轴对称，$\theta$ 从 $0$ 连续变到 $2\pi$ 恰好把封闭曲线描出一次。由极坐标面积公式~\eqref{eq:ch10b-area-polar}，
+\[
+  A=\frac12\int_0^{2\pi}r^2\,\dd\theta
+  =\frac{a^2}{2}\int_0^{2\pi}(1+\cos\theta)^2\,\dd\theta
+  =\frac{a^2}{2}\int_0^{2\pi}\bigl(1+2\cos\theta+\cos^2\theta\bigr)\dd\theta .
+\]
+由 $\displaystyle\int_0^{2\pi}\cos\theta\,\dd\theta=0$ 与 $\displaystyle\int_0^{2\pi}\cos^2\theta\,\dd\theta=\pi$ 得
+\[
+  A=\frac{a^2}{2}(2\pi+0+\pi)=\frac{3\pi a^2}{2} .
+\]
+\end{solution}
+
+\begin{pitfall}[面积公式的三个注意点]\label{pit:ch10b-area}
+(1) 直角坐标公式的被积函数必须是\keyword{上曲线减下曲线}。若两曲线在区间内有交点，必须分区间计算，或统一写成 $\abs{f(x)-g(x)}$，否则正负相消会得到错误的面积。
+(2) 参数方程面积公式要求 $x'(t)$ 不变号、$y(t)\ge0$。若曲线不满足这些条件，应把它分成单调段，或先取绝对值再积分。
+(3) 极坐标面积公式中的角度范围必须与曲线被描出的次数一致。例如心形线取 $0\le\theta\le2\pi$ 得到整个图形，面积 $\dfrac{3\pi a^2}{2}$；若只取 $0\le\theta\le\pi$，得到的只是上半部分，面积为 $\dfrac{3\pi a^2}{4}$。
+\end{pitfall}
+
+\subsection{旋转体的体积}
+
+平面图形绕某条直线旋转一周所得立体称为\term{旋转体}。求它的体积有两种常用的切片方式：垂直于旋转轴切片，得到\keyword{圆盘}或\keyword{垫圈}；平行于旋转轴切片，得到\keyword{柱壳}。
+
+设 $f$ 在 $[a,b]$ 上连续且 $f(x)\ge0$，曲线 $y=f(x)$ 与 $x$ 轴之间的图形绕 $x$ 轴旋转。垂直于 $x$ 轴、坐标为 $x$ 的截面是半径为 $f(x)$ 的圆，面积为 $\pi f^2(x)$；在 $x$ 处厚为 $\dd x$ 的薄片近似一个圆柱，体积微元 $\dd V=\pi f^2(x)\,\dd x$，于是
+\begin{equation}\label{eq:ch10b-disk}
+  V=\pi\int_a^b f^2(x)\,\dd x .
+\end{equation}
+若旋转的是两条曲线 $y=R(x)$ 与 $y=r(x)$（$R(x)\ge r(x)\ge0$）之间的图形，则截面是外半径为 $R(x)$、内半径为 $r(x)$ 的垫圈，面积微元为 $\pi\bigl[R^2(x)-r^2(x)\bigr]\dd x$，于是
+\begin{equation}\label{eq:ch10b-washer}
+  V=\pi\int_a^b\bigl[R^2(x)-r^2(x)\bigr]\dd x .
+\end{equation}
+
+若图形（$0\le a\le x\le b$，$0\le y\le f(x)$）绕 $y$ 轴旋转，竖直切片旋转一周扫出一个薄柱壳：半径约为 $x$，高为 $f(x)$，厚为 $\dd x$，其体积约等于侧面积 $2\pi x f(x)$ 乘以厚度 $\dd x$，因此
+\begin{equation}\label{eq:ch10b-shell}
+  V=2\pi\int_a^b x\,f(x)\,\dd x .
+\end{equation}
+公式~\eqref{eq:ch10b-disk}、\eqref{eq:ch10b-washer} 与 \eqref{eq:ch10b-shell} 该怎么选？原则是让切片方向与旋转轴\keyword{垂直}时用圆盘（垫圈）法，让切片方向与旋转轴\keyword{平行}时用柱壳法，同时选择使积分更容易的那个。同一条曲线绕同一条轴旋转，两种算法必须得到相同的体积，这一点可以用来检验计算。
+
+\begin{example}[圆盘法：球的体积]\label{ex:ch10b-ball}
+设半径为 $R$ 的球由半圆 $y=\sqrt{R^2-x^2}\ (-R\le x\le R)$ 绕 $x$ 轴旋转而成（图~\ref{fig:ch10b-disk}）。求球的体积。
+\end{example}
+\begin{solution}
+垂直于 $x$ 轴、坐标为 $x$ 的截面是半径为 $\sqrt{R^2-x^2}$ 的圆盘，面积为 $\pi(R^2-x^2)$，厚为 $\dd x$ 的薄片体积微元为
+\[
+  \dd V=\pi(R^2-x^2)\,\dd x .
+\]
+由式~\eqref{eq:ch10b-disk}，
+\[
+  V=\pi\int_{-R}^{R}(R^2-x^2)\,\dd x
+  =\pi\left[R^2x-\frac{x^3}{3}\right]_{-R}^{R}
+  =\pi\left(\frac{2R^3}{3}+\frac{2R^3}{3}\right)=\frac{4\pi R^3}{3}.
+\]
+若 $R$ 以米为单位，则体积的单位为立方米（$\mathrm{m}^3$）。
+\end{solution}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.85,>=Stealth]
+    \draw[->,accent] (-0.35,0) -- (6.1,0) node[below left] {$x$};
+    \draw[->,accent] (0,-3.1) -- (0,3.35) node[left] {$y$};
+    \draw[thick,accent,domain=1:4.6,samples=80] plot (\x,{0.6+0.9*sqrt(\x-0.5)});
+    \draw[thick,accent!50,dashed,domain=1:4.6,samples=80] plot (\x,{-(0.6+0.9*sqrt(\x-0.5))});
+    \draw[dashed,accent!70] (1,0) -- (1,{0.6+0.9*sqrt(0.5)});
+    \draw[dashed,accent!70] (4.6,0) -- (4.6,{0.6+0.9*sqrt(4.1)});
+    \fill[accent!30] (2.8,0) ellipse (0.13 and 1.965);
+    \draw[accent!80!black] (2.8,0) ellipse (0.13 and 1.965);
+    \node[below,font=\scriptsize] at (1,0) {$a$};
+    \node[below,font=\scriptsize] at (4.6,0) {$b$};
+    \draw[decorate,decoration={brace,amplitude=4pt,mirror},accent]
+      (2.66,-0.1) -- (2.94,-0.1) node[midway,below=4pt,font=\scriptsize] {$\dd x$};
+    \node[font=\footnotesize,align=left] at (0.95,2.95)
+      {薄片近似为圆盘：\\ 半径 $f(x)$，厚 $\dd x$，\\ $\dd V=\pi f^2(x)\,\dd x$};
+    \node[accent,font=\footnotesize] at (3.75,2.75) {$y=f(x)$};
+    \node[font=\scriptsize,below right] at (4.85,0.02) {旋转轴};
+  \end{tikzpicture}
+  \caption{圆盘法：垂直于 $x$ 轴的截面是半径为 $f(x)$ 的圆盘，$\dd V=\pi f^2(x)\,\dd x$}
+  \label{fig:ch10b-disk}
+\end{figure}
+
+\begin{example}[垫圈法]\label{ex:ch10b-washer}
+求由 $y=x$ 与 $y=x^2$ 围成的图形绕 $x$ 轴旋转所得立体的体积。
+\end{example}
+\begin{solution}
+两曲线的交点为 $(0,0)$ 与 $(1,1)$。在 $[0,1]$ 上 $x\ge x^2$，故垂直于 $x$ 轴的截面是外半径为 $R(x)=x$、内半径为 $r(x)=x^2$ 的垫圈，面积为 $\pi(x^2-x^4)$。由式~\eqref{eq:ch10b-washer}，
+\[
+  V=\pi\int_0^1(x^2-x^4)\,\dd x
+  =\pi\left[\frac{x^3}{3}-\frac{x^5}{5}\right]_0^1
+  =\pi\left(\frac13-\frac15\right)=\frac{2\pi}{15}.
+\]
+\end{solution}
+
+\begin{example}[柱壳法]\label{ex:ch10b-shell}
+求由曲线 $y=2x-x^2$ 与 $x$ 轴围成的图形绕 $y$ 轴旋转所得立体的体积。
+\end{example}
+\begin{solution}
+$y=2x-x^2=x(2-x)$，在 $[0,2]$ 上非负，故图形位于 $0\le x\le2$、$0\le y\le2x-x^2$。在 $x$ 处取宽为 $\dd x$、高为 $2x-x^2$ 的竖条，它绕 $y$ 轴旋转一周扫成一个薄柱壳，半径约为 $x$、高为 $2x-x^2$、厚为 $\dd x$（图~\ref{fig:ch10b-shell}），体积微元为
+\[
+  \dd V=2\pi x(2x-x^2)\,\dd x .
+\]
+由式~\eqref{eq:ch10b-shell}，
+\[
+  V=2\pi\int_0^2(2x^2-x^3)\,\dd x
+  =2\pi\left[\frac{2x^3}{3}-\frac{x^4}{4}\right]_0^2
+  =2\pi\left(\frac{16}{3}-4\right)=\frac{8\pi}{3}.
+\]
+用垫圈法检验：对每个 $y\in[0,1]$，水平截面是垫圈，面积为
+\[
+  \pi\left[\bigl(1+\sqrt{1-y}\bigr)^2-\bigl(1-\sqrt{1-y}\bigr)^2\right]=4\pi\sqrt{1-y},
+  \qquad
+  V=\int_0^1 4\pi\sqrt{1-y}\,\dd y=\frac{8\pi}{3},
+\]
+与柱壳法的结果一致。
+\end{solution}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.9,>=Stealth]
+    \draw[->,accent] (-3.3,0) -- (5.9,0) node[below left] {$x$};
+    \draw[->,accent] (0,-0.85) -- (0,4.3) node[left] {$y$};
+    \draw[thick,accent,domain=0.15:4.6,samples=80] plot (\x,{0.5+0.75*sqrt(\x)});
+    \fill[accent!30] (2.6,0) -- (2.6,1.709) -- (2.85,1.766) -- (2.85,0) -- cycle;
+    \draw[accent!70!black] (2.6,0) -- (2.6,1.709) (2.85,0) -- (2.85,1.766);
+    \draw[->,accent,dashed] (2.72,0.2) arc[start angle=0,end angle=180,x radius=2.72,y radius=0.35];
+    \draw[<->,accent] (0,-0.55) -- (2.72,-0.55) node[midway,below,font=\scriptsize] {$x$};
+    \draw[->,accent!70,thin] (3.75,1.62) -- (2.92,1.7);
+    \node[font=\scriptsize] at (3.95,1.72) {$\dd x$};
+    \node[font=\footnotesize,align=center] at (2.35,3.55)
+      {薄柱壳：半径 $x$，高 $f(x)$，厚 $\dd x$\\[1pt]
+       $\dd V\approx2\pi x\,f(x)\,\dd x$};
+    \node[accent,font=\footnotesize] at (1.15,1.35) {$y=f(x)$};
+    \node[font=\scriptsize] at (1.35,0.42) {绕 $y$ 轴旋转一周};
+  \end{tikzpicture}
+  \caption{柱壳法：距 $y$ 轴为 $x$ 的竖条绕 $y$ 轴旋转一周，扫出体积约 $2\pi x f(x)\,\dd x$ 的薄柱壳}
+  \label{fig:ch10b-shell}
+\end{figure}
+
+\begin{history}[托里拆利小号]\label{his:ch10b-trumpet}
+把曲线 $y=\dfrac1x\ (x\ge1)$ 绕 $x$ 轴旋转，得到一个向右无限延伸、越来越细的“小号”，它由托里拆利（E. Torricelli）在 1643 年前后发现。按本节公式，它的体积是反常积分
+\[
+  V=\pi\int_1^{+\infty}\frac{\dd x}{x^2}=\pi,
+\]
+竟然是有限的！但侧面积微元 $2\pi y\,\dd s$（下一小节将说明 $\dd s=\sqrt{1+y'^2}\,\dd x$）导致
+\[
+  S=2\pi\int_1^{+\infty}\frac1x\sqrt{1+\frac{1}{x^4}}\,\dd x
+  \ge2\pi\int_1^{+\infty}\frac{\dd x}{x}=+\infty .
+\]
+于是出现了著名的悖论：把小号灌满只需 $\pi$ 单位的油漆，把它的内表面刷一遍却需要无穷多的油漆。这一“体积有限而面积无穷”的怪现象提醒我们：反常积分的敛散性不能凭直觉判断，必须逐项验证。
+\end{history}
+
+\subsection{平行截面面积已知的立体体积}
+
+有些立体不是旋转体，但垂直于某个方向的截面面积容易求出。设立体夹在垂直于 $x$ 轴的两个平面 $x=a$ 与 $x=b$ 之间，且垂直于 $x$ 轴的截面面积为 $A(x)$（$A$ 连续）。在 $x$ 处厚为 $\dd x$ 的薄片近似为底面积为 $A(x)$、高为 $\dd x$ 的柱体，体积微元 $\dd V=A(x)\,\dd x$，于是
+\begin{equation}\label{eq:ch10b-xsection}
+  V=\int_a^b A(x)\,\dd x .
+\end{equation}
+用这个公式时，关键是先把截面面积 $A(x)$ 写成 $x$ 的函数；至于截面是什么形状，并不要求。
+
+\begin{example}[椭球体的体积]\label{ex:ch10b-ellipsoid}
+求椭球 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}\le1$ 的体积，其中 $a,b,c>0$。
+\end{example}
+\begin{solution}
+固定 $x\ (-a\le x\le a)$，用垂直于 $x$ 轴的平面截椭球，截线满足
+\[
+  \frac{y^2}{b^2}+\frac{z^2}{c^2}\le1-\frac{x^2}{a^2},
+\]
+这是一个半轴分别为 $b\sqrt{1-\dfrac{x^2}{a^2}}$ 与 $c\sqrt{1-\dfrac{x^2}{a^2}}$ 的椭圆，其面积为
+\[
+  A(x)=\pi b c\left(1-\frac{x^2}{a^2}\right).
+\]
+由式~\eqref{eq:ch10b-xsection}，
+\[
+  V=\int_{-a}^{a}\pi bc\left(1-\frac{x^2}{a^2}\right)\dd x
+  =\pi bc\left[x-\frac{x^3}{3a^2}\right]_{-a}^{a}
+  =\pi bc\left(2a-\frac{2a}{3}\right)=\frac{4\pi abc}{3}.
+\]
+取 $a=b=c=R$ 时得球的体积 $\dfrac{4\pi R^3}{3}$，与例~\ref{ex:ch10b-ball} 一致。
+\end{solution}
+
+\subsection{平面曲线的弧长}
+
+设曲线由 $y=f(x)\ (a\le x\le b)$ 给出，$f$ 有连续导数。在 $x$ 处取长为 $\dd x$ 的一小段，由“以直代曲”，这一小段曲线可以用它在该点的切线代替；切线的水平增量为 $\dd x$、竖直增量为 $\dd y=f'(x)\,\dd x$，由勾股定理，小弧段的长度为
+\[
+  \dd s=\sqrt{(\dd x)^2+(\dd y)^2}=\sqrt{1+f'^2(x)}\,\dd x,
+\]
+称 $\dd s$ 为\term{弧微分}。积分得弧长
+\begin{equation}\label{eq:ch10b-arc}
+  s=\int_a^b\sqrt{1+f'^2(x)}\,\dd x .
+\end{equation}
+注意被积函数 $\sqrt{1+f'^2(x)}\ge1$，这与“曲线总比它的水平投影长”这一直观相符。
+
+若曲线由参数方程 $x=x(t)$、$y=y(t)\ (\alpha\le t\le\beta)$ 给出，则 $\dd x=x'(t)\,\dd t$，$\dd y=y'(t)\,\dd t$，故
+\begin{equation}\label{eq:ch10b-arc-param}
+  s=\int_\alpha^\beta\sqrt{x'^2(t)+y'^2(t)}\,\dd t .
+\end{equation}
+若曲线由极坐标方程 $r=r(\theta)\ (\alpha\le\theta\le\beta)$ 给出，把 $x=r\cos\theta$、$y=r\sin\theta$ 代入上式，可得
+\[
+  \dd x=(r'\cos\theta-r\sin\theta)\,\dd\theta,\qquad
+  \dd y=(r'\sin\theta+r\cos\theta)\,\dd\theta,
+\]
+于是 $\dd x^2+\dd y^2=(r^2+r'^2)\,\dd\theta^2$，从而
+\begin{equation}\label{eq:ch10b-arc-polar}
+  s=\int_\alpha^\beta\sqrt{r^2(\theta)+r'^2(\theta)}\,\dd\theta .
+\end{equation}
+
+\begin{example}[直角坐标下的弧长]\label{ex:ch10b-arc1}
+求曲线 $y=\dfrac23x^{3/2}$ 在 $0\le x\le1$ 上的弧长。
+\end{example}
+\begin{solution}
+$y'=x^{1/2}$，故 $\sqrt{1+y'^2}=\sqrt{1+x}$。由式~\eqref{eq:ch10b-arc}，
+\[
+  s=\int_0^1\sqrt{1+x}\,\dd x
+  =\left[\frac23(1+x)^{3/2}\right]_0^1
+  =\frac23\bigl(2\sqrt2-1\bigr)\approx0.609 .
+\]
+\end{solution}
+
+\begin{example}[摆线的弧长]\label{ex:ch10b-cycloid-arc}
+求摆线 $x=a(t-\sin t)$、$y=a(1-\cos t)$ 一拱（$0\le t\le2\pi$）的弧长，其中 $a>0$。
+\end{example}
+\begin{solution}
+先算 $x'=a(1-\cos t)$，$y'=a\sin t$，于是
+\[
+  x'^2+y'^2=a^2\bigl[(1-\cos t)^2+\sin^2t\bigr]
+  =a^2(2-2\cos t)=4a^2\sin^2\frac t2 .
+\]
+因为 $0\le t\le2\pi$ 时 $\sin\dfrac t2\ge0$，所以 $\sqrt{x'^2+y'^2}=2a\sin\dfrac t2$。由式~\eqref{eq:ch10b-arc-param}，
+\[
+  s=\int_0^{2\pi}2a\sin\frac t2\,\dd t
+  =2a\left[-2\cos\frac t2\right]_0^{2\pi}
+  =8a .
+\]
+这一结果与参数 $a$ 成正比，符合相似性：摆线放大 $k$ 倍，弧长也放大 $k$ 倍。
+\end{solution}
+
+\subsection{定积分的物理应用}
+
+定积分在物理中的应用同样遵循元素法：把连续分布的物理量切成小块，在每一小块上“近似为常数”，写出微元，再积分。下面列出几种常见情形。
+
+\textbf{变力做功}\quad 若物体在变力 $F(x)$ 作用下沿 $x$ 轴由 $a$ 移到 $b$，则位移微元 $\dd x$ 上做的功为 $\dd W=F(x)\,\dd x$，故
+\begin{equation}\label{eq:ch10b-work}
+  W=\int_a^b F(x)\,\dd x .
+\end{equation}
+若力与位移方向成角，只需把 $F(x)$ 换为力在位移方向上的分量即可。功的单位是焦耳（$\mathrm{J}$）。
+
+\textbf{液体静压力}\quad 液体中深度为 $h$ 处的压强为 $p=\gamma h$，其中 $\gamma=\rho g$ 是液体的比重（水的比重约为 $9.8\times10^3\,\mathrm{N/m^3}$）。若一块竖直放置的薄板在深度 $h$ 处的宽度为 $l(h)$，则高为 $\dd h$ 的水平窄条面积为 $l(h)\,\dd h$，它受到的静压力为 $\dd P=\gamma h\,l(h)\,\dd h$，故
+\begin{equation}\label{eq:ch10b-pressure}
+  P=\int_c^d\gamma h\,l(h)\,\dd h,
+\end{equation}
+其中 $c,d$ 是薄板所处深度的范围。压力的单位是牛顿（$\mathrm{N}$）。
+
+\textbf{质心与形心}\quad 设均匀薄板由 $y=f(x)$ 与 $y=g(x)$（$f\ge g$）以及 $x=a$、$x=b$ 围成，面密度为常数。竖条微元的质量为 $(f-g)\,\dd x$（这里把面密度取为 $1$），其形心位于横坐标 $x$、纵坐标 $\dfrac{f(x)+g(x)}{2}$ 处，于是薄板的形心坐标 $(\bar x,\bar y)$ 满足
+\begin{equation}\label{eq:ch10b-centroid}
+  \bar x=\frac1A\int_a^b x\bigl[f(x)-g(x)\bigr]\dd x,
+  \qquad
+  \bar y=\frac1{2A}\int_a^b\bigl[f^2(x)-g^2(x)\bigr]\dd x,
+\end{equation}
+其中 $A=\displaystyle\int_a^b\bigl[f(x)-g(x)\bigr]\dd x$ 是面积。若薄板的面密度不是常数，只需把上述各式中的 $(f-g)\dd x$ 换成质量微元 $\dd m$。
+
+\textbf{函数的平均值}\quad 对连续函数 $f$，称
+\begin{equation}\label{eq:ch10b-mean}
+  \bar f=\frac1{b-a}\int_a^b f(x)\,\dd x
+\end{equation}
+为 $f$ 在 $[a,b]$ 上的\term{平均值}。由积分中值定理，存在 $\xi\in[a,b]$ 使 $f(\xi)=\bar f$。几何上，以 $\bar f$ 为高、$b-a$ 为宽的矩形与曲线 $y=f(x)$ 下方的曲边梯形面积相等。例如 $f(x)=\sin x$ 在 $[0,\pi]$ 上的平均值为
+\[
+  \bar f=\frac1{\pi}\int_0^{\pi}\sin x\,\dd x
+  =\frac1\pi\bigl(1+1\bigr)=\frac{2}{\pi}\approx0.637 .
+\]
+
+\begin{example}[变力做功：弹簧]\label{ex:ch10b-spring}
+一弹簧的劲度系数为 $k=100\,\mathrm{N/m}$。求将弹簧从自然长度拉伸 $0.2\,\mathrm{m}$ 时克服弹力所做的功。
+\end{example}
+\begin{solution}
+设伸长量为 $x\,(\mathrm{m})$，由胡克定律，弹力大小为 $kx$，方向与伸长方向相反，因此克服弹力所需的外力为 $F(x)=kx$。在 $[\xi,\xi+\dd\xi]$ 这段位移上，力可视为常数，做功微元 $\dd W=k\xi\,\dd\xi$（$\mathrm{J}$）。由式~\eqref{eq:ch10b-work}，
+\[
+  W=\int_0^{0.2}100x\,\dd x
+  =100\cdot\frac{x^2}{2}\Bigg|_0^{0.2}
+  =100\times0.02=2\ (\mathrm{J}).
+\]
+\end{solution}
+
+\begin{example}[液体静压力：矩形闸门]\label{ex:ch10b-pressure}
+一矩形闸门宽 $2\,\mathrm{m}$、高 $3\,\mathrm{m}$，上沿与水面齐平。求闸门一侧所受的水压力（水的比重 $\gamma=9.8\times10^3\,\mathrm{N/m^3}$）。
+\end{example}
+\begin{solution}
+设 $h$ 为深度（$\mathrm{m}$）。在深度 $h$ 处取高为 $\dd h$ 的水平窄条，其面积为 $2\,\dd h$，该处压强为 $\gamma h$，故压力微元
+\[
+  \dd P=\gamma h\cdot2\,\dd h=2\gamma h\,\dd h\qquad(\mathrm{N}).
+\]
+由式~\eqref{eq:ch10b-pressure}，
+\[
+  P=\int_0^3 2\gamma h\,\dd h
+  =2\gamma\cdot\frac{h^2}{2}\Bigg|_0^3
+  =9\gamma
+  =9\times9.8\times10^3=8.82\times10^4\ (\mathrm{N}),
+\]
+方向垂直于闸门、指向闸门内侧。
+\end{solution}
+
+\subsection{定积分的近似计算}
+
+有些函数的原函数不能用初等函数表示，例如 $\ee^{-x^2}$、$\dfrac{\sin x}{x}$、$\dfrac1{\ln x}$；有些函数则只以表格或图形的形式给出。此时无法用牛顿–莱布尼茨公式求定积分，只能做\term{数值积分}。最基本的方法是梯形法与辛普森法，它们都来自元素法：用简单的图形代替曲边梯形。
+
+将 $[a,b]$ 分成 $n$ 等份，步长 $h=\dfrac{b-a}{n}$，节点 $x_i=a+ih$，记 $f_i=f(x_i)$。在第 $i$ 个小区间 $[x_{i-1},x_i]$ 上用弦代替曲线，得到的是梯形，其面积为 $\dfrac h2(f_{i-1}+f_i)$。把这些梯形面积相加，得\term{梯形公式}
+\begin{equation}\label{eq:ch10b-trapezoid}
+  T_n=\frac h2\Bigl[f_0+2(f_1+f_2+\cdots+f_{n-1})+f_n\Bigr].
+\end{equation}
+若 $f$ 在 $[a,b]$ 上有连续二阶导数，则其余项满足
+\[
+  \abs{R_T}\le\frac{(b-a)M_2}{12}h^2,\qquad M_2=\max_{a\le x\le b}\abs{f''(x)},
+\]
+即误差与 $h^2$ 同阶：步长减半，误差约缩小到原来的四分之一。
+
+\term{辛普森公式}（抛物线法）把相邻两个小区间合在一起处理：过三点 $(x_{2i},f_{2i})$、$(x_{2i+1},f_{2i+1})$、$(x_{2i+2},f_{2i+2})$ 作抛物线，用抛物线下的面积代替曲线下的面积。要求 $n$ 为偶数，此时
+\begin{equation}\label{eq:ch10b-simpson}
+  S_n=\frac h3\Bigl[f_0+4f_1+2f_2+4f_3+\cdots+2f_{n-2}+4f_{n-1}+f_n\Bigr],
+\end{equation}
+系数按 $1,4,2,4,2,\ldots,4,1$ 的规律排列。若 $f$ 有四阶连续导数，则
+\[
+  \abs{R_S}\le\frac{(b-a)M_4}{180}h^4,\qquad M_4=\max_{a\le x\le b}\abs{f^{(4)}(x)}.
+\]
+误差与 $h^4$ 同阶，所以同样步长下辛普森公式的精度比梯形公式高得多。
+
+为便于对照，把两种公式用于同一个积分：取 $f(x)=\dfrac{1}{1+x^2}$、$[a,b]=[0,1]$、$n=4$，则步长 $h=0.25$，各节点的函数值如表~\ref{tab:ch10b-approx} 所示。
+
+\begin{table}[htbp]
+  \centering
+  \caption{被积函数 $f(x)=\dfrac{1}{1+x^2}$ 在节点处的值}
+  \label{tab:ch10b-approx}
+  \begin{tabular}{cccccc}
+    \toprule
+    $x_i$ & $0$ & $0.25$ & $0.5$ & $0.75$ & $1$ \\
+    \midrule
+    $f(x_i)$ & $1$ & $0.941176$ & $0.8$ & $0.64$ & $0.5$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{example}[用两种公式计算 $\pi$]\label{ex:ch10b-pi}
+用 $n=4$ 的梯形公式与辛普森公式计算 $\displaystyle\int_0^1\frac{\dd x}{1+x^2}$ 的近似值，并与精确值 $\dfrac{\pi}{4}$ 比较。
+\end{example}
+\begin{solution}
+由表~\ref{tab:ch10b-approx} 的数据，按梯形公式~\eqref{eq:ch10b-trapezoid}，
+\[
+  T_4=\frac{0.25}{2}\Bigl[1+2(0.941176+0.8+0.64)+0.5\Bigr]
+  =0.125\times6.262352=0.782794 .
+\]
+由辛普森公式~\eqref{eq:ch10b-simpson}，
+\[
+  S_4=\frac{0.25}{3}\Bigl[1+4(0.941176)+2(0.8)+4(0.64)+0.5\Bigr]
+  =\frac{1}{12}\times9.424704=0.785392 .
+\]
+精确值为 $\dfrac{\pi}{4}=0.785398\ldots$。梯形公式的误差约为 $-2.6\times10^{-3}$，而辛普森公式的误差约为 $-6\times10^{-6}$，比前者小三个数量级，与两种方法误差阶的差别相符。
+\end{solution}
+
+\begin{remark}[误差阶与精度选择]\label{rem:ch10b-error-order}
+梯形公式与辛普森公式的误差分别是 $O(h^2)$ 与 $O(h^4)$。若要用梯形公式达到 $10^{-6}$ 的精度，步长需取到 $10^{-3}$ 量级，大约要算几千个节点；而用辛普森公式，步长取到 $10^{-1.5}$ 量级、几十个节点就足够了。又如积分 $\displaystyle\int_0^1\ee^{-x^2}\,\dd x$ 没有初等原函数，取 $n=4$ 时梯形公式给出 $0.742984$，辛普森公式给出 $0.746855$，而精确值为 $0.746824\ldots$，同样说明辛普森公式更精确。实际计算中还常把区间逐次折半、比较前后两次结果之差作为误差估计，这种“事后估计”比直接使用误差公式更方便。此外，近似计算只是定积分应用的一个方面：凡是能求出原函数的积分，仍应优先使用牛顿–莱布尼茨公式，因为那是精确值。
+\end{remark}
+
+\begin{summary}
+本章要点：
+\begin{enumerate}
+  \item 定积分是黎曼和的极限：$\displaystyle\int_a^b f(x)\,\dd x=\lim_{\lambda\to0}\sum_{i=1}^n f(\xi_i)\Delta x_i$，几何上是带符号的曲边梯形面积；可积的必要条件是函数有界，充分条件是函数连续、或为只有有限个间断点的有界函数、或为单调函数。
+  \item 定积分的性质：线性、区间可加性、保号性与保不等式性、估值定理、绝对值不等式，以及积分中值定理 $\displaystyle\int_a^b f(x)\,\dd x=f(\xi)(b-a)$。
+  \item 变上限积分 $\Phi(x)=\displaystyle\int_a^x f(t)\,\dd t$ 在 $f$ 连续时可导，且 $\Phi'(x)=f(x)$，由此连续函数必有原函数；牛顿–莱布尼茨公式 $\displaystyle\int_a^b f(x)\,\dd x=F(b)-F(a)$ 把定积分化为原函数在两端点的值之差。
+  \item 定积分的换元法与分部积分法：换元时必须同时换积分限；奇函数在对称区间上积分为零，偶函数在对称区间上等于半区间上积分的两倍；分部积分公式为 $\displaystyle\int_a^b u\,\dd v=\Bigl[uv\Bigr]_a^b-\int_a^b v\,\dd u$。
+  \item 反常积分是“先积分、再取极限”：无穷限时让积分上限或下限趋于无穷，无界函数时把瑕点附近切掉再让切去的长度趋于零；极限存在则收敛，否则发散。内部瑕点必须拆成两段且两段都收敛。
+  \item $p$-积分的两个“标尺”结论：$\displaystyle\int_1^{+\infty}\frac{\dd x}{x^p}$ 收敛 $\iffdef p>1$；$\displaystyle\int_0^1\frac{\dd x}{x^p}$ 收敛 $\iffdef p<1$。临界情形 $p=1$ 都发散。
+  \item 反常积分的判别法：比较判别法、极限比较判别法；绝对收敛必收敛，反之不对，例如 $\displaystyle\int_1^{+\infty}\frac{\sin x}{x}\,\dd x$ 条件收敛。判别时先找主部、再与 $p$-积分比较。
+  \item 元素法：若总量具有可加性且微元为 $\dd U=f(x)\,\dd x$，则 $U=\displaystyle\int_a^b f(x)\,\dd x$。平面图形面积 $A=\displaystyle\int_a^b(\text{上}-\text{下})\,\dd x$，极坐标为 $A=\dfrac12\displaystyle\int_\alpha^\beta r^2\,\dd\theta$，参数方程为 $A=\displaystyle\int_{t_1}^{t_2}y(t)x'(t)\,\dd t$。
+  \item 体积与弧长：圆盘法 $V=\pi\displaystyle\int_a^b f^2\,\dd x$，垫圈法 $V=\pi\displaystyle\int_a^b(R^2-r^2)\,\dd x$，柱壳法 $V=2\pi\displaystyle\int_a^b xf(x)\,\dd x$，平行截面法 $V=\displaystyle\int_a^b A(x)\,\dd x$；弧长 $s=\displaystyle\int_a^b\sqrt{1+y'^2}\,\dd x$，参数式 $s=\displaystyle\int_\alpha^\beta\sqrt{x'^2+y'^2}\,\dd t$，极坐标式 $s=\displaystyle\int_\alpha^\beta\sqrt{r^2+r'^2}\,\dd\theta$。
+  \item 物理应用与近似计算：功 $W=\displaystyle\int_a^b F(x)\,\dd x$，静压力 $P=\displaystyle\int_c^d\gamma h\,l(h)\,\dd h$，形心公式由静矩与面积之比给出，平均值 $\bar f=\dfrac1{b-a}\displaystyle\int_a^b f(x)\,\dd x$；梯形公式误差为 $O(h^2)$，辛普森公式误差为 $O(h^4)$，后者精度更高。
+\end{enumerate}
+\end{summary}
+
+\begin{exercises}
+  \item 用定积分定义计算 $\displaystyle\int_0^1 x^2\,\dd x$。
+  \item 证明 $\displaystyle\int_0^a f(x)\,\dd x=\int_0^a f(a-x)\,\dd x$，并由此计算
+  $\displaystyle\int_0^{\pi/2}\frac{\sin^n x}{\sin^n x+\cos^n x}\,\dd x$。
+  \item 设 $F(x)=\displaystyle\int_x^{x^2}\ee^{-t^2}\,\dd t$，求 $F'(x)$。
+  \item 计算：(1) $\displaystyle\int_1^{\ee}\ln x\,\dd x$；(2) $\displaystyle\int_0^{\pi/2}x\sin x\,\dd x$。
+  \item 计算：(1) $\displaystyle\int_0^1\sqrt{1-x^2}\,\dd x$；(2) $\displaystyle\int_{-1}^{1}\bigl(x^2+x^3\cos x\bigr)\dd x$。
+  \item 计算 $\displaystyle\int_0^1 x\ee^{-x}\,\dd x$。
+  \item 计算反常积分：(1) $\displaystyle\int_1^{+\infty}\frac{\dd x}{x^3}$；(2) $\displaystyle\int_0^1\frac{\dd x}{x^{2/3}}$。
+  \item 计算反常积分：(1) $\displaystyle\int_2^{+\infty}\frac{\dd x}{x\ln^2x}$；(2) $\displaystyle\int_0^1\frac{\dd x}{\sqrt x\,(1+x)}$。
+  \item 求由 $y=x^2$ 与 $y=2-x^2$ 所围图形的面积。
+  \item (1) 求由 $y=x^2\ (0\le x\le2)$、$x$ 轴及直线 $x=2$ 围成的图形绕 $y$ 轴旋转所得立体的体积；
+  (2) 求曲线 $y=\dfrac23x^{3/2}$ 在 $0\le x\le3$ 上的弧长。
+  \item (1) 弹簧劲度系数 $k=100\,\mathrm{N/m}$，将其从自然长度拉伸 $0.2\,\mathrm{m}$，求克服弹力所做的功；
+  (2) 一宽 $2\,\mathrm{m}$、高 $3\,\mathrm{m}$ 的矩形闸门，上沿与水面齐平，求一侧所受水压力（$\gamma=9.8\times10^3\,\mathrm{N/m^3}$）。
+  \item 用 $n=4$ 的梯形公式与辛普森公式计算 $\displaystyle\int_0^1\frac{\dd x}{1+x}$，并与 $\ln2$ 比较。
+\end{exercises}
+
+\begin{answers}
+  1. 把 $[0,1]$ 等分，取 $\xi_i=\dfrac in$，则和为 $\dfrac{1}{n^3}\sum\limits_{i=1}^{n}i^2=\dfrac{(n+1)(2n+1)}{6n^2}\to\dfrac13$。\quad
+  2. 令 $x=a-t$ 即得第一式；对第二式，记 $I$ 为所求积分，把 $x$ 换成 $\dfrac\pi2-x$ 后分子分母互换，得 $2I=\displaystyle\int_0^{\pi/2}\dd x=\dfrac\pi2$，故 $I=\dfrac\pi4$。\quad
+  3. $F'(x)=2x\ee^{-x^4}-\ee^{-x^2}$。\quad
+  4. (1) $\Bigl[x\ln x-x\Bigr]_1^{\ee}=1$；(2) $\Bigl[-x\cos x+\sin x\Bigr]_0^{\pi/2}=1$。\quad
+  5. (1) 单位圆面积的四分之一，$\dfrac\pi4$；(2) 奇函数项积分为 $0$，故结果为 $\dfrac23$。\quad
+  6. $1-\dfrac{2}{\ee}$。\quad
+  7. (1) $\dfrac12$；(2) $\dfrac{1}{1-2/3}=3$。\quad
+  8. (1) 令 $t=\ln x$，得 $\displaystyle\int_{\ln2}^{+\infty}t^{-2}\,\dd t=\frac{1}{\ln2}$；(2) 令 $t=\sqrt x$，得 $2\displaystyle\int_0^1\frac{\dd t}{1+t^2}=\frac\pi2$。\quad
+  9. 两曲线交于 $x=\pm1$，故 $A=\displaystyle\int_{-1}^{1}(2-2x^2)\,\dd x=\frac83$。\quad
+  10. (1) $V=2\pi\displaystyle\int_0^2x\cdot x^2\,\dd x=8\pi$；(2) $s=\displaystyle\int_0^3\sqrt{1+x}\,\dd x=\frac{14}{3}$。\quad
+  11. (1) $W=\displaystyle\int_0^{0.2}100x\,\dd x=2\,\mathrm{J}$；(2) $P=\displaystyle\int_0^3 2\gamma h\,\dd h=9\gamma=8.82\times10^4\,\mathrm{N}$。\quad
+  12. $T_4\approx0.697024$（误差约 $3.9\times10^{-3}$），$S_4\approx0.693254$（误差约 $1.1\times10^{-4}$），而 $\ln2\approx0.693147$。
+\end{answers}

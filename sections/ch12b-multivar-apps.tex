@@ -1,0 +1,352 @@
+\section{方向导数与梯度}\label{sec:ch12-directional}
+
+偏导数只给出函数沿两个坐标方向的变化率。许多问题还需要知道函数沿任意方向的变化率：登山时沿哪个方向上升最快？温度场中热量朝哪个方向流？为此，本节引入方向导数与梯度。
+
+\subsection{方向导数}
+
+\begin{definition}[方向导数]\label{def:ch12-directional}
+设 $z=f(x,y)$ 在点 $P_0(x_0,y_0)$ 的某邻域内有定义，$\bm e_l=(\cos\alpha,\cos\beta)$ 是与 $x$ 轴、$y$ 轴正向夹角分别为 $\alpha$、$\beta$ 的单位向量。若极限
+\[
+  \dlim_{t\to0^+}\frac{f(x_0+t\cos\alpha,y_0+t\cos\beta)-f(x_0,y_0)}{t}
+\]
+存在，则称其为 $f$ 在 $P_0$ 处沿方向 $l$ 的\term{方向导数}，记作 $\left.\pd{f}{l}\right|_{P_0}$ 或 $D_{\bm e_l}f(P_0)$。三元情形用单位向量 $(\cos\alpha,\cos\beta,\cos\gamma)$，定义相同。
+\end{definition}
+
+方向导数是一元函数 $g(t)=f(x_0+t\cos\alpha,y_0+t\cos\beta)$ 在 $t=0$ 处的右导数。沿相反方向的方向导数互为相反数（若存在）。取 $\bm e_l=(1,0)$ 得 $\partial f/\partial l=f_x$，取 $\bm e_l=(0,1)$ 得 $f_y$，所以方向导数是偏导数的推广。
+
+\begin{theorem}[可微时方向导数的计算]\label{thm:ch12-dirdiff}
+若 $f(x,y)$ 在 $P_0$ 处可微，则 $f$ 沿任一方向 $l$ 的方向导数存在，且
+\[
+  \left.\pd{f}{l}\right|_{P_0}=f_x(P_0)\cos\alpha+f_y(P_0)\cos\beta=\grad f(P_0)\cdot\bm e_l.
+\]
+对三元函数有 $\pd{f}{l}=f_x\cos\alpha+f_y\cos\beta+f_z\cos\gamma$。
+\end{theorem}
+\begin{proof}
+由可微性，$\Delta z=f_x\Delta x+f_y\Delta y+o(\rho)$，其中 $\Delta x=t\cos\alpha$、$\Delta y=t\cos\beta$、$\rho=t$（$t>0$）。除以 $t$ 并令 $t\to0^+$，得
+\[
+  \frac{\Delta z}{t}=f_x\cos\alpha+f_y\cos\beta+\frac{o(t)}{t}\longrightarrow f_x\cos\alpha+f_y\cos\beta,
+\]
+即所要证。
+\end{proof}
+
+\begin{pitfall}[方向导数存在不等于可微]\label{pit:ch12-dirdiff}
+定理~\ref{thm:ch12-dirdiff} 的公式以 $f$ 可微为前提；若 $f$ 不可微，即使沿所有方向的方向导数都存在，也不能用 $f_x\cos\alpha+f_y\cos\beta$ 计算。例如 $f(x,y)=\dfrac{x^2y}{x^2+y^2}$（原点补零）在原点沿任一方向 $\bm e_l=(\cos\alpha,\cos\beta)$ 的方向导数为
+\[
+  \dlim_{t\to0^+}\frac{f(t\cos\alpha,t\cos\beta)}{t}=\cos^2\alpha\cos\beta,
+\]
+但由例~\ref{ex:ch12-nondiff}，它在原点不可微；此时 $\grad f(0,0)=\bm0$，而上述方向导数并不恒为零。
+\end{pitfall}
+
+\subsection{梯度}
+
+\begin{definition}[梯度]\label{def:ch12-gradient}
+设 $f(x,y)$ 在 $P_0$ 处可偏导，向量 $(f_x(P_0),f_y(P_0))$ 称为 $f$ 在 $P_0$ 处的\term{梯度}，记作 $\grad f(P_0)$ 或 $\nabla f(P_0)$。三元函数 $f(x,y,z)$ 的梯度为 $(f_x,f_y,f_z)$。
+\end{definition}
+
+\begin{theorem}[梯度的性质]\label{thm:ch12-grad}
+设 $f$ 在 $P_0$ 处可微，$\grad f(P_0)\ne\bm0$，$\bm e_l$ 为单位向量，$\theta$ 为 $\grad f(P_0)$ 与 $\bm e_l$ 的夹角，则
+\begin{enumerate}
+  \item $\left.\pd{f}{l}\right|_{P_0}=\grad f(P_0)\cdot\bm e_l=\abs{\grad f(P_0)}\cos\theta$；
+  \item 当 $\bm e_l$ 与 $\grad f(P_0)$ 同向时方向导数最大，最大值为 $\abs{\grad f(P_0)}$；反向时最小，为 $-\abs{\grad f(P_0)}$。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+由定理~\ref{thm:ch12-dirdiff} 与数量积的定义即得 (1)，再由 $-1\le\cos\theta\le1$ 得 (2)。$\grad f(P_0)=\bm0$ 时，$f$ 沿各方向的方向导数均为 $0$。
+\end{proof}
+
+因此，$\grad f(P_0)$ 的方向是 $f$ 在 $P_0$ 处\keyword{增长最快}的方向，$\abs{\grad f(P_0)}$ 是最大变化率；梯度的反方向是下降最快的方向。
+
+\begin{proposition}[梯度与等值线]\label{prop:ch12-level}
+设 $f$ 可微，$P_0$ 是等值线 $f(x,y)=C$ 上一点且 $\grad f(P_0)\ne\bm0$，则 $\grad f(P_0)$ 垂直于该等值线在 $P_0$ 处的切线；对三元函数，$\grad f(P_0)$ 垂直于等值面 $f(x,y,z)=C$ 在 $P_0$ 处的切平面。
+\end{proposition}
+\begin{proof}
+设等值线局部参数化为 $x=x(t)$、$y=y(t)$，$P_0=(x(t_0),y(t_0))$，则 $f(x(t),y(t))\equiv C$。两边对 $t$ 求导并令 $t=t_0$，得 $f_x x'(t_0)+f_y y'(t_0)=0$，即 $\grad f(P_0)\cdot(x'(t_0),y'(t_0))=0$。切向量 $(x'(t_0),y'(t_0))$ 与梯度垂直，故梯度是等值线的法向量。三元情形同理。
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=0.9]
+    \draw[->,accent] (-2.5,0) -- (2.65,0) node[below] {$x$};
+    \draw[->,accent] (0,-1.95) -- (0,2.05) node[left] {$y$};
+    \draw[accent!55] (0,0) ellipse (1 and 0.7071);
+    \draw[accent!55] (0,0) ellipse (1.4142 and 1);
+    \draw[accent!55] (0,0) ellipse (1.7321 and 1.2247);
+    \draw[->,very thick,pitFrame] (1,0.7071) -- ({1+0.24*2},{0.7071+0.24*2.8284});
+    \draw[->,very thick,pitFrame] (0,1) -- (0,1.8);
+    \draw[->,very thick,pitFrame] (-1,0.7071) -- ({-1-0.24*2},{0.7071+0.24*2.8284});
+    \draw[dashed,accent] ({1-0.45*0.8165},{0.7071+0.45*0.5774}) -- ({1+0.45*0.8165},{0.7071-0.45*0.5774});
+    \fill (1,0.7071) circle (1.5pt);
+    \fill (0,1) circle (1.5pt);
+    \fill (-1,0.7071) circle (1.5pt);
+    \node[below left,font=\footnotesize] at (1,0.7071) {$P$};
+    \node[above left,font=\footnotesize] at (0,1) {$Q$};
+    \node[below right,font=\footnotesize] at (-1,0.7071) {$R$};
+    \node[font=\footnotesize,pitFrame] at (1.72,1.76) {$\grad f$};
+  \end{tikzpicture}
+  \caption{等值线 $x^2+2y^2=1,2,3$（自内向外）与梯度：箭头为点 $P,Q,R$ 处的 $\grad f=(2x,4y)$，它们垂直于等值线的切线并指向 $f$ 增大的方向；过 $P$ 的虚线为等值线在 $P$ 处的切线}
+  \label{fig:ch12-gradient}
+\end{figure}
+
+\begin{example}[方向导数与梯度]\label{ex:ch12-grad}
+设 $f(x,y)=x^2-xy+y^2$，求 $f$ 在 $P_0(1,1)$ 处沿方向 $\bm l=(3,4)$ 的方向导数，并求 $f$ 在 $P_0$ 处增长最快的方向及最大变化率。
+\end{example}
+\begin{solution}
+$\grad f=(2x-y,-x+2y)$，故 $\grad f(1,1)=(1,1)$。方向 $\bm l$ 的单位向量为 $\bm e_l=(3/5,4/5)$，由定理~\ref{thm:ch12-dirdiff}，
+\[
+  \left.\pd{f}{l}\right|_{P_0}=(1,1)\cdot(3/5,4/5)=\frac75.
+\]
+由定理~\ref{thm:ch12-grad}，增长最快的方向为 $\grad f(1,1)=(1,1)$ 的方向，最大变化率为 $\abs{\grad f(1,1)}=\sqrt2$。
+\end{solution}
+
+\section{多元函数微分学的几何应用}\label{sec:ch12-geometry}
+
+一元函数的导数给出曲线切线的斜率；对空间曲线与曲面，偏导数与梯度分别给出切向量与法向量。本节把第 11 章的空间解析几何与本章的微分工具结合起来，讨论曲线的切线、法平面以及曲面的切平面、法线。
+
+\subsection{空间曲线的切线与法平面}
+
+设空间曲线 $\Gamma$ 的参数方程为 $x=\varphi(t)$、$y=\psi(t)$、$z=\omega(t)$，$t\in(\alpha,\beta)$，且 $\varphi,\psi,\omega$ 可导。点 $M_0$ 对应 $t=t_0$，记 $\bm r(t)=(\varphi(t),\psi(t),\omega(t))$。若 $\bm r'(t_0)=(\varphi'(t_0),\psi'(t_0),\omega'(t_0))\ne\bm0$，则曲线在 $M_0$ 处的\term{切线}为
+\[
+  \frac{x-x_0}{\varphi'(t_0)}=\frac{y-y_0}{\psi'(t_0)}=\frac{z-z_0}{\omega'(t_0)},
+\]
+其方向向量为 $\bm r'(t_0)$；过 $M_0$ 且与切线垂直的平面称为曲线在 $M_0$ 处的\term{法平面}，其方程为
+\[
+  \varphi'(t_0)(x-x_0)+\psi'(t_0)(y-y_0)+\omega'(t_0)(z-z_0)=0.
+\]
+这是割线方向的极限：当 $t\to t_0$ 时，割线方向向量 $\dfrac{\bm r(t)-\bm r(t_0)}{t-t_0}\to\bm r'(t_0)$。分母为零时，相应方程应理解为相应分子为零。
+
+若曲线由两曲面交线给出：
+\[
+  \Gamma:\begin{cases}F(x,y,z)=0,\\ G(x,y,z)=0,\end{cases}
+\]
+且 $\grad F(M_0)$ 与 $\grad G(M_0)$ 不平行，则曲线在 $M_0$ 处的切向量同时垂直于这两个法向量（两曲面的法向量下一小节说明），可取
+\[
+  \bm T=\grad F(M_0)\times\grad G(M_0)=(F_yG_z-F_zG_y,\ F_zG_x-F_xG_z,\ F_xG_y-F_yG_x),
+\]
+再用 $\bm T$ 代替上面的 $\bm r'(t_0)$ 写出切线、法平面方程即可。
+
+\begin{example}[螺旋线的切线与法平面]\label{ex:ch12-curve}
+求螺旋线 $x=\cos t$、$y=\sin t$、$z=t$ 在 $t=\pi/2$ 对应点处的切线与法平面。
+\end{example}
+\begin{solution}
+$t=\pi/2$ 时对应点 $M_0(0,1,\pi/2)$，且 $(\varphi',\psi',\omega')=(-\sin t,\cos t,1)$ 在 $t=\pi/2$ 处为 $(-1,0,1)$。故切线为
+\[
+  \frac{x}{-1}=\frac{y-1}{0}=\frac{z-\pi/2}{1},
+  \quad\text{即}\quad y=1,\ x+z=\frac{\pi}{2};
+\]
+法平面为 $-(x-0)+0\cdot(y-1)+(z-\pi/2)=0$，即 $z=x+\dfrac{\pi}{2}$。
+\end{solution}
+
+\subsection{曲面的切平面与法线}
+
+设曲面 $\Sigma$ 由 $F(x,y,z)=0$ 给出，$M_0(x_0,y_0,z_0)$ 是曲面上一点，$F$ 在 $M_0$ 附近具有连续偏导数且 $\grad F(M_0)\ne\bm0$。设曲面上过 $M_0$ 的任一光滑曲线为 $\bm r(t)=(x(t),y(t),z(t))$，$t_0$ 对应 $M_0$，则 $F(x(t),y(t),z(t))\equiv0$。两边对 $t$ 求导得
+\[
+  \grad F(M_0)\cdot\bm r'(t_0)=0,
+\]
+即曲面上过 $M_0$ 的任何曲线的切向量都与 $\grad F(M_0)$ 垂直。因此所有这些切线都落在过 $M_0$ 且以 $\grad F(M_0)$ 为法向量的平面内，这个平面称为曲面在 $M_0$ 处的\term{切平面}；过 $M_0$ 且方向为 $\grad F(M_0)$ 的直线称为\term{法线}。它们的方程为
+\[
+  F_x(M_0)(x-x_0)+F_y(M_0)(y-y_0)+F_z(M_0)(z-z_0)=0,
+\]
+\[
+  \frac{x-x_0}{F_x(M_0)}=\frac{y-y_0}{F_y(M_0)}=\frac{z-z_0}{F_z(M_0)}.
+\]
+若曲面以显式 $z=f(x,y)$ 给出，令 $F=f(x,y)-z$，则 $\grad F=(f_x,f_y,-1)$，切平面与法线分别为
+\[
+  z-z_0=f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0),
+\]
+\[
+  \frac{x-x_0}{f_x(x_0,y_0)}=\frac{y-y_0}{f_y(x_0,y_0)}=\frac{z-z_0}{-1}.
+\]
+注意切平面方程右端正是全微分 $f_x\dd x+f_y\dd y$，所以用全微分作线性近似，几何上就是用切平面代替曲面。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=0.95,
+    declare function={tfx(\x,\y)=2.7-0.32*(\x-1.2)^2-0.32*(\y-1.2)^2;
+      tpx(\x,\y)=\x-0.55*\y; tpy(\x,\y,\z)=0.78*\z+0.36*\y;}]
+    \fill[accent!14]
+      plot[domain=0:2.4,samples=30] ({tpx(\x,0)},{tpy(\x,0,tfx(\x,0))})
+      -- plot[domain=0:2.4,samples=30] ({tpx(2.4,\x)},{tpy(2.4,\x,tfx(2.4,\x))})
+      -- plot[domain=2.4:0,samples=30] ({tpx(\x,2.4)},{tpy(\x,2.4,tfx(\x,2.4))})
+      -- plot[domain=2.4:0,samples=30] ({tpx(0,\x)},{tpy(0,\x,tfx(0,\x))}) -- cycle;
+    \foreach \yy in {0,0.6,1.2,1.8,2.4}{
+      \draw[accent!45] plot[domain=0:2.4,samples=25] ({tpx(\x,\yy)},{tpy(\x,\yy,tfx(\x,\yy))});
+    }
+    \foreach \xx in {0,0.6,1.2,1.8,2.4}{
+      \draw[accent!45] plot[domain=0:2.4,samples=25] ({tpx(\xx,\x)},{tpy(\xx,\x,tfx(\xx,\x))});
+    }
+    \fill[tipFrame!30,fill opacity=0.55,draw=tipFrame!85,thick]
+      ({tpx(2.4,0.35)},{tpy(2.4,0.35,2.3480)})
+      -- ({tpx(2.4,1.65)},{tpy(2.4,1.65,2.5144)})
+      -- ({tpx(0.8,1.65)},{tpy(0.8,1.65,2.9240)})
+      -- ({tpx(0.8,0.35)},{tpy(0.8,0.35,2.7576)}) -- cycle;
+    \draw[->,very thick,pitFrame] ({tpx(1.6,1.0)},{tpy(1.6,1.0,2.636)}) -- ({tpx(1.792,0.904)},{tpy(1.792,0.904,3.386)});
+    \draw[dashed,pitFrame] ({tpx(1.6,1.0)},{tpy(1.6,1.0,2.636)}) -- ({tpx(1.5104,1.0448)},{tpy(1.5104,1.0448,2.286)});
+    \fill[pitFrame] ({tpx(1.6,1.0)},{tpy(1.6,1.0,2.636)}) circle (1.7pt);
+    \draw[->,accent] (0,0) -- (3.0,0) node[below] {$x$};
+    \draw[->,accent] (0,0) -- ({-0.55*2.75},{0.36*2.75}) node[left] {$y$};
+    \draw[->,accent] (0,0) -- (0,3.25) node[left] {$z$};
+    \node[below left,font=\scriptsize] at (0,0) {$O$};
+    \node[font=\footnotesize] at (0.85,3.1) {$M_0$};
+    \draw[->,pitFrame!80,thin] (0.95,3.02) -- (1.04,2.5);
+    \node[font=\footnotesize] at (1.62,3.12) {法线};
+    \node[font=\footnotesize] at (2.42,2.35) {切平面};
+  \end{tikzpicture}
+  \caption{曲面 $z=f(x,y)$ 在点 $M_0$ 处的切平面与法线：切平面的法向量为 $(f_x,f_y,-1)$，法线沿该方向穿过 $M_0$}
+  \label{fig:ch12-tangent}
+\end{figure}
+
+\begin{example}[椭球面的切平面与法线]\label{ex:ch12-tangent}
+求椭球面 $x^2+2y^2+3z^2=6$ 在点 $(1,1,1)$ 处的切平面与法线。
+\end{example}
+\begin{solution}
+令 $F(x,y,z)=x^2+2y^2+3z^2-6$，则 $\grad F=(2x,4y,6z)$，在 $(1,1,1)$ 处为 $(2,4,6)\parallel(1,2,3)$。切平面为
+\[
+  2(x-1)+4(y-1)+6(z-1)=0\quad\Longleftrightarrow\quad x+2y+3z=6,
+\]
+法线为 $\dfrac{x-1}{1}=\dfrac{y-1}{2}=\dfrac{z-1}{3}$。
+\end{solution}
+
+\section{多元函数的极值}\label{sec:ch12-extremum}
+
+一元函数的极值由一阶导数判定；多元函数的极值问题更丰富：除了驻点，还可能出现“鞍点”，而且最值常出现在边界或约束曲线上。本节先讨论无条件极值，再讨论条件极值与拉格朗日乘数法。
+
+\subsection{无条件极值}
+
+\begin{definition}[极值]\label{def:ch12-extremum}
+设 $f$ 在点 $P_0(x_0,y_0)$ 的某邻域内有定义。若存在 $\delta>0$，使对一切满足 $\abs{PP_0}<\delta$ 的 $P=(x,y)$ 都有 $f(P)\le f(P_0)$（或 $f(P)\ge f(P_0)$），则称 $P_0$ 为 $f$ 的\term{极大值点}（或\term{极小值点}），$f(P_0)$ 为相应的\term{极大值}（或\term{极小值}）。极大值点与极小值点统称\term{极值点}。极值是局部概念，最值是整体概念。
+\end{definition}
+
+\begin{theorem}[极值的必要条件]\label{thm:ch12-exneed}
+若 $f$ 在 $P_0(x_0,y_0)$ 处可微且取得极值，则
+\[
+  f_x(x_0,y_0)=0,\qquad f_y(x_0,y_0)=0.
+\]
+\end{theorem}
+\begin{proof}
+固定 $y=y_0$，一元函数 $g(x)=f(x,y_0)$ 在 $x_0$ 处取得极值。由费马引理（第 8 章）$g'(x_0)=f_x(x_0,y_0)=0$；同理 $f_y(x_0,y_0)=0$。
+\end{proof}
+
+使 $f_x=f_y=0$ 的点称为\term{驻点}。驻点未必是极值点，例如 $f(x,y)=xy$ 在原点处 $f_x=f_y=0$，但沿不同方向 $f$ 的符号不同；偏导数不存在的点也可能是极值点，例如 $f(x,y)=\sqrt{x^2+y^2}$ 在原点取极小值。因此寻找极值点时，除驻点外还要检查偏导数不存在的点。
+
+\begin{theorem}[极值的充分条件]\label{thm:ch12-exsuff}
+设 $f$ 在 $P_0(x_0,y_0)$ 的某邻域内具有连续二阶偏导数，且 $f_x(P_0)=f_y(P_0)=0$。记
+\[
+  A=f_{xx}(P_0),\qquad B=f_{xy}(P_0),\qquad C=f_{yy}(P_0),\qquad \Delta=AC-B^2.
+\]
+则：当 $\Delta>0$ 时，$P_0$ 是极值点（$A>0$ 为极小值点，$A<0$ 为极大值点）；当 $\Delta<0$ 时，$P_0$ 不是极值点，称为\term{鞍点}；当 $\Delta=0$ 时，不能判定，需另行讨论。
+\end{theorem}
+\begin{proof}[证明思路]
+由泰勒公式（第 8 章），在驻点处
+\[
+  f(P_0+h,k)-f(P_0)=\frac12\bigl(Ah^2+2Bhk+Ck^2\bigr)+o(h^2+k^2).
+\]
+当 $A\ne0$ 时配方得 $Ah^2+2Bhk+Ck^2=A\Bigl(h+\dfrac BA k\Bigr)^2+\dfrac{AC-B^2}{A}k^2$。若 $\Delta>0$，则 $A$、$C$ 同号且 $A\ne0$，二次型正定（$A>0$）或负定（$A<0$），从而 $f$ 在 $P_0$ 取极小或极大；若 $\Delta<0$，二次型沿不同方向异号，$P_0$ 不是极值点。$\Delta=0$ 时二次型符号不能确定，需看更高阶项。
+\end{proof}
+
+\begin{example}[无条件极值]\label{ex:ch12-extremum}
+求 $f(x,y)=x^3-y^3+3x^2+3y^2-9x$ 的极值。
+\end{example}
+\begin{solution}
+$f_x=3x^2+6x-9=3(x+3)(x-1)$，$f_y=-3y^2+6y=-3y(y-2)$。令 $f_x=f_y=0$，得驻点 $(1,0)$、$(1,2)$、$(-3,0)$、$(-3,2)$。又 $f_{xx}=6x+6$，$f_{xy}=0$，$f_{yy}=6-6y$，逐点判别：
+\begin{itemize}
+  \item $(1,0)$：$A=12$，$B=0$，$C=6$，$\Delta=72>0$，$A>0$，为极小值点，极小值 $f(1,0)=-5$；
+  \item $(1,2)$：$A=12$，$C=-6$，$\Delta=-72<0$，不是极值点；
+  \item $(-3,0)$：$A=-12$，$C=6$，$\Delta=-72<0$，不是极值点；
+  \item $(-3,2)$：$A=-12$，$C=-6$，$\Delta=72>0$，$A<0$，为极大值点，极大值 $f(-3,2)=31$。
+\end{itemize}
+\end{solution}
+
+若 $f$ 在有界闭区域 $D$ 上连续，则最值一定存在。求最值的一般步骤是：先求 $D$ 内部的驻点及函数值，再求边界上的最值（化为一元函数或下一小节的条件极值），最后把它们放在一起比较；内部驻点即使不是极值点，其函数值也要参与比较。闭圆盘上 $f(x,y)=xy$ 的最值就是一例：内部驻点 $(0,0)$ 是鞍点，而最值在边界圆上取得（见习题 14）。
+
+\subsection{条件极值与拉格朗日乘数法}
+
+许多最值问题带有约束：在 $g(x,y)=0$ 的条件下求 $f(x,y)$ 的极值，称为\term{条件极值}。若能从 $g=0$ 解出 $y=y(x)$，就可化为一元函数 $f(x,y(x))$ 的极值；但一般解不出。拉格朗日乘数法把条件极值转化为辅助函数的驻点问题。
+
+\begin{theorem}[拉格朗日乘数法]\label{thm:ch12-lagrange}
+设 $f(x,y)$、$g(x,y)$ 在点 $P_0(x_0,y_0)$ 的某邻域内具有连续偏导数，$g(P_0)=0$，$\grad g(P_0)\ne\bm0$。若 $P_0$ 是 $f$ 在约束 $g(x,y)=0$ 下的条件极值点，则存在常数 $\lambda$，使
+\[
+  \grad f(P_0)+\lambda\grad g(P_0)=\bm0,\qquad g(P_0)=0,
+\]
+即 $f_x+\lambda g_x=0$、$f_y+\lambda g_y=0$、$g=0$。函数 $L(x,y,\lambda)=f(x,y)+\lambda g(x,y)$ 称为\term{拉格朗日函数}，$\lambda$ 称为\term{拉格朗日乘数}。
+\end{theorem}
+\begin{proof}[证明思路]
+由 $\grad g(P_0)\ne\bm0$，不妨设 $g_y(P_0)\ne0$。由隐函数存在定理，约束曲线 $g(x,y)=0$ 在 $P_0$ 附近可写成 $y=y(x)$，于是 $P_0$ 是 $f(x,y(x))$ 的极值点。由费马引理，
+\[
+  0=\frac{\dd}{\dd x}f(x,y(x))\Big|_{x=x_0}=f_x(P_0)+f_y(P_0)y'(x_0).
+\]
+又 $g(x,y(x))\equiv0$ 给出 $g_x(P_0)+g_y(P_0)y'(x_0)=0$，即 $y'(x_0)=-g_x(P_0)/g_y(P_0)$。代入得 $f_x(P_0)-\dfrac{f_y(P_0)}{g_y(P_0)}g_x(P_0)=0$。令 $\lambda=-f_y(P_0)/g_y(P_0)$，即得 $f_x+\lambda g_x=0$、$f_y+\lambda g_y=0$。
+\end{proof}
+
+几何上，条件极值点处 $f$ 的等值线与约束曲线 $g=0$ 相切，$\grad f$ 与 $\grad g$ 平行；这就是拉格朗日条件的几何意义。若有两个约束 $g(x,y,z)=0$、$h(x,y,z)=0$，且 $\grad g(P_0)$、$\grad h(P_0)$ 线性无关（两约束曲面在 $P_0$ 处横截相交），则作 $L=f+\lambda g+\mu h$，解 $\grad f+\lambda\grad g+\mu\grad h=\bm0$ 及两个约束方程即可；若两梯度线性相关，上述必要条件可能失效，需单独讨论。拉格朗日乘数法给出的是必要条件，所得候选点还需比较；对实际问题，常可由“最小值存在且驻点唯一”直接断定它就是最值点。
+
+\begin{example}[用料最省的无盖水箱]\label{ex:ch12-tank}
+要做一个容积为 $32\,\mathrm{m^3}$ 的无盖长方体水箱，问长、宽、高各为多少时用料最省？最小表面积是多少？
+\end{example}
+\begin{solution}
+设长、宽、高分别为 $x,y,z$（单位：$\mathrm m$），则表面积 $S=xy+2xz+2yz$，约束为 $xyz=32$。作拉格朗日函数
+\[
+  L=xy+2xz+2yz+\lambda(xyz-32).
+\]
+令各偏导为零：
+\[
+  y+2z+\lambda yz=0,\quad x+2z+\lambda xz=0,\quad 2x+2y+\lambda xy=0,\quad xyz=32.
+\]
+前两式相减得 $(y-x)(1+\lambda z)=0$。若 $1+\lambda z=0$，则由第一式得 $2z=0$，矛盾；故 $x=y$。代入第三式得 $4x+\lambda x^2=0$，即 $\lambda=-4/x$。再代入第一式得 $x+2z-4z=0$，即 $x=2z$。由 $xyz=32$ 得 $x^2\cdot\dfrac x2=32$，即 $x^3=64$，故 $x=y=4$，$z=2$。由实际问题可知最小值存在，且上述驻点唯一，故它就是最小值点。此时
+\[
+  S=4\times4+2\times4\times2+2\times4\times2=48\ (\mathrm{m^2}).
+\]
+\end{solution}
+
+\begin{history}[拉格朗日乘数法]\label{his:ch12-lagrange}
+带约束的极值问题早在 17–18 世纪就出现在几何与力学中，如等周问题。拉格朗日（\eng{Lagrange}）在 1788 年出版的《分析力学》中系统处理了约束下的极值问题，引入待定乘数把约束与目标函数合并，后世称其为拉格朗日乘数法；欧拉（\eng{Euler}）在等周问题中也用过类似思想。今天它在经济学、工程优化与变分法中仍有广泛应用。
+\end{history}
+
+\begin{summary}
+本章要点：
+\begin{enumerate}
+  \item 二重极限要求路径无关；两个累次极限存在且相等不能保证二重极限存在，二重极限存在也不保证累次极限存在。有界闭区域上的连续函数有界、取得最值、满足介值定理与一致连续。
+  \item 偏导数 $f_x$、$f_y$ 分别固定另一个变量求导；偏导存在既推不出连续，也推不出可微；连续也推不出偏导存在。混合偏导 $f_{xy}$、$f_{yx}$ 在连续条件下相等。
+  \item 可微：$\Delta z=f_x\Delta x+f_y\Delta y+o(\rho)$，$\dd z=f_x\dd x+f_y\dd y$；偏导连续是可微的充分条件；可微 $\Rightarrow$ 连续且偏导存在。
+  \item 链式法则“分路径相加、同路径相乘”；全微分形式不变：$\dd z=f_u\dd u+f_v\dd v$。隐函数：$y'=-F_x/F_y$，$z_x=-F_x/F_z$，$z_y=-F_y/F_z$；方程组用雅可比行列式。
+  \item 方向导数：可微时 $\partial f/\partial l=\grad f\cdot\bm e_l$；梯度指向增长最快的方向，其模为最大变化率，且垂直于等值线（面）。曲线切线方向为 $\bm r'(t_0)$ 或 $\grad F\times\grad G$；曲面 $F=0$ 的法向量为 $\grad F$，显式曲面的法向量为 $(f_x,f_y,-1)$。
+  \item 极值：驻点满足 $f_x=f_y=0$，判别式 $\Delta=AC-B^2$；最值要比较内部驻点与边界；条件极值用 $L=f+\lambda g$，两个约束用 $L=f+\lambda g+\mu h$。易错点：$\Delta=0$ 时失效；拉格朗日法只给必要条件；不要漏掉边界与偏导不存在的点；方向导数存在不等于可微。
+\end{enumerate}
+\end{summary}
+
+\begin{exercises}
+  \item 求下列极限或说明不存在：(1) $\dlim_{(x,y)\to(0,0)}\dfrac{x^2y}{x^2+y^2}$；(2) $\dlim_{(x,y)\to(0,0)}\dfrac{xy}{x^2+y^2}$。
+  \item 设 $f(x,y)=\dfrac{xy}{x^2+y^2}$（$(x,y)\ne(0,0)$），$f(0,0)=0$。讨论 $f$ 在 $(0,0)$ 处的连续性，并求 $f_x(0,0)$、$f_y(0,0)$。
+  \item 设 $z=x^y+y^x$（$x,y>0$），求 $\pd{z}{x}$、$\pd{z}{y}$。
+  \item 设 $z=x^3y^2-3xy^3+x^2$，求 $z_{xx}$、$z_{xy}$、$z_{yy}$。
+  \item (1) 求 $z=x^2\ln y$ 在 $(2,\ee)$ 处的全微分；(2) 用全微分近似计算 $1.04^{2.02}$。
+  \item 设 $f(x,y)=\sqrt{\abs{xy}}$，讨论 $f$ 在 $(0,0)$ 处的偏导数与可微性。
+  \item 设 $z=f(x+y,xy)$，其中 $f$ 具有二阶连续偏导数，求 $\pd{z}{x}$、$\pd{z}{y}$、$\pdd{z}{x}{y}$。
+  \item 设 $z=z(x,y)$ 由 $\ee^z-xyz=0$ 确定，求 $\pd{z}{x}$、$\pd{z}{y}$。
+  \item 设 $x=u\cos v$、$y=u\sin v$（$u>0$），求在 $(u,v)=(2,\pi/3)$ 处的 $\pd{u}{x}$、$\pd{u}{y}$、$\pd{v}{x}$、$\pd{v}{y}$。
+  \item 设 $f(x,y,z)=x^2+2y^2+3z^2$，求 $f$ 在点 $(1,1,1)$ 处沿从 $(1,1,1)$ 到 $(2,2,3)$ 的方向的方向导数，并求最大方向导数及其方向。
+  \item 求曲线 (1) $x=t$、$y=t^2$、$z=t^3$ 在 $t=1$ 处的切线与法平面；(2) $\begin{cases}x^2+y^2+z^2=6,\\ x+y+z=0\end{cases}$ 在点 $(1,-2,1)$ 处的切线与法平面。
+  \item 求曲面 $z=x^2+2y^2$ 在点 $(1,1,3)$ 处的切平面与法线。
+  \item 求 $f(x,y)=x^3+y^3-3xy$ 的极值。
+  \item 求 $f(x,y)=xy$ 在闭圆盘 $x^2+y^2\le1$ 上的最大值与最小值。
+  \item 用拉格朗日乘数法求 $f(x,y)=x^2+y^2$ 在椭圆 $x^2+4y^2=4$ 上的最大值与最小值。
+  \item 证明：曲面 $xyz=a^3$（$a>0$）在第一卦限内任一点处的切平面与三个坐标面所围成的四面体体积为常数 $\dfrac{9a^3}{2}$。
+\end{exercises}
+
+\begin{answers}
+  1. (1) $0$（由 $0\le\abs{\frac{x^2y}{x^2+y^2}}\le\abs y$ 夹逼）；(2) 不存在（沿 $y=x$ 为 $\frac12$，沿 $y=0$ 为 $0$）。\quad
+  2. 不连续（沿 $y=x$ 极限为 $\frac12\ne f(0,0)$）；$f_x(0,0)=f_y(0,0)=0$。\quad
+  3. $z_x=yx^{y-1}+y^x\ln y$，$z_y=x^y\ln x+xy^{x-1}$。\quad
+  4. $z_{xx}=6xy^2+2$，$z_{xy}=6x^2y-9y^2$，$z_{yy}=2x^3-18xy$。\quad
+  5. (1) $\dd z=4\dd x+\frac{4}{\ee}\dd y$；(2) 取 $f=x^y$，$(x_0,y_0)=(1,2)$，$\Delta x=0.04$，$\Delta y=0.02$，得 $1.04^{2.02}\approx1+2\times0.04=1.08$（精确值约 $1.0824$）。\quad
+  6. $f_x(0,0)=f_y(0,0)=0$；不可微（$\frac{\abs{\Delta z}}{\rho}=\sqrt{\frac{\abs{hk}}{h^2+k^2}}$ 沿 $h=k$ 趋于 $\frac1{\sqrt2}$）。\quad
+  7. 记 $u=x+y$，$v=xy$，则 $z_x=f_u+yf_v$，$z_y=f_u+xf_v$，$z_{xy}=f_{uu}+(x+y)f_{uv}+xyf_{vv}+f_v$（$f_u,f_v$ 为 $f$ 对第一、第二变量的偏导）。\quad
+  8. $\pd{z}{x}=\dfrac{yz}{\ee^z-xy}$，$\pd{z}{y}=\dfrac{xz}{\ee^z-xy}$。\quad
+  9. $\pd{u}{x}=\frac12$，$\pd{u}{y}=\frac{\sqrt3}{2}$，$\pd{v}{x}=-\frac{\sqrt3}{4}$，$\pd{v}{y}=\frac14$。\quad
+  10. $\grad f=(2,4,6)$，单位方向 $\frac1{\sqrt6}(1,1,2)$，方向导数 $\frac{18}{\sqrt6}=3\sqrt6$；最大方向导数为 $2\sqrt{14}$，方向为 $(1,2,3)$。\quad
+  11. (1) 切线 $\frac{x-1}{1}=\frac{y-1}{2}=\frac{z-1}{3}$，法平面 $x+2y+3z=6$；(2) 切线 $y=-2$、$x+z=2$，法平面 $z=x$。\quad
+  12. 切平面 $2x+4y-z-3=0$，法线 $\frac{x-1}{2}=\frac{y-1}{4}=\frac{z-3}{-1}$。\quad
+  13. 驻点 $(0,0)$、$(1,1)$；$(0,0)$ 处 $\Delta=-9<0$，不是极值点；$(1,1)$ 处 $\Delta=27>0$、$A=6>0$，极小值 $f(1,1)=-1$。\quad
+  14. 内部驻点 $(0,0)$ 处 $f=0$；边界上 $f=\frac12\sin2t$，故最大值 $\frac12$ 在 $(\frac{\sqrt2}{2},\frac{\sqrt2}{2})$、$(-\frac{\sqrt2}{2},-\frac{\sqrt2}{2})$ 取得，最小值 $-\frac12$ 在 $(\frac{\sqrt2}{2},-\frac{\sqrt2}{2})$、$(-\frac{\sqrt2}{2},\frac{\sqrt2}{2})$ 取得。\quad
+  15. 最大值 $4$，在 $(\pm2,0)$ 取得；最小值 $1$，在 $(0,\pm1)$ 取得。\quad
+  16. 设 $M_0(x_0,y_0,z_0)$ 在曲面上，$x_0y_0z_0=a^3$。法向量为 $(y_0z_0,x_0z_0,x_0y_0)$，切平面为 $y_0z_0x+x_0z_0y+x_0y_0z=3a^3$，在三个坐标轴上的截距分别为 $3x_0$、$3y_0$、$3z_0$，故四面体体积为 $\frac16(3x_0)(3y_0)(3z_0)=\frac{27}{6}a^3=\frac{9a^3}{2}$。
+\end{answers}

@@ -1,0 +1,74 @@
+% ============================================================
+%  符号说明
+% ============================================================
+\chapter*{符号说明}
+\addcontentsline{toc}{chapter}{符号说明}
+\markboth{符号说明}{符号说明}
+
+下表汇总了本册出现的主要符号。个别符号在具体章节中另有说明，以当处为准。
+
+\section*{一、集合与映射}
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.20\textwidth}
+                  >{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.42\textwidth}}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{说明 / 示例} \\
+\midrule
+\endhead
+$a\in A$ & $a$ 属于集合 $A$ & $2\in\N$ \\
+$a\notin A$ & $a$ 不属于集合 $A$ & $\sqrt{2}\notin\Q$ \\
+$A\subseteq B$ & $A$ 是 $B$ 的子集 & 对任意 $x\in A$ 有 $x\in B$ \\
+$A\subsetneqq B$ & $A$ 是 $B$ 的真子集 & $A\subseteq B$ 且 $A\ne B$ \\
+$A\cup B$ & 并集 & $\set{x\mid x\in A\ \text{或}\ x\in B}$ \\
+$A\cap B$ & 交集 & $\set{x\mid x\in A\ \text{且}\ x\in B}$ \\
+$A\setminus B$ & 差集 & $\set{x\mid x\in A,\ x\notin B}$ \\
+$A\times B$ & 笛卡尔积 & $\set{(a,b)\mid a\in A,\ b\in B}$ \\
+$\varnothing$ & 空集 & 不含任何元素的集合 \\
+$f:A\to B$ & 从 $A$ 到 $B$ 的映射 & $A$ 为定义域，$f(A)$ 为值域 \\
+$a\mapsto f(a)$ & 元素 $a$ 在 $f$ 下的像 & 与 $f:A\to B$ 配合使用 \\
+$g\circ f$ & 复合映射（复合函数） & $(g\circ f)(x)=g(f(x))$ \\
+$f^{-1}$ & 逆映射（反函数） & 仅当 $f$ 为双射时存在 \\
+\bottomrule
+\end{longtable}
+
+\section*{二、函数与数集}
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.20\textwidth}
+                  >{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.42\textwidth}}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{说明 / 示例} \\
+\midrule
+\endhead
+$\N,\ \Z,\ \Q,\ \R,\ \C$ & 自然数、整数、有理数、实数、复数集 & 本书默认 $\N=\set{0,1,2,\dots}$ \\
+$D_f$ & 函数 $f$ 的定义域 & $D_f=\set{x\mid f(x)\ \text{有意义}}$ \\
+$R_f$ 或 $f(D)$ & 函数 $f$ 的值域 & $R_f=\set{f(x)\mid x\in D_f}$ \\
+$[x]$ & 取整函数（不超过 $x$ 的最大整数） & $[2.7]=2$，$[-1.2]=-2$ \\
+$\sgn x$ & 符号函数 & $x>0$ 时为 $1$，$x<0$ 时为 $-1$，$x=0$ 时为 $0$ \\
+$\abs{x}$ & 绝对值 & $\abs{-3}=3$ \\
+$U(x_0,\delta)$ & 点 $x_0$ 的 $\delta$ 邻域 & $(x_0-\delta,\,x_0+\delta)$ \\
+$\mathring U(x_0,\delta)$ & 去心 $\delta$ 邻域 & $0<\abs{x-x_0}<\delta$ \\
+\bottomrule
+\end{longtable}
+
+\section*{三、极限与连续}
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.20\textwidth}
+                  >{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.42\textwidth}}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{说明 / 示例} \\
+\midrule
+\endhead
+$\dlim_{x\to x_0}f(x)=A$ & 当 $x$ 趋于 $x_0$ 时 $f(x)$ 的极限为 $A$ & 不要求 $f$ 在 $x_0$ 处有定义 \\
+$\dlim_{n\to\infty}a_n=A$ & 数列 $\set{a_n}$ 的极限为 $A$ & 记作 $a_n\to A\ (n\to\infty)$ \\
+$f(x_0-0)$ & 左极限 & 即 $\dlim_{x\to x_0^-}f(x)$ \\
+$f(x_0+0)$ & 右极限 & 即 $\dlim_{x\to x_0^+}f(x)$ \\
+$f(x)=o(g(x))$ & $f$ 是比 $g$ 高阶的无穷小 & $\dlim \dfrac{f(x)}{g(x)}=0$ \\
+$f(x)\sim g(x)$ & $f$ 与 $g$ 是等价无穷小 & $\dlim \dfrac{f(x)}{g(x)}=1$ \\
+$f(x)=O(g(x))$ & 同阶（有界比值） & $\abs{f(x)}\le M\abs{g(x)}$ \\
+$\forall,\ \exists$ & “对任意”、“存在” & $\forall\eps>0,\ \exists\delta>0,\dots$ \\
+$\imp,\ \iffdef$ & 推出、当且仅当 & 逻辑联结词 \\
+\bottomrule
+\end{longtable}

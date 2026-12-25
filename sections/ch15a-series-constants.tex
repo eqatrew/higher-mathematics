@@ -1,0 +1,429 @@
+\chapter{无穷级数}\label{ch:15}
+
+前面各章讨论的函数大多有初等表达式，运算也都在有限步内完成；但有两类问题天然指向“无穷多个数相加”：一是把函数写成无穷多个简单函数之和，用多项式或三角函数去逼近它；二是计算没有初等原函数的积分或难以直接求值的常数，只能靠无穷多项逐步逼近。本章先讨论常数项级数的收敛性与审敛法，再把级数推向函数，研究幂级数的收敛半径、和函数与函数展开，最后介绍傅里叶级数。本章是第 3 章数列极限与第 10 章反常积分思想的延续，也是第 8 章泰勒公式的自然发展。
+
+\begin{objectives}
+  \item 理解常数项级数收敛、发散与和的概念，掌握收敛的必要条件、基本性质与柯西收敛准则；
+  \item 熟练掌握正项级数的比较、比值、根值与积分判别法，熟悉几何级数与 $p$-级数这两个基准，能识别判别法的失效情形；
+  \item 掌握交错级数的莱布尼茨判别法、绝对收敛与条件收敛的判别，了解阿贝尔判别法与狄利克雷判别法；
+  \item 理解幂级数的收敛半径与收敛域，会求收敛半径并单独判断端点，会用逐项求导与逐项积分求和函数；
+  \item 掌握常用麦克劳林展开与间接展开法，了解傅里叶级数、狄利克雷收敛定理及奇偶延拓，会用展开式求特殊数项级数的和。
+\end{objectives}
+
+\section{常数项级数的概念与性质}\label{sec:ch15-constant}
+
+把有限个数相加，和总是确定的；而把无穷多个数相加，事情就微妙起来。长度为 $1$ 的线段，“取走”一半，再取走剩下的一半，如此继续，直觉上取走的总长度是 $1$，于是可以写出 $\frac12+\frac14+\frac18+\cdots=1$。可是若考虑 $1-1+1-1+\cdots$，按不同方式加括号会得到 $0$ 或 $1$，结果依赖于“怎样加”。可见无穷求和不能照搬有限和的运算律；要使它有确定含义，必须从部分和的极限出发给出定义。
+
+\begin{definition}[无穷级数及其收敛性]\label{def:ch15-series}
+给定数列 $\{a_n\}$，形式表达式
+\[
+  \sum_{n=1}^{\infty}a_n=a_1+a_2+\cdots+a_n+\cdots
+\]
+称为\term{无穷级数}，简称\term{级数}，$a_n$ 称为它的\term{一般项}（或\term{通项}）。记
+\[
+  S_n=\sum_{k=1}^{n}a_k=a_1+a_2+\cdots+a_n,
+\]
+称 $S_n$ 为级数的\term{部分和}。若极限 $\limn S_n=S$ 存在且为有限数，则称级数 $\sum a_n$ \term{收敛}，$S$ 称为该级数的\term{和}，记作 $\sum_{n=1}^{\infty}a_n=S$；若 $\{S_n\}$ 的极限不存在，则称级数\term{发散}。级数收敛时，称 $r_n=S-S_n=\sum_{k=n+1}^{\infty}a_k$ 为级数的\term{余项}。
+\end{definition}
+
+“级数的和”是一个极限，而不是把无穷多项真的逐个相加；记号 $\sum a_n$ 既可指级数本身，也可指它的和。级数是否收敛，完全由部分和序列 $\{S_n\}$ 决定，因此第 3 章关于数列极限的结论都可以“翻译”过来使用。
+
+\begin{theorem}[几何级数]\label{thm:ch15-geometric}
+设 $q$ 为实数，则几何级数 $\displaystyle\sum_{n=0}^{\infty}q^n=1+q+q^2+\cdots$ 当 $\abs{q}<1$ 时收敛，和为 $\dfrac{1}{1-q}$；当 $\abs{q}\ge1$ 时发散。
+\end{theorem}
+\begin{proof}
+当 $q\ne1$ 时，部分和 $S_n=1+q+\cdots+q^{n-1}=\dfrac{1-q^n}{1-q}$。若 $\abs{q}<1$，则 $q^n\to0$，故 $S_n\to\dfrac1{1-q}$；若 $\abs{q}>1$，则 $\abs{q^n}\to+\infty$；若 $q=1$，则 $S_n=n\to+\infty$；若 $q=-1$，则 $S_n$ 在 $0$ 与 $1$ 之间摆动。故结论成立。
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=2.0,>=Stealth]
+    \fill[accent!45] (0.5,0) rectangle (1,1);
+    \fill[accent!28] (0,0.5) rectangle (0.5,1);
+    \fill[accent!45] (0.25,0) rectangle (0.5,0.5);
+    \fill[accent!28] (0,0.25) rectangle (0.25,0.5);
+    \fill[accent!45] (0.125,0) rectangle (0.25,0.25);
+    \draw[thick,accent] (0,0) rectangle (1,1);
+    \draw[accent!60] (0.5,0) -- (0.5,1);
+    \draw[accent!60] (0,0.5) -- (0.5,0.5);
+    \draw[accent!60] (0.25,0) -- (0.25,0.5);
+    \draw[accent!60] (0,0.25) -- (0.25,0.25);
+    \node[font=\scriptsize] at (0.75,0.5) {$\frac12$};
+    \node[font=\scriptsize] at (0.25,0.75) {$\frac14$};
+    \node[font=\scriptsize] at (0.375,0.25) {$\frac18$};
+    \node[font=\tiny] at (0.125,0.375) {$\frac1{16}$};
+    \node[font=\tiny] at (0.1875,0.125) {$\frac1{32}$};
+    \node[font=\footnotesize,below] at (0.5,-0.06) {$1=\frac12+\frac14+\frac18+\cdots$};
+  \end{tikzpicture}\hspace{1.4em}%
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=7.2cm,height=5.2cm,
+      axis lines=left,
+      xlabel={$n$}, ylabel={$S_n$},
+      xmin=0,xmax=9,ymin=0,ymax=1.15,
+      xtick={1,2,...,8}, ytick={0,0.5,1},
+      tick label style={font=\scriptsize},
+      label style={font=\small},
+      legend style={at={(0.98,0.32)},anchor=east,draw=none,fill=none,font=\scriptsize},
+    ]
+    \addplot[only marks,mark=*,mark size=1.7pt,accent] coordinates {
+      (1,0.5)(2,0.75)(3,0.875)(4,0.9375)(5,0.96875)(6,0.984375)(7,0.9921875)(8,0.99609375)};
+    \addlegendentry{$S_n=1-2^{-n}$}
+    \addplot[dashed,thick,pitFrame,domain=0:9] {1};
+    \addlegendentry{$S=1$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{几何级数 $\sum_{n=1}^{\infty}2^{-n}$ 的“面积”解释（左）与部分和 $S_n=1-2^{-n}$ 的收敛（右）}
+  \label{fig:ch15-partial}
+\end{figure}
+
+几何级数的通项以指数速度衰减，因而收敛；若通项衰减得慢一些，结论可能完全不同。
+
+\begin{theorem}[调和级数发散]\label{thm:ch15-harmonic}
+调和级数 $\displaystyle\sum_{n=1}^{\infty}\frac1n=1+\frac12+\frac13+\cdots$ 发散。
+\end{theorem}
+\begin{proof}
+记 $S_n=\sum_{k=1}^{n}\frac1k$。若级数收敛，则 $S_{2n}-S_n\to0$。但
+\[
+  S_{2n}-S_n=\frac{1}{n+1}+\cdots+\frac{1}{2n}\ge n\cdot\frac1{2n}=\frac12,
+\]
+矛盾。故调和级数发散。上式还说明 $S_{2n}\ge S_n+\frac12$，从而 $S_n\to+\infty$。
+\end{proof}
+
+\begin{proposition}[级数的基本性质]\label{prop:ch15-properties}
+设 $\sum a_n$ 与 $\sum b_n$ 都收敛，其和分别为 $S$ 与 $T$，$c$ 为常数，则：
+\begin{enumerate}
+  \item $\sum(a_n\pm b_n)$ 收敛，和为 $S\pm T$；$\sum ca_n$ 收敛，和为 $cS$；
+  \item 去掉、增加或改变级数的有限项，不改变级数的收敛性（收敛时和可能改变）；
+  \item $\sum a_n$ 收敛的必要条件是 $\limn a_n=0$；
+  \item 收敛级数任意加括号后所得级数仍收敛，且和不变。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1)、(2) 由部分和的极限直接得到：改变前 $N$ 项只使 $n>N$ 时的部分和相差一个常数。(3) 由 $a_n=S_n-S_{n-1}\to S-S=0$。(4) 加括号后的部分和是 $\{S_n\}$ 的子列，子列收敛于同一极限。
+\end{proof}
+
+\begin{pitfall}[必要条件不是充分条件]\label{pit:ch15-necessary}
+(1) $\limn a_n=0$ 只是收敛的\keyword{必要条件}：调和级数的一般项趋于 $0$，但它发散。因此 $a_n\to0$ 时不能断言收敛，而 $a_n\not\to0$ 时可立即断言发散。
+
+(2) 发散不等于“和为 $+\infty$”：$1-1+1-1+\cdots$ 的部分和在 $0$ 与 $1$ 之间摆动，和不存在；加括号可以“制造”收敛，如 $(1-1)+(1-1)+\cdots=0$，但去掉括号后 $\sum(-1)^{n-1}$ 发散，故只能对收敛级数加括号。
+\end{pitfall}
+
+判断收敛的根本办法仍是考察部分和的极限。把数列的柯西收敛准则翻译过来，得到只涉及“任意一段尾和”的准则。
+
+\begin{theorem}[柯西收敛准则]\label{thm:ch15-cauchy}
+级数 $\sum_{n=1}^{\infty}a_n$ 收敛的充分必要条件是：对任意 $\eps>0$，存在正整数 $N$，使当 $n>N$ 时，对任意正整数 $p$ 都有
+\begin{equation}\label{eq:ch15-cauchy}
+  \abs{a_{n+1}+a_{n+2}+\cdots+a_{n+p}}<\eps .
+\end{equation}
+\end{theorem}
+\begin{proof}
+由 $S_{n+p}-S_n=a_{n+1}+\cdots+a_{n+p}$ 及实数系的完备性，$\{S_n\}$ 收敛当且仅当它是柯西数列，这正是式~\eqref{eq:ch15-cauchy}。
+\end{proof}
+
+\begin{example}[用柯西准则证明收敛]\label{ex:ch15-cauchy}
+证明级数 $\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^2}$ 收敛。
+\end{example}
+\begin{solution}
+当 $k\ge2$ 时 $\dfrac{1}{k^2}<\dfrac{1}{k(k-1)}=\dfrac{1}{k-1}-\dfrac1k$，于是
+\[
+  \sum_{k=n+1}^{n+p}\frac1{k^2}
+  \le\sum_{k=n+1}^{n+p}\Bigl(\frac{1}{k-1}-\frac1k\Bigr)
+  =\frac1n-\frac{1}{n+p}<\frac1n .
+\]
+任给 $\eps>0$，取 $N=\left[\frac1\eps\right]+1$，则当 $n>N$ 时上式小于 $\eps$，故级数收敛。
+\end{solution}
+
+\section{正项级数的审敛法}\label{sec:ch15-positive}
+
+本节先讨论各项非负的正项级数。由于部分和单调增加，“收敛”等价于“部分和有界”，判别法都围绕这一事实展开；一般项可取正负的级数留到 15.3 节。若 $a_n\ge0$，则称 $\sum a_n$ 为\term{正项级数}。
+
+\begin{theorem}[正项级数收敛的充要条件]\label{thm:ch15-positive}
+正项级数 $\sum a_n$ 收敛的充分必要条件是它的部分和数列 $\{S_n\}$ 有界。
+\end{theorem}
+\begin{proof}
+正项级数的部分和单调不减。由单调有界准则，$\{S_n\}$ 有界时必收敛；反之收敛数列必有界。
+\end{proof}
+
+\begin{theorem}[比较判别法]\label{thm:ch15-compare}
+设 $\sum a_n$ 与 $\sum b_n$ 都是正项级数，且存在正整数 $N$，当 $n>N$ 时 $a_n\le b_n$。则：
+\begin{enumerate}
+  \item 若 $\sum b_n$ 收敛，则 $\sum a_n$ 收敛；
+  \item 若 $\sum a_n$ 发散，则 $\sum b_n$ 发散。
+\end{enumerate}
+若 $b_n>0$，且 $\displaystyle\limn\frac{a_n}{b_n}=l$，则还有极限形式：
+\begin{enumerate}
+  \setcounter{enumi}{2}
+  \item $0<l<+\infty$ 时，$\sum a_n$ 与 $\sum b_n$ 同敛散；
+  \item $l=0$ 时，若 $\sum b_n$ 收敛，则 $\sum a_n$ 收敛；
+  \item $l=+\infty$ 时，若 $\sum b_n$ 发散，则 $\sum a_n$ 发散。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 当 $n>N$ 时 $\sum_{k=N+1}^{n}a_k\le\sum_{k=N+1}^{n}b_k$，由 $\sum b_n$ 的部分和有界知 $\sum a_n$ 的部分和有界，再用定理~\ref{thm:ch15-positive}；(2) 是 (1) 的逆否命题。
+
+(3) 当 $n$ 充分大时 $\frac l2b_n\le a_n\le2lb_n$，由 (1)、(2) 即得同敛散；(4) 当 $n$ 充分大时 $a_n\le b_n$；(5) 当 $n$ 充分大时 $a_n\ge b_n$，分别再用 (1)、(2)。
+\end{proof}
+
+比较判别法需要已知敛散的“尺子”。最常用的两把是几何级数与下面的 $p$-级数。
+
+\begin{theorem}[$p$-级数]\label{thm:ch15-p}
+设 $p$ 为实常数，则 $\displaystyle\sum_{n=1}^{\infty}\frac1{n^p}$ 当 $p>1$ 时收敛，当 $p\le1$ 时发散。
+\end{theorem}
+\begin{proof}
+$p>1$ 时，对 $n\ge2$ 有 $\dfrac1{n^p}\le\displaystyle\int_{n-1}^{n}\frac{\dd x}{x^p}$，故
+\[
+  \sum_{n=2}^{N}\frac1{n^p}\le\int_1^{N}\frac{\dd x}{x^p}<\frac1{p-1},
+\]
+部分和有界，级数收敛。$p\le0$ 时，$\dfrac1{n^p}=n^{-p}\ge1$，通项不趋于 $0$，级数发散；$0<p\le1$ 时，$\dfrac1{n^p}\ge\displaystyle\int_{n}^{n+1}\frac{\dd x}{x^p}$，故 $\sum_{n=1}^{N}\frac1{n^p}\ge\displaystyle\int_1^{N+1}\frac{\dd x}{x^p}\to+\infty$（$p=1$ 时为 $\ln(N+1)$），级数发散。
+\end{proof}
+
+定理~\ref{thm:ch15-p} 中 $p=1$ 即调和级数，$p=2$ 的级数在例~\ref{ex:ch15-cauchy} 中已证收敛；它的和 $\sum 1/n^2=\pi^2/6$ 将在 15.6 节求出。判断时先看通项的主部：若 $a_n\sim C/n^p\ (C>0)$，则 $\sum a_n$ 与 $\sum n^{-p}$ 同敛散。
+
+\begin{example}[比较判别法]\label{ex:ch15-compare}
+判断下列级数的收敛性：(1) $\displaystyle\sum_{n=1}^{\infty}\frac{1}{(2n-1)^2}$；(2) $\displaystyle\sum_{n=1}^{\infty}\frac{1}{\sqrt{n^2+n}}$。
+\end{example}
+\begin{solution}
+(1) 当 $n\ge1$ 时 $2n-1\ge n$，故 $\dfrac1{(2n-1)^2}\le\dfrac1{n^2}$。而 $\sum 1/n^2$ 收敛，故原级数收敛。
+
+(2) $\displaystyle\limn\frac{1/\sqrt{n^2+n}}{1/n}=\limn\frac{1}{\sqrt{1+1/n}}=1$，而 $\sum1/n$ 发散，故原级数发散。
+\end{solution}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=11.6cm,height=6.6cm,
+      axis lines=left,
+      xlabel={$n$}, ylabel={$S_n$},
+      xmin=0,xmax=21,ymin=0,ymax=8.2,
+      xtick={1,5,10,15,20}, ytick={0,2,4,6,8},
+      tick label style={font=\scriptsize},
+      label style={font=\small},
+      legend style={at={(0.02,0.98)},anchor=north west,draw=none,fill=none,font=\scriptsize,legend columns=2},
+    ]
+    \addplot[thick,mark=*,mark size=1pt,accent] coordinates {
+      (1,1)(2,1.7071)(3,2.2845)(4,2.7845)(5,3.2317)(6,3.6399)(7,4.0179)(8,4.3714)(9,4.7048)(10,5.021)
+      (11,5.3225)(12,5.6112)(13,5.8885)(14,6.1558)(15,6.414)(16,6.664)(17,6.9065)(18,7.1422)(19,7.3716)(20,7.5953)};
+    \addlegendentry{$p=\frac12$}
+    \addplot[thick,mark=square*,mark size=1pt,exFrame] coordinates {
+      (1,1)(2,1.5)(3,1.8333)(4,2.0833)(5,2.2833)(6,2.45)(7,2.5929)(8,2.7179)(9,2.829)(10,2.929)
+      (11,3.0199)(12,3.1032)(13,3.1801)(14,3.2516)(15,3.3182)(16,3.3807)(17,3.4396)(18,3.4951)(19,3.5477)(20,3.5977)};
+    \addlegendentry{$p=1$}
+    \addplot[thick,mark=triangle*,mark size=1.3pt,defFrame] coordinates {
+      (1,1)(2,1.3536)(3,1.546)(4,1.671)(5,1.7604)(6,1.8285)(7,1.8825)(8,1.9267)(9,1.9637)(10,1.9953)
+      (11,2.0227)(12,2.0468)(13,2.0681)(14,2.0872)(15,2.1044)(16,2.1201)(17,2.1343)(18,2.1474)(19,2.1595)(20,2.1707)};
+    \addlegendentry{$p=\frac32$}
+    \addplot[thick,mark=diamond*,mark size=1.4pt,remFrame] coordinates {
+      (1,1)(2,1.25)(3,1.3611)(4,1.4236)(5,1.4636)(6,1.4914)(7,1.5118)(8,1.5274)(9,1.5398)(10,1.5498)
+      (11,1.558)(12,1.565)(13,1.5709)(14,1.576)(15,1.5804)(16,1.5843)(17,1.5878)(18,1.5909)(19,1.5937)(20,1.5962)};
+    \addlegendentry{$p=2$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{$p$-级数的部分和 $S_n$ 随 $n$ 的变化：$p\le1$ 时 $S_n$ 无界（发散），$p>1$ 时 $S_n$ 趋于有限值（收敛）}
+  \label{fig:ch15-p-series}
+\end{figure}
+
+\begin{theorem}[比值判别法与根值判别法]\label{thm:ch15-ratio}
+设 $\sum a_n$ 为正项级数。
+\begin{enumerate}
+  \item（达朗贝尔判别法）若 $\displaystyle\limn\frac{a_{n+1}}{a_n}=\rho$，则 $\rho<1$ 时收敛，$\rho>1$ 时发散，$\rho=1$ 时失效；
+  \item（柯西根值判别法）若 $\displaystyle\limn\sqrt[n]{a_n}=\rho$，则 $\rho<1$ 时收敛，$\rho>1$ 时发散，$\rho=1$ 时失效。
+\end{enumerate}
+$\rho=+\infty$ 时级数发散。
+\end{theorem}
+\begin{proof}
+只证 (1)，(2) 同理。设 $\rho<1$，取 $q$ 使 $\rho<q<1$，则当 $n\ge N$ 时 $\dfrac{a_{n+1}}{a_n}\le q$，故 $a_n\le a_Nq^{n-N}$。由几何级数收敛及比较判别法，$\sum a_n$ 收敛。若 $\rho>1$，取 $1<q<\rho$，则当 $n$ 充分大时 $a_{n+1}/a_n\ge q>1$，$\{a_n\}$ 单调增加，不可能趋于 $0$，级数发散。
+\end{proof}
+
+当 $\rho=1$ 时两种判别法都失效：$\sum1/n$ 发散而 $\sum1/n^2$ 收敛，二者的比值极限与根值极限却都等于 $1$。
+
+\begin{example}[比值与根值判别法]\label{ex:ch15-ratio}
+判断下列级数的收敛性：(1) $\displaystyle\sum_{n=1}^{\infty}\frac{n^2}{2^n}$；(2) $\displaystyle\sum_{n=1}^{\infty}\Bigl(\frac{n}{2n+1}\Bigr)^n$；(3) $\displaystyle\sum_{n=1}^{\infty}\Bigl(1+\frac1n\Bigr)^{n^2}$。
+\end{example}
+\begin{solution}
+(1) $\dfrac{a_{n+1}}{a_n}=\dfrac12\Bigl(1+\dfrac1n\Bigr)^2\to\dfrac12<1$，收敛。
+
+(2) $\sqrt[n]{a_n}=\dfrac{n}{2n+1}\to\dfrac12<1$，收敛。
+
+(3) $\sqrt[n]{a_n}=\Bigl(1+\dfrac1n\Bigr)^n\to\ee>1$，发散。
+\end{solution}
+
+\begin{theorem}[积分判别法]\label{thm:ch15-integral}
+设 $f(x)$ 在 $[1,+\infty)$ 上连续、非负且单调减少，$a_n=f(n)$。则级数 $\sum a_n$ 与反常积分 $\displaystyle\int_1^{+\infty}f(x)\,\dd x$ 同敛散。
+\end{theorem}
+\begin{proof}
+由 $f$ 单调减少，$f(n+1)\le\int_n^{n+1}f(x)\,\dd x\le f(n)$，求和得
+\[
+  \sum_{n=2}^{N}f(n)\le\int_1^{N}f(x)\,\dd x\le\sum_{n=1}^{N-1}f(n).
+\]
+积分收敛时 $\int_1^Nf$ 有界，故部分和有界，级数收敛；积分发散时 $\int_1^Nf\to+\infty$，故级数发散。
+\end{proof}
+
+\begin{example}[积分判别法]\label{ex:ch15-integral}
+判断 $\displaystyle\sum_{n=2}^{\infty}\frac{1}{n\ln^2n}$ 与 $\displaystyle\sum_{n=2}^{\infty}\frac{1}{n\ln n}$ 的收敛性。
+\end{example}
+\begin{solution}
+取 $f(x)=\dfrac{1}{x\ln^2x}$，它在 $[2,+\infty)$ 上连续、正且单调减少。令 $t=\ln x$，得
+\[
+  \int_2^{+\infty}\frac{\dd x}{x\ln^2x}=\int_{\ln2}^{+\infty}\frac{\dd t}{t^2}=\frac1{\ln2},
+\]
+故级数 $\sum\frac1{n\ln^2n}$ 收敛。同理 $\int_2^{+\infty}\frac{\dd x}{x\ln x}=\int_{\ln2}^{+\infty}\frac{\dd t}{t}=+\infty$，故 $\sum\frac1{n\ln n}$ 发散。
+\end{solution}
+
+\begin{tip}[正项级数判别法的选择]\label{tip:ch15-choice}
+(1) 先看通项是否趋于 $0$；若不趋于 $0$，立即断言发散。
+
+(2) 含 $n!$、$a^n$、$n^n$ 或连乘因子时优先用比值判别法；含 $(\cdots)^n$ 或整体 $n$ 次方时优先用根值判别法。
+
+(3) 通项是 $n$ 的有理式或根式时，找出主部 $C/n^p$，用比较判别法的极限形式与 $p$-级数比较；出现 $\ln n$ 等低阶因子时，常与 $n^{-p}\ (p>1)$ 比较。
+
+(4) 通项形如 $\frac{1}{n(\ln n)^p}$ 时用积分判别法。比值或根值极限为 $1$ 时判别法失效，应改用比较判别法或积分判别法。
+\end{tip}
+
+\section{任意项级数}\label{sec:ch15-arbitrary}
+
+若各项符号不定，部分和不再单调，正项级数的判别法不能直接搬用。本节先讨论正负号交替出现的交错级数，再讨论一般任意项级数，核心是区分\keyword{绝对收敛}与\keyword{条件收敛}。
+
+\subsection{交错级数与莱布尼茨判别法}
+
+\begin{definition}[交错级数]\label{def:ch15-alternating}
+形如 $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}a_n$ 或 $\displaystyle\sum_{n=1}^{\infty}(-1)^na_n$（$a_n>0$）的级数称为\term{交错级数}。
+\end{definition}
+
+\begin{theorem}[莱布尼茨判别法]\label{thm:ch15-leibniz}
+若交错级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}a_n\ (a_n>0)$ 满足：
+\begin{enumerate}
+  \item $a_n\ge a_{n+1}\ (n=1,2,\ldots)$（从某项起单调减少即可）；
+  \item $\limn a_n=0$，
+\end{enumerate}
+则级数收敛，其和 $S$ 满足 $0\le S\le a_1$；且用前 $n$ 项部分和 $S_n$ 近似 $S$ 时，
+\begin{equation}\label{eq:ch15-leibniz-rem}
+  \abs{S-S_n}\le a_{n+1},
+\end{equation}
+余项的符号与第一个被舍弃的项相同。
+\end{theorem}
+\begin{proof}
+由条件 (1)，
+\[
+  S_{2m}=(a_1-a_2)+(a_3-a_4)+\cdots+(a_{2m-1}-a_{2m})
+\]
+单调不减，且 $S_{2m}=a_1-(a_2-a_3)-\cdots-(a_{2m-2}-a_{2m-1})-a_{2m}\le a_1$，故 $S_{2m}\to S$。又
+\[
+  S_{2m+1}=S_{2m}+a_{2m+1}\ge S_{2m},\qquad
+  S_{2m+1}=a_1-(a_2-a_3)-\cdots-(a_{2m}-a_{2m+1}),
+\]
+故 $\{S_{2m+1}\}$ 单调不增且以 $S_2$ 为下界；由 $S_{2m+1}-S_{2m}=a_{2m+1}\to0$ 知两子列同趋于 $S$，从而 $S_n\to S$。再由 $S_{2m}\le S\le S_{2m+1}$ 得 $0\le S-S_{2m}\le a_{2m+1}$ 与 $-a_{2m+2}\le S-S_{2m+1}\le0$，即式~\eqref{eq:ch15-leibniz-rem}。
+\end{proof}
+
+\begin{definition}[绝对收敛与条件收敛]\label{def:ch15-abs}
+若 $\sum\abs{a_n}$ 收敛，则称 $\sum a_n$ \term{绝对收敛}；若 $\sum a_n$ 收敛而 $\sum\abs{a_n}$ 发散，则称 $\sum a_n$ \term{条件收敛}。
+\end{definition}
+
+\begin{theorem}[绝对收敛必收敛]\label{thm:ch15-abs}
+若 $\sum a_n$ 绝对收敛，则 $\sum a_n$ 收敛，且 $\Bigl|\sum_{n=1}^{\infty}a_n\Bigr|\le\sum_{n=1}^{\infty}\abs{a_n}$。
+\end{theorem}
+\begin{proof}
+由 $\abs{a_{n+1}+\cdots+a_{n+p}}\le\abs{a_{n+1}}+\cdots+\abs{a_{n+p}}$ 及柯西收敛准则，$\sum a_n$ 收敛；再由三角不等式对部分和取极限即得不等式。
+\end{proof}
+
+\begin{remark}[绝对收敛级数的重排与乘积]\label{rem:ch15-rearrange}
+绝对收敛级数的项可以任意重排，重排后仍收敛且和不变；两个绝对收敛级数的柯西乘积也绝对收敛，和为两和之积。条件收敛级数则不然：黎曼定理表明，它可以重排成收敛于任意指定实数的级数，甚至重排成发散级数。因此对条件收敛级数，不能随意交换项的次序。
+\end{remark}
+
+\begin{example}[交错级数、绝对收敛与条件收敛]\label{ex:ch15-abscond}
+判断下列级数的收敛性；对收敛的级数指出它是绝对收敛还是条件收敛，并估计用前 $9$ 项之和近似 (1) 的和时的误差：
+(1) $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{\sqrt n}$；
+(2) $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n-1}n}{n^2+1}$；
+(3) $\displaystyle\sum_{n=1}^{\infty}(-1)^n\Bigl(1-\cos\frac1n\Bigr)$。
+\end{example}
+\begin{solution}
+(1) $a_n=1/\sqrt n$ 单调减少且趋于 $0$，由莱布尼茨判别法级数收敛；由式~\eqref{eq:ch15-leibniz-rem}，$\abs{r_9}\le a_{10}=\dfrac1{\sqrt{10}}\approx0.316$。又 $\sum1/\sqrt n$ 是 $p=\frac12<1$ 的 $p$-级数，发散，故原级数条件收敛。
+
+(2) $a_n=\dfrac{n}{n^2+1}\to0$，且 $a_n-a_{n+1}=\dfrac{n^2+n-1}{(n^2+1)((n+1)^2+1)}>0\ (n\ge1)$，由莱布尼茨判别法级数收敛。又 $\limn\frac{n/(n^2+1)}{1/n}=1$，$\sum1/n$ 发散，故 $\sum\abs{a_n}$ 发散，原级数条件收敛。
+
+(3) 由 $\abs{1-\cos(1/n)}=\abs{2\sin^2\frac1{2n}}\le\dfrac1{2n^2}$，而 $\sum1/n^2$ 收敛，故 $\sum\abs{a_n}$ 收敛，原级数绝对收敛。
+\end{solution}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=11.6cm,height=5.9cm,
+      axis lines=left,
+      xlabel={$n$}, ylabel={$S_n$},
+      xmin=0,xmax=16,ymin=0.4,ymax=1.08,
+      xtick={1,3,5,7,9,11,13,15}, ytick={0.4,0.6,0.8,1.0},
+      tick label style={font=\scriptsize},
+      label style={font=\small},
+      legend style={at={(0.98,0.98)},anchor=north east,draw=none,fill=none,font=\scriptsize},
+    ]
+    \addplot[thick,mark=*,mark size=1.3pt,accent] coordinates {
+      (1,1)(2,0.5)(3,0.83333)(4,0.58333)(5,0.78333)(6,0.61667)(7,0.75952)(8,0.63452)
+      (9,0.74563)(10,0.64563)(11,0.73654)(12,0.65321)(13,0.73013)(14,0.65871)(15,0.72537)};
+    \addlegendentry{$S_n=\sum_{k=1}^n\frac{(-1)^{k-1}}{k}$}
+    \addplot[dashed,thick,defFrame,domain=0:16] {0.693147};
+    \addlegendentry{$S=\ln2$}
+    \draw[dashed,accent!70] (axis cs:9,0.693147) -- (axis cs:9,0.74563);
+    \node[font=\scriptsize,align=left,anchor=west] at (axis cs:10.3,0.50)
+      {$S_{2m}\uparrow,\ S_{2m-1}\downarrow$\\[1pt]$\abs{r_n}\le a_{n+1}$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{交错调和级数的部分和在 $\ln2$ 上下摆动：偶数项部分和递增、奇数项部分和递减，摆动幅度随 $n$ 增大而减小}
+  \label{fig:ch15-alternating}
+\end{figure}
+
+\subsection{狄利克雷判别法与阿贝尔判别法}
+
+交错级数只是符号交替的特例。若 $\sum a_nb_n$ 中一部分的部分和有界、另一部分单调趋于 $0$，则级数收敛；若 $\sum a_n$ 本身收敛而 $b_n$ 单调有界，则得到另一种判别法。
+
+\begin{theorem}[狄利克雷判别法]\label{thm:ch15-dirichlet}
+若数列 $\{a_n\}$ 的部分和 $A_n=\sum_{k=1}^{n}a_k$ 有界，数列 $\{b_n\}$ 单调减少且 $\limn b_n=0$，则级数 $\displaystyle\sum_{n=1}^{\infty}a_nb_n$ 收敛。
+\end{theorem}
+\begin{proof}
+设 $\abs{A_n}\le M$。对 $m>n$，由分部求和（阿贝尔变换）
+\[
+  \sum_{k=n+1}^{m}a_kb_k
+  =A_mb_m-A_nb_{n+1}+\sum_{k=n+1}^{m-1}A_k(b_k-b_{k+1}),
+\]
+因 $b_k-b_{k+1}\ge0$，故
+\[
+  \Bigl|\sum_{k=n+1}^{m}a_kb_k\Bigr|
+  \le Mb_m+Mb_{n+1}+M\sum_{k=n+1}^{m-1}(b_k-b_{k+1})
+  =2Mb_{n+1}\to0 .
+\]
+由柯西收敛准则，级数收敛。
+\end{proof}
+
+\begin{theorem}[阿贝尔判别法]\label{thm:ch15-abel}
+若级数 $\displaystyle\sum_{n=1}^{\infty}a_n$ 收敛，数列 $\{b_n\}$ 单调有界，则级数 $\displaystyle\sum_{n=1}^{\infty}a_nb_n$ 收敛。
+\end{theorem}
+\begin{proof}
+设 $b_n\to b$，令 $c_n=b_n-b$，则 $c_n$ 单调趋于 $0$（必要时以 $-c_n$ 代之）。由
+\[
+  \sum_{n=1}^{N}a_nb_n=b\sum_{n=1}^{N}a_n+\sum_{n=1}^{N}a_nc_n,
+\]
+右端第一项收敛，第二项由 $\sum a_n$ 的部分和有界及狄利克雷判别法收敛，故 $\sum a_nb_n$ 收敛。
+\end{proof}
+
+\begin{example}[狄利克雷判别法与阿贝尔判别法]\label{ex:ch15-dirichlet}
+(1) 证明 $\displaystyle\sum_{n=1}^{\infty}\frac{\sin n}{n}$ 收敛；
+(2) 判断 $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}\Bigl(1+\frac1n\Bigr)^n$ 的收敛性。
+\end{example}
+\begin{solution}
+(1) 取 $a_n=\sin n$，$b_n=\dfrac1n$。由积化和差，
+\[
+  \Bigl|\sum_{k=1}^{n}\sin k\Bigr|
+  =\Bigl|\frac{\cos\frac12-\cos\bigl(n+\frac12\bigr)}{2\sin\frac12}\Bigr|
+  \le\frac{1}{\sin\frac12},
+\]
+故 $\{a_n\}$ 的部分和有界，$\{b_n\}$ 单调减少且趋于 $0$。由狄利克雷判别法，级数收敛。
+
+(2) $\sum\dfrac{(-1)^{n-1}}{n}$ 收敛，而 $b_n=\Bigl(1+\dfrac1n\Bigr)^n$ 单调增加且 $b_n<\ee$，有界。由阿贝尔判别法，原级数收敛。
+\end{solution}
+
+\begin{pitfall}[交错级数与条件收敛的陷阱]\label{pit:ch15-conditional}
+(1) 莱布尼茨判别法中“$a_n$ 单调减少”不能省。例如取 $a_n=\dfrac1n$（$n$ 为奇数）、$a_n=\dfrac1{n^2}$（$n$ 为偶数），则 $a_n>0$ 且 $a_n\to0$，但 $a_n$ 不单调（$a_2=\frac14<a_3=\frac13$）；此时 $\sum(-1)^{n-1}a_n$ 的奇数项构成发散的 $\sum\frac1{2k-1}$，偶数项收敛，故原级数发散。
+
+(2) $\sum\abs{a_n}$ 发散不能推出 $\sum a_n$ 发散：$\sum(-1)^{n-1}/n$ 就是反例。应先看绝对收敛；若 $\sum\abs{a_n}$ 发散，再用莱布尼茨、狄利克雷或阿贝尔判别法判断原级数是否收敛。条件收敛级数不能随意重排、加括号或逐项合并。
+\end{pitfall}

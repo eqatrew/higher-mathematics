@@ -1,0 +1,859 @@
+\chapter{不定积分}\label{ch:09}
+
+微分学回答的是“已知函数，求它的变化率”：给定 $y=F(x)$，我们计算 $F'(x)$。本章把这个过程倒过来，要问：如果只知道一个函数 $f(x)$，能否找到 $F(x)$，使 $F'(x)=f(x)$？这样的 $F$ 叫做 $f$ 的原函数，而 $f$ 的全体原函数叫做 $f$ 的不定积分。求导有统一的法则可以遵循，求原函数却更像一门手艺：同一个积分往往有几条不同的路，选哪条路直接决定了计算的繁简。本章先建立原函数与不定积分的概念、性质和基本积分表，再系统介绍两种最重要的积分技巧——换元法与分部积分法。它们是积分学的“语法”，也是下一章定积分与微积分基本定理的直接准备。
+
+\begin{objectives}
+  \item 理解原函数与不定积分的概念，掌握求导与求不定积分互为逆运算的关系，理解积分常数 $C$ 的意义；
+  \item 熟记基本积分表，能先化简、再逐项积分，并会用求导验算所得结果；
+  \item 掌握第一类换元法（凑微分法），能识别常见的凑微分结构并正确回代；
+  \item 掌握第二类换元法（三角代换、根式代换、倒代换）与分部积分法，能处理循环积分与递推积分。
+\end{objectives}
+
+\section{原函数与不定积分}
+
+在微分学中，已知 $F(x)$ 求 $F'(x)$ 是一个确定的过程：按求导法则一步步算即可。现在把问题反过来，已知 $f(x)$，要求一个函数 $F(x)$，使 $F'(x)=f(x)$。这相当于“倒着用”求导公式；答案并不唯一——相差一个常数的两个函数具有完全相同的导数。本节先把这种“反导数”严格定义下来，再讨论它的整体结构，最后把基本初等函数的求导公式倒过来，整理成一张基本积分表。
+
+\subsection{原函数}
+
+\begin{definition}[原函数]\label{def:ch09-primitive}
+设函数 $f$ 在区间 $I$ 上有定义。若存在函数 $F$，它在 $I$ 上可导，且对一切 $x\in I$ 都有
+\[
+  F'(x)=f(x),
+\]
+则称 $F$ 为 $f$ 在区间 $I$ 上的一个\term{原函数}。若区间端点属于 $I$，则在该端点处的导数理解为相应的单侧导数。
+\end{definition}
+
+直观地说，原函数就是“求导之前的那个函数”。例如 $x^2$ 是 $2x$ 的一个原函数，$\sin x$ 是 $\cos x$ 的一个原函数，而 $\ln x$ 是 $\frac1x$ 在 $(0,+\infty)$ 上的一个原函数。由于常数的导数为零，原函数一旦存在就成批存在，下面的注把这一点说清楚。
+
+\begin{remark}[原函数不唯一]\label{rem:ch09-family}
+若 $F$ 是 $f$ 在 $I$ 上的一个原函数，则对任意常数 $C$，$F(x)+C$ 也是 $f$ 的原函数，因为
+\[
+  \bigl(F(x)+C\bigr)'=F'(x)+0=f(x).
+\]
+反过来，若 $F$ 与 $G$ 都是 $f$ 在 $I$ 上的原函数，则 $(F-G)'=F'-G'=f-f=0$。由拉格朗日中值定理，导数在区间上恒为零的函数必为常数，故存在常数 $C$，使 $G(x)=F(x)+C$。因此 $f$ 在 $I$ 上的全部原函数恰好是 $F(x)+C$ 这一族函数，彼此只相差一个常数。
+\end{remark}
+
+并非每个函数都有原函数，但连续函数一定有。这个结论在本章只作说明，它的严格证明要等到引入定积分之后。
+
+\begin{theorem}[原函数存在定理]\label{thm:ch09-existence}
+若函数 $f$ 在区间 $I$ 上连续，则 $f$ 在 $I$ 上必存在原函数。
+\end{theorem}
+\begin{proof}[证明思路]
+任取 $a\in I$。对 $x\in I$，把 $\Phi(x)$ 设想为曲线 $y=f(t)$、直线 $t=a$、$t=x$ 与横轴所围的带符号面积。当自变量从 $x$ 变到 $x+\Delta x$ 时，面积的增量是一块极窄的曲边梯形，其面积近似等于 $f(x)\Delta x$；又因为 $f$ 连续，这块曲边梯形与矩形 $f(x)\Delta x$ 的面积之差是 $o(\Delta x)$。于是
+\[
+  \frac{\Phi(x+\Delta x)-\Phi(x)}{\Delta x}
+  =\frac{f(x)\Delta x+o(\Delta x)}{\Delta x}\longrightarrow f(x)
+  \qquad(\Delta x\to0),
+\]
+即 $\Phi'(x)=f(x)$，$\Phi$ 就是 $f$ 的一个原函数。把“面积”用极限精确地定义出来，就是下一章的定积分；届时上述论证将写成变上限积分求导的定理。因此连续函数必有原函数。
+\end{proof}
+
+\begin{remark}[“有原函数”与“能积出来”是两回事]\label{rem:ch09-nonelementary}
+原函数存在定理只断言原函数存在，并未断言它可以用初等函数表示。事实上，$\displaystyle\int\ee^{-x^2}\,\dd x$、$\displaystyle\int\frac{\sin x}{x}\,\dd x$、$\displaystyle\int\frac{\dd x}{\ln x}$ 等积分的原函数都存在，但它们都不是初等函数，因而无法“积出”一个初等表达式。这类积分在概率论与数理统计中极为重要（例如正态分布的分布函数），通常用数值方法与查表来处理。本章讨论的则都是原函数为初等函数的情形。
+\end{remark}
+
+\subsection{不定积分}
+
+既然 $f$ 的原函数构成一族函数 $F(x)+C$，就把这一族函数整体作为一个对象来研究，这就是不定积分。
+
+\begin{definition}[不定积分]\label{def:ch09-indefinite}
+设 $f$ 在区间 $I$ 上有原函数。$f$ 在 $I$ 上的全体原函数所构成的集合称为 $f$ 的\term{不定积分}，记作
+\[
+  \int f(x)\,\dd x=F(x)+C,
+\]
+其中 $F$ 是 $f$ 的任意一个原函数，$C$ 是任意常数，称为\term{积分常数}。符号 $\int$ 称为\term{积分号}，$f(x)$ 称为\term{被积函数}，$f(x)\,\dd x$ 称为\term{被积表达式}，$x$ 称为\term{积分变量}。
+\end{definition}
+
+\begin{remark}[关于记号的说明]\label{rem:ch09-indef-notation}
+\begin{enumerate}
+  \item 不定积分是一个\keyword{函数族}，不是数。$\int f(x)\,\dd x$ 的准确含义是集合 $\{F(x)+C\mid C\in\R\}$，写成 $F(x)+C$ 只是这一族函数的简写，$C$ 不能省略。
+  \item 积分变量只起“占位”作用：$\int f(x)\,\dd x$、$\int f(t)\,\dd t$、$\int f(u)\,\dd u$ 表示同一个函数族。这一灵活性在换元法中是关键。
+  \item 验算一个不定积分是否正确，只需把右端求导，看是否等于被积函数。由于两端都可能带有任意常数，比较时以“相差一个常数”为准。
+\end{enumerate}
+\end{remark}
+
+从几何上看，若把 $y=F(x)$ 的一条曲线称为 $f$ 的\term{积分曲线}，则 $f$ 的全部积分曲线就是 $y=F(x)+C$ 这族曲线。它们由一条曲线沿 $y$ 轴平移得到，因此在横坐标相同的点处具有互相平行的切线，斜率都等于 $f(x)$。图~\ref{fig:ch09-family} 画出了 $f(x)=x$ 的情形。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        width=9.6cm,height=6.4cm,
+        axis lines=middle,
+        xlabel={$x$},ylabel={$y$},
+        xmin=-3,xmax=3,ymin=-2.4,ymax=5.8,
+        xtick=\empty,ytick=\empty,
+        domain=-2.45:2.45,samples=120,
+        clip=false,
+      ]
+      \addplot[thick,accent!25] {x^2/2-1};
+      \addplot[thick,accent!50] {x^2/2};
+      \addplot[thick,accent!75] {x^2/2+1};
+      \addplot[thick,accent] {x^2/2+2};
+      \addplot[domain=0.3:1.7,dashed,thick,accentdark] {x-1.5};
+      \addplot[domain=0.3:1.7,dashed,thick,accentdark] {x-0.5};
+      \addplot[domain=0.3:1.7,dashed,thick,accentdark] {x+0.5};
+      \addplot[domain=0.3:1.7,dashed,thick,accentdark] {x+1.5};
+      \addplot[only marks,mark=*,mark options={fill=accentdark,draw=accentdark},mark size=1.4pt]
+        coordinates {(1,-0.5) (1,0.5) (1,1.5) (1,2.5)};
+      \node[font=\footnotesize,accent,anchor=west] at (axis cs:-2.4,5.0) {$y=\dfrac{x^2}{2}+C$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{不定积分的几何意义：$f(x)=x$ 的四条积分曲线 $y=\frac{x^2}{2}+C$ 在 $x=1$ 处的切线互相平行}
+  \label{fig:ch09-family}
+\end{figure}
+
+求导与求不定积分是互逆的运算，这一事实可以写成下面两条性质；它们也是全部积分运算的出发点。
+
+\begin{proposition}[不定积分的基本性质]\label{prop:ch09-linear}
+设 $f$、$g$ 在区间 $I$ 上连续，$\alpha$、$\beta$ 为常数。则
+\begin{enumerate}
+  \item $\left(\displaystyle\int f(x)\,\dd x\right)'=f(x)$，即 $\dd\left(\int f(x)\,\dd x\right)=f(x)\,\dd x$；
+  \item $\displaystyle\int F'(x)\,\dd x=F(x)+C$，即 $\displaystyle\int\dd F(x)=F(x)+C$；
+  \item $\displaystyle\int\bigl[\alpha f(x)+\beta g(x)\bigr]\dd x=\alpha\int f(x)\,\dd x+\beta\int g(x)\,\dd x$。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 由定义，$\int f(x)\,\dd x=F(x)+C$，其中 $F$ 是 $f$ 的原函数。于是 $\bigl(F(x)+C\bigr)'=F'(x)=f(x)$，即“先积分、再求导”可以完全还原被积函数。
+
+(2) $F'(x)$ 的一个原函数就是 $F(x)$，故按定义 $\int F'(x)\,\dd x=F(x)+C$。这里的 $C$ 不能省略：这是“先求导、再积分”与“先积分、再求导”唯一的差别。
+
+(3) 由求导的线性性，$\alpha F(x)+\beta G(x)$ 的导数为 $\alpha f(x)+\beta g(x)$，故它是 $\alpha f+\beta g$ 的一个原函数，从而
+\[
+  \int\bigl[\alpha f(x)+\beta g(x)\bigr]\dd x=\alpha F(x)+\beta G(x)+C .
+\]
+而 $\alpha\int f(x)\,\dd x+\beta\int g(x)\,\dd x=\alpha F(x)+\beta G(x)+C_1$。两者表示同一个函数族，任意常数可以合并，故等式成立。
+\end{proof}
+
+\begin{remark}[性质 (3) 的用法]\label{rem:ch09-sumrule}
+性质 (3) 把“和的积分”化为“积分的和”，是把复杂被积函数拆成若干基本函数之和的理论依据。使用时只需把常数 $\alpha$、$\beta$ 提到积分号外，逐项积分，最后统一写一个积分常数 $C$；若每项都另写一个常数，反而累赘。
+\end{remark}
+
+\begin{example}[验证原函数与不定积分]\label{ex:ch09-verify}
+验证 $\displaystyle\int x\ee^{x^2}\,\dd x=\frac12\ee^{x^2}+C$，并写出被积函数 $x\ee^{x^2}$ 的另外两个原函数。
+\end{example}
+\begin{solution}
+对右端求导（$C$ 为常数，导数为零）：
+\[
+  \frac{\dd}{\dd x}\left(\frac12\ee^{x^2}+C\right)
+  =\frac12\cdot\ee^{x^2}\cdot2x=x\ee^{x^2},
+\]
+与被积函数相同，故等式成立。取 $C=1$ 与 $C=-3$，得另外两个原函数 $\frac12\ee^{x^2}+1$ 与 $\frac12\ee^{x^2}-3$。这说明同一个函数的不定积分不是“一个函数”，而是一族函数。
+\end{solution}
+
+\subsection{基本积分表}
+
+求不定积分是“倒着用”求导公式。把基本初等函数的求导公式逐条反过来写，就得到表~\ref{tab:ch09-basic} 中的基本积分表。这张表是全部积分技巧的落脚点：任何换元或分部积分的最后一步，几乎都要回到表中的某一行。
+
+\begin{table}[htbp]
+  \centering
+  \caption{基本积分表（$C$ 为任意常数）}
+  \label{tab:ch09-basic}
+  \small
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    $\displaystyle\int k\,\dd x=kx+C$ & $\displaystyle\int x^\alpha\,\dd x=\frac{x^{\alpha+1}}{\alpha+1}+C\ \ (\alpha\ne-1)$ \\
+    $\displaystyle\int\frac{\dd x}{x}=\ln\abs{x}+C$ & $\displaystyle\int a^x\,\dd x=\frac{a^x}{\ln a}+C\ \ (a>0,\ a\ne1)$ \\
+    $\displaystyle\int\ee^x\,\dd x=\ee^x+C$ & $\displaystyle\int\sin x\,\dd x=-\cos x+C$ \\
+    $\displaystyle\int\cos x\,\dd x=\sin x+C$ & $\displaystyle\int\sec^2x\,\dd x=\tan x+C$ \\
+    $\displaystyle\int\csc^2x\,\dd x=-\cot x+C$ & $\displaystyle\int\sec x\tan x\,\dd x=\sec x+C$ \\
+    $\displaystyle\int\csc x\cot x\,\dd x=-\csc x+C$ & $\displaystyle\int\tan x\,\dd x=-\ln\abs{\cos x}+C$ \\
+    $\displaystyle\int\cot x\,\dd x=\ln\abs{\sin x}+C$ & $\displaystyle\int\sec x\,\dd x=\ln\abs{\sec x+\tan x}+C$ \\
+    $\displaystyle\int\csc x\,\dd x=\ln\abs{\csc x-\cot x}+C$ & $\displaystyle\int\frac{\dd x}{1+x^2}=\arctan x+C$ \\
+    $\displaystyle\int\frac{\dd x}{\sqrt{1-x^2}}=\arcsin x+C$ & $\displaystyle\int\frac{\dd x}{a^2+x^2}=\frac1a\arctan\frac xa+C\ \ (a>0)$ \\
+    $\displaystyle\int\frac{\dd x}{\sqrt{a^2-x^2}}=\arcsin\frac xa+C$ & $\displaystyle\int\frac{\dd x}{a^2-x^2}=\frac{1}{2a}\ln\abs{\frac{a+x}{a-x}}+C$ \\
+    $\displaystyle\int\frac{\dd x}{\sqrt{x^2+a^2}}=\ln\abs{x+\sqrt{x^2+a^2}}+C$ & $\displaystyle\int\frac{\dd x}{\sqrt{x^2-a^2}}=\ln\abs{x+\sqrt{x^2-a^2}}+C$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{remark}[使用积分表时要注意的三点]\label{rem:ch09-table}
+\begin{enumerate}
+  \item 幂函数公式 $\int x^\alpha\,\dd x=\frac{x^{\alpha+1}}{\alpha+1}+C$ 要求 $\alpha\ne-1$。$\alpha=-1$ 时该公式失效，相应结果是 $\int\frac{\dd x}{x}=\ln\abs{x}+C$。例如 $\int\frac{\dd x}{x^2}$ 属于 $\alpha=-2$ 的情形，结果为 $-\frac1x+C$，不能写成 $\ln\abs{x^2}$。
+  \item $\ln$ 后面的自变量要加绝对值：$\int\frac{\dd x}{x}=\ln\abs{x}+C$。原因是 $x<0$ 时 $(\ln(-x))'=\frac{1}{x}$，只写 $\ln x$ 则仅在 $x>0$ 时成立。
+  \item 表中最后几行的“$a$ 形式”不是新公式，而是把 $x$ 换成 $\frac xa$ 后由前面的式子得到的；它们与 $a=1$ 的情形相容，稍后我们将在换元法中逐一推出。
+\end{enumerate}
+\end{remark}
+
+\begin{history}[积分号与微积分基本定理]
+积分号 $\int$ 是拉丁文 \eng{summa}（和）的首字母 $S$ 的拉长形式。莱布尼茨在 1675 年的手稿中第一次使用它，用以表示无穷多个无穷小量之和；同一时期，他把“求切线”与“求面积”看作互逆的问题，并写下了微积分基本定理的雏形。牛顿则从运动学出发，用“流数”与“流量的流动”表达同样的思想。两人独立创立微积分，而积分记号沿用莱布尼茨的写法至今：$\int f(x)\,\dd x$ 中的 $\dd x$ 提醒我们，被积表达式是无穷多个“宽为 $\dd x$、高为 $f(x)$”的窄条之和。正因为如此，$\int$ 与 $\dd$ 在形式上可以互相抵消——这正是本节两条互逆性质的来源。
+\end{history}
+
+下面用基本积分表与性质~\ref{prop:ch09-linear} 计算几个不定积分。每个结果的正确性都可以通过求导来检验。
+
+\begin{example}[由切线斜率求曲线]\label{ex:ch09-curve}
+已知曲线 $y=f(x)$ 在点 $(x,f(x))$ 处的切线斜率为 $f'(x)=2x+1$，且曲线经过点 $(0,1)$，求 $f(x)$。
+\end{example}
+\begin{solution}
+由题意，$f$ 是 $2x+1$ 的一个原函数，故
+\[
+  f(x)=\int(2x+1)\,\dd x=x^2+x+C .
+\]
+又 $f(0)=1$，代入得 $C=1$，所以 $f(x)=x^2+x+1$。
+验算：$f'(x)=2x+1$，且 $f(0)=1$，满足全部条件。
+\end{solution}
+
+\begin{example}[利用基本积分表逐项积分]\label{ex:ch09-poly}
+求 $\displaystyle\int\left(3x^2-\frac4x+2\sqrt{x}\right)\dd x$。
+\end{example}
+\begin{solution}
+由性质~\ref{prop:ch09-linear}，逐项积分：
+\[
+  \int\left(3x^2-\frac4x+2\sqrt{x}\right)\dd x
+  =3\int x^2\,\dd x-4\int\frac{\dd x}{x}+2\int x^{1/2}\,\dd x .
+\]
+分别用积分表中的幂函数公式与 $\frac1x$ 的公式，得
+\[
+  =3\cdot\frac{x^3}{3}-4\ln\abs{x}+2\cdot\frac{x^{3/2}}{3/2}+C
+  =x^3-4\ln\abs{x}+\frac43x^{3/2}+C .
+\]
+验算：对右端求导，
+\[
+  \left(x^3-4\ln\abs{x}+\frac43x^{3/2}+C\right)'
+  =3x^2-\frac4x+\frac43\cdot\frac32x^{1/2}=3x^2-\frac4x+2\sqrt{x},
+\]
+恰为被积函数。
+\end{solution}
+
+\begin{example}[先化简再积分]\label{ex:ch09-simplify}
+求 $\displaystyle\int\frac{x^4+1}{x^2+1}\,\dd x$。
+\end{example}
+\begin{solution}
+被积函数不是基本积分表中的形式，先作多项式除法（或凑项）：
+\[
+  \frac{x^4+1}{x^2+1}=\frac{(x^4-1)+2}{x^2+1}=x^2-1+\frac{2}{x^2+1}.
+\]
+于是
+\[
+  \int\frac{x^4+1}{x^2+1}\,\dd x
+  =\int x^2\,\dd x-\int\dd x+2\int\frac{\dd x}{1+x^2}
+  =\frac{x^3}{3}-x+2\arctan x+C .
+\]
+验算：$\left(\frac{x^3}{3}-x+2\arctan x+C\right)'=x^2-1+\frac{2}{1+x^2}=\frac{x^4+1}{x^2+1}$。
+\end{solution}
+
+\begin{pitfall}[不要忘记积分常数 $C$]
+不定积分是全体原函数，结果必须写成 $F(x)+C$；漏写 $C$ 就把一族函数写成了一个函数，是初学者最常见的失分点。另外，$C$ 是任意常数，在没有附加条件之前不能写成某个确定数值；只有在由初始条件确定 $C$ 之后，才可以谈“所求函数”是唯一的。还有一条容易混淆的规则：\keyword{先积分后求导}可以完全还原被积函数，而\keyword{先求导后积分}只能还原到“原函数加常数”，例如 $\int(\sin x)'\,\dd x=\sin x+C$。
+\end{pitfall}
+
+\section{第一类换元法（凑微分法）}
+
+基本积分表与线性性质合起来，只能处理被积函数是基本初等函数线性组合的情形。对于复合函数，例如 $\cos(x^2)\cdot2x$、$\frac{2x}{1+x^2}$，直接查表便无从下手。这时需要用链式法则的逆运算，也就是换元法。
+
+先看一个具体的观察。由链式法则，
+\[
+  \frac{\dd}{\dd x}\sin(x^2)=\cos(x^2)\cdot2x ,
+\]
+两边同时取不定积分，得
+\[
+  \int 2x\cos(x^2)\,\dd x=\sin(x^2)+C .
+\]
+这里的被积函数是“外层函数 $\cos u$ 与内层函数 $u=x^2$ 的导数 $2x$ 的乘积”。若记 $u=x^2$，则 $2x\,\dd x=\dd u$，上式可写成 $\int\cos u\,\dd u=\sin u+C$，再回代 $u=x^2$ 即得结果。这一过程可以推广为一条定理。
+
+\begin{theorem}[第一类换元法]\label{thm:ch09-subst1}
+设 $f(u)$ 在区间 $J$ 上有原函数 $F(u)$，$\varphi(x)$ 在区间 $I$ 上可导，且 $\varphi(I)\subset J$。则 $f(\varphi(x))\varphi'(x)$ 在 $I$ 上有原函数，且
+\[
+  \int f(\varphi(x))\varphi'(x)\,\dd x=F(\varphi(x))+C .
+\]
+\end{theorem}
+\begin{proof}
+由链式法则，
+\[
+  \frac{\dd}{\dd x}F(\varphi(x))=F'(\varphi(x))\,\varphi'(x)=f(\varphi(x))\,\varphi'(x),
+\]
+所以 $F(\varphi(x))$ 是被积函数 $f(\varphi(x))\varphi'(x)$ 的一个原函数。按不定积分的定义，全体原函数为 $F(\varphi(x))+C$。
+\end{proof}
+
+\begin{remark}[“凑微分”的实质]\label{rem:ch09-chaifen}
+定理给出了两个方向：从左到右叫\term{第一类换元法}，即把 $\varphi(x)$ 整体看作新变量 $u$；反过来从右到左，就是把 $\varphi'(x)\,\dd x$ 凑成 $\dd\varphi(x)$，称为\term{凑微分法}。用微分写法表达最清楚：
+\[
+  \int f(\varphi(x))\,\dd\varphi(x)=\int f(u)\,\dd u=F(u)+C=F(\varphi(x))+C .
+\]
+因此凑微分法的全部工作只有两步：先识别出“某个函数 $\varphi(x)$ 及其导数”，把导数因子并入微分号；再对新变量 $u$ 用基本积分表，最后回代。
+\end{remark}
+
+表~\ref{tab:ch09-chaifen} 列出了最常见的凑微分结构，表中 $u$ 表示“凑成的整体”。
+
+\begin{table}[htbp]
+  \centering
+  \caption{常见的凑微分形式}
+  \label{tab:ch09-chaifen}
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    被积表达式 & 取 $u=$ & 化为 \\
+    \midrule
+    $\displaystyle\int f(ax+b)\,\dd x$ & $ax+b$ & $\dfrac1a\displaystyle\int f(u)\,\dd u$ \\
+    $\displaystyle\int x^{m-1}f(x^m)\,\dd x$ & $x^m$ & $\dfrac1m\displaystyle\int f(u)\,\dd u$ \\
+    $\displaystyle\int\frac{f(\sqrt x)}{\sqrt x}\,\dd x$ & $\sqrt x$ & $2\displaystyle\int f(u)\,\dd u$ \\
+    $\displaystyle\int\frac{f(1/x)}{x^2}\,\dd x$ & $\dfrac1x$ & $-\displaystyle\int f(u)\,\dd u$ \\
+    $\displaystyle\int\frac{f(\ln x)}{x}\,\dd x$ & $\ln x$ & $\displaystyle\int f(u)\,\dd u$ \\
+    $\displaystyle\int f(\ee^x)\ee^x\,\dd x$ & $\ee^x$ & $\displaystyle\int f(u)\,\dd u$ \\
+    $\displaystyle\int f(\sin x)\cos x\,\dd x$ & $\sin x$ & $\displaystyle\int f(u)\,\dd u$ \\
+    $\displaystyle\int f(\cos x)\sin x\,\dd x$ & $\cos x$ & $-\displaystyle\int f(u)\,\dd u$ \\
+    $\displaystyle\int f(\tan x)\sec^2x\,\dd x$ & $\tan x$ & $\displaystyle\int f(u)\,\dd u$ \\
+    $\displaystyle\int\frac{f(\arcsin x)}{\sqrt{1-x^2}}\,\dd x$ & $\arcsin x$ & $\displaystyle\int f(u)\,\dd u$ \\
+    $\displaystyle\int\frac{f'(x)}{f(x)}\,\dd x$ & $f(x)$ & $\ln\abs{f(x)}+C$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{tip}[怎样“看出”凑微分]
+凑微分的关键是观察被积函数能否写成 $g(\varphi(x))\varphi'(x)$ 的形状，即“一个函数的内层，乘以它的导数”。几个常见的信号：见到 $\cos x$ 与 $\sin x$ 同时出现，多半要凑 $\sin x$；见到 $\frac1x$ 与 $\ln x$，凑 $\ln x$；见到 $2x$ 与 $x^2$（或更一般地 $x^{m-1}$ 与 $x^m$），凑 $x^m$；见到 $\frac1{x^2}$ 与 $\frac1x$，凑 $\frac1x$；见到 $\frac{1}{\sqrt{1-x^2}}$ 与 $\arcsin x$，凑 $\arcsin x$。若一时看不出，可把被积函数分成“内层”与“其余部分”，看其余部分是否为内层的导数。
+\end{tip}
+
+\begin{pitfall}[换元时系数与回代都容易出错]
+换元时 $\dd u=\varphi'(x)\,\dd x$，所以被积函数中多出的常数因子必须取倒数。例如令 $u=2x$ 时 $\dd x=\frac12\,\dd u$，于是 $\int\ee^{2x}\,\dd x=\frac12\ee^{2x}+C$，而不是 $\ee^{2x}+C$。另外，最后的答案必须\keyword{换回原变量}：$\int\cos2x\,\dd x=\frac12\sin2x+C$ 写得对，而写成 $\frac12\sin u+C$ 就没有完成。验算时务必对含 $x$ 的表达式求导。
+\end{pitfall}
+
+\begin{example}[线性代换]\label{ex:ch09-subst-linear}
+求 $\displaystyle\int(3x-2)^5\,\dd x$。
+\end{example}
+\begin{solution}
+被积函数是 $u^5$ 与内层函数 $u=3x-2$ 的导数（相差常数倍）的乘积。令 $u=3x-2$，则 $\dd u=3\,\dd x$，即 $\dd x=\frac13\,\dd u$。于是
+\[
+  \int(3x-2)^5\,\dd x=\frac13\int u^5\,\dd u
+  =\frac13\cdot\frac{u^6}{6}+C=\frac{(3x-2)^6}{18}+C .
+\]
+验算：$\dfrac{\dd}{\dd x}\left[\dfrac{(3x-2)^6}{18}\right]=\dfrac{6(3x-2)^5\cdot3}{18}=(3x-2)^5$。
+\end{solution}
+
+\begin{example}[凑 $x\,\dd x$ 为 $\dd(x^2)$]\label{ex:ch09-subst-x2}
+求 $\displaystyle\int\frac{x}{1+x^2}\,\dd x$。
+\end{example}
+\begin{solution}
+注意到 $x\,\dd x=\frac12\,\dd(x^2)=\frac12\,\dd(1+x^2)$。令 $u=1+x^2$，则 $\dd u=2x\,\dd x$，于是
+\[
+  \int\frac{x}{1+x^2}\,\dd x
+  =\frac12\int\frac{\dd u}{u}
+  =\frac12\ln\abs{u}+C=\frac12\ln(1+x^2)+C .
+\]
+最后一步去掉了绝对值，因为 $1+x^2>0$。
+验算：$\left(\frac12\ln(1+x^2)+C\right)'=\frac12\cdot\frac{2x}{1+x^2}=\frac{x}{1+x^2}$。
+\end{solution}
+
+\begin{example}[对数函数作内层]\label{ex:ch09-subst-ln}
+求 $\displaystyle\int\frac{\dd x}{x\ln x}$（$x>0$，$x\ne1$）。
+\end{example}
+\begin{solution}
+因为 $\dd(\ln x)=\frac{\dd x}{x}$，令 $u=\ln x$，则
+\[
+  \int\frac{\dd x}{x\ln x}=\int\frac{\dd u}{u}=\ln\abs{u}+C=\ln\abs{\ln x}+C .
+\]
+验算：$\left(\ln\abs{\ln x}+C\right)'=\frac{1}{\ln x}\cdot\frac1x=\frac{1}{x\ln x}$。
+\end{solution}
+
+\begin{example}[三角函数作内层]\label{ex:ch09-subst-cos3}
+求 $\displaystyle\int\cos^3x\,\dd x$。
+\end{example}
+\begin{solution}
+把 $\cos^3x$ 拆成 $\cos^2x\cdot\cos x$，用 $\cos^2x=1-\sin^2x$ 把被积函数化为“$\sin x$ 的函数乘以 $(\sin x)'=\cos x$”：
+\[
+  \int\cos^3x\,\dd x=\int(1-\sin^2x)\cos x\,\dd x .
+\]
+令 $u=\sin x$，则 $\dd u=\cos x\,\dd x$，于是
+\[
+  \int(1-u^2)\,\dd u=u-\frac{u^3}{3}+C
+  =\sin x-\frac{\sin^3x}{3}+C .
+\]
+验算：$\left(\sin x-\frac{\sin^3x}{3}+C\right)'=\cos x-\sin^2x\cos x=\cos x\,(1-\sin^2x)=\cos^3x$。
+\end{solution}
+
+\begin{example}[导出两个常用积分公式]\label{ex:ch09-subst-a2}
+求下列不定积分（$a>0$）：(1) $\displaystyle\int\frac{\dd x}{a^2+x^2}$；(2) $\displaystyle\int\frac{\dd x}{a^2-x^2}$（$\abs{x}<a$）。
+\end{example}
+\begin{solution}
+(1) 提出 $a^2$，把 $\frac xa$ 作为新变量：
+\[
+  \int\frac{\dd x}{a^2+x^2}
+  =\frac{1}{a^2}\int\frac{\dd x}{1+\left(\frac xa\right)^2}
+  =\frac1a\int\frac{\dd u}{1+u^2}
+  \qquad\left(u=\frac xa,\ \dd u=\frac{\dd x}{a}\right),
+\]
+所以
+\[
+  \int\frac{\dd x}{a^2+x^2}=\frac1a\arctan\frac xa+C .
+\]
+验算：$\left(\frac1a\arctan\frac xa\right)'=\frac1a\cdot\frac{1}{1+(x/a)^2}\cdot\frac1a=\frac{1}{a^2+x^2}$。
+
+(2) 先作部分分式分解：
+\[
+  \frac{1}{a^2-x^2}=\frac{1}{2a}\left(\frac{1}{a+x}+\frac{1}{a-x}\right).
+\]
+于是
+\[
+  \int\frac{\dd x}{a^2-x^2}
+  =\frac{1}{2a}\left(\int\frac{\dd x}{a+x}+\int\frac{\dd x}{a-x}\right)
+  =\frac{1}{2a}\bigl(\ln\abs{a+x}-\ln\abs{a-x}\bigr)+C ,
+\]
+即
+\[
+  \int\frac{\dd x}{a^2-x^2}=\frac{1}{2a}\ln\abs{\frac{a+x}{a-x}}+C .
+\]
+验算：$\left(\frac{1}{2a}\ln\abs{\frac{a+x}{a-x}}\right)'=\frac{1}{2a}\left(\frac{1}{a+x}+\frac{1}{a-x}\right)=\frac{1}{a^2-x^2}$。
+\end{solution}
+
+\begin{example}[导出 $\sec x$ 的积分公式]\label{ex:ch09-subst-sec}
+求 $\displaystyle\int\sec x\,\dd x$。
+\end{example}
+\begin{solution}
+把被积函数写成 $\frac{\cos x}{\cos^2x}=\frac{\cos x}{1-\sin^2x}$，令 $u=\sin x$，则
+\[
+  \int\sec x\,\dd x=\int\frac{\cos x}{1-\sin^2x}\,\dd x=\int\frac{\dd u}{1-u^2} .
+\]
+由例~\ref{ex:ch09-subst-a2} 第 (2) 问取 $a=1$，得
+\[
+  \int\frac{\dd u}{1-u^2}=\frac12\ln\abs{\frac{1+u}{1-u}}+C
+  =\frac12\ln\abs{\frac{1+\sin x}{1-\sin x}}+C .
+\]
+再把对数中的分式化简：
+\[
+  \frac{1+\sin x}{1-\sin x}
+  =\frac{(1+\sin x)^2}{1-\sin^2x}
+  =\frac{(1+\sin x)^2}{\cos^2x},
+\]
+故
+\[
+  \int\sec x\,\dd x=\ln\abs{\frac{1+\sin x}{\cos x}}+C=\ln\abs{\sec x+\tan x}+C .
+\]
+验算：$\left(\ln\abs{\sec x+\tan x}\right)'=\frac{\sec x\tan x+\sec^2x}{\sec x+\tan x}=\sec x$。
+\end{solution}
+
+\section{第二类换元法}
+
+第一类换元法是把 $\varphi(x)$ 看作 $u$，即“由内向外”；现在反其道而行之：令 $x=\varphi(t)$，把对 $x$ 的积分换成对 $t$ 的积分，即“由外向内”。这样做的好处是，可以选择合适的 $\varphi$，把被积函数中的根式、分式化成简单的三角函数或有理函数。典型例子是 $\int\sqrt{a^2-x^2}\,\dd x$：直接积不出来，但令 $x=a\sin t$ 后，$\sqrt{a^2-x^2}=a\cos t$，根号就消失了。
+
+\begin{theorem}[第二类换元法]\label{thm:ch09-subst2}
+设 $x=\varphi(t)$ 在区间 $J$ 上单调、可导，且 $\varphi'(t)\ne0$。若 $f(\varphi(t))\varphi'(t)$ 在 $J$ 上有原函数 $G(t)$，则 $f(x)$ 在区间 $\varphi(J)$ 上有原函数，且
+\[
+  \int f(x)\,\dd x=G(\varphi^{-1}(x))+C,\qquad x\in\varphi(J).
+\]
+\end{theorem}
+\begin{proof}
+由 $x=\varphi(t)$ 单调、可导且 $\varphi'(t)\ne0$，知反函数 $t=\varphi^{-1}(x)$ 存在且可导，并且
+\[
+  \left(\varphi^{-1}\right)'(x)=\frac{1}{\varphi'(t)} .
+\]
+令 $F(x)=G(\varphi^{-1}(x))$，由复合函数求导法则，
+\[
+  F'(x)=G'(t)\cdot\left(\varphi^{-1}\right)'(x)
+  =f(\varphi(t))\varphi'(t)\cdot\frac{1}{\varphi'(t)}=f(\varphi(t))=f(x).
+\]
+因此 $F(x)$ 是 $f(x)$ 的一个原函数，定理得证。
+\end{proof}
+
+\begin{remark}[为什么要单调]
+单调是为了保证反函数存在，从而能把结果回代为 $x$ 的函数；$\varphi'(t)\ne0$ 则保证反函数可导。实际使用时，我们总在根号有意义、$x=\varphi(t)$ 严格单调的区间上选取 $t$ 的范围。例如 $x=a\sin t$ 时取 $t\in\left(-\frac\pi2,\frac\pi2\right)$，这时 $\cos t>0$，$\sqrt{a^2-x^2}=a\cos t$ 的符号不需要另外讨论。
+\end{remark}
+
+\subsection{三角代换}
+
+三角代换是第二类换元法最重要的应用。当被积函数中含有 $\sqrt{a^2-x^2}$、$\sqrt{a^2+x^2}$、$\sqrt{x^2-a^2}$ 时，可以分别令 $x=a\sin t$、$x=a\tan t$、$x=a\sec t$，利用三角恒等式把根号去掉。表~\ref{tab:ch09-tri} 汇总了这三种代换，图~\ref{fig:ch09-triangles} 用三个直角三角形把它们统一起来。
+
+\begin{table}[htbp]
+  \centering
+  \caption{三角代换一览（$a>0$）}
+  \label{tab:ch09-tri}
+  \small
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    根式 & 代换 & $t$ 的范围 & 化简结果 \\
+    \midrule
+    $\sqrt{a^2-x^2}$ & $x=a\sin t$ & $-\frac\pi2\le t\le\frac\pi2$ & $\sqrt{a^2-x^2}=a\cos t$ \\
+    $\sqrt{a^2+x^2}$ & $x=a\tan t$ & $-\frac\pi2<t<\frac\pi2$ & $\sqrt{a^2+x^2}=a\sec t$ \\
+    $\sqrt{x^2-a^2}$ & $x=a\sec t$ & $0<t<\frac\pi2$（设 $x>a$） & $\sqrt{x^2-a^2}=a\tan t$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.92,>=Stealth]
+    \begin{scope}[shift={(0,0)}]
+      \draw[thick,accent] (0,0) -- (2.5,0)
+        node[midway,below,font=\footnotesize] {$\sqrt{a^2-x^2}$};
+      \draw[thick,accent] (2.5,0) -- (2.5,1.75)
+        node[midway,right,font=\footnotesize] {$x$};
+      \draw[thick,accent] (2.5,1.75) -- (0,0)
+        node[midway,above,sloped,font=\footnotesize] {$a$};
+      \draw[accent!60] (2.25,0) -- (2.25,0.25) -- (2.5,0.25);
+      \draw[accent] (0.55,0) arc (0:34.99:0.55);
+      \node[font=\scriptsize] at (0.95,0.17) {$t$};
+      \node[font=\small,yshift=-2pt] at (1.25,-0.85) {$\sqrt{a^2-x^2}$ 型：$x=a\sin t$};
+    \end{scope}
+    \begin{scope}[shift={(5.3,0)}]
+      \draw[thick,accent] (0,0) -- (2.5,0)
+        node[midway,below,font=\footnotesize] {$a$};
+      \draw[thick,accent] (2.5,0) -- (2.5,1.75)
+        node[midway,right,font=\footnotesize] {$x$};
+      \draw[thick,accent] (2.5,1.75) -- (0,0)
+        node[midway,above,sloped,font=\footnotesize] {$\sqrt{a^2+x^2}$};
+      \draw[accent!60] (2.25,0) -- (2.25,0.25) -- (2.5,0.25);
+      \draw[accent] (0.55,0) arc (0:34.99:0.55);
+      \node[font=\scriptsize] at (0.95,0.17) {$t$};
+      \node[font=\small,yshift=-2pt] at (1.25,-0.85) {$\sqrt{a^2+x^2}$ 型：$x=a\tan t$};
+    \end{scope}
+    \begin{scope}[shift={(10.6,0)}]
+      \draw[thick,accent] (0,0) -- (2.5,0)
+        node[midway,below,font=\footnotesize] {$a$};
+      \draw[thick,accent] (2.5,0) -- (2.5,1.75)
+        node[midway,right,font=\footnotesize] {$\sqrt{x^2-a^2}$};
+      \draw[thick,accent] (2.5,1.75) -- (0,0)
+        node[midway,above,sloped,font=\footnotesize] {$x$};
+      \draw[accent!60] (2.25,0) -- (2.25,0.25) -- (2.5,0.25);
+      \draw[accent] (0.55,0) arc (0:34.99:0.55);
+      \node[font=\scriptsize] at (0.95,0.17) {$t$};
+      \node[font=\small,yshift=-2pt] at (1.25,-0.85) {$\sqrt{x^2-a^2}$ 型：$x=a\sec t$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{三角代换的直角三角形示意：同一个直角三角形，三条边按不同方式赋给 $a$、$x$ 与根式}
+  \label{fig:ch09-triangles}
+\end{figure}
+
+表中最后一行的“$t$ 的范围”只写了 $x>a$ 的情形；若 $x<-a$，可取 $t\in\left(\frac\pi2,\pi\right)$，此时 $\sqrt{x^2-a^2}=-a\tan t$。本节例题均默认 $x$ 在根号有意义且使化简结果为正的区间内取值。
+
+\begin{example}[$\sqrt{a^2-x^2}$ 型]\label{ex:ch09-trig-a2x2}
+求 $\displaystyle\int\sqrt{a^2-x^2}\,\dd x$（$a>0$）。
+\end{example}
+\begin{solution}
+令 $x=a\sin t$，$t\in\left(-\frac\pi2,\frac\pi2\right)$，则 $\dd x=a\cos t\,\dd t$，且 $\sqrt{a^2-x^2}=a\cos t$。于是
+\[
+  \int\sqrt{a^2-x^2}\,\dd x=\int a\cos t\cdot a\cos t\,\dd t
+  =a^2\int\cos^2t\,\dd t .
+\]
+用降幂公式 $\cos^2t=\frac{1+\cos2t}{2}$：
+\[
+  a^2\int\cos^2t\,\dd t
+  =\frac{a^2}{2}\int(1+\cos2t)\,\dd t
+  =\frac{a^2}{2}\left(t+\frac12\sin2t\right)+C
+  =\frac{a^2}{2}\left(t+\sin t\cos t\right)+C .
+\]
+回代：由 $x=a\sin t$ 得 $t=\arcsin\frac xa$，$\sin t=\frac xa$，$\cos t=\frac{\sqrt{a^2-x^2}}{a}$，于是
+\[
+  \int\sqrt{a^2-x^2}\,\dd x
+  =\frac{a^2}{2}\arcsin\frac xa+\frac{x}{2}\sqrt{a^2-x^2}+C .
+\]
+验算：对右端求导，
+\[
+  \frac{a^2}{2}\cdot\frac{1}{\sqrt{a^2-x^2}}
+  +\frac12\sqrt{a^2-x^2}-\frac{x^2}{2\sqrt{a^2-x^2}}
+  =\frac{a^2-x^2}{\sqrt{a^2-x^2}}=\sqrt{a^2-x^2},
+\]
+故结果正确。
+\end{solution}
+
+\begin{example}[$\sqrt{a^2+x^2}$ 型]\label{ex:ch09-trig-ax}
+求 $\displaystyle\int\frac{\dd x}{\sqrt{a^2+x^2}}$（$a>0$）。
+\end{example}
+\begin{solution}
+令 $x=a\tan t$，$t\in\left(-\frac\pi2,\frac\pi2\right)$，则 $\dd x=a\sec^2t\,\dd t$，$\sqrt{a^2+x^2}=a\sec t$。于是
+\[
+  \int\frac{\dd x}{\sqrt{a^2+x^2}}
+  =\int\frac{a\sec^2t}{a\sec t}\,\dd t
+  =\int\sec t\,\dd t
+  =\ln\abs{\sec t+\tan t}+C .
+\]
+回代：$\tan t=\frac xa$，$\sec t=\frac{\sqrt{a^2+x^2}}{a}$，故
+\[
+  \int\frac{\dd x}{\sqrt{a^2+x^2}}
+  =\ln\abs{\frac{\sqrt{a^2+x^2}+x}{a}}+C
+  =\ln\left(x+\sqrt{a^2+x^2}\right)+C .
+\]
+最后一步把 $\ln a$ 并入了任意常数：$\ln\abs{\frac{\sqrt{a^2+x^2}+x}{a}}=\ln\left(x+\sqrt{a^2+x^2}\right)-\ln a$，而 $-\ln a$ 是常数。由于 $\sqrt{a^2+x^2}+x>0$，绝对值可以去掉。
+验算：$\left[\ln\left(x+\sqrt{a^2+x^2}\right)\right]'=\frac{1+\frac{x}{\sqrt{a^2+x^2}}}{x+\sqrt{a^2+x^2}}=\frac{1}{\sqrt{a^2+x^2}}$。
+\end{solution}
+
+\begin{example}[$\sqrt{x^2-a^2}$ 型]\label{ex:ch09-trig-xa}
+求 $\displaystyle\int\frac{\dd x}{\sqrt{x^2-a^2}}$（$x>a>0$）。
+\end{example}
+\begin{solution}
+令 $x=a\sec t$，$t\in\left(0,\frac\pi2\right)$，则 $\dd x=a\sec t\tan t\,\dd t$，$\sqrt{x^2-a^2}=a\tan t$。于是
+\[
+  \int\frac{\dd x}{\sqrt{x^2-a^2}}
+  =\int\frac{a\sec t\tan t}{a\tan t}\,\dd t
+  =\int\sec t\,\dd t
+  =\ln\abs{\sec t+\tan t}+C .
+\]
+回代：$\sec t=\frac xa$，$\tan t=\frac{\sqrt{x^2-a^2}}{a}$，故
+\[
+  \int\frac{\dd x}{\sqrt{x^2-a^2}}
+  =\ln\left(x+\sqrt{x^2-a^2}\right)+C ,
+\]
+这里同样把 $-\ln a$ 并入了常数。
+验算：$\left[\ln\left(x+\sqrt{x^2-a^2}\right)\right]'=\frac{1+\frac{x}{\sqrt{x^2-a^2}}}{x+\sqrt{x^2-a^2}}=\frac{1}{\sqrt{x^2-a^2}}$。
+\end{solution}
+
+\begin{tip}[三角代换的回代]
+三角代换的最后一步是把 $t$ 换回 $x$。此时不必重新推导反三角函数，直接画一个直角三角形最快：由代换 $x=a\sin t$ 可知“对边为 $x$、斜边为 $a$”，第三边由勾股定理得 $\sqrt{a^2-x^2}$，于是 $\sin t=\frac xa$、$\cos t=\frac{\sqrt{a^2-x^2}}{a}$ 一望即得（图~\ref{fig:ch09-triangles}）。另外，三角代换往往使计算变长，所以只在根号无法用第一类换元消去时才使用它。
+\end{tip}
+
+\subsection{根式代换与倒代换}
+
+三角代换专门对付二次根式。对于只含 $\sqrt[n]{ax+b}$ 的根式，可以令整个根式为 $t$，把根号一次剥掉；对于被积函数中含有 $\frac1x$ 的某些分式，倒代换 $x=\frac1t$ 常能把问题化归为熟悉的形状。
+
+\begin{example}[根式代换]\label{ex:ch09-root}
+求 $\displaystyle\int\frac{\dd x}{1+\sqrt x}$。
+\end{example}
+\begin{solution}
+令 $t=\sqrt x$，则 $x=t^2$，$\dd x=2t\,\dd t$。于是
+\[
+  \int\frac{\dd x}{1+\sqrt x}=\int\frac{2t}{1+t}\,\dd t
+  =2\int\left(1-\frac{1}{1+t}\right)\dd t
+  =2t-2\ln(1+t)+C .
+\]
+回代 $t=\sqrt x$，得
+\[
+  \int\frac{\dd x}{1+\sqrt x}=2\sqrt x-2\ln\left(1+\sqrt x\right)+C .
+\]
+验算：$\left[2\sqrt x-2\ln\left(1+\sqrt x\right)\right]'=\frac{1}{\sqrt x}-\frac{2}{1+\sqrt x}\cdot\frac{1}{2\sqrt x}=\frac{(1+\sqrt x)-1}{\sqrt x\,(1+\sqrt x)}=\frac{1}{1+\sqrt x}$。
+\end{solution}
+
+\begin{example}[倒代换]\label{ex:ch09-recip}
+求 $\displaystyle\int\frac{\dd x}{x^2\sqrt{1+x^2}}$（$x>0$）。
+\end{example}
+\begin{solution}
+令 $x=\frac1t$（$t>0$），则 $\dd x=-\frac{\dd t}{t^2}$，且
+\[
+  \sqrt{1+x^2}=\sqrt{1+\frac{1}{t^2}}=\frac{\sqrt{t^2+1}}{t},
+  \qquad
+  x^2\sqrt{1+x^2}=\frac{1}{t^2}\cdot\frac{\sqrt{t^2+1}}{t}
+  =\frac{\sqrt{t^2+1}}{t^3} .
+\]
+于是
+\[
+  \int\frac{\dd x}{x^2\sqrt{1+x^2}}
+  =\int\left(-\frac{\dd t}{t^2}\right)\cdot\frac{t^3}{\sqrt{t^2+1}}
+  =-\int\frac{t\,\dd t}{\sqrt{t^2+1}}
+  =-\sqrt{t^2+1}+C .
+\]
+回代 $t=\frac1x$：
+\[
+  \int\frac{\dd x}{x^2\sqrt{1+x^2}}
+  =-\sqrt{1+\frac{1}{x^2}}+C=-\frac{\sqrt{1+x^2}}{x}+C .
+\]
+验算：$\left(-\frac{\sqrt{1+x^2}}{x}\right)'=-\frac{\frac{x}{\sqrt{1+x^2}}\cdot x-\sqrt{1+x^2}}{x^2}=\frac{1}{x^2\sqrt{1+x^2}}$。
+\end{solution}
+
+倒代换适用于分母中 $x$ 的次数明显高于分子的情形：因为 $\dd x=-\frac{\dd t}{t^2}$ 会把分母中 $x$ 的次数抬高，从而简化被积函数。
+
+\section{分部积分法}
+
+换元法处理的是复合函数，分部积分法处理的则是\keyword{乘积}。它的来源仍然是求导法则，只不过这次用的是乘积的求导公式。
+
+由乘积求导法则，
+\[
+  (uv)'=u'v+uv',\qquad\text{即}\qquad uv'=(uv)'-u'v .
+\]
+两边同时取不定积分，并利用“先求导后积分差常数”这一性质，得
+\[
+  \int uv'\,\dd x=uv-\int u'v\,\dd x,
+  \qquad\text{即}\qquad
+  \int u\,\dd v=uv-\int v\,\dd u .
+\]
+这个公式把 $\int u\,\dd v$ 换成了 $\int v\,\dd u$：两个因式交换了角色。如果新积分比原积分容易计算，这次交换就是成功的。
+
+\subsection{分部积分公式}
+
+\begin{theorem}[分部积分法]\label{thm:ch09-parts}
+设 $u=u(x)$、$v=v(x)$ 在区间 $I$ 上可导，且 $\int v\,\dd u$ 在 $I$ 上存在，则
+\[
+  \int u\,\dd v=uv-\int v\,\dd u .
+\]
+\end{theorem}
+\begin{proof}
+由乘积求导法则，$\dd(uv)=u\,\dd v+v\,\dd u$，故 $u\,\dd v=\dd(uv)-v\,\dd u$。两边取不定积分：
+\[
+  \int u\,\dd v=\int\dd(uv)-\int v\,\dd u=uv-\int v\,\dd u+C ,
+\]
+其中右端的 $\int v\,\dd u$ 本身已是一族含任意常数的函数，故最后只需统一写一个积分常数。
+\end{proof}
+
+分部积分公式有一个漂亮的几何解释。设 $u$、$v$ 都是正数，且各自随对方单调增加。在 $v$–$u$ 平面上，以 $(0,0)$、$(v,0)$、$(v,u)$、$(0,u)$ 为四个顶点作矩形，其面积为 $uv$。曲线 $u=u(v)$ 从原点连到点 $(v,u)$，把矩形分成两块：曲线下方的那块面积是 $\int u\,\dd v$，曲线左方的那块面积是 $\int v\,\dd u$，两者之和恰为矩形的面积（图~\ref{fig:ch09-parts}）。这就是等式 $\int u\,\dd v+\int v\,\dd u=uv$ 的几何内容，也是分部积分公式的直观来源。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.95,>=Stealth]
+    \fill[accent!10] (0,0) .. controls (0.8,1.75) and (2.2,2.9) .. (3.3,3.0) -- (3.3,0) -- cycle;
+    \fill[accent!28] (0,0) .. controls (0.8,1.75) and (2.2,2.9) .. (3.3,3.0) -- (0,3.0) -- cycle;
+    \draw[accent] (0,0) rectangle (3.3,3.0);
+    \draw[thick,accent] (0,0) .. controls (0.8,1.75) and (2.2,2.9) .. (3.3,3.0);
+    \draw[->,accent] (-0.15,0) -- (4.05,0) node[below] {$v$};
+    \draw[->,accent] (0,-0.15) -- (0,3.5) node[left] {$u$};
+    \draw[dashed,accent!70] (3.3,0) -- (3.3,3.0) -- (0,3.0);
+    \fill (3.3,3.0) circle (1.6pt);
+    \node[font=\footnotesize,right] at (3.35,3.02) {$(v,u)$};
+    \node[font=\footnotesize] at (2.5,1.05) {$\displaystyle\int u\,\dd v$};
+    \node[font=\footnotesize] at (0.95,2.3) {$\displaystyle\int v\,\dd u$};
+    \node[font=\footnotesize,accentdark] at (3.62,2.35) {$uv$};
+  \end{tikzpicture}
+  \caption{分部积分公式的几何意义：矩形面积 $uv$ 被曲线分成 $\int u\,\dd v$ 与 $\int v\,\dd u$ 两块}
+  \label{fig:ch09-parts}
+\end{figure}
+
+\begin{tip}[如何选取 $u$：反对幂指三]
+分部积分的关键是选对 $u$（其余的连同 $\dd x$ 一起作为 $\dd v$）。选取的原则是：$u$ 求导后应当变简单，$\dd v$ 必须容易积分。按被积函数中出现的函数类型，有一个实用的口诀——\keyword{“反对幂指三”}：反三角函数、对数函数、幂函数（多项式）、指数函数、三角函数。当被积函数是其中两类函数的乘积时，\keyword{排在前面的取作 $u$}，排在后面的凑进 $\dd v$。例如：
+\[
+  \int x\ee^x\,\dd x:\ u=x;\qquad \int x\cos x\,\dd x:\ u=x;
+\]
+\[
+  \int x\ln x\,\dd x:\ u=\ln x;\qquad \int\arctan x\,\dd x:\ u=\arctan x .
+\]
+其中 $\int\arctan x\,\dd x$ 可看作 $\arctan x$ 与 $1$ 的乘积，$1$ 属于幂函数，故 $\arctan x$ 取作 $u$。
+\end{tip}
+
+\subsection{应用举例}
+
+\begin{example}[幂函数乘指数函数]\label{ex:ch09-parts-xexp}
+求 $\displaystyle\int x\ee^x\,\dd x$。
+\end{example}
+\begin{solution}
+按“反对幂指三”，幂函数排在指数函数之前，取 $u=x$，$\dd v=\ee^x\,\dd x$，则 $\dd u=\dd x$，$v=\ee^x$。由分部积分公式，
+\[
+  \int x\ee^x\,\dd x=x\ee^x-\int\ee^x\,\dd x=x\ee^x-\ee^x+C=(x-1)\ee^x+C .
+\]
+验算：$\left((x-1)\ee^x+C\right)'=\ee^x+(x-1)\ee^x=x\ee^x$。
+\end{solution}
+
+\begin{example}[幂函数乘三角函数]\label{ex:ch09-parts-xcos}
+求 $\displaystyle\int x\cos x\,\dd x$。
+\end{example}
+\begin{solution}
+幂函数排在三角函数之前，取 $u=x$，$\dd v=\cos x\,\dd x$，则 $\dd u=\dd x$，$v=\sin x$。于是
+\[
+  \int x\cos x\,\dd x=x\sin x-\int\sin x\,\dd x=x\sin x+\cos x+C .
+\]
+验算：$\left(x\sin x+\cos x+C\right)'=\sin x+x\cos x-\sin x=x\cos x$。
+\end{solution}
+
+\begin{example}[对数函数单独出现]\label{ex:ch09-parts-ln}
+求 $\displaystyle\int\ln x\,\dd x$。
+\end{example}
+\begin{solution}
+把 $\ln x$ 看作 $\ln x\cdot1$，对数函数排在幂函数 $1$ 之前，故取 $u=\ln x$，$\dd v=\dd x$，则 $\dd u=\frac{\dd x}{x}$，$v=x$。于是
+\[
+  \int\ln x\,\dd x=x\ln x-\int x\cdot\frac{\dd x}{x}
+  =x\ln x-\int\dd x=x\ln x-x+C .
+\]
+验算：$\left(x\ln x-x+C\right)'=\ln x+1-1=\ln x$。
+\end{solution}
+
+\begin{example}[反三角函数单独出现]\label{ex:ch09-parts-arctan}
+求 $\displaystyle\int\arctan x\,\dd x$。
+\end{example}
+\begin{solution}
+取 $u=\arctan x$，$\dd v=\dd x$，则 $\dd u=\frac{\dd x}{1+x^2}$，$v=x$。于是
+\[
+  \int\arctan x\,\dd x=x\arctan x-\int\frac{x\,\dd x}{1+x^2} .
+\]
+后一个积分用第一类换元法（凑 $\dd(1+x^2)=2x\,\dd x$），由例~\ref{ex:ch09-subst-x2} 得
+\[
+  \int\frac{x\,\dd x}{1+x^2}=\frac12\ln(1+x^2)+C_1 ,
+\]
+故
+\[
+  \int\arctan x\,\dd x=x\arctan x-\frac12\ln(1+x^2)+C .
+\]
+验算：$\left(x\arctan x-\frac12\ln(1+x^2)\right)'=\arctan x+\frac{x}{1+x^2}-\frac{x}{1+x^2}=\arctan x$。
+\end{solution}
+
+\subsection{循环积分与递推积分}
+
+有些积分在连续使用分部积分之后会重新出现原来的积分，这时把原积分看作未知量，解一个一次方程即可。另一些积分则只能得到递推关系，需要配合初始值逐步算出。
+
+\begin{example}[循环积分]\label{ex:ch09-parts-loop}
+求 $I=\displaystyle\int\ee^x\sin x\,\dd x$。
+\end{example}
+\begin{solution}
+取 $u=\sin x$，$\dd v=\ee^x\,\dd x$，则 $\dd u=\cos x\,\dd x$，$v=\ee^x$，于是
+\begin{equation}\label{eq:ch09-loop}
+  I=\ee^x\sin x-\int\ee^x\cos x\,\dd x .
+\end{equation}
+对右端的积分再用一次分部积分，仍取三角函数作 $u$：$u=\cos x$，$\dd v=\ee^x\,\dd x$，得
+\[
+  \int\ee^x\cos x\,\dd x=\ee^x\cos x+\int\ee^x\sin x\,\dd x=\ee^x\cos x+I .
+\]
+代回式~\eqref{eq:ch09-loop}：
+\[
+  I=\ee^x\sin x-\left(\ee^x\cos x+I\right)
+  \quad\Longrightarrow\quad
+  2I=\ee^x(\sin x-\cos x).
+\]
+两边除以 $2$，并补上积分常数，得
+\[
+  I=\frac{\ee^x}{2}\left(\sin x-\cos x\right)+C .
+\]
+验算：$\left[\frac{\ee^x}{2}(\sin x-\cos x)\right]'=\frac{\ee^x}{2}(\sin x-\cos x)+\frac{\ee^x}{2}(\cos x+\sin x)=\ee^x\sin x$。
+\end{solution}
+
+\begin{pitfall}[循环积分的两个细节]
+使用循环积分时要注意两点。第一，两次分部积分必须选“同一类”函数作 $u$：若第一次取三角函数作 $u$，第二次仍应取三角函数；如果中途改用指数函数作 $u$，就会回到原来的积分而得不到方程。第二，得到 $I=\cdots-I$ 后要像解方程一样把 $I$ 移到左边，除以系数时别忘了最后的任意常数 $C$；右端出现的其余常数项也都可以并入 $C$。
+\end{pitfall}
+
+\begin{proposition}[$\int x^n\ee^x\,\dd x$ 的递推公式]\label{prop:ch09-xnexp}
+设 $n$ 为正整数，则
+\begin{equation}\label{eq:ch09-xnexp}
+  \int x^n\ee^x\,\dd x=\ee^x\left[x^n-nx^{n-1}+n(n-1)x^{n-2}-\cdots+(-1)^nn!\right]+C .
+\end{equation}
+\end{proposition}
+\begin{proof}
+记 $J_n=\int x^n\ee^x\,\dd x$。取 $u=x^n$，$\dd v=\ee^x\,\dd x$，则 $\dd u=nx^{n-1}\,\dd x$，$v=\ee^x$，故
+\[
+  J_n=x^n\ee^x-n\int x^{n-1}\ee^x\,\dd x=x^n\ee^x-nJ_{n-1} .
+\]
+对 $n$ 作归纳。$n=1$ 时 $J_1=x\ee^x-\ee^x+C$，与式~\eqref{eq:ch09-xnexp} 相符。设公式对 $n-1$ 成立，则
+\[
+  J_n=x^n\ee^x-n\ee^x\left[x^{n-1}-(n-1)x^{n-2}+\cdots+(-1)^{n-1}(n-1)!\right]+C ,
+\]
+把 $\ee^x$ 提到括号外，方括号内恰为 $x^n-nx^{n-1}+n(n-1)x^{n-2}-\cdots+(-1)^nn!$，故公式对 $n$ 也成立。
+\end{proof}
+
+例如取 $n=2$，由式~\eqref{eq:ch09-xnexp} 立得
+\[
+  \int x^2\ee^x\,\dd x=\ee^x\left(x^2-2x+2\right)+C ,
+\]
+这一结果也可以通过对 $\int x\ee^x\,\dd x$ 再用一次分部积分得到。
+
+\begin{example}[递推积分 $\int\sin^nx\,\dd x$]\label{ex:ch09-parts-sinn}
+设 $I_n=\displaystyle\int\sin^nx\,\dd x$（$n\ge2$）。(1) 建立 $I_n$ 与 $I_{n-2}$ 之间的递推公式；(2) 利用递推公式求 $\displaystyle\int\sin^4x\,\dd x$。
+\end{example}
+\begin{solution}
+(1) 取 $u=\sin^{n-1}x$，$\dd v=\sin x\,\dd x$，则 $\dd u=(n-1)\sin^{n-2}x\cos x\,\dd x$，$v=-\cos x$。由分部积分公式，
+\begin{align*}
+  I_n&=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\cos^2x\,\dd x \\
+  &=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\left(1-\sin^2x\right)\dd x \\
+  &=-\sin^{n-1}x\cos x+(n-1)I_{n-2}-(n-1)I_n .
+\end{align*}
+把右端的 $-(n-1)I_n$ 移到左边，得 $nI_n=-\sin^{n-1}x\cos x+(n-1)I_{n-2}$，即
+\begin{equation}\label{eq:ch09-sinn}
+  I_n=-\frac1n\sin^{n-1}x\cos x+\frac{n-1}{n}I_{n-2}\qquad(n\ge2).
+\end{equation}
+
+(2) 由 $\sin^2x=\frac{1-\cos2x}{2}$ 得
+\[
+  I_2=\int\sin^2x\,\dd x=\frac12\int(1-\cos2x)\,\dd x=\frac x2-\frac{\sin2x}{4}+C_2 .
+\]
+在式~\eqref{eq:ch09-sinn} 中取 $n=4$：
+\[
+  I_4=-\frac14\sin^3x\cos x+\frac34 I_2
+  =-\frac14\sin^3x\cos x+\frac{3x}{8}-\frac{3\sin2x}{16}+C .
+\]
+把后两项合并：利用 $\sin2x=2\sin x\cos x$，
+\begin{align*}
+  -\frac14\sin^3x\cos x-\frac{3\sin2x}{16}
+  &=-\frac{\sin2x}{16}\left(2\sin^2x+3\right) \\
+  &=-\frac{\sin2x}{16}\left(4-\cos2x\right)
+  =-\frac{\sin2x}{4}+\frac{\sin4x}{32},
+\end{align*}
+故
+\[
+  \int\sin^4x\,\dd x=\frac{3x}{8}-\frac{\sin2x}{4}+\frac{\sin4x}{32}+C .
+\]
+验算：由半角公式可得 $\sin^4x=\frac{3-4\cos2x+\cos4x}{8}$，于是
+\[
+  \left(\frac{3x}{8}-\frac{\sin2x}{4}+\frac{\sin4x}{32}\right)'
+  =\frac38-\frac{\cos2x}{2}+\frac{\cos4x}{8}=\sin^4x ,
+\]
+故结果正确。
+\end{solution}
+
+以上我们建立了原函数与不定积分的概念，整理出基本积分表，并学完了三种基本技巧：凑微分、第二类换元与分部积分。不过，被积函数的种类远比这些技巧能直接处理的范围要广，例如有理函数、三角函数的有理式等，还需要把这些技巧系统组合起来，并辅以分式分解等手段，这些将在后续各节中展开。

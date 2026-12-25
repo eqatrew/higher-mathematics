@@ -1,0 +1,462 @@
+\section{三重积分的概念与直角坐标计算}\label{sec:ch13-triple}
+
+当累加的区域由平面区域变成空间立体时，三重积分自然出现。它的定义与二重积分完全平行，只是把面积元素换成体积元素、把平面小区域换成空间小区域。
+
+\subsection{三重积分的概念}
+
+设空间物体占据有界闭区域 $\Omega$，体密度为 $\rho(x,y,z)$（连续且非负）。把 $\Omega$ 分成 $n$ 个小区域 $\Delta V_1,\ldots,\Delta V_n$，记 $\Delta V_i$ 也为其体积，$d_i$ 为它的直径；在每个 $\Delta V_i$ 上任取一点 $(\xi_i,\eta_i,\zeta_i)$。当 $\Delta V_i$ 很小时，其中密度近似为常数，质量近似为 $\rho(\xi_i,\eta_i,\zeta_i)\Delta V_i$；求和并令 $\lambda=\max_i d_i\to0$ 取极限，得物体质量
+\[
+  m=\lim_{\lambda\to0}\sum_{i=1}^{n}\rho(\xi_i,\eta_i,\zeta_i)\,\Delta V_i .
+\]
+把密度换成一般的函数 $f(x,y,z)$，就得到三重积分的定义。
+
+\begin{definition}[三重积分]\label{def:ch13-triple}
+设 $f(x,y,z)$ 在空间有界闭区域 $\Omega$ 上有界。把 $\Omega$ 任意分成 $n$ 个小区域 $\Delta V_1,\ldots,\Delta V_n$，记 $\Delta V_i$ 也为其体积，$d_i$ 为 $\Delta V_i$ 的直径，$\lambda=\max_{1\le i\le n}d_i$。在每个 $\Delta V_i$ 上任取一点 $(\xi_i,\eta_i,\zeta_i)$。若当 $\lambda\to0$ 时，和式 $\sum_{i=1}^{n}f(\xi_i,\eta_i,\zeta_i)\,\Delta V_i$ 的极限存在且与分法、取法无关，则称 $f$ 在 $\Omega$ 上\term{可积}，并称此极限为 $f$ 在 $\Omega$ 上的\term{三重积分}，记作
+\begin{equation}\label{eq:ch13-triple}
+  \iiint_\Omega f(x,y,z)\,\dd V
+  =\lim_{\lambda\to0}\sum_{i=1}^{n}f(\xi_i,\eta_i,\zeta_i)\,\Delta V_i ,
+\end{equation}
+其中 $\dd V$ 称为\term{体积元素}。
+\end{definition}
+
+三重积分的可积条件与二重积分相同：有界闭区域上的连续函数一定可积，有界且间断点只落在有限个曲面或曲线上的函数也可积。由定义，$\iiint_\Omega1\,\dd V=V(\Omega)$ 是 $\Omega$ 的体积；若 $f=\rho$ 为体密度，则积分是物体的质量。三重积分具有与二重积分完全平行的性质：线性、区域可加性、保号与比较、估值定理、绝对值不等式；并且当 $\Omega$ 有界闭、连通，$f$ 连续时，存在 $(\xi,\eta,\zeta)\in\Omega$ 使
+\[
+  \iiint_\Omega f(x,y,z)\,\dd V=f(\xi,\eta,\zeta)\,V(\Omega),
+\]
+证明与定理~\ref{thm:ch13-mvt} 相同，只需把连通性与介值定理用于三元连续函数。
+
+\subsection{直角坐标下的计算}
+
+与二重积分化为累次积分类似，三重积分在直角坐标下有两种累加方式：先沿一条竖直线对 $z$ 积分，再在投影区域上对 $x,y$ 积分（投影法）；或先在一个水平截面上对 $x,y$ 积分，再沿 $z$ 轴积分（截面法），如图~\ref{fig:ch13-triple}。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.98,>=Stealth]
+    % (a) 投影法
+    \begin{scope}
+      \draw[->,accent] (-0.1,0) -- (3.0,0) node[below left] {$x$};
+      \draw[->,accent] (0,-0.1) -- (0,2.85) node[left] {$z$};
+      \fill[accent!22]
+        plot[domain=0.45:2.55,samples=60] (\x,{2.2-0.25*(\x-1.5)^2})
+        -- plot[domain=2.55:0.45,samples=60] (\x,{0.2+0.1*(\x-1.5)^2}) -- cycle;
+      \draw[thick,accent] plot[domain=0.45:2.55,samples=60] (\x,{2.2-0.25*(\x-1.5)^2});
+      \draw[thick,accent] plot[domain=0.45:2.55,samples=60] (\x,{0.2+0.1*(\x-1.5)^2});
+      \draw[exFrame,thick] (1.2,{0.2+0.1*0.09}) -- (1.2,{2.2-0.25*0.09});
+      \fill[exFrame] (1.2,{0.2+0.1*0.09}) circle (1.2pt);
+      \node[exFrame,font=\scriptsize] at (1.68,1.15) {先 $z$};
+      \node[accent,font=\scriptsize] at (2.15,2.42) {$z=z_2(x,y)$};
+      \node[accent,font=\scriptsize] at (2.18,0.56) {$z=z_1(x,y)$};
+      \draw[decorate,decoration={brace,amplitude=3pt,mirror},accent]
+        (0.45,-0.1) -- (2.55,-0.1) node[midway,below=3pt,font=\scriptsize] {$D_{xy}$};
+      \node[font=\small,accentdark] at (1.5,3.02) {(a) 投影法};
+    \end{scope}
+    % (b) 截面法
+    \begin{scope}[xshift=5.3cm]
+      \draw[->,accent] (-0.1,0) -- (3.0,0) node[below left] {$x$};
+      \draw[->,accent] (0,-0.1) -- (0,2.85) node[left] {$z$};
+      \fill[accent!22]
+        plot[domain=0.45:2.55,samples=60] (\x,{2.2-0.25*(\x-1.5)^2})
+        -- plot[domain=2.55:0.45,samples=60] (\x,{0.2+0.1*(\x-1.5)^2}) -- cycle;
+      \draw[thick,accent] plot[domain=0.45:2.55,samples=60] (\x,{2.2-0.25*(\x-1.5)^2});
+      \draw[thick,accent] plot[domain=0.45:2.55,samples=60] (\x,{0.2+0.1*(\x-1.5)^2});
+      \fill[exFrame!55] (0.45,1.02) rectangle (2.55,1.18);
+      \draw[exFrame] (0.45,1.02) rectangle (2.55,1.18);
+      \node[exFrame,font=\scriptsize] at (1.5,1.42) {$D_z$};
+      \node[exFrame,font=\scriptsize] at (1.5,0.72) {先 $x,y$};
+      \draw[<->,exFrame] (2.66,1.02) -- (2.66,1.18) node[midway,right=2pt,font=\scriptsize] {$\dd z$};
+      \node[font=\small,accentdark] at (1.5,3.02) {(b) 截面法};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{三重积分的直角坐标计算（侧视图）：(a) 投影法先沿竖直线对 $z$ 积分，再在投影 $D_{xy}$ 上积分；(b) 截面法先在截面 $D_z$ 上对 $x,y$ 积分，再沿 $z$ 轴积分}
+  \label{fig:ch13-triple}
+\end{figure}
+
+\begin{theorem}[直角坐标下的计算]\label{thm:ch13-triple-rect}
+设 $f$ 在 $\Omega$ 上连续。
+\begin{enumerate}
+  \item （投影法，先一后二）若 $\Omega$ 在 $xOy$ 面上的投影为 $D_{xy}$，且
+  \[
+    \Omega=\set{(x,y,z)\mid (x,y)\in D_{xy},\ z_1(x,y)\le z\le z_2(x,y)},
+  \]
+  其中 $z_1,z_2$ 在 $D_{xy}$ 上连续且 $z_1\le z_2$，则
+  \[
+    \iiint_\Omega f\,\dd V
+    =\iint_{D_{xy}}\left[\int_{z_1(x,y)}^{z_2(x,y)}f(x,y,z)\,\dd z\right]\dd\sigma .
+  \]
+  \item （截面法，先二后一）若 $\Omega$ 介于平面 $z=a$ 与 $z=b$ 之间，被平面 $z=\text{常数}$ 截得的截面为 $D_z$，则
+  \[
+    \iiint_\Omega f\,\dd V
+    =\int_a^b\dd z\iint_{D_z}f(x,y,z)\,\dd x\dd y .
+  \]
+\end{enumerate}
+\end{theorem}
+两式的依据仍是“先对一维累加、再在低维区域上累加”：固定 $(x,y)$ 时，过该点的竖直线穿过 $\Omega$ 的部分为 $z_1(x,y)\le z\le z_2(x,y)$，先对 $z$ 积分得“细柱”的贡献，再在 $D_{xy}$ 上累加；固定 $z$ 时，薄片上的积分为 $\iint_{D_z}f\dd x\dd y$，乘以厚度 $\dd z$ 后从 $a$ 到 $b$ 累加。若上下边界容易写成 $z=z(x,y)$，用投影法；若截面 $D_z$ 的形状简单（圆盘、椭圆、矩形等），用截面法。
+
+\begin{example}[投影法：四面体上的积分]\label{ex:ch13-tetra}
+计算 $\displaystyle\iiint_\Omega z\,\dd V$，其中 $\Omega$ 是由平面 $x=0$、$y=0$、$z=0$ 与 $x+y+z=1$ 围成的四面体。
+\end{example}
+\begin{solution}
+$\Omega$ 在 $xOy$ 面上的投影为 $D_{xy}=\set{(x,y)\mid x\ge0,\ y\ge0,\ x+y\le1}$，且对 $(x,y)\in D_{xy}$，$z$ 从 $0$ 变到 $1-x-y$。由投影法，
+\begin{align*}
+  \iiint_\Omega z\,\dd V
+  &=\int_0^1\dd x\int_0^{1-x}\dd y\int_0^{1-x-y}z\,\dd z
+  =\int_0^1\dd x\int_0^{1-x}\frac{(1-x-y)^2}{2}\,\dd y\\
+  &=\int_0^1\frac{(1-x)^3}{6}\,\dd x=\frac{1}{24}.
+\end{align*}
+四面体体积为 $\dfrac16$，故均匀四面体质心的 $z$ 坐标为 $\bar z=\dfrac{1/24}{1/6}=\dfrac14$，与后面的质心公式一致。
+\end{solution}
+
+与二重积分类似，三重积分也可利用对称性：若 $\Omega$ 关于 $z=0$ 平面对称，则 $f$ 关于 $z$ 为奇函数时积分为零，为偶函数时等于上半部分积分的两倍；关于 $x=0$、$y=0$ 平面对称时同理。
+
+\section{三重积分的换元法}\label{sec:ch13-triple-subst}
+
+与二重积分类似，三重积分也有一般换元公式，而柱面坐标与球面坐标是它最常用的两个特例。两者的几何意义如图~\ref{fig:ch13-cylsph} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.0,>=Stealth]
+    % (a) 柱面坐标
+    \begin{scope}
+      \draw[->,accent] (-0.1,0) -- (2.9,0) node[below left] {$x$};
+      \draw[->,accent] (0,-0.1) -- (0,3.05) node[left] {$z$};
+      \draw[->,accent] (0,0) -- (1.6,1.6) node[right] {$y$};
+      \coordinate (m) at (1.658,0.897);
+      \coordinate (M) at (1.658,2.797);
+      \draw[thick,accent] (0,0) -- (m);
+      \draw[thick,accent] (m) -- (M);
+      \fill[accent] (m) circle (1.3pt);
+      \fill[exFrame] (M) circle (1.6pt);
+      \draw[->,exFrame] (0:0.8) arc[start angle=0,end angle=28.4,radius=0.8];
+      \node[exFrame,font=\scriptsize] at (14:1.02) {$\theta$};
+      \node[accent,font=\scriptsize] at (1.42,0.58) {$r$};
+      \node[accent,font=\scriptsize] at (1.74,1.92) {$z$};
+      \node[exFrame,font=\scriptsize,below right] at (1.68,2.74) {$M$};
+      \node[accent,font=\scriptsize,below right] at (1.66,0.86) {$m$};
+      \node[font=\small,accentdark] at (1.45,3.22) {(a) 柱面坐标};
+    \end{scope}
+    % (b) 球面坐标
+    \begin{scope}[xshift=5.6cm]
+      \draw[->,accent] (-0.1,0) -- (2.9,0) node[below left] {$x$};
+      \draw[->,accent] (0,-0.1) -- (0,3.05) node[left] {$z$};
+      \draw[->,accent] (0,0) -- (1.6,1.6) node[right] {$y$};
+      \coordinate (m) at (1.593,0.701);
+      \coordinate (M) at (1.593,2.257);
+      \draw[thick,accent] (0,0) -- (M);
+      \draw[dashed,accent] (0,0) -- (m);
+      \draw[dashed,accent] (m) -- (M);
+      \fill[accent] (m) circle (1.3pt);
+      \fill[exFrame] (M) circle (1.6pt);
+      \draw[->,exFrame] (0:1.05) arc[start angle=90,end angle=54.8,radius=1.05];
+      \node[exFrame,font=\scriptsize] at (72:1.24) {$\varphi$};
+      \draw[->,exFrame] (0:0.62) arc[start angle=0,end angle=23.7,radius=0.80];
+      \node[exFrame,font=\scriptsize] at (12:1.0) {$\theta$};
+      \node[accent,font=\scriptsize] at (1.36,1.92) {$r$};
+      \node[exFrame,font=\scriptsize,above right] at (1.6,2.26) {$M$};
+      \node[accent,font=\scriptsize,below right] at (1.6,0.66) {$m$};
+      \node[font=\small,accentdark] at (1.45,3.22) {(b) 球面坐标};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{柱面坐标与球面坐标：(a) 点 $M$ 的柱面坐标 $(r,\theta,z)$，$r$ 是 $M$ 到 $z$ 轴的距离，$\theta$ 是 $OM$ 的投影的极角；(b) 球面坐标 $(r,\varphi,\theta)$，$r=\abs{OM}$，$\varphi$ 是 $OM$ 与 $z$ 轴正向的夹角，$\theta$ 是投影的极角}
+  \label{fig:ch13-cylsph}
+\end{figure}
+
+\begin{theorem}[三重积分的一般换元公式]\label{thm:ch13-general}
+设变换 $x=x(u,v,w)$、$y=y(u,v,w)$、$z=z(u,v,w)$ 把 $uvw$ 空间区域 $\Omega'$ 一一地变到 $xyz$ 空间区域 $\Omega$，各偏导数连续，雅可比行列式
+\[
+  J=\pd{(x,y,z)}{(u,v,w)}
+  =\begin{vmatrix}
+    \pd{x}{u} & \pd{x}{v} & \pd{x}{w}\\[2pt]
+    \pd{y}{u} & \pd{y}{v} & \pd{y}{w}\\[2pt]
+    \pd{z}{u} & \pd{z}{v} & \pd{z}{w}
+  \end{vmatrix}\ne0 .
+\]
+若 $f$ 在 $\Omega$ 上连续，则
+\begin{equation}\label{eq:ch13-change3}
+  \iiint_\Omega f(x,y,z)\,\dd V
+  =\iiint_{\Omega'}f\bigl(x(u,v,w),y(u,v,w),z(u,v,w)\bigr)\abs{J}\,\dd u\dd v\dd w .
+\end{equation}
+\end{theorem}
+其证明思路与二重积分的换元公式完全类似：用坐标面把 $\Omega'$ 分成小曲边块，每块经变换后近似为体积 $\abs{J}\Delta u\Delta v\Delta w$ 的平行六面体，累加取极限即得式~\eqref{eq:ch13-change3}。
+
+\subsection{柱面坐标}
+
+\begin{definition}[柱面坐标]\label{def:ch13-cyl}
+设 $M(x,y,z)$ 为空间一点，令 $r=\sqrt{x^2+y^2}$，$\theta$ 为点 $(x,y)$ 的极角，$z$ 保持不变，则 $(r,\theta,z)$ 称为 $M$ 的\term{柱面坐标}，其与直角坐标的关系为
+\[
+  x=r\cos\theta,\qquad y=r\sin\theta,\qquad z=z,
+\]
+其中 $r\ge0$，$0\le\theta<2\pi$（也可取 $[-\pi,\pi]$）；$r=$ 常数、$\theta=$ 常数、$z=$ 常数 分别对应圆柱面、过 $z$ 轴的半平面与水平平面。
+\end{definition}
+
+直接计算雅可比行列式得
+\[
+  \pd{(x,y,z)}{(r,\theta,z)}
+  =\begin{vmatrix}
+    \cos\theta & -r\sin\theta & 0\\
+    \sin\theta & r\cos\theta & 0\\
+    0 & 0 & 1
+  \end{vmatrix}
+  =r(\cos^2\theta+\sin^2\theta)=r .
+\]
+因 $r\ge0$，$\abs{J}=r$，故在柱面坐标下 $\dd V=r\,\dd r\dd\theta\dd z$，且
+\begin{equation}\label{eq:ch13-cyl}
+  \iiint_\Omega f(x,y,z)\,\dd V
+  =\iiint_{\Omega'}f(r\cos\theta,r\sin\theta,z)\,r\,\dd r\dd\theta\dd z .
+\end{equation}
+
+\begin{example}[柱面坐标：旋转抛物面]\label{ex:ch13-cyl}
+计算 $\displaystyle\iiint_\Omega(x^2+y^2)\,\dd V$，其中 $\Omega$ 由旋转抛物面 $z=x^2+y^2$ 与平面 $z=1$ 围成。
+\end{example}
+\begin{solution}
+在柱面坐标下 $x^2+y^2=r^2$，抛物面为 $z=r^2$，故
+\[
+  \Omega'=\set{(r,\theta,z)\mid 0\le\theta\le2\pi,\ 0\le r\le1,\ r^2\le z\le1}.
+\]
+由式~\eqref{eq:ch13-cyl}，
+\begin{align*}
+  \iiint_\Omega(x^2+y^2)\,\dd V
+  &=\int_0^{2\pi}\dd\theta\int_0^1\dd r\int_{r^2}^{1}r^2\cdot r\,\dd z
+  =2\pi\int_0^1r^3(1-r^2)\,\dd r\\
+  &=2\pi\left(\frac14-\frac16\right)=\frac{\pi}{6}.
+\end{align*}
+\end{solution}
+
+\subsection{球面坐标}
+
+\begin{definition}[球面坐标]\label{def:ch13-sph}
+设 $M$ 为空间一点，$r=\abs{OM}$ 为 $M$ 到原点的距离，$\varphi$ 为向量 $\vect{OM}$ 与 $z$ 轴正向的夹角（$0\le\varphi\le\pi$），$\theta$ 为 $OM$ 在 $xOy$ 面上的投影的极角（$0\le\theta<2\pi$）。称 $(r,\varphi,\theta)$ 为 $M$ 的\term{球面坐标}，其与直角坐标的关系为
+\[
+  x=r\sin\varphi\cos\theta,\qquad
+  y=r\sin\varphi\sin\theta,\qquad
+  z=r\cos\varphi .
+\]
+\end{definition}
+
+这里 $\varphi$ 是从 $z$ 轴正向量起的角，$r=$ 常数 是球面，$\varphi=$ 常数 是以 $z$ 轴为轴的圆锥面；有些书把 $\varphi$ 与 $\theta$ 的含义互换，或使用与 $xOy$ 面的夹角（纬度），使用时以公式为准，不要混用。
+
+直接计算雅可比行列式得
+\[
+  \pd{(x,y,z)}{(r,\varphi,\theta)}
+  =\begin{vmatrix}
+    \sin\varphi\cos\theta & r\cos\varphi\cos\theta & -r\sin\varphi\sin\theta\\
+    \sin\varphi\sin\theta & r\cos\varphi\sin\theta & r\sin\varphi\cos\theta\\
+    \cos\varphi & -r\sin\varphi & 0
+  \end{vmatrix}
+  =r^2\sin\varphi .
+\]
+在 $0\le\varphi\le\pi$ 上 $\sin\varphi\ge0$，故 $\abs{J}=r^2\sin\varphi$，从而 $\dd V=r^2\sin\varphi\,\dd r\dd\varphi\dd\theta$，且
+\begin{equation}\label{eq:ch13-sph}
+  \iiint_\Omega f\,\dd V
+  =\iiint_{\Omega'}f(r\sin\varphi\cos\theta,r\sin\varphi\sin\theta,r\cos\varphi)\,
+  r^2\sin\varphi\,\dd r\dd\varphi\dd\theta .
+\end{equation}
+
+\begin{example}[球面坐标：球与锥围成的区域]\label{ex:ch13-sph}
+计算 $\displaystyle\iiint_\Omega z\,\dd V$，其中 $\Omega$ 是锥面 $z=\sqrt{x^2+y^2}$ 内部与球面 $x^2+y^2+z^2=2$ 内部的公共部分。
+\end{example}
+\begin{solution}
+锥面 $z=\sqrt{x^2+y^2}$ 即 $\varphi=\dfrac\pi4$（因为 $\tan\varphi=\dfrac{\sqrt{x^2+y^2}}{z}=1$）；球面为 $r=\sqrt2$。区域 $\Omega$ 在球面坐标下为
+\[
+  0\le\theta\le2\pi,\qquad 0\le\varphi\le\frac\pi4,\qquad 0\le r\le\sqrt2 .
+\]
+由式~\eqref{eq:ch13-sph}，$z=r\cos\varphi$，于是
+\begin{align*}
+  \iiint_\Omega z\,\dd V
+  &=\int_0^{2\pi}\dd\theta\int_0^{\pi/4}\dd\varphi
+    \int_0^{\sqrt2}r\cos\varphi\cdot r^2\sin\varphi\,\dd r\\
+  &=2\pi\left(\int_0^{\pi/4}\sin\varphi\cos\varphi\,\dd\varphi\right)
+    \left(\int_0^{\sqrt2}r^3\,\dd r\right)
+  =2\pi\cdot\frac14\cdot1=\frac{\pi}{2}.
+\end{align*}
+\end{solution}
+
+\section{重积分的应用}\label{sec:ch13-apps}
+
+重积分的应用遵循第 10 章的元素法：在微小区域上“以常代变”，写出所求量的微元，再在区域上积分。本节集中讨论几何量与物理量，并注意区分平面薄片与空间物体的公式。
+
+\subsection{体积与质量}
+
+由几何意义，平面区域 $D$ 的面积为 $A=\iint_D\dd\sigma$，空间区域 $\Omega$ 的体积为 $V=\iiint_\Omega\dd V$。若 $\Omega$ 介于曲面 $z=z_1(x,y)$ 与 $z=z_2(x,y)$ 之间（$z_1\le z_2$），则 $V=\iint_D(z_2-z_1)\,\dd\sigma$。若平面薄片占据 $D$、面密度为 $\rho(x,y)$，则质量 $m=\iint_D\rho\,\dd\sigma$；若空间物体占据 $\Omega$、体密度为 $\rho(x,y,z)$，则质量 $m=\iiint_\Omega\rho\,\dd V$。
+
+\begin{example}[椭球体的体积]\label{ex:ch13-volume}
+求椭球 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}\le1$ 的体积，其中 $a,b,c>0$。
+\end{example}
+\begin{solution}
+作换元 $x=au$，$y=bv$，$z=cw$，则椭球对应单位球 $\Omega'=\set{u^2+v^2+w^2\le1}$，且 $\abs{J}=abc$。由式~\eqref{eq:ch13-change3} 及单位球体积 $\dfrac{4\pi}{3}$，
+\[
+  V=\iiint_\Omega1\,\dd V
+  =abc\iiint_{\Omega'}1\,\dd u\dd v\dd w
+  =\frac{4\pi abc}{3}.
+\]
+取 $a=b=c=R$ 得 $\dfrac{4\pi R^3}{3}$，与第 10 章用截面法所得结果一致。
+\end{solution}
+
+\subsection{质心与形心}
+
+\begin{definition}[质心与形心]\label{def:ch13-centroid}
+设平面薄片 $D$ 的面密度为 $\rho(x,y)$，质量为 $m=\iint_D\rho\,\dd\sigma$。若
+\[
+  \bar x=\frac1m\iint_Dx\rho(x,y)\,\dd\sigma,\qquad
+  \bar y=\frac1m\iint_Dy\rho(x,y)\,\dd\sigma,
+\]
+则称 $(\bar x,\bar y)$ 为薄片的\term{质心}；当 $\rho$ 为常数时，质心与密度无关，称为\term{形心}。对空间物体 $\Omega$（体密度 $\rho$，质量 $m=\iiint_\Omega\rho\,\dd V$），质心为
+\[
+  \bar x=\frac1m\iiint_\Omega x\rho\,\dd V,\quad
+  \bar y=\frac1m\iiint_\Omega y\rho\,\dd V,\quad
+  \bar z=\frac1m\iiint_\Omega z\rho\,\dd V .
+\]
+\end{definition}
+
+分子 $\iint_Dx\rho\,\dd\sigma$、$\iint_Dy\rho\,\dd\sigma$ 分别称为薄片对 $y$ 轴、$x$ 轴的静矩；质心就是“质量加权的平均位置”。
+
+\begin{example}[平面薄片与空间物体的质心]\label{ex:ch13-centroid}
+(1) 设 $D=\set{(x,y)\mid x^2+y^2\le R^2,\ y\ge0}$ 是面密度为常数 $\rho$ 的均匀半圆形薄片，求其质心；
+(2) 设 $\Omega=\set{(x,y,z)\mid x^2+y^2+z^2\le R^2,\ z\ge0}$ 是密度为常数 $\rho$ 的均匀半球体，求其质心。
+\end{example}
+\begin{solution}
+(1) 面积 $A=\dfrac12\pi R^2$，质量 $m=\rho A=\dfrac12\rho\pi R^2$。由 $D$ 关于 $y$ 轴对称及 $\rho$ 为常数，$\bar x=0$。又
+\[
+  \iint_Dy\rho\,\dd\sigma
+  =\rho\int_0^\pi\dd\theta\int_0^Rr\sin\theta\cdot r\,\dd r
+  =\rho\cdot2\cdot\frac{R^3}{3}=\frac{2\rho R^3}{3},
+\]
+故 $\bar y=\dfrac{2\rho R^3/3}{\rho\pi R^2/2}=\dfrac{4R}{3\pi}$，质心为 $\left(0,\dfrac{4R}{3\pi}\right)$。
+
+(2) 半球体体积 $V=\dfrac{2\pi R^3}{3}$，质量 $m=\rho V$，由对称性 $\bar x=\bar y=0$。用球面坐标，
+\[
+  \bar z=\frac1V\iiint_\Omega z\,\dd V
+  =\frac{3}{2\pi R^3}\cdot2\pi\int_0^{\pi/2}\!\!\int_0^Rr^3\sin\varphi\cos\varphi\,\dd r\dd\varphi
+  =\frac{3}{2\pi R^3}\cdot2\pi\cdot\frac{R^4}{4}\cdot\frac12=\frac{3R}{8},
+\]
+质心为 $\left(0,0,\dfrac{3R}{8}\right)$。
+\end{solution}
+
+\subsection{转动惯量}
+
+\begin{definition}[转动惯量]\label{def:ch13-inertia}
+设平面薄片 $D$ 的面密度为 $\rho(x,y)$，则它关于 $x$ 轴、$y$ 轴与原点 $O$ 的转动惯量分别为
+\[
+  I_x=\iint_Dy^2\rho\,\dd\sigma,\qquad
+  I_y=\iint_Dx^2\rho\,\dd\sigma,\qquad
+  I_O=\iint_D(x^2+y^2)\rho\,\dd\sigma=I_x+I_y .
+\]
+对空间物体 $\Omega$（体密度 $\rho(x,y,z)$），关于 $x$、$y$、$z$ 轴的转动惯量分别为
+\[
+  I_x=\iiint_\Omega(y^2+z^2)\rho\,\dd V,\quad
+  I_y=\iiint_\Omega(x^2+z^2)\rho\,\dd V,\quad
+  I_z=\iiint_\Omega(x^2+y^2)\rho\,\dd V .
+\]
+\end{definition}
+
+注意两类公式的区别：平面薄片位于 $xOy$ 平面内，到 $x$ 轴、$y$ 轴的距离分别是 $\abs y$、$\abs x$，故 $I_x=\iint y^2\rho\dd\sigma$、$I_y=\iint x^2\rho\dd\sigma$；空间物体到 $x$ 轴的距离平方是 $y^2+z^2$，故 $I_x=\iiint(y^2+z^2)\rho\dd V$。转动惯量总是“质量微元乘到旋转轴距离的平方”再积分。
+
+\begin{example}[均匀球体的转动惯量]\label{ex:ch13-inertia}
+设球体 $\Omega: x^2+y^2+z^2\le R^2$ 的密度为常数 $\rho$，质量为 $M$。求它关于 $z$ 轴的转动惯量 $I_z$。
+\end{example}
+\begin{solution}
+关于 $z$ 轴的转动惯量为 $I_z=\iiint_\Omega(x^2+y^2)\rho\,\dd V$。用球面坐标，
+\[
+  \iiint_\Omega(x^2+y^2)\,\dd V
+  =\int_0^{2\pi}\dd\theta\int_0^\pi\dd\varphi\int_0^R
+    r^2\sin^2\varphi\cdot r^2\sin\varphi\,\dd r
+  =\frac{R^5}{5}\cdot2\pi\cdot\frac43=\frac{8\pi R^5}{15}.
+\]
+又 $M=\rho\cdot\dfrac{4\pi R^3}{3}$，故
+\[
+  I_z=\rho\cdot\frac{8\pi R^5}{15}
+  =\frac{8\pi R^5}{15}\cdot\frac{3M}{4\pi R^3}
+  =\frac25MR^2 .
+\]
+由对称性，球体关于 $x$ 轴、$y$ 轴的转动惯量也都是 $\dfrac25MR^2$。
+\end{solution}
+
+\subsection{曲面面积}
+
+设曲面 $\Sigma$ 由 $z=z(x,y)$（$(x,y)\in D$）给出，$z$ 有连续偏导数。在 $D$ 内取小区域 $\dd\sigma=\dd x\dd y$，其对应的曲面小块近似为切平面上的平行四边形：曲面在 $(x,y,z)$ 处的切向量为 $\bm{r}_x=(1,0,z_x)$、$\bm{r}_y=(0,1,z_y)$，故平行四边形的面积为
+\[
+  \abs{\bm{r}_x\times\bm{r}_y}
+  =\sqrt{1+z_x^2+z_y^2},
+\]
+即面积微元 $\dd S=\sqrt{1+z_x^2+z_y^2}\,\dd\sigma$。在 $D$ 上积分即得下面的公式。
+
+\begin{theorem}[曲面面积]\label{thm:ch13-surface}
+设曲面 $\Sigma$ 由 $z=z(x,y)$（$(x,y)\in D$）给出，$z$ 有连续偏导数，则 $\Sigma$ 的面积为
+\begin{equation}\label{eq:ch13-surface}
+  S=\iint_D\sqrt{1+z_x^2+z_y^2}\,\dd\sigma .
+\end{equation}
+\end{theorem}
+
+函数 $f$ 在区域上的平均值等于“积分除以区域的面积（或体积）”：$\bar f=\dfrac1A\iint_Df\,\dd\sigma$ 或 $\bar f=\dfrac1V\iiint_\Omega f\,\dd V$。例如 $x^2+y^2$ 在单位圆盘上的平均值为 $\dfrac12$，在单位球上的平均值为 $\dfrac25$。重积分还用于求引力、变力做功等：在质量微元 $\dd m=\rho\,\dd V$ 上写出力或功的微元（如对区域外质量为 $m_0$ 的质点的引力大小 $\dd F=Gm_0\,\dd m/r^2$，方向沿连线），再按分量积分。
+
+为便于查阅，把平面薄片与空间物体的常用公式汇总于表~\ref{tab:ch13-apps}。
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{重积分在平面薄片与空间物体上的应用公式（$m$ 为质量，$\rho$ 为密度；均匀时取 $\rho=1$）}
+  \label{tab:ch13-apps}
+  \begin{tabularx}{\textwidth}{@{}l X X@{}}
+    \toprule
+     & 平面薄片 $D$（面密度 $\rho$） & 空间物体 $\Omega$（体密度 $\rho$） \\
+    \midrule
+    质量 & $m=\iint_D\rho\,\dd\sigma$ & $m=\iiint_\Omega\rho\,\dd V$ \\
+    质心 & $\bar x=\frac1m\iint_Dx\rho\,\dd\sigma$，\newline $\bar y=\frac1m\iint_Dy\rho\,\dd\sigma$ & $\bar x=\frac1m\iiint_\Omega x\rho\,\dd V$，\newline $\bar y=\frac1m\iiint_\Omega y\rho\,\dd V$，\newline $\bar z=\frac1m\iiint_\Omega z\rho\,\dd V$ \\
+    转动惯量 & $I_x=\iint_Dy^2\rho\,\dd\sigma$，\newline $I_y=\iint_Dx^2\rho\,\dd\sigma$，\newline $I_O=\iint_D(x^2+y^2)\rho\,\dd\sigma$ & $I_x=\iiint_\Omega(y^2+z^2)\rho\,\dd V$，\newline $I_y=\iiint_\Omega(x^2+z^2)\rho\,\dd V$，\newline $I_z=\iiint_\Omega(x^2+y^2)\rho\,\dd V$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{history}[从阿基米德到重积分]\label{his:ch13-history}
+用“分割—求和”求体积与重心可以追溯到阿基米德，他在《力学定理的方法》中借助杠杆原理与穷竭法求出球、圆锥的体积和重心，已包含微元思想；17 世纪卡瓦列里的“不可分元”把立体看成无数薄片的堆积，正是截面法的雏形。18 世纪欧拉、拉格朗日在求体积、质心与转动惯量时广泛使用累次积分；19 世纪柯西、黎曼把重积分建立在和式极限之上，才有了今天严格而统一的形式。
+\end{history}
+
+\begin{summary}
+本章要点：
+\begin{enumerate}
+  \item 二重积分 $\iint_D f\,\dd\sigma=\lim_{\lambda\to0}\sum f(\xi_i,\eta_i)\Delta\sigma_i$：$f\ge0$ 时为曲顶柱体体积，$f\equiv1$ 时为面积，$f=\rho$ 时为薄片质量；连续（或有界且间断点落在有限条光滑曲线上）的函数可积；性质有线性、区域可加、保号、估值、绝对值不等式与中值定理 $\iint_D f\,\dd\sigma=f(\xi,\eta)A$。
+  \item 直角坐标：X 型区域先 $y$ 后 $x$，Y 型区域先 $x$ 后 $y$；外层限为常数，内层限为外层变量的函数；内层积不出时画出区域、交换次序。
+  \item 极坐标：$\dd\sigma=r\,\dd r\dd\theta$；边界含圆弧或过极点的射线、被积函数含 $x^2+y^2$ 时优先考虑；由射线穿过区域的情形定 $\theta$ 的范围，由内、外边界定 $r$ 的上下限。
+  \item 换元：$\iint_D f\,\dd x\dd y=\iint_\Delta f(x(u,v),y(u,v))\abs{J}\dd u\dd v$，$J=\pd{(x,y)}{(u,v)}$ 取绝对值；极坐标是 $J=r$ 的特例；区域、被积函数、面积元素同时改变。
+  \item 三重积分：投影法（先一后二）与截面法（先二后一）；柱面坐标 $\dd V=r\,\dd r\dd\theta\dd z$，球面坐标 $\dd V=r^2\sin\varphi\,\dd r\dd\varphi\dd\theta$；一般换元也带 $\abs{J}$。
+  \item 应用：$V=\iiint_\Omega\dd V$，$m=\iint_D\rho\,\dd\sigma$ 或 $\iiint_\Omega\rho\,\dd V$；质心由一阶矩除以质量；转动惯量按“质量微元乘到轴距离的平方”积分，注意二维、三维公式不同（表~\ref{tab:ch13-apps}）；曲面面积 $S=\iint_D\sqrt{1+z_x^2+z_y^2}\,\dd\sigma$。
+  \item 易错点：外层限写成函数、雅可比漏绝对值、极坐标与球面坐标的角范围、对称性条件不完整、球面坐标中 $\varphi$ 的起点、二维与三维转动惯量混用。
+\end{enumerate}
+\end{summary}
+
+\begin{exercises}
+  \item (1) 利用几何意义计算 $\displaystyle\iint_D\sqrt{4-x^2-y^2}\,\dd\sigma$，其中 $D=\set{(x,y)\mid x^2+y^2\le4,\ y\ge0}$；
+  (2) 估计 $\displaystyle\iint_D(x^2+y^2+1)\,\dd\sigma$ 的范围，其中 $D=\set{(x,y)\mid x^2+y^2\le1}$。
+  \item 计算 $\displaystyle\iint_D(x^2y+xy^2)\,\dd\sigma$，其中 $D=[0,1]\times[0,2]$。
+  \item 计算 $\displaystyle\iint_Dx\,\dd\sigma$，其中 $D$ 由 $y=x^2$ 与 $y=2x$ 围成。
+  \item 交换积分次序并计算 $\displaystyle\int_0^1\dd y\int_{\sqrt y}^1\ee^{x^3}\,\dd x$。
+  \item 计算 $\displaystyle\iint_D(x^2+y^2)\,\dd\sigma$，其中 $D=\set{(x,y)\mid x^2+y^2\le2y}$。
+  \item 计算 $\displaystyle\iint_D\bigl(x^3y+x^2+y^2+\sin y\bigr)\dd\sigma$，其中 $D=\set{(x,y)\mid x^2+y^2\le1}$。
+  \item 计算 $\displaystyle\iint_D\left(\frac{x^2}{a^2}+\frac{y^2}{b^2}\right)\dd\sigma$，其中 $D=\set{(x,y)\mid x^2/a^2+y^2/b^2\le1}$，$a,b>0$。
+  \item 计算 $\displaystyle\iint_D(x+y)^2\,\dd\sigma$，其中 $D$ 由直线 $x+y=1$、$x+y=3$、$x-y=-1$、$x-y=1$ 围成。
+  \item 计算 $\displaystyle\iiint_\Omega z\,\dd V$，其中 $\Omega=\set{(x,y,z)\mid x^2+y^2\le z\le1}$。
+  \item 计算 $\displaystyle\iiint_\Omega(x^2+y^2)\,\dd V$，其中 $\Omega=\set{(x,y,z)\mid x^2+y^2\le2z,\ 0\le z\le2}$。
+  \item 计算 $\displaystyle\iiint_\Omega z^2\,\dd V$，其中 $\Omega=\set{(x,y,z)\mid x^2+y^2+z^2\le R^2}$，$R>0$。
+  \item 求由旋转抛物面 $z=x^2+y^2$ 与平面 $z=2-x^2-y^2$ 围成的立体体积。
+  \item 求均匀薄片 $D=\set{(x,y)\mid x^2\le y\le x}$ 的质心。
+  \item 求均匀圆盘 $x^2+y^2\le R^2$（质量为 $M$）关于直径（$x$ 轴）的转动惯量 $I_x$。
+  \item 求锥面 $z=\sqrt{x^2+y^2}$ 在 $0\le z\le1$ 部分的面积。
+  \item 设 $D$ 为有界闭区域，$f$ 在 $D$ 上连续且 $f\ge0$。证明：若 $\displaystyle\iint_D f(x,y)\,\dd\sigma=0$，则 $f$ 在 $D$ 上恒为零。
+\end{exercises}
+
+\begin{answers}
+  1. (1) 所对应立体是半径 $2$ 的上半球被 $y\ge0$ 截下的一半，体积为 $\dfrac12\cdot\dfrac{2\pi\cdot2^3}{3}=\dfrac{8\pi}{3}$；(2) $x^2+y^2+1\in[1,2]$，面积为 $\pi$，故 $\pi\le I\le2\pi$。\quad
+  2. $\displaystyle\int_0^1x^2\,\dd x\int_0^2y\,\dd y+\int_0^1x\,\dd x\int_0^2y^2\,\dd y=\frac23+\frac43=2$。\quad
+  3. 交点为 $x=0,2$，$D: 0\le x\le2,\ x^2\le y\le2x$；$I=\displaystyle\int_0^2x(2x-x^2)\,\dd x=\frac{16}{3}-4=\frac43$。\quad
+  4. 区域 $0\le y\le1,\ \sqrt y\le x\le1$ 即 $0\le x\le1,\ 0\le y\le x^2$；$I=\displaystyle\int_0^1x^2\ee^{x^3}\,\dd x=\frac{\ee-1}{3}$。\quad
+  5. 极坐标下 $r\le2\sin\theta$，$\theta\in[0,\pi]$；$I=\displaystyle\int_0^\pi\frac{(2\sin\theta)^4}{4}\,\dd\theta=4\int_0^\pi\sin^4\theta\,\dd\theta=\frac{3\pi}{2}$。\quad
+  6. 由对称性，$x^3y$ 关于 $x$ 为奇函数、$\sin y$ 关于 $y$ 为奇函数，积分均为零；$I=\iint_D(x^2+y^2)\,\dd\sigma=\frac\pi2$。\quad
+  7. 令 $x=au,y=bv$，$\abs{J}=ab$；$I=ab\iint_{u^2+v^2\le1}(u^2+v^2)\,\dd u\dd v=ab\cdot\frac\pi2$。\quad
+  8. 令 $u=x+y,v=x-y$，$\abs{J}=\frac12$，$\Delta: 1\le u\le3,\ -1\le v\le1$；$I=\frac12\int_1^3u^2\,\dd u\int_{-1}^1\dd v=\frac{26}{3}$。\quad
+  9. 用截面法：固定 $z\in[0,1]$，截面为圆盘 $x^2+y^2\le z$，面积 $\pi z$；$I=\int_0^1z\cdot\pi z\,\dd z=\frac\pi3$。\quad
+  10. 柱面坐标：$0\le\theta\le2\pi$，$0\le r\le2$，$r^2/2\le z\le2$；$I=2\pi\int_0^2r^3\left(2-\frac{r^2}{2}\right)\dd r=\frac{16\pi}{3}$。\quad
+  11. 球面坐标：$I=\int_0^{2\pi}\dd\theta\int_0^\pi\dd\varphi\int_0^Rr^2\cos^2\varphi\cdot r^2\sin\varphi\,\dd r=\frac{4\pi R^5}{15}$。\quad
+  12. 两曲面交于 $x^2+y^2=1$；$V=\iint_D\bigl[(2-x^2-y^2)-(x^2+y^2)\bigr]\dd\sigma=\int_0^{2\pi}\dd\theta\int_0^1(2-2r^2)r\,\dd r=\pi$。\quad
+  13. 面积 $A=\displaystyle\int_0^1(x-x^2)\,\dd x=\frac16$，$\iint_Dx\,\dd\sigma=\int_0^1x(x-x^2)\dd x=\frac1{12}$，$\iint_Dy\,\dd\sigma=\int_0^1\frac{x^2-x^4}{2}\dd x=\frac1{15}$；故 $\bar x=\frac12$，$\bar y=\frac25$，质心为 $\left(\frac12,\frac25\right)$。\quad
+  14. $I_x=\rho\iint_Dy^2\,\dd\sigma=\rho\int_0^{2\pi}\dd\theta\int_0^Rr^2\sin^2\theta\cdot r\,\dd r=\rho\cdot\pi\cdot\frac{R^4}{4}=\frac14MR^2$（$M=\rho\pi R^2$）。\quad
+  15. $z_x=\dfrac{x}{\sqrt{x^2+y^2}}$，$z_y=\dfrac{y}{\sqrt{x^2+y^2}}$，故 $\sqrt{1+z_x^2+z_y^2}=\sqrt2$；投影区域为单位圆盘，$S=\sqrt2\cdot\pi$。\quad
+  16. 反证。若存在 $(x_0,y_0)\in D$ 使 $f(x_0,y_0)=c>0$，由连续性，存在 $\delta>0$，使在 $D$ 与 $(x_0,y_0)$ 的 $\delta$ 邻域的交集上 $f\ge c/2$；该交集含有一块面积 $A_0>0$ 的小区域，于是 $\iint_Df\,\dd\sigma\ge\frac c2A_0>0$，与已知矛盾。故 $f$ 在 $D$ 上恒为零。
+\end{answers}

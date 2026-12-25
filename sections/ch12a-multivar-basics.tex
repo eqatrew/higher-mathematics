@@ -1,0 +1,498 @@
+\chapter{多元函数微分学}\label{ch:12}
+
+现实中的量往往同时受多个因素影响：矩形的面积由长与宽决定，理想气体的体积由压强与温度决定，空间一点的温度依赖于三个坐标。前面几章研究的一元函数只能描述“一个自变量决定一个因变量”的情形；要处理这类问题，必须把极限、连续、导数与微分推广到多元函数。推广并非简单的记号替换：在平面上趋于一点有无数条路径，偏导数只沿坐标轴方向考察变化，这些新现象使多元微积分比一元情形更微妙。本章借助第 11 章的空间解析几何，先建立二元函数的极限与连续，再引入偏导数与全微分，讨论复合函数与隐函数的求导法则；下一章将用重积分把局部变化率“累加”起来，而方向导数与梯度又是第 14 章场论的基础。
+
+\begin{objectives}
+  \item 理解平面点集、二元函数与二重极限，能区分二重极限与累次极限，掌握多元连续函数在有界闭区域上的性质；
+  \item 理解偏导数的定义与几何意义，掌握高阶偏导数及混合偏导相等的条件，能用定义与法则计算偏导数；
+  \item 理解全微分的定义与可微的判定，掌握可微、连续、偏导存在之间的关系，会用全微分作近似计算；
+  \item 熟练运用多元复合函数求导法则与隐函数求导公式，了解方程组情形的雅可比行列式；
+  \item 掌握方向导数与梯度、空间曲线与曲面的切向与法向计算，会用拉格朗日乘数法求条件极值。
+\end{objectives}
+
+\section{多元函数的基本概念}\label{sec:ch12-concept}
+
+一元函数 $y=f(x)$ 的定义域是数轴上的区间；二元函数 $z=f(x,y)$ 的自变量是平面上的点，讨论极限时又要让点在平面上以各种方式趋近。因此，先要把平面上的区域说清楚。
+
+\subsection{平面点集与二元函数}
+
+在平面上取点 $P_0=(x_0,y_0)$ 及 $\delta>0$。满足 $\sqrt{(x-x_0)^2+(y-y_0)^2}<\delta$ 的点 $(x,y)$ 的全体称为 $P_0$ 的 $\delta$ \term{邻域}，记作 $U(P_0,\delta)$；去掉 $P_0$ 后的集合称为\term{去心邻域}。设 $D$ 是平面点集：若存在 $\delta>0$ 使 $U(P,\delta)\subset D$，称 $P$ 为 $D$ 的\term{内点}；若 $P$ 的任意邻域内既有属于 $D$ 的点、又有不属于 $D$ 的点，称 $P$ 为 $D$ 的\term{边界点}，$D$ 的全体边界点记为 $\partial D$。若 $D$ 的每一点都是内点，称 $D$ 为\term{开集}；若 $D$ 内任意两点可用完全位于 $D$ 内的折线连接，称 $D$ 连通，连通的开集称为\term{开区域}，开区域连同其边界称为\term{闭区域}。若存在 $R>0$ 使 $D\subset U(O,R)$，称 $D$ 为\term{有界集}，否则称为无界集。
+
+\begin{definition}[二元函数]\label{def:ch12-func}
+设 $D$ 是平面上的非空点集。若对每个 $P=(x,y)\in D$，按某一法则 $f$ 有唯一确定的实数 $z$ 与之对应，则称 $f$ 为定义在 $D$ 上的\term{二元函数}，记作 $z=f(x,y)$，$(x,y)\in D$。$x$、$y$ 称为自变量，$z$ 称为因变量，$D$ 称为\term{定义域}。类似地可定义三元函数及一般的 $n$ 元函数。
+\end{definition}
+
+函数 $z=f(x,y)$ 的\term{图形}是空间点集 $\set{(x,y,z)\mid z=f(x,y),\ (x,y)\in D}$，一般是一张曲面；定义域 $D$ 则是 $xy$ 平面上的一块区域，如图~\ref{fig:ch12-graph} 所示。例如 $z=\sqrt{1-x^2-y^2}$ 的定义域是单位闭圆盘 $x^2+y^2\le1$，图形是上半球面。后文常借助等值线（即 $f(x,y)=C$ 的曲线）来了解函数的性态。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=0.86,
+    declare function={gfx(\x,\y)=2.7-0.32*(\x-1.2)^2-0.32*(\y-1.2)^2;
+      gpx(\x,\y)=\x-0.55*\y; gpy(\x,\y,\z)=0.78*\z+0.36*\y;}]
+    \begin{scope}
+      \draw[->,accent] (-0.4,0) -- (2.55,0) node[below] {$x$};
+      \draw[->,accent] (0,-0.55) -- (0,1.65) node[left] {$y$};
+      \fill[accent!16] plot[smooth cycle,tension=0.75] coordinates
+        {(-0.05,0.3) (0.55,0.9) (1.5,0.95) (2.05,0.5) (1.85,-0.1) (1.05,-0.42) (0.25,-0.28)};
+      \draw[accent!70,thick] plot[smooth cycle,tension=0.75] coordinates
+        {(-0.05,0.3) (0.55,0.9) (1.5,0.95) (2.05,0.5) (1.85,-0.1) (1.05,-0.42) (0.25,-0.28)};
+      \fill[pitFrame] (1.05,0.28) circle (1.6pt);
+      \node[above left,font=\footnotesize] at (1.02,0.3) {$P$};
+      \node[font=\small,accentdark] at (1.55,0.62) {$D$};
+    \end{scope}
+    \begin{scope}[xshift=4.6cm,yshift=0.15cm]
+      \fill[accent!8] ({gpx(0,0)},{gpy(0,0,0)}) -- ({gpx(2.4,0)},{gpy(2.4,0,0)})
+        -- ({gpx(2.4,2.4)},{gpy(2.4,2.4,0)}) -- ({gpx(0,2.4)},{gpy(0,2.4,0)}) -- cycle;
+      \draw[dashed,accent!45] ({gpx(0,0)},{gpy(0,0,0)}) -- ({gpx(2.4,0)},{gpy(2.4,0,0)})
+        -- ({gpx(2.4,2.4)},{gpy(2.4,2.4,0)}) -- ({gpx(0,2.4)},{gpy(0,2.4,0)}) -- cycle;
+      \fill[accent!16]
+        plot[domain=0:2.4,samples=30] ({gpx(\x,0)},{gpy(\x,0,gfx(\x,0))})
+        -- plot[domain=0:2.4,samples=30] ({gpx(2.4,\x)},{gpy(2.4,\x,gfx(2.4,\x))})
+        -- plot[domain=2.4:0,samples=30] ({gpx(\x,2.4)},{gpy(\x,2.4,gfx(\x,2.4))})
+        -- plot[domain=2.4:0,samples=30] ({gpx(0,\x)},{gpy(0,\x,gfx(0,\x))}) -- cycle;
+      \foreach \yy in {0,0.6,1.2,1.8,2.4}{
+        \draw[accent!55] plot[domain=0:2.4,samples=25] ({gpx(\x,\yy)},{gpy(\x,\yy,gfx(\x,\yy))});
+      }
+      \foreach \xx in {0,0.6,1.2,1.8,2.4}{
+        \draw[accent!55] plot[domain=0:2.4,samples=25] ({gpx(\xx,\x)},{gpy(\xx,\x,gfx(\xx,\x))});
+      }
+      \draw[->,accent] (0,0) -- (3.0,0) node[below] {$x$};
+      \draw[->,accent] (0,0) -- ({-0.55*2.75},{0.36*2.75}) node[left] {$y$};
+      \draw[->,accent] (0,0) -- (0,2.85) node[left] {$z$};
+      \node[below left,font=\scriptsize] at (0,0) {$O$};
+      \fill[pitFrame] ({gpx(0.9,0.7)},{gpy(0.9,0.7,gfx(0.9,0.7))}) circle (1.6pt);
+      \draw[dashed,pitFrame] ({gpx(0.9,0.7)},{gpy(0.9,0.7,0)}) -- ({gpx(0.9,0.7)},{gpy(0.9,0.7,gfx(0.9,0.7))});
+      \fill[pitFrame] ({gpx(0.9,0.7)},{gpy(0.9,0.7,0)}) circle (1.4pt);
+      \node[font=\footnotesize] at (1.55,2.62) {$z=f(x,y)$};
+      \node[font=\scriptsize,accentdark] at (1.85,0.14) {$D$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{二元函数 $z=f(x,y)$ 的定义域 $D$（左）与图形（右）}
+  \label{fig:ch12-graph}
+\end{figure}
+
+\subsection{二重极限与累次极限}
+
+\begin{definition}[二重极限]\label{def:ch12-limit}
+设 $f$ 在点集 $D$ 上有定义，$P_0=(x_0,y_0)$ 是 $D$ 的聚点。若存在常数 $A$，使对任意 $\eps>0$，存在 $\delta>0$，当 $(x,y)\in D$ 且
+\[
+  0<\sqrt{(x-x_0)^2+(y-y_0)^2}<\delta
+\]
+时恒有 $\abs{f(x,y)-A}<\eps$，则称当 $(x,y)$ 趋于 $(x_0,y_0)$ 时 $f$ 的极限为 $A$，记作
+\[
+  \dlim_{(x,y)\to(x_0,y_0)}f(x,y)=A
+  \qquad\text{或}\qquad
+  \dlim_{P\to P_0}f(P)=A.
+\]
+\end{definition}
+
+这里 $P_0$ 可以不属于 $D$，$f$ 也可以在 $P_0$ 处没有定义。二重极限有唯一性、局部有界性、保号性、四则运算法则与夹逼准则。其本质是\keyword{路径无关}：$(x,y)$ 以任意方式趋于 $P_0$ 时，$f$ 都趋于同一个数；因此找到两条路径使极限不同，或找到一条路径使极限不存在，就可断定二重极限不存在。
+
+还可以先固定一个变量、对另一个变量求极限，再取极限，得到\term{累次极限}
+$\dlim_{x\to x_0}\dlim_{y\to y_0}f(x,y)$ 与 $\dlim_{y\to y_0}\dlim_{x\to x_0}f(x,y)$。二重极限要求两个变量同时趋于定值，累次极限则规定了先后次序。
+
+\begin{theorem}[二重极限与累次极限的关系]\label{thm:ch12-iterated}
+设 $f$ 在 $P_0=(x_0,y_0)$ 的某去心邻域内有定义，$\dlim_{(x,y)\to(x_0,y_0)}f(x,y)=A$，且对 $x_0$ 的某去心邻域内的每个 $x$，极限 $\varphi(x)=\dlim_{y\to y_0}f(x,y)$ 存在。若 $\dlim_{x\to x_0}\varphi(x)$ 存在，则
+\[
+  \dlim_{x\to x_0}\dlim_{y\to y_0}f(x,y)=A.
+\]
+\end{theorem}
+\begin{proof}
+任给 $\eps>0$，由二重极限的存在性，存在 $\delta>0$，使当 $0<\sqrt{(x-x_0)^2+(y-y_0)^2}<\delta$ 时 $\abs{f(x,y)-A}<\eps$。固定满足 $0<\abs{x-x_0}<\delta$ 的 $x$，让 $y\to y_0$，由极限的保序性得 $\abs{\varphi(x)-A}\le\eps$。故当 $0<\abs{x-x_0}<\delta$ 时 $\abs{\varphi(x)-A}\le\eps$，即 $\dlim_{x\to x_0}\varphi(x)=A$。
+\end{proof}
+
+\begin{pitfall}[二重极限与累次极限不能互相替代]\label{pit:ch12-iterated}
+二重极限存在不能保证累次极限存在：例如 $f(x,y)=x\sin\dfrac1y$ 在 $(0,0)$ 的二重极限为 $0$，但对 $x\ne0$，$\dlim_{y\to0}f(x,y)$ 不存在。反过来，两个累次极限存在且相等也不能保证二重极限存在：$f(x,y)=\dfrac{xy}{x^2+y^2}$ 的两个累次极限都为 $0$，沿 $y=kx$ 却有 $f=\dfrac{k}{1+k^2}$，故二重极限不存在。此外，只检查所有直线路径仍不够：$f=\dfrac{x^2y}{x^4+y^2}$ 沿 $y=kx$（或 $x=0$）都趋于 $0$，沿 $y=x^2$ 却恒为 $\dfrac12$。
+\end{pitfall}
+
+\begin{example}[用夹逼准则求二重极限]\label{ex:ch12-squeeze}
+求 (1) $\dlim_{(x,y)\to(0,0)}\dfrac{x^2y}{x^2+y^2}$；(2) $\dlim_{(x,y)\to(0,0)}(x^2+y^2)\sin\dfrac{1}{x^2+y^2}$，并讨论补充定义 $f(0,0)=0$ 后函数在 $(0,0)$ 处的连续性。
+\end{example}
+\begin{solution}
+(1) 当 $(x,y)\ne(0,0)$ 时，由 $0\le\dfrac{x^2}{x^2+y^2}\le1$ 得 $0\le\abs{\dfrac{x^2y}{x^2+y^2}}\le\abs y\to0$，故极限为 $0$；补充定义 $f(0,0)=0$ 后 $f$ 在 $(0,0)$ 处连续。
+
+(2) 由 $\abs{\sin\frac{1}{x^2+y^2}}\le1$ 得 $0\le\abs{(x^2+y^2)\sin\frac{1}{x^2+y^2}}\le x^2+y^2\to0$，极限也为 $0$，补充定义后同样连续。
+\end{solution}
+
+\subsection{多元函数的连续}
+
+\begin{definition}[多元函数的连续]\label{def:ch12-cont}
+设 $f$ 在点集 $D$ 上有定义，$P_0\in D$。若 $\dlim_{P\to P_0}f(P)=f(P_0)$（$P\to P_0$ 时限定 $P\in D$），则称 $f$ 在 $P_0$ 处\term{连续}。若 $f$ 在 $D$ 的每一点处都连续，则称 $f$ 在 $D$ 上连续；不连续的点称为\term{间断点}。
+\end{definition}
+
+一元初等函数的连续性结论对多元初等函数同样成立：多项式、有理分式（分母不为零处）以及由它们复合而成的函数在其定义域内连续。
+
+\begin{theorem}[有界闭区域上连续函数的性质]\label{thm:ch12-compact}
+设 $f$ 在平面有界闭区域 $D$ 上连续，则：
+\begin{enumerate}
+  \item $f$ 在 $D$ 上有界，且能在 $D$ 上取得最大值 $M$ 与最小值 $m$；
+  \item 对任意 $\mu\in[m,M]$，存在 $P\in D$ 使 $f(P)=\mu$；
+  \item $f$ 在 $D$ 上一致连续：对任意 $\eps>0$，存在 $\delta>0$，使对 $D$ 中任意两点 $P,Q$，只要 $\abs{PQ}<\delta$，就有 $\abs{f(P)-f(Q)}<\eps$。
+\end{enumerate}
+\end{theorem}
+证明与闭区间上连续函数的性质平行（利用有界点列的致密性），此处从略；注意“有界”与“闭”缺一不可，例如 $f(x,y)=\dfrac1{x^2+y^2}$ 在去心圆盘 $0<x^2+y^2<1$ 上无最大值。下一节开始考察变化率：先让一个自变量变化、另一个固定，得到偏导数。
+
+\section{偏导数}\label{sec:ch12-partial}
+
+一元函数的变化率由导数刻画。二元函数有两个自变量，先让一个变化、另一个固定，便得到偏导数。它是一元导数在坐标方向上的推广，但“只沿两个坐标方向”的局部性使它不再具有“可导必连续”的性质。
+
+\subsection{偏导数的定义与几何意义}
+
+\begin{definition}[偏导数]\label{def:ch12-partial}
+设 $z=f(x,y)$ 在 $(x_0,y_0)$ 的某邻域内有定义。若
+\[
+  \dlim_{\Delta x\to0}\frac{f(x_0+\Delta x,y_0)-f(x_0,y_0)}{\Delta x}
+\]
+存在，则称此极限为 $f$ 在 $(x_0,y_0)$ 处对 $x$ 的\term{偏导数}，记作 $\left.\pd{f}{x}\right|_{(x_0,y_0)}$、$f_x(x_0,y_0)$ 或 $z_x(x_0,y_0)$；若
+\[
+  \dlim_{\Delta y\to0}\frac{f(x_0,y_0+\Delta y)-f(x_0,y_0)}{\Delta y}
+\]
+存在，则称其为 $f$ 在 $(x_0,y_0)$ 处对 $y$ 的偏导数，记作 $\left.\pd{f}{y}\right|_{(x_0,y_0)}$、$f_y(x_0,y_0)$ 或 $z_y(x_0,y_0)$。
+\end{definition}
+
+偏导函数 $f_x(x,y)$、$f_y(x,y)$ 仍是二元函数。求偏导时把另一个变量看作常数，按一元求导法则计算即可。
+
+从几何上看，平面 $y=y_0$ 与曲面 $z=f(x,y)$ 的截线为 $z=f(x,y_0)$，$f_x(x_0,y_0)$ 是它在 $M_0(x_0,y_0,f(x_0,y_0))$ 处切线对 $x$ 轴的斜率；类似地，$f_y(x_0,y_0)$ 是截线 $z=f(x_0,y)$ 在 $M_0$ 处切线对 $y$ 轴的斜率（图~\ref{fig:ch12-partial}）。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=0.9]
+    \begin{scope}
+      \draw[->,accent] (-0.2,0) -- (2.85,0) node[below] {$x$};
+      \draw[->,accent] (0,-0.2) -- (0,2.65) node[left] {$z$};
+      \draw[thick,accent,domain=0.25:2.35,samples=60] plot (\x,{2.15-0.3*(\x-1.2)^2});
+      \draw[thick,pitFrame,domain=1.05:2.35,samples=2] plot (\x,{2.075-0.3*(\x-1.7)});
+      \fill[pitFrame] (1.7,2.075) circle (1.7pt);
+      \node[font=\footnotesize] at (1.1,2.47) {$M_0$};
+      \draw[->,pitFrame!80,thin] (1.3,2.42) -- (1.67,2.12);
+      \draw[dashed,accent!55] (1.7,0) -- (1.7,2.075);
+      \node[below,font=\scriptsize] at (1.7,0) {$x_0$};
+      \node[font=\footnotesize,pitFrame] at (1.1,1.55) {斜率 $f_x(x_0,y_0)$};
+    \end{scope}
+    \begin{scope}[xshift=5.4cm]
+      \draw[->,accent] (-0.2,0) -- (2.85,0) node[below] {$y$};
+      \draw[->,accent] (0,-0.2) -- (0,2.65) node[left] {$z$};
+      \draw[thick,accent,domain=0.25:2.35,samples=60] plot (\x,{2.125-0.2*(\x-1.2)^2});
+      \draw[thick,pitFrame,domain=1.05:2.35,samples=2] plot (\x,{2.075-0.2*(\x-1.7)});
+      \fill[pitFrame] (1.7,2.075) circle (1.7pt);
+      \node[font=\footnotesize] at (1.1,2.47) {$M_0$};
+      \draw[->,pitFrame!80,thin] (1.3,2.42) -- (1.67,2.12);
+      \draw[dashed,accent!55] (1.7,0) -- (1.7,2.075);
+      \node[below,font=\scriptsize] at (1.7,0) {$y_0$};
+      \node[font=\footnotesize,pitFrame] at (1.1,1.55) {斜率 $f_y(x_0,y_0)$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{偏导数的几何意义：左图为平面 $y=y_0$ 与曲面的截线在 $M_0$ 处的切线，其斜率为 $f_x(x_0,y_0)$；右图为平面 $x=x_0$ 与曲面的截线在 $M_0$ 处的切线，其斜率为 $f_y(x_0,y_0)$}
+  \label{fig:ch12-partial}
+\end{figure}
+
+与一元情形不同，偏导数存在不能推出连续：偏导数只沿两个坐标方向考察变化，而连续性要求点沿所有方向趋近时函数值都趋于该点的值。
+
+\begin{example}[偏导数存在但不连续]\label{ex:ch12-pcont}
+设
+\[
+  f(x,y)=
+  \begin{cases}
+    \dfrac{xy}{x^2+y^2}, & (x,y)\ne(0,0),\\[4pt]
+    0, & (x,y)=(0,0).
+  \end{cases}
+\]
+求 $f_x(0,0)$、$f_y(0,0)$，并讨论 $f$ 在 $(0,0)$ 处的连续性。
+\end{example}
+\begin{solution}
+求 $f_x(0,0)$ 时 $y=0$ 固定，由定义
+\[
+  f_x(0,0)=\dlim_{h\to0}\frac{f(h,0)-f(0,0)}{h}=\dlim_{h\to0}\frac{0-0}{h}=0,
+\]
+同理 $f_y(0,0)=0$。但沿 $x$ 轴有 $f(x,0)=0\to0$，沿直线 $y=x$ 有 $f(x,x)=\dfrac12\to\dfrac12$，两条路径的极限不同，故二重极限不存在，$f$ 在 $(0,0)$ 处不连续。
+\end{solution}
+
+反过来，连续也未必有偏导数：$f(x,y)=\sqrt{x^2+y^2}$ 在原点连续，但 $f_x(0,0)$、$f_y(0,0)$ 都不存在（相应的差商绝对值恒为 $1$）。若 $f_x$、$f_y$ 在 $(x_0,y_0)$ 附近存在且在 $(x_0,y_0)$ 处连续，则 $f$ 在 $(x_0,y_0)$ 处可微（见下一节），这是更强的条件。
+
+\subsection{高阶偏导数与混合偏导的相等条件}
+
+若 $f_x$、$f_y$ 在区域 $D$ 内仍有偏导数，就得到二阶偏导数：
+\[
+  f_{xx}=\pd{}{x}\Bigl(\pd{f}{x}\Bigr),\quad
+  f_{xy}=\pd{}{y}\Bigl(\pd{f}{x}\Bigr),\quad
+  f_{yx}=\pd{}{x}\Bigl(\pd{f}{y}\Bigr),\quad
+  f_{yy}=\pd{}{y}\Bigl(\pd{f}{y}\Bigr).
+\]
+这里约定 $\pdd{f}{x}{y}=f_{xy}$ 表示先对 $x$ 求偏导、再对 $y$ 求偏导，$\pdd{f}{y}{x}=f_{yx}$ 表示先对 $y$ 再对 $x$；类似可定义更高阶偏导数。
+
+\begin{theorem}[混合偏导相等的条件]\label{thm:ch12-clairaut}
+设 $f$ 的二阶混合偏导数 $f_{xy}$ 与 $f_{yx}$ 在区域 $D$ 内存在且连续，则对任意 $(x,y)\in D$，有 $f_{xy}(x,y)=f_{yx}(x,y)$。
+\end{theorem}
+\begin{proof}[证明思路]
+固定 $(x_0,y_0)\in D$，考虑二阶差分 $\Delta=f(x_0+h,y_0+k)-f(x_0+h,y_0)-f(x_0,y_0+k)+f(x_0,y_0)$。先对 $x$、再对 $y$ 用拉格朗日中值定理（第 8 章），得 $\Delta=f_{xy}(\xi,\eta)hk$；交换次序同理得 $\Delta=f_{yx}(\xi',\eta')hk$。令 $h,k\to0$，由 $f_{xy}$、$f_{yx}$ 在 $(x_0,y_0)$ 处的连续性即得结论。
+\end{proof}
+
+若混合偏导数不连续，即使它们都存在也可能不相等：$f(x,y)=\dfrac{xy(x^2-y^2)}{x^2+y^2}$（原点处补定义为 $0$）在 $(0,0)$ 处有 $f_{xy}(0,0)=-1\ne1=f_{yx}(0,0)$。对初等函数，混合偏导数通常连续，因此求二阶偏导时可放心交换次序。
+
+\begin{example}[偏导数与高阶偏导数的计算]\label{ex:ch12-pcalc}
+(1) 求 $z=x^y$（$x>0$）的偏导数；(2) 设 $z=\arctan\dfrac yx$（$x\ne0$），求二阶偏导数并验证 $z_{xx}+z_{yy}=0$。
+\end{example}
+\begin{solution}
+(1) 把 $y$ 看作常数得 $z_x=yx^{y-1}$；把 $x$ 看作常数得 $z_y=x^y\ln x$。
+
+(2) 先求一阶偏导：
+\[
+  z_x=\frac{1}{1+(y/x)^2}\cdot\left(-\frac{y}{x^2}\right)=-\frac{y}{x^2+y^2},\qquad
+  z_y=\frac{1}{1+(y/x)^2}\cdot\frac1x=\frac{x}{x^2+y^2}.
+\]
+再求二阶偏导：$z_{xx}=\dfrac{2xy}{(x^2+y^2)^2}$，$z_{yy}=-\dfrac{2xy}{(x^2+y^2)^2}$，故 $z_{xx}+z_{yy}=0$。这里 $z_{xy}=\dfrac{y^2-x^2}{(x^2+y^2)^2}=z_{yx}$，与定理~\ref{thm:ch12-clairaut} 一致。
+\end{solution}
+
+\section{全微分}\label{sec:ch12-total}
+
+一元函数 $y=f(x)$ 在 $x_0$ 处可微，是指增量可写成 $\Delta y=A\Delta x+o(\Delta x)$，线性主部 $A\Delta x$ 就是微分 $\dd y$。对二元函数，增量 $\Delta z$ 中既要包含 $\Delta x$、$\Delta y$ 的线性部分，又要保证线性部分与 $\Delta z$ 的差是高阶无穷小。
+
+\subsection{全微分的定义与可微条件}
+
+\begin{definition}[全微分]\label{def:ch12-diff}
+设 $z=f(x,y)$ 在点 $P_0(x_0,y_0)$ 的某邻域内有定义，记
+\[
+  \Delta z=f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0),\qquad
+  \rho=\sqrt{(\Delta x)^2+(\Delta y)^2}.
+\]
+若存在与 $\Delta x$、$\Delta y$ 无关的常数 $A$、$B$，使 $\Delta z=A\Delta x+B\Delta y+o(\rho)$（$\rho\to0$），则称 $f$ 在 $P_0$ 处\term{可微}，并称 $A\Delta x+B\Delta y$ 为 $f$ 在 $P_0$ 处的\term{全微分}，记作 $\dd z=A\Delta x+B\Delta y$。习惯上把 $\Delta x$、$\Delta y$ 写成 $\dd x$、$\dd y$，于是 $\dd z=A\dd x+B\dd y$。
+\end{definition}
+
+\begin{theorem}[可微的必要条件]\label{thm:ch12-diffneed}
+若 $z=f(x,y)$ 在 $P_0(x_0,y_0)$ 处可微，则
+\begin{enumerate}
+  \item $f$ 在 $P_0$ 处的两个偏导数都存在，且 $A=f_x(x_0,y_0)$、$B=f_y(x_0,y_0)$，即 $\dd z=f_x(x_0,y_0)\dd x+f_y(x_0,y_0)\dd y$；
+  \item $f$ 在 $P_0$ 处连续。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 在可微定义中令 $\Delta y=0$，则 $\rho=\abs{\Delta x}$，$f(x_0+\Delta x,y_0)-f(x_0,y_0)=A\Delta x+o(\abs{\Delta x})$；除以 $\Delta x$ 并令 $\Delta x\to0$ 得 $f_x(x_0,y_0)=A$。同理令 $\Delta x=0$ 得 $f_y(x_0,y_0)=B$。
+
+(2) 由可微定义，当 $\rho\to0$ 时 $\abs{\Delta z}\le\abs A\abs{\Delta x}+\abs B\abs{\Delta y}+o(\rho)\le(\abs A+\abs B)\rho+o(\rho)\to0$，故 $f$ 在 $P_0$ 处连续。
+\end{proof}
+
+\begin{theorem}[可微的充分条件]\label{thm:ch12-diffsufficient}
+若 $f$ 的偏导数 $f_x$、$f_y$ 在点 $P_0(x_0,y_0)$ 的某邻域内存在，且 $f_x$、$f_y$ 在 $P_0$ 处连续，则 $f$ 在 $P_0$ 处可微。
+\end{theorem}
+\begin{proof}
+设 $(\Delta x,\Delta y)$ 充分小，使 $(x_0+\Delta x,y_0+\Delta y)$ 落在该邻域内。把增量拆成两步：
+\[
+  \Delta z=\bigl[f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0+\Delta y)\bigr]
+  +\bigl[f(x_0,y_0+\Delta y)-f(x_0,y_0)\bigr].
+\]
+对第一个方括号用拉格朗日中值定理、对第二个方括号用中值定理，得 $\Delta z=f_x(\xi,y_0+\Delta y)\Delta x+f_y(x_0,\eta)\Delta y$，其中 $\xi$ 介于 $x_0$ 与 $x_0+\Delta x$ 之间，$\eta$ 介于 $y_0$ 与 $y_0+\Delta y$ 之间。由 $f_x$、$f_y$ 在 $P_0$ 处连续，有 $f_x(\xi,y_0+\Delta y)=f_x(P_0)+\alpha$、$f_y(x_0,\eta)=f_y(P_0)+\beta$，且 $\alpha,\beta\to0$。于是 $\Delta z=f_x(P_0)\Delta x+f_y(P_0)\Delta y+\alpha\Delta x+\beta\Delta y$，而 $\abs{\alpha\Delta x+\beta\Delta y}\le(\abs\alpha+\abs\beta)\rho=o(\rho)$，故 $f$ 在 $P_0$ 处可微。
+\end{proof}
+
+这两个定理分别给出了可微的必要条件与充分条件，但偏导数连续只是可微的充分条件，而非必要条件。图~\ref{fig:ch12-diff} 概括了可微、连续与偏导数存在之间的关系。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=0.95,
+    box/.style={draw=accent!70,fill=accent!8,rounded corners=2pt,inner sep=4pt,font=\small},
+    arr/.style={->,thick,accent!80},
+    noarr/.style={->,dashed,pitFrame,thick}]
+    \node[box] (A) at (-2.9,1.2) {偏导数连续};
+    \node[box] (B) at (0.2,1.2) {可微};
+    \node[box] (C) at (-2.7,-0.8) {连续};
+    \node[box] (D) at (0.5,-0.8) {偏导数存在};
+    \draw[arr] (A) -- (B) node[midway,above=2pt,font=\scriptsize] {充分条件};
+    \draw[arr] (B) -- (C) node[midway,above,font=\scriptsize] {必要};
+    \draw[arr] (B) -- (D) node[midway,above,font=\scriptsize] {必要};
+    \draw[noarr] (C) to[bend left=20] node[midway,above=1pt,font=\small] {$\times$} (D);
+    \draw[noarr] (D) to[bend left=20] node[midway,below=1pt,font=\small] {$\times$} (C);
+  \end{tikzpicture}
+  \caption{可微、连续与偏导数存在的关系：实线箭头表示可推出，虚线带叉表示一般不能推出。连续不一定偏导存在（如 $\sqrt{x^2+y^2}$），偏导存在不一定连续（如 $\frac{xy}{x^2+y^2}$），连续且偏导存在也不一定可微（如 $\frac{x^2y}{x^2+y^2}$）}
+  \label{fig:ch12-diff}
+\end{figure}
+
+三个反例分别对应：连续但偏导不存在（如 $f=\sqrt{x^2+y^2}$，见 12.2 节）、偏导存在但不连续（例~\ref{ex:ch12-pcont}）、连续且偏导存在但不可微（例~\ref{ex:ch12-nondiff}）。判断可微时，应回到定义考察 $\dfrac{\Delta z-f_x\Delta x-f_y\Delta y}{\rho}$ 是否趋于 $0$，或验证偏导数连续这一充分条件；切勿仅凭“偏导存在”或“连续”下结论。
+
+\subsection{全微分的计算与近似应用}
+
+当 $f$ 可微时 $\dd z=f_x\dd x+f_y\dd y$；对三元函数 $u=f(x,y,z)$ 有 $\dd u=f_x\dd x+f_y\dd y+f_z\dd z$。当 $\abs{\Delta x}$、$\abs{\Delta y}$ 很小时，由 $\Delta z=\dd z+o(\rho)$ 得近似公式
+\begin{equation}\label{eq:ch12-approx}
+  f(x_0+\Delta x,y_0+\Delta y)\approx f(x_0,y_0)+f_x(x_0,y_0)\Delta x+f_y(x_0,y_0)\Delta y.
+\end{equation}
+右端是 $f$ 在 $P_0$ 处的线性近似，也可看作是用切平面代替曲面。若 $\abs{\Delta x}\le\delta_x$、$\abs{\Delta y}\le\delta_y$，则绝对误差近似满足 $\abs{\Delta z}\lesssim\abs{f_x}\delta_x+\abs{f_y}\delta_y$，相对误差再用 $\abs{z}$ 去除。近似成立的前提是 $f$ 在 $P_0$ 处可微且 $(\Delta x,\Delta y)$ 足够小。
+
+\begin{example}[利用全微分作近似计算]\label{ex:ch12-approx}
+计算 $1.02^{2.97}$ 的近似值。
+\end{example}
+\begin{solution}
+取 $f(x,y)=x^y$，$x_0=1$，$y_0=3$，$\Delta x=0.02$，$\Delta y=-0.03$，则 $f(1,3)=1$，且 $f_x(x,y)=yx^{y-1}$，$f_y(x,y)=x^y\ln x$，故 $f_x(1,3)=3$，$f_y(1,3)=0$。由式~\eqref{eq:ch12-approx}，
+\[
+  1.02^{2.97}\approx 1+3\times0.02+0\times(-0.03)=1.06.
+\]
+用计算器算得 $1.02^{2.97}\approx1.0606$，近似值的误差约为 $6\times10^{-4}$，相对误差约为 $0.05\%$。
+\end{solution}
+
+\begin{example}[连续且偏导数存在但不可微]\label{ex:ch12-nondiff}
+设
+\[
+  f(x,y)=
+  \begin{cases}
+    \dfrac{x^2y}{x^2+y^2}, & (x,y)\ne(0,0),\\[4pt]
+    0, & (x,y)=(0,0).
+  \end{cases}
+\]
+证明 $f$ 在 $(0,0)$ 处连续、偏导数存在，但不可微。
+\end{example}
+\begin{solution}
+当 $(x,y)\ne(0,0)$ 时 $\abs{f(x,y)}\le\abs y$，故 $f$ 在原点连续；由定义
+\[
+  f_x(0,0)=\dlim_{h\to0}\frac{f(h,0)-f(0,0)}{h}=0,\qquad
+  f_y(0,0)=\dlim_{k\to0}\frac{f(0,k)-f(0,0)}{k}=0.
+\]
+若 $f$ 在原点可微，则应有 $\Delta z=o(\rho)$。但取 $\Delta x=\Delta y=t\to0^+$，有
+\[
+  \Delta z=f(t,t)=\frac{t^3}{2t^2}=\frac t2,\qquad
+  \frac{\abs{\Delta z}}{\rho}=\frac{t/2}{\sqrt2\,t}=\frac{1}{2\sqrt2}\not\to0,
+\]
+即 $\Delta z$ 不是 $o(\rho)$，矛盾。故 $f$ 在原点不可微。
+\end{solution}
+
+\section{多元复合函数的求导法则}\label{sec:ch12-chain}
+
+一元复合函数有链式法则 $\dfrac{\dd z}{\dd x}=\dfrac{\dd z}{\dd u}\dfrac{\dd u}{\dd x}$。多元情形下，中间变量可以不止一个，自变量也可以不止一个，求导公式随之出现“多条路径相加”的结构。关键是分清中间变量与自变量，并画清变量关系。
+
+\subsection{链式法则}
+
+\begin{theorem}[多元复合函数的链式法则]\label{thm:ch12-chain}
+设 $z=f(u,v)$ 在点 $(u,v)$ 处可微，$u=\varphi(x,y)$、$v=\psi(x,y)$ 在点 $(x,y)$ 处可微，则复合函数 $z=f(\varphi(x,y),\psi(x,y))$ 在点 $(x,y)$ 处可偏导，且
+\begin{equation}\label{eq:ch12-chain}
+  \pd{z}{x}=\pd{f}{u}\pd{u}{x}+\pd{f}{v}\pd{v}{x},\qquad
+  \pd{z}{y}=\pd{f}{u}\pd{u}{y}+\pd{f}{v}\pd{v}{y},
+\end{equation}
+其中各偏导数在相应的点处取值。
+\end{theorem}
+\begin{proof}[证明思路]
+由 $f$ 在 $(u,v)$ 处可微，$\Delta z=f_u\Delta u+f_v\Delta v+o(\rho)$，$\rho=\sqrt{(\Delta u)^2+(\Delta v)^2}$。由 $u$、$v$ 在 $(x,y)$ 处可微，$\Delta u=u_x\Delta x+u_y\Delta y+o(r)$、$\Delta v=v_x\Delta x+v_y\Delta y+o(r)$，$r=\sqrt{(\Delta x)^2+(\Delta y)^2}$，且 $\rho=O(r)$。令 $\Delta y=0$，两边除以 $\Delta x$ 再令 $\Delta x\to0$，注意 $o(\rho)/\Delta x\to0$，即得第一式；第二式同理。
+\end{proof}
+
+若 $z=f(u,v)$ 而 $u=u(t)$、$v=v(t)$，则 $z$ 是 $t$ 的一元函数，且 $\dfrac{\dd z}{\dd t}=\pd{f}{u}\dfrac{\dd u}{\dd t}+\pd{f}{v}\dfrac{\dd v}{\dd t}$。若 $z=f(u,v,w)$ 且 $u,v,w$ 都是 $x,y$ 的函数，则对 $x$ 的偏导为三项之和。一般地，从因变量出发沿变量关系图的每条路径，把路径上的偏导数相乘，再把所有路径的乘积相加，如图~\ref{fig:ch12-chain} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=0.95,
+    every node/.style={font=\small},
+    arr/.style={->,accent!75,thick}]
+    \node (z) at (0,2.8) {$z=f(u,v)$};
+    \node (u) at (-1.7,1.5) {$u$};
+    \node (v) at (1.7,1.5) {$v$};
+    \node (x1) at (-2.55,-0.2) {$x$};
+    \node (y1) at (-0.9,-0.2) {$y$};
+    \node (x2) at (0.9,-0.2) {$x$};
+    \node (y2) at (2.55,-0.2) {$y$};
+    \draw[arr] (z) -- (u) node[midway,above left,font=\footnotesize] {$f_u$};
+    \draw[arr] (z) -- (v) node[midway,above right,font=\footnotesize] {$f_v$};
+    \draw[arr,pitFrame,very thick] (u) -- (x1) node[midway,above left,font=\footnotesize] {$u_x$};
+    \draw[arr] (u) -- (y1) node[midway,above right,font=\footnotesize] {$u_y$};
+    \draw[arr,pitFrame,very thick] (v) -- (x2) node[midway,above right,font=\footnotesize] {$v_x$};
+    \draw[arr] (v) -- (y2) node[midway,above left,font=\footnotesize] {$v_y$};
+  \end{tikzpicture}
+  \caption{复合函数 $z=f(u,v)$、$u=u(x,y)$、$v=v(x,y)$ 的变量关系图：$\partial z/\partial x$ 等于沿 $z\to u\to x$ 与 $z\to v\to x$ 两条路径的乘积之和，即 $f_u u_x+f_v v_x$}
+  \label{fig:ch12-chain}
+\end{figure}
+
+对抽象函数 $z=f(u,v)$，$f_u$、$f_v$ 一般仍是中间变量的函数，求二阶偏导时要把它们当作 $x,y$ 的复合函数再次使用链式法则，不能当成常数。
+
+\subsection{全微分形式不变性}
+
+\begin{proposition}[全微分形式不变性]\label{prop:ch12-invariance}
+设 $z=f(u,v)$ 可微，则不论 $u,v$ 是自变量还是中间变量，都有 $\dd z=\pd{f}{u}\dd u+\pd{f}{v}\dd v$。
+\end{proposition}
+\begin{proof}
+若 $u,v$ 是自变量，这正是全微分的定义。若 $u=u(x,y)$、$v=v(x,y)$ 可微，则 $\dd u=u_x\dd x+u_y\dd y$、$\dd v=v_x\dd x+v_y\dd y$，代入得
+\[
+  \dd z=f_u(u_x\dd x+u_y\dd y)+f_v(v_x\dd x+v_y\dd y)
+  =(f_u u_x+f_v v_x)\dd x+(f_u u_y+f_v v_y)\dd y,
+\]
+这与直接对复合函数用链式法则的结果一致，且形式仍为 $f_u\dd u+f_v\dd v$。
+\end{proof}
+
+\begin{example}[复合函数求导]\label{ex:ch12-chain}
+(1) 设 $z=\ee^{xy}\sin(x+y)$，求 $\pd{z}{x}$、$\pd{z}{y}$ 与 $\dd z$；(2) 设 $z=f(u,v)$ 可微，$u=\ee^x\sin y$，$v=x^2-y^2$，求 $\pd{z}{x}$、$\pd{z}{y}$。
+\end{example}
+\begin{solution}
+(1) 令 $u=xy$，$v=x+y$，则 $z=\ee^u\sin v$，且 $z_u=\ee^u\sin v$，$z_v=\ee^u\cos v$，$u_x=y$，$u_y=x$，$v_x=v_y=1$。由链式法则，
+\[
+  \pd{z}{x}=y\ee^{xy}\sin(x+y)+\ee^{xy}\cos(x+y),\qquad
+  \pd{z}{y}=x\ee^{xy}\sin(x+y)+\ee^{xy}\cos(x+y),
+\]
+\[
+  \dd z=\ee^{xy}\bigl[(y\sin(x+y)+\cos(x+y))\,\dd x+(x\sin(x+y)+\cos(x+y))\,\dd y\bigr].
+\]
+(2) 由链式法则，$\pd{z}{x}=f_u\cdot\ee^x\sin y+f_v\cdot2x$，$\pd{z}{y}=f_u\cdot\ee^x\cos y+f_v\cdot(-2y)$，其中 $f_u,f_v$ 在 $(u,v)=(\ee^x\sin y,x^2-y^2)$ 处取值。
+\end{solution}
+
+\section{隐函数的求导公式}\label{sec:ch12-implicit}
+
+实际问题中，变量之间的依赖关系常常以方程的形式出现。例如球面方程 $x^2+y^2+z^2-4z=0$ 在局部确定了 $z$ 是 $x,y$ 的函数，但解出 $z$ 往往很繁琐甚至不可能。隐函数求导法不必先解出函数，而是直接在恒等式两端求导。
+
+\subsection{一个方程确定的隐函数}
+
+\begin{theorem}[隐函数存在定理]\label{thm:ch12-implicit}
+(1) 设 $F(x,y)$ 在点 $P_0(x_0,y_0)$ 的某邻域内具有连续偏导数，$F(x_0,y_0)=0$，且 $F_y(x_0,y_0)\ne0$。则方程 $F(x,y)=0$ 在 $x_0$ 的某邻域内唯一确定连续可导函数 $y=y(x)$，满足 $y(x_0)=y_0$，并且
+\begin{equation}\label{eq:ch12-implicit1}
+  \frac{\dd y}{\dd x}=-\frac{F_x(x,y)}{F_y(x,y)}.
+\end{equation}
+(2) 设 $F(x,y,z)$ 在点 $P_0(x_0,y_0,z_0)$ 的某邻域内具有连续偏导数，$F(x_0,y_0,z_0)=0$，且 $F_z(x_0,y_0,z_0)\ne0$。则方程 $F(x,y,z)=0$ 在点 $(x_0,y_0)$ 的某邻域内唯一确定连续可微函数 $z=z(x,y)$，满足 $z(x_0,y_0)=z_0$，并且
+\begin{equation}\label{eq:ch12-implicit2}
+  \pd{z}{x}=-\frac{F_x}{F_z},\qquad
+  \pd{z}{y}=-\frac{F_y}{F_z}.
+\end{equation}
+\end{theorem}
+\begin{proof}[证明思路]
+存在性与唯一性的证明需要较深的分析工具（如压缩映射原理），超出本书范围。求导公式可由恒等式推出：把 $y=y(x)$ 代入 $F(x,y(x))\equiv0$ 并对 $x$ 求导，得 $F_x+F_y\dfrac{\dd y}{\dd x}=0$，由 $F_y\ne0$ 解出式~\eqref{eq:ch12-implicit1}；同理，对 $F(x,y,z(x,y))\equiv0$ 分别对 $x$、$y$ 求偏导，解出式~\eqref{eq:ch12-implicit2}。
+\end{proof}
+
+\begin{example}[球面方程确定的隐函数]\label{ex:ch12-implicit}
+设 $z=z(x,y)$ 由 $x^2+y^2+z^2-4z=0$ 确定，求 $\pd{z}{x}$、$\pd{z}{y}$、$\pdd{z}{x}{x}$。
+\end{example}
+\begin{solution}
+令 $F(x,y,z)=x^2+y^2+z^2-4z$，则 $F_x=2x$，$F_y=2y$，$F_z=2z-4$。当 $z\ne2$ 时 $F_z\ne0$，由式~\eqref{eq:ch12-implicit2}，
+\[
+  \pd{z}{x}=-\frac{2x}{2z-4}=\frac{x}{2-z},\qquad
+  \pd{z}{y}=-\frac{2y}{2z-4}=\frac{y}{2-z}.
+\]
+再对 $x$ 求偏导，注意 $z$ 是 $x$ 的函数：
+\[
+  \pdd{z}{x}{x}
+  =\frac{\partial}{\partial x}\Bigl(\frac{x}{2-z}\Bigr)
+  =\frac{(2-z)-x(-z_x)}{(2-z)^2}
+  =\frac{2-z+\dfrac{x^2}{2-z}}{(2-z)^2}
+  =\frac{(2-z)^2+x^2}{(2-z)^3}.
+\]
+这里 $z\ne2$ 对应球面 $x^2+y^2+(z-2)^2=4$ 除去赤道 $z=2$ 的部分；在赤道处切平面垂直于 $xy$ 平面，不能把 $z$ 表为 $(x,y)$ 的函数。在 $x^2+y^2<4$ 上，上半球与下半球分别对应 $z=2\pm\sqrt{4-x^2-y^2}$。
+\end{solution}
+
+\subsection{由方程组确定的隐函数}
+
+设 $u=u(x,y)$、$v=v(x,y)$ 由方程组
+\[
+  \begin{cases}
+    F(x,y,u,v)=0,\\
+    G(x,y,u,v)=0
+  \end{cases}
+\]
+确定。若 $F$、$G$ 在点 $P_0(x_0,y_0,u_0,v_0)$ 的某邻域内具有连续偏导数，$F(P_0)=G(P_0)=0$，且雅可比（\eng{Jacobian}）行列式
+\[
+  J=\frac{\partial(F,G)}{\partial(u,v)}
+  =\begin{vmatrix}F_u & F_v\\ G_u & G_v\end{vmatrix}
+  =F_uG_v-F_vG_u
+\]
+在 $P_0$ 处不为零，则方程组在 $P_0$ 附近唯一确定可微函数 $u=u(x,y)$、$v=v(x,y)$。把两式分别对 $x$ 求偏导，得
+\[
+  \begin{cases}
+    F_u u_x+F_v v_x=-F_x,\\
+    G_u u_x+G_v v_x=-G_x,
+  \end{cases}
+\]
+其系数行列式正是 $J$。当 $J\ne0$ 时由克拉默法则解得
+\[
+  \pd{u}{x}=-\frac{1}{J}\frac{\partial(F,G)}{\partial(x,v)},\qquad
+  \pd{v}{x}=-\frac{1}{J}\frac{\partial(F,G)}{\partial(u,x)},
+\]
+其中 $\dfrac{\partial(F,G)}{\partial(x,v)}=F_xG_v-F_vG_x$，$\dfrac{\partial(F,G)}{\partial(u,x)}=F_uG_x-F_xG_u$；对 $y$ 的偏导有同样的公式。
+
+隐函数求导公式在后面的几何应用（12.7 节）与条件极值（12.8 节）中还会反复使用。至此，多元函数的一阶微分运算已基本建立；下一部分将把这些工具用于方向导数、空间几何与极值问题。

@@ -1,0 +1,475 @@
+\chapter{重积分}\label{ch:13}
+
+第 10 章把“分割、近似、求和、取极限”用于区间上的累加，得到定积分；但在实际问题中，要累加的量常常分布在一块平面区域或空间区域上：曲顶柱体的体积、平面薄片的质量、空间物体的质量与转动惯量，都不是一元区间上的和，而是“小块区域”上的和。本章把定积分的定义与计算方法推广到二维和三维：先建立二重积分的概念与性质，讨论直角坐标、极坐标计算法与一般换元；随后讨论三重积分的直角坐标、柱面坐标与球面坐标计算；最后用重积分求体积、质量、质心、转动惯量与曲面面积。本章与第 10 章的思想一脉相承，也为下一章讨论曲线积分与曲面积分作准备。
+
+\begin{objectives}
+  \item 理解二重积分、三重积分作为黎曼和极限的定义，掌握其几何意义、物理意义、可积的充分条件与基本性质；
+  \item 掌握直角坐标下二重积分化为累次积分的方法，能根据区域类型正确确定积分限并熟练交换积分次序；
+  \item 掌握极坐标、柱面坐标、球面坐标下重积分的计算公式与适用情形，理解一般换元公式与雅可比行列式的作用；
+  \item 会利用对称性与轮换对称性简化重积分计算，并能判断其使用条件；
+  \item 会用重积分求面积、体积、质量、质心、转动惯量与曲面面积，能解决简单的物理应用问题。
+\end{objectives}
+
+\section{二重积分的概念与性质}\label{sec:ch13-concept}
+
+一元定积分处理的是区间上的累积量；当累积的范围由一段区间变成一块平面区域时，“黎曼和”就从一维的矩形条变成二维的小块。我们从两个引例出发。
+
+\subsection{两个引例}
+
+设 $D$ 为 $xOy$ 平面上的有界闭区域，$f(x,y)$ 在 $D$ 上连续且非负。以 $D$ 为底、以曲面 $z=f(x,y)$ 为顶、以经过 $D$ 的边界且平行于 $z$ 轴的柱面为侧面所围成的立体，称为\term{曲顶柱体}。它的底面是平的、侧面是竖直的，只有顶面是弯曲的，因此体积不能直接用“底面积乘高”计算。与第 10 章求曲边梯形面积一样，分四步处理（图~\ref{fig:ch13-column}）。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.08,>=Stealth]
+    % 坐标轴
+    \draw[->,accent] (0,0) -- (4.25,0) node[below left] {$x$};
+    \draw[->,accent] (0,0) -- (1.35,0.92) node[right] {$y$};
+    \draw[->,accent] (0,0) -- (0,3.05) node[left] {$z$};
+    % 底面 D
+    \fill[accentlight] (0,0) -- (2.4,0) -- (3.12,0.48) -- (0.72,0.48) -- cycle;
+    \draw[accent!80] (0,0) -- (2.4,0) -- (3.12,0.48) -- (0.72,0.48) -- cycle;
+    % 前侧面与左侧面
+    \fill[accent!8] (0,0) -- (2.4,0)
+      -- plot[domain=2.4:0,samples=50] (\x,{2.04-0.25*(\x-1.2)^2}) -- cycle;
+    \fill[accent!14] (0,0) -- (0.72,0.48) -- (0.72,2.16)
+      -- plot[domain=1.6:0,samples=40] ({0.45*\x},{1.84-0.25*(\x-0.8)^2+0.30*\x}) -- cycle;
+    % 顶面
+    \fill[accent!24]
+      plot[domain=0:2.4,samples=60] (\x,{2.04-0.25*(\x-1.2)^2})
+      -- (3.12,2.16)
+      -- plot[domain=2.4:0,samples=60] ({\x+0.72},{2.52-0.25*(\x-1.2)^2})
+      -- cycle;
+    % 顶面网格
+    \foreach \yv in {0.4,0.8,1.2}{
+      \draw[accent!55,thin] plot[domain=0:2.4,samples=40]
+        ({\x+0.45*\yv},{2.2-0.25*((\x-1.2)^2+(\yv-0.8)^2)+0.30*\yv});
+    }
+    \foreach \xv in {0.6,1.2,1.8}{
+      \draw[accent!55,thin] plot[domain=0:1.6,samples=30]
+        ({\xv+0.45*\x},{2.2-0.25*((\xv-1.2)^2+(\x-0.8)^2)+0.30*\x});
+    }
+    % 顶面边界
+    \draw[thick,accent] plot[domain=0:2.4,samples=60] (\x,{2.04-0.25*(\x-1.2)^2});
+    \draw[thick,accent] plot[domain=0:2.4,samples=60] ({\x+0.72},{2.52-0.25*(\x-1.2)^2});
+    \draw[thick,accent] plot[domain=0:1.6,samples=40] ({0.45*\x},{1.84-0.25*(\x-0.8)^2+0.30*\x});
+    \draw[thick,accent] plot[domain=0:1.6,samples=40] ({2.4+0.45*\x},{1.84-0.25*(\x-0.8)^2+0.30*\x});
+    % 高亮的小曲顶柱体
+    \fill[exFrame!35] (0.78,0.12) -- (1.38,0.12) -- (1.56,0.24) -- (0.96,0.24) -- cycle;
+    \fill[exFrame!55] (0.78,2.2875) -- (1.38,2.2875) -- (1.56,2.4075) -- (0.96,2.4075) -- cycle;
+    \draw[exFrame,thick] (0.78,2.2875) -- (1.38,2.2875) -- (1.56,2.4075) -- (0.96,2.4075) -- cycle;
+    \draw[exFrame] (0.78,0.12) -- (0.78,2.2875);
+    \draw[exFrame] (1.38,0.12) -- (1.38,2.2875);
+    \draw[exFrame] (1.56,0.24) -- (1.56,2.4075);
+    \draw[exFrame] (0.96,0.24) -- (0.96,2.4075);
+    \draw[exFrame] (0.78,0.12) -- (1.38,0.12) -- (1.56,0.24) -- (0.96,0.24) -- cycle;
+    \fill[exFrame] (1.17,0.18) circle (1.2pt);
+    \draw[dashed,exFrame!80] (1.17,0.18) -- (1.17,2.3475);
+    \node[exFrame,font=\scriptsize] at (1.32,2.62) {$f(\xi_i,\eta_i)$};
+    \node[exFrame,font=\scriptsize,below] at (1.17,0.08) {$\Delta\sigma_i$};
+    \node[accent,font=\footnotesize] at (2.78,0.22) {$D$};
+    \node[accent,font=\footnotesize] at (3.55,2.58) {$z=f(x,y)$};
+  \end{tikzpicture}
+  \caption{曲顶柱体的分割：底面小区域 $\Delta\sigma_i$ 上的小曲顶柱体近似为高 $f(\xi_i,\eta_i)$、底面积为 $\Delta\sigma_i$ 的平顶柱体}
+  \label{fig:ch13-column}
+\end{figure}
+
+\textbf{分割}：把 $D$ 分成 $n$ 个小区域 $\Delta\sigma_1,\ldots,\Delta\sigma_n$，记 $\Delta\sigma_i$ 也为其面积，$d_i$ 为该小区域的直径；过各小区域边界作平行于 $z$ 轴的柱面，曲顶柱体被分成 $n$ 个小曲顶柱体。\textbf{近似}：在每个 $\Delta\sigma_i$ 上任取一点 $(\xi_i,\eta_i)$；当 $\Delta\sigma_i$ 的直径很小时，$f$ 在其上变化很小，小曲顶柱体近似为高 $f(\xi_i,\eta_i)$、底面积为 $\Delta\sigma_i$ 的平顶柱体，体积约为 $f(\xi_i,\eta_i)\Delta\sigma_i$。\textbf{求和}：$V\approx\sum_{i=1}^{n}f(\xi_i,\eta_i)\Delta\sigma_i$。\textbf{取极限}：记 $\lambda=\max_{1\le i\le n}d_i$，当 $\lambda\to0$ 时，若上述和式趋于确定的数，就把它定义为曲顶柱体的体积：
+\[
+  V=\lim_{\lambda\to0}\sum_{i=1}^{n}f(\xi_i,\eta_i)\,\Delta\sigma_i .
+\]
+
+第二个引例来自物理。设平面薄片占据区域 $D$，面密度为 $\rho(x,y)$（连续且非负）。同样分割、近似、求和：小区域 $\Delta\sigma_i$ 上的质量近似为 $\rho(\xi_i,\eta_i)\Delta\sigma_i$，令 $\lambda\to0$ 取极限得薄片质量
+\[
+  m=\lim_{\lambda\to0}\sum_{i=1}^{n}\rho(\xi_i,\eta_i)\,\Delta\sigma_i .
+\]
+两个引例的对象不同，但都是“小块上的近似值之和的极限”，把这一共同结构抽象出来，便得到二重积分的定义。
+
+\subsection{二重积分的定义}
+
+\begin{definition}[二重积分]\label{def:ch13-double}
+设 $f(x,y)$ 在有界闭区域 $D$ 上有界。把 $D$ 任意分成 $n$ 个小区域 $\Delta\sigma_1,\ldots,\Delta\sigma_n$，记 $\Delta\sigma_i$ 也为其面积，$d_i$ 为 $\Delta\sigma_i$ 的直径（即 $\Delta\sigma_i$ 中任意两点距离的最大值），$\lambda=\max_{1\le i\le n}d_i$。在每个 $\Delta\sigma_i$ 上任取一点 $(\xi_i,\eta_i)$。若当 $\lambda\to0$ 时，和式 $\sum_{i=1}^{n}f(\xi_i,\eta_i)\,\Delta\sigma_i$ 的极限存在，且与 $D$ 的分法及点 $(\xi_i,\eta_i)$ 的取法无关，则称 $f$ 在 $D$ 上\term{可积}，并称此极限为 $f$ 在 $D$ 上的\term{二重积分}，记作
+\begin{equation}\label{eq:ch13-double}
+  \iint_D f(x,y)\,\dd\sigma
+  =\lim_{\lambda\to0}\sum_{i=1}^{n}f(\xi_i,\eta_i)\,\Delta\sigma_i .
+\end{equation}
+其中 $f$ 称为\term{被积函数}，$D$ 称为\term{积分区域}，$\dd\sigma$ 称为\term{面积元素}。
+\end{definition}
+
+在直角坐标下 $\dd\sigma=\dd x\dd y$。由定义立即得到二重积分的几何与物理意义：(1) 若 $f(x,y)\ge0$，则 $\iint_D f\,\dd\sigma$ 等于以 $D$ 为底、以 $z=f(x,y)$ 为顶的曲顶柱体体积；(2) 若 $f\equiv1$，则 $\iint_D1\,\dd\sigma=A(D)$，即区域 $D$ 的面积；(3) 若 $f$ 在 $D$ 上变号，积分是 $xOy$ 面上方体积与下方体积的\keyword{代数和}；(4) 若 $D$ 是平面薄片、$f=\rho(x,y)$ 为面密度，则积分是薄片的质量。可见二重积分可统一理解为“区域上的累积量”。
+
+\subsection{可积条件与性质}
+
+与一元定积分一样，按定义验证可积性要排除所有分法与取法，实际中难以操作；下面的充分条件覆盖了本课程遇到的大多数情形。
+
+\begin{theorem}[可积的充分条件]\label{thm:ch13-integrable}
+设 $f$ 在有界闭区域 $D$ 上有界。若下列条件之一成立，则 $f$ 在 $D$ 上可积：
+\begin{enumerate}
+  \item $f$ 在 $D$ 上连续；
+  \item $f$ 在 $D$ 内的间断点只落在有限条光滑曲线上（或有限个点上）。
+\end{enumerate}
+\end{theorem}
+\begin{proof}[证明思路]
+把 $D$ 分成小区域 $\Delta\sigma_i$，记 $f$ 在其上的振幅为 $\omega_i$，则与第 10 章的达布判别法一样，可积性可化归为振幅和 $\sum_i\omega_i\Delta\sigma_i$ 能任意小。$f$ 连续时，有界闭集上的一致连续性保证 $\lambda$ 足够小时各小区域上振幅任意小；间断点落在有限条光滑曲线上时，用总面积任意小的区域覆盖这些曲线，其余部分上 $f$ 连续。故两种情形均确可积。
+\end{proof}
+
+以下总假设所涉函数在相应区域上可积。与定积分一样，二重积分的性质来自黎曼和的等式与不等式。
+
+\begin{proposition}[二重积分的基本性质]\label{prop:ch13-props}
+设所涉函数在相应区域上可积，$A$ 为 $D$ 的面积，则
+\begin{enumerate}
+  \item （线性）$\displaystyle\iint_D\bigl[\alpha f+\beta g\bigr]\dd\sigma
+    =\alpha\iint_D f\,\dd\sigma+\beta\iint_D g\,\dd\sigma$，其中 $\alpha,\beta\in\R$；
+  \item （区域可加性）若 $D=D_1\cup D_2$ 且 $D_1,D_2$ 的内部不相交，则
+    $\displaystyle\iint_D f\,\dd\sigma=\iint_{D_1}f\,\dd\sigma+\iint_{D_2}f\,\dd\sigma$；
+  \item （保号与比较）若 $f(x,y)\ge0$ 于 $D$，则 $\iint_D f\,\dd\sigma\ge0$；若 $f\le g$，则 $\iint_D f\,\dd\sigma\le\iint_D g\,\dd\sigma$；
+  \item （估值定理）若 $m\le f(x,y)\le M$ 于 $D$，则 $\displaystyle mA\le\iint_D f\,\dd\sigma\le MA$；
+  \item （绝对值不等式）$\displaystyle\abs{\iint_D f\,\dd\sigma}\le\iint_D\abs{f}\,\dd\sigma$。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+对任一分法与取点，黎曼和满足相应等式与不等式，令 $\lambda\to0$ 取极限即得线性、保号、比较与估值性质；区域可加性只需在分割时让公共边界成为分割线的一部分；绝对值不等式由 $-\abs f\le f\le\abs f$ 与比较性质得到。
+\end{proof}
+
+\begin{theorem}[二重积分中值定理]\label{thm:ch13-mvt}
+设 $D$ 是有界闭区域且连通，$f$ 在 $D$ 上连续，$A$ 为 $D$ 的面积，则至少存在一点 $(\xi,\eta)\in D$，使
+\begin{equation}\label{eq:ch13-mvt}
+  \iint_D f(x,y)\,\dd\sigma=f(\xi,\eta)\,A .
+\end{equation}
+\end{theorem}
+\begin{proof}
+由 $D$ 为有界闭集及 $f$ 连续，$f$ 在 $D$ 上取得最小值 $m$ 与最大值 $M$。记 $I=\iint_D f\,\dd\sigma$，由估值定理 $mA\le I\le MA$。若 $A=0$，则 $I=0$，结论显然；以下设 $A>0$，则 $\mu=I/A\in[m,M]$。由于 $D$ 连通，可用连续曲线连接 $D$ 内取到 $m$ 与 $M$ 的两点；$f$ 沿该曲线连续，由介值定理取遍 $m$ 与 $M$ 之间的一切值，故存在 $(\xi,\eta)\in D$ 使 $f(\xi,\eta)=\mu$，即式~\eqref{eq:ch13-mvt} 成立。
+\end{proof}
+
+\begin{example}[利用几何意义计算]\label{ex:ch13-geom}
+设 $R>0$，$D=\set{(x,y)\mid x^2+y^2\le R^2,\ x\ge0,\ y\ge0}$。计算 $\displaystyle\iint_D\sqrt{R^2-x^2-y^2}\,\dd\sigma$，并说明其几何意义。
+\end{example}
+\begin{solution}
+被积函数 $f(x,y)=\sqrt{R^2-x^2-y^2}\ge0$，其图形是球面 $x^2+y^2+z^2=R^2$ 的上半部分。积分区域 $D$ 是第一象限内的四分之一圆盘，故所对应的曲顶柱体是上半球被两个坐标面截下的四分之一。上半球体积为 $\dfrac12\cdot\dfrac{4\pi R^3}{3}=\dfrac{2\pi R^3}{3}$，所以
+\[
+  \iint_D\sqrt{R^2-x^2-y^2}\,\dd\sigma
+  =\frac14\cdot\frac{2\pi R^3}{3}=\frac{\pi R^3}{6}.
+\]
+\end{solution}
+
+\section{二重积分的计算}\label{sec:ch13-calc}
+
+按定义计算二重积分需要先求和式的极限，通常不可行。一元定积分借助牛顿–莱布尼茨公式化为求原函数，二重积分则通过\keyword{化为累次积分}来计算：先对一个变量积分，把另一个变量暂时看作常数，再对剩下的变量积分。本节先建立直角坐标下的方法，再讨论极坐标与对称性。
+
+\subsection{直角坐标下的累次积分}
+
+先看矩形区域 $D=[a,b]\times[c,d]$：可以把 $D$ 分成竖条，先对 $y$ 积分再对 $x$ 积分；也可以分成横条，先对 $x$ 积分。对于一般区域，关键是看边界如何“夹住”内层变量。
+
+\begin{definition}[X 型区域与 Y 型区域]\label{def:ch13-region-type}
+若区域 $D$ 可表示为
+\[
+  D=\set{(x,y)\mid a\le x\le b,\ \varphi_1(x)\le y\le\varphi_2(x)},
+\]
+其中 $\varphi_1,\varphi_2$ 在 $[a,b]$ 上连续且 $\varphi_1(x)\le\varphi_2(x)$，则称 $D$ 为\term{X 型区域}（先 $y$ 后 $x$ 型区域）。若区域 $D$ 可表示为
+\[
+  D=\set{(x,y)\mid c\le y\le d,\ \psi_1(y)\le x\le\psi_2(y)},
+\]
+其中 $\psi_1,\psi_2$ 在 $[c,d]$ 上连续且 $\psi_1(y)\le\psi_2(y)$，则称 $D$ 为\term{Y 型区域}（先 $x$ 后 $y$ 型区域）。
+\end{definition}
+
+X 型区域的边界由两条竖直线 $x=a$、$x=b$ 与两条曲线 $y=\varphi_1(x)$、$y=\varphi_2(x)$ 围成，过区域内部任一点作平行于 $y$ 轴的直线，与区域的交是一段区间；Y 型区域则把“竖线”换成“横线”（图~\ref{fig:ch13-regions}(a)(b)）。常见区域总可以分成有限个 X 型或 Y 型区域之和；有些区域既是 X 型又是 Y 型。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.0,>=Stealth]
+    % (a) X 型
+    \begin{scope}
+      \draw[->,accent] (-0.1,0) -- (2.75,0) node[below left] {$x$};
+      \draw[->,accent] (0,-0.1) -- (0,3.0) node[left] {$y$};
+      \fill[accent!20]
+        plot[domain=0.35:2.15,samples=60] (\x,{2.2-0.15*(\x-1.2)^2})
+        -- plot[domain=2.15:0.35,samples=60] (\x,{0.3+0.25*\x*\x}) -- cycle;
+      \draw[thick,accent] plot[domain=0.35:2.15,samples=60] (\x,{0.3+0.25*\x*\x});
+      \draw[thick,accent] plot[domain=0.35:2.15,samples=60] (\x,{2.2-0.15*(\x-1.2)^2});
+      \draw[dashed,exFrame] (1.2,0) -- (1.2,2.2);
+      \node[below,font=\scriptsize] at (0.35,0) {$a$};
+      \node[below,font=\scriptsize] at (2.15,0) {$b$};
+      \node[font=\scriptsize,accent] at (0.8,0.62) {$y=\varphi_1(x)$};
+      \node[font=\scriptsize,accent] at (1.82,2.36) {$y=\varphi_2(x)$};
+      \node[font=\small,accentdark] at (1.35,2.76) {(a) X 型};
+    \end{scope}
+    % (b) Y 型
+    \begin{scope}[xshift=5.0cm]
+      \draw[->,accent] (-0.1,0) -- (2.75,0) node[below left] {$x$};
+      \draw[->,accent] (0,-0.1) -- (0,3.0) node[left] {$y$};
+      \fill[accent!20]
+        plot[domain=0.35:2.05,samples=60] ({0.3+0.2*\x*\x},\x)
+        -- plot[domain=2.05:0.35,samples=60] ({2.2-0.12*(\x-1.2)^2},\x) -- cycle;
+      \draw[thick,accent] plot[domain=0.35:2.05,samples=60] ({0.3+0.2*\x*\x},\x);
+      \draw[thick,accent] plot[domain=0.35:2.05,samples=60] ({2.2-0.12*(\x-1.2)^2},\x);
+      \draw[dashed,exFrame] (0,1.2) -- (2.2,1.2);
+      \node[left,font=\scriptsize] at (0,0.35) {$c$};
+      \node[left,font=\scriptsize] at (0,2.05) {$d$};
+      \node[font=\scriptsize,accent] at (0.55,1.78) {$x=\psi_1(y)$};
+      \node[font=\scriptsize,accent] at (1.55,2.36) {$x=\psi_2(y)$};
+      \node[font=\small,accentdark] at (1.35,2.76) {(b) Y 型};
+    \end{scope}
+    % (c) 交换次序的三角形
+    \begin{scope}[xshift=10.1cm,scale=1.38]
+      \draw[->,accent] (-0.08,0) -- (1.35,0) node[below left] {$x$};
+      \draw[->,accent] (0,-0.08) -- (0,1.62) node[left] {$y$};
+      \fill[accent!22] (0,0) -- (0,1) -- (1,1) -- cycle;
+      \draw[thick,accent] (0,0) -- (0,1) -- (1,1) -- cycle;
+      \draw[thick,accent] (0,0) -- (1,1);
+      \fill[exFrame!60] (0.45,0.45) -- (0.52,0.52) -- (0.52,1) -- (0.45,1) -- cycle;
+      \fill[accent!60] (0,0.62) -- (0.62,0.62) -- (0.68,0.68) -- (0,0.68) -- cycle;
+      \node[font=\tiny,accent] at (0.82,0.58) {$y=x$};
+      \node[font=\tiny] at (1.15,1.08) {$y=1$};
+      \node[anchor=west,font=\small,accentdark] at (0.12,1.98) {(c) 交换次序};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{直角坐标下的区域类型：(a) X 型区域，虚线表示固定 $x$、让 $y$ 从 $\varphi_1(x)$ 变到 $\varphi_2(x)$；(b) Y 型区域，虚线表示固定 $y$、让 $x$ 从 $\psi_1(y)$ 变到 $\psi_2(y)$；(c) 三角形区域 $0\le x\le1,\ x\le y\le1$ 的两种积分次序，浅色竖条对应先对 $y$ 积分，深色横条对应先对 $x$ 积分}
+  \label{fig:ch13-regions}
+\end{figure}
+
+\begin{theorem}[直角坐标下的计算]\label{thm:ch13-iterated}
+设 $f$ 在 $D$ 上连续。
+\begin{enumerate}
+  \item 若 $D$ 是 X 型区域 $D=\set{(x,y)\mid a\le x\le b,\ \varphi_1(x)\le y\le\varphi_2(x)}$，则
+  \begin{equation}\label{eq:ch13-iterated}
+    \iint_D f(x,y)\,\dd\sigma
+    =\int_a^b\dd x\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,\dd y .
+  \end{equation}
+  \item 若 $D$ 是 Y 型区域 $D=\set{(x,y)\mid c\le y\le d,\ \psi_1(y)\le x\le\psi_2(y)}$，则
+  \[
+    \iint_D f(x,y)\,\dd\sigma
+    =\int_c^d\dd y\int_{\psi_1(y)}^{\psi_2(y)}f(x,y)\,\dd x .
+  \]
+\end{enumerate}
+\end{theorem}
+\begin{proof}[证明思路]
+先设 $f\ge0$。由几何意义，$I=\iint_D f\,\dd\sigma$ 是曲顶柱体体积。固定 $x\in[a,b]$，用垂直于 $x$ 轴的平面截曲顶柱体，截面是 $yOz$ 平面内由 $y=\varphi_1(x)$、$y=\varphi_2(x)$、$z=0$、$z=f(x,y)$ 围成的曲边梯形，面积为 $A(x)=\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,\dd y$。由第 10 章的平行截面面积公式，$V=\int_a^bA(x)\,\dd x$，即式~\eqref{eq:ch13-iterated}；$f$ 变号时拆成正、负部分，再由线性性质得一般情形。Y 型区域同理。
+\end{proof}
+
+写累次积分时，外层积分限一定是常数，内层积分限是外层变量的函数（或常数）：先对 $y$ 积分时把 $x$ 看作常数，先对 $x$ 积分时把 $y$ 看作常数。选择次序的原则是区域容易表示、内层积分容易计算；若一种次序下内层积分“积不出”，往往应交换次序。
+
+\begin{example}[交换积分次序]\label{ex:ch13-exchange}
+计算 $\displaystyle I=\int_0^1\dd x\int_x^1\ee^{y^2}\,\dd y$。
+\end{example}
+\begin{solution}
+内层积分 $\int_x^1\ee^{y^2}\dd y$ 的被积函数没有初等原函数，直接计算行不通。积分区域为
+\[
+  D=\set{(x,y)\mid 0\le x\le1,\ x\le y\le1},
+\]
+它是图~\ref{fig:ch13-regions}(c) 中的三角形。把它看作 Y 型区域 $D=\set{(x,y)\mid 0\le y\le1,\ 0\le x\le y}$，交换次序得
+\[
+  I=\int_0^1\dd y\int_0^y\ee^{y^2}\,\dd x
+  =\int_0^1y\,\ee^{y^2}\,\dd y
+  =\left[\frac12\ee^{y^2}\right]_0^1
+  =\frac{\ee-1}{2}.
+\]
+\end{solution}
+
+\subsection{极坐标下的计算}
+
+当区域边界是圆、圆弧、扇形，或被积函数含有 $x^2+y^2$ 时，直角坐标下的积分限往往带根号，改用极坐标会简单得多。在平面上取极点 $O$ 与极轴 $Ox$，点 $P$ 的\term{极坐标}为 $(r,\theta)$，其中 $r\ge0$ 是 $OP$ 的长度，$\theta$ 是从极轴到射线 $OP$ 的转角；直角坐标与极坐标的关系为
+\begin{equation}\label{eq:ch13-polar-transform}
+  x=r\cos\theta,\qquad y=r\sin\theta\qquad(r\ge0).
+\end{equation}
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.12,>=Stealth]
+    \draw[->,accent] (-0.2,0) -- (3.45,0) node[below left] {$x$};
+    \draw[->,accent] (0,-0.2) -- (0,3.0) node[left] {$y$};
+    \node[below left,font=\scriptsize] at (0,0) {$O$};
+    \draw[accent!45,dashed] (0,0) circle (1.6);
+    \draw[accent!45,dashed] (0,0) circle (2.4);
+    \foreach \ang in {0,20,40,60,90}{
+      \draw[accent!35] (0,0) -- (\ang:2.9);
+    }
+    \fill[accent!35]
+      (20:1.6) arc[start angle=20,end angle=40,radius=1.6]
+      -- (40:2.4) arc[start angle=40,end angle=20,radius=2.4] -- cycle;
+    \draw[accent,thick]
+      (20:1.6) arc[start angle=20,end angle=40,radius=1.6]
+      -- (40:2.4) arc[start angle=40,end angle=20,radius=2.4] -- cycle;
+    \draw[<->,exFrame] (30:1.6) -- (30:2.4) node[midway,right=1pt,font=\scriptsize,exFrame] {$\Delta r$};
+    \draw[<->,exFrame] (20:2.62) arc[start angle=20,end angle=40,radius=2.62];
+    \node[exFrame,font=\scriptsize] at (30:2.86) {$r\Delta\theta$};
+    \draw[->,exFrame] (0,0) -- (10:0.78);
+    \node[exFrame,font=\scriptsize] at (10:0.96) {$\theta$};
+    \draw[<->,exFrame] (20:1.05) arc[start angle=20,end angle=40,radius=1.05];
+    \node[exFrame,font=\scriptsize] at (30:1.24) {$\Delta\theta$};
+    \node[accent,font=\scriptsize] at (52:1.25) {$r$};
+    \node[accent,font=\scriptsize] at (112:1.95) {$r=\text{常数}$};
+    \node[accent,font=\scriptsize] at (73:2.55) {$\theta=\text{常数}$};
+  \end{tikzpicture}
+  \caption{极坐标分割：用射线 $\theta=$ 常数 与圆弧 $r=$ 常数 分割区域，阴影小格近似为边长 $\Delta r$ 与 $r\Delta\theta$ 的曲边矩形，面积 $\Delta\sigma\approx r\,\Delta r\,\Delta\theta$}
+  \label{fig:ch13-polar}
+\end{figure}
+
+\textbf{面积元素。} 如图~\ref{fig:ch13-polar}，由 $r$、$r+\Delta r$ 与 $\theta$、$\theta+\Delta\theta$ 围成的小格，当 $\Delta r,\Delta\theta$ 很小时近似为边长 $\Delta r$ 与 $r\Delta\theta$ 的矩形，面积 $\Delta\sigma\approx r\,\Delta r\,\Delta\theta$，故极坐标下的面积元素为
+\begin{equation}\label{eq:ch13-polar-area}
+  \dd\sigma=r\,\dd r\dd\theta .
+\end{equation}
+13.3 节将证明极坐标变换的雅可比行列式恰为 $r$，从而式~\eqref{eq:ch13-polar-area} 是换元公式的直接推论。
+
+\begin{theorem}[极坐标下的计算]\label{thm:ch13-polar}
+设 $D$ 的极坐标表示为
+\[
+  D=\set{(r,\theta)\mid \alpha\le\theta\le\beta,\ r_1(\theta)\le r\le r_2(\theta)},
+\]
+其中 $r_1,r_2$ 在 $[\alpha,\beta]$ 上连续，$0\le r_1(\theta)\le r_2(\theta)$，且 $[\alpha,\beta]$ 内每条射线与 $D$ 的交为一个（或空）区间。若 $f$ 在 $D$ 上连续，则
+\begin{equation}\label{eq:ch13-polar}
+  \iint_D f(x,y)\,\dd\sigma
+  =\int_\alpha^\beta\dd\theta\int_{r_1(\theta)}^{r_2(\theta)}
+    f(r\cos\theta,r\sin\theta)\,r\,\dd r .
+\end{equation}
+\end{theorem}
+\begin{proof}[证明思路]
+用射线 $\theta=$ 常数 与圆弧 $r=$ 常数 把 $D$ 分成小格（图~\ref{fig:ch13-polar}）。小格上 $f$ 近似为常数 $f(r\cos\theta,r\sin\theta)$，面积约为 $r\Delta r\Delta\theta$，故微元为 $f(r\cos\theta,r\sin\theta)r\,\dd r\dd\theta$；固定 $\theta$ 沿射线从 $r_1(\theta)$ 累加到 $r_2(\theta)$，再让 $\theta$ 从 $\alpha$ 变到 $\beta$，即得式~\eqref{eq:ch13-polar}。下一节将用一般换元公式给出严格证明。
+\end{proof}
+
+用极坐标时，先看极点 $O$ 是否在 $D$ 内以及射线如何穿过 $D$：若 $O$ 在 $D$ 内部，则 $r$ 从 $0$ 到边界 $r=r(\theta)$、$\theta\in[0,2\pi]$；若 $D$ 由过极点的两条射线夹出，$\theta$ 取两射线之间的角范围；若 $D$ 不包含极点，$r$ 从内边界 $r_1(\theta)$ 到外边界 $r_2(\theta)$。角度范围必须使点被表示恰好一次；若每条射线与 $D$ 的交不是一个区间，应把 $D$ 分块。
+
+\begin{example}[极坐标下的计算]\label{ex:ch13-polar}
+计算 $\displaystyle\iint_D(x^2+y^2)\,\dd\sigma$，其中 $D=\set{(x,y)\mid x^2+y^2\le2x}$。
+\end{example}
+\begin{solution}
+边界 $x^2+y^2=2x$ 即 $(x-1)^2+y^2=1$，是以 $(1,0)$ 为圆心、半径为 $1$ 的圆，它经过极点 $O$。在极坐标下 $x^2+y^2\le2x$ 化为 $r\le2\cos\theta$；由于 $r\ge0$，需 $\cos\theta\ge0$，即 $\theta\in\left[-\dfrac\pi2,\dfrac\pi2\right]$。由式~\eqref{eq:ch13-polar}，
+\begin{align*}
+  \iint_D(x^2+y^2)\,\dd\sigma
+  &=\int_{-\pi/2}^{\pi/2}\dd\theta\int_0^{2\cos\theta}r^2\cdot r\,\dd r
+  =4\int_{-\pi/2}^{\pi/2}\cos^4\theta\,\dd\theta
+  =8\int_0^{\pi/2}\cos^4\theta\,\dd\theta .
+\end{align*}
+由第 10 章的华里士公式，$\displaystyle\int_0^{\pi/2}\cos^4\theta\,\dd\theta=\frac{3\pi}{16}$，故
+\[
+  \iint_D(x^2+y^2)\,\dd\sigma=8\cdot\frac{3\pi}{16}=\frac{3\pi}{2}.
+\]
+\end{solution}
+
+\subsection{对称性与轮换对称性}
+
+当积分区域和被积函数具有对称性时，可以先化简再计算，依据是对称的两块区域上的积分相等或互为相反数。
+
+\begin{proposition}[对称性]\label{prop:ch13-symmetry}
+设 $D$ 关于 $x$ 轴对称，记 $D_+=\set{(x,y)\in D\mid y\ge0}$，$f$ 在 $D$ 上连续。
+\begin{enumerate}
+  \item 若 $f(x,-y)=-f(x,y)$（$f$ 关于 $y$ 为奇函数），则 $\displaystyle\iint_D f\,\dd\sigma=0$；
+  \item 若 $f(x,-y)=f(x,y)$（$f$ 关于 $y$ 为偶函数），则 $\displaystyle\iint_D f\,\dd\sigma=2\iint_{D_+}f\,\dd\sigma$。
+\end{enumerate}
+类似地，若 $D$ 关于 $y$ 轴对称，则按 $f(-x,y)=\pm f(x,y)$ 有相应结论；若 $D$ 关于原点对称，且 $f(-x,-y)=-f(x,y)$，则积分为零。
+\end{proposition}
+\begin{proof}
+设 $D$ 关于 $x$ 轴对称。把 $D$ 分为上半 $D_+$ 与下半 $D_-$（$x$ 轴上的部分面积为 $0$，不影响积分）。反射 $(x,y)\mapsto(x,-y)$ 把 $D_-$ 一一地映到 $D_+$ 且保持面积元素不变，故
+\[
+  \iint_{D_-}f(x,y)\,\dd\sigma=\iint_{D_+}f(x,-y)\,\dd\sigma .
+\]
+若 $f$ 关于 $y$ 为奇函数，右端 $=-\iint_{D_+}f\,\dd\sigma$，与 $\iint_{D_+}f\,\dd\sigma$ 相加得 $0$；若为偶函数，右端 $=\iint_{D_+}f\,\dd\sigma$，相加得 $2\iint_{D_+}f\,\dd\sigma$。其余情形同理。
+\end{proof}
+
+\begin{proposition}[轮换对称性]\label{prop:ch13-symmetric}
+若 $D$ 关于直线 $y=x$ 对称，即 $(x,y)\in D\iff(y,x)\in D$，则
+\[
+  \iint_D f(x,y)\,\dd\sigma=\iint_D f(y,x)\,\dd\sigma .
+\]
+特别地，若 $f(y,x)=-f(x,y)$，则 $\iint_D f\,\dd\sigma=0$。
+\end{proposition}
+\begin{proof}[证明思路]
+反射 $(x,y)\mapsto(y,x)$ 把 $D$ 映到自身且保持面积元素不变，故把分割与取点作反射后，黎曼和的极限既等于 $\iint_Df(x,y)\dd\sigma$ 又等于 $\iint_Df(y,x)\dd\sigma$；特别情形由被积函数反号即得。
+\end{proof}
+
+\begin{pitfall}[用对称性不能想当然]\label{pit:ch13-symmetry}
+用对称性必须同时满足两个条件：\keyword{区域对称}，且\keyword{被积函数具有相应的奇偶性}。例如 $D=\set{x^2+y^2\le1}$ 关于 $y$ 轴对称，$f(x,y)=x$ 关于 $x$ 为奇函数，故积分为零；而 $f(x,y)=x+1$ 中的常数项 $1$ 是偶函数，必须保留。轮换对称要求区域关于 $y=x$ 对称，且只能把 $x$ 与 $y$ 互换。
+\end{pitfall}
+
+\section{二重积分的换元法}\label{sec:ch13-subst}
+
+极坐标之所以能把圆域化为矩形，是因为它换了一种坐标。更一般地，可以作变量替换 $x=x(u,v)$、$y=y(u,v)$，把 $uv$ 平面上的区域 $\Delta$ 变到 $xy$ 平面上的区域 $D$；此时面积元素要按“面积放大率”改变，这个放大率就是雅可比行列式的绝对值。
+
+\begin{definition}[雅可比行列式]\label{def:ch13-jacobian}
+设变换
+\[
+  x=x(u,v),\qquad y=y(u,v)
+\]
+在 $uv$ 平面区域 $\Delta$ 内有连续偏导数，且
+\begin{equation}\label{eq:ch13-jacobian}
+  J(u,v)=\pd{(x,y)}{(u,v)}
+  =\begin{vmatrix}
+    \pd{x}{u} & \pd{x}{v}\\[4pt]
+    \pd{y}{u} & \pd{y}{v}
+  \end{vmatrix}
+\end{equation}
+不恒为零。称 $J(u,v)$ 为变换的\term{雅可比行列式}（\eng{Jacobian determinant}）。
+\end{definition}
+
+雅可比行列式描述局部面积比：$uv$ 平面上边长 $\Delta u,\Delta v$ 的小矩形，经变换后近似为以切向量 $\bm{r}_u\Delta u$、$\bm{r}_v\Delta v$ 为邻边的平行四边形，其面积约为 $\abs{J}\Delta u\Delta v$。于是有下面的换元公式。
+
+\begin{theorem}[二重积分换元公式]\label{thm:ch13-changevar}
+设变换 $x=x(u,v)$、$y=y(u,v)$ 把 $uv$ 平面区域 $\Delta$ 一一地变到 $xy$ 平面区域 $D$（除边界外），$x,y$ 有连续偏导数，且 $J(u,v)=\pd{(x,y)}{(u,v)}\ne0$。若 $f$ 在 $D$ 上连续，则
+\begin{equation}\label{eq:ch13-change2}
+  \iint_D f(x,y)\,\dd x\dd y
+  =\iint_\Delta f\bigl(x(u,v),y(u,v)\bigr)\abs{J(u,v)}\,\dd u\dd v .
+\end{equation}
+\end{theorem}
+\begin{proof}[证明思路]
+用直线 $u=$ 常数、$v=$ 常数把 $\Delta$ 分成小矩形，每个小矩形的像近似为上述平行四边形，面积约为 $\abs{J}\Delta u\Delta v$；在小矩形上 $f$ 近似为常数 $f\bigl(x(u,v),y(u,v)\bigr)$，故对应微元为 $f\bigl(x(u,v),y(u,v)\bigr)\abs{J}\Delta u\Delta v$。把这些微元在 $\Delta$ 上累加并令分割无限变细，即得式~\eqref{eq:ch13-change2}；“以直代曲”的误差是高阶无穷小，严格证明需用到一致连续与面积估计。
+\end{proof}
+
+把极坐标 $x=r\cos\theta$、$y=r\sin\theta$ 代入式~\eqref{eq:ch13-jacobian}，得
+\[
+  \pd{(x,y)}{(r,\theta)}
+  =\begin{vmatrix}
+    \cos\theta & -r\sin\theta\\
+    \sin\theta & r\cos\theta
+  \end{vmatrix}
+  =r(\cos^2\theta+\sin^2\theta)=r ,
+\]
+这验证了式~\eqref{eq:ch13-polar-area}，也说明极坐标公式~\eqref{eq:ch13-polar} 是换元公式的特例。
+
+\begin{example}[椭圆域上的积分]\label{ex:ch13-ellipse}
+设 $a,b>0$，$D=\set{(x,y)\mid x^2/a^2+y^2/b^2\le1}$。计算 $\displaystyle\iint_D x^2\,\dd\sigma$，并由此写出椭圆的面积。
+\end{example}
+\begin{solution}
+令 $x=au$，$y=bv$，则 $D$ 变为单位圆盘 $\Delta=\set{(u,v)\mid u^2+v^2\le1}$，且 $J=\pd{(x,y)}{(u,v)}=ab$，$\abs{J}=ab$。由式~\eqref{eq:ch13-change2}，
+\[
+  \iint_Dx^2\,\dd\sigma
+  =\iint_\Delta (au)^2\cdot ab\,\dd u\dd v
+  =a^3b\iint_\Delta u^2\,\dd u\dd v .
+\]
+单位圆盘关于 $u$ 轴、$v$ 轴及 $u=v$ 对称，故 $\iint_\Delta u^2\dd u\dd v=\iint_\Delta v^2\dd u\dd v$，而
+\[
+  \iint_\Delta(u^2+v^2)\,\dd u\dd v
+  =\int_0^{2\pi}\dd\theta\int_0^1r^2\cdot r\,\dd r=\frac\pi2,
+\]
+所以 $\iint_\Delta u^2\,\dd u\dd v=\dfrac\pi4$，从而
+\[
+  \iint_Dx^2\,\dd\sigma=\frac{\pi a^3b}{4}.
+\]
+又 $\iint_D1\,\dd\sigma=ab\iint_\Delta1\,\dd u\dd v=\pi ab$，这就是椭圆的面积公式。
+\end{solution}
+
+\begin{example}[线性换元]\label{ex:ch13-linear}
+计算 $\displaystyle\iint_D(x+y)(x-y)\,\dd\sigma$，其中 $D$ 是由直线 $x+y=1$、$x+y=2$、$x-y=1$、$x-y=3$ 围成的平行四边形。
+\end{example}
+\begin{solution}
+边界方程中出现 $x+y$ 与 $x-y$，令
+\[
+  u=x+y,\qquad v=x-y,
+\]
+则 $x=\dfrac{u+v}{2}$，$y=\dfrac{u-v}{2}$，雅可比行列式为
+\[
+  J=\pd{(x,y)}{(u,v)}
+  =\begin{vmatrix}
+    \frac12 & \frac12\\[3pt]
+    \frac12 & -\frac12
+  \end{vmatrix}
+  =-\frac12,\qquad \abs{J}=\frac12 .
+\]
+区域 $D$ 变为矩形 $\Delta=\set{(u,v)\mid 1\le u\le2,\ 1\le v\le3}$，被积函数化为 $(x+y)(x-y)=uv$。由式~\eqref{eq:ch13-change2}，
+\begin{align*}
+  \iint_D(x+y)(x-y)\,\dd\sigma
+  &=\iint_\Delta uv\cdot\frac12\,\dd u\dd v
+  =\frac12\left(\int_1^2u\,\dd u\right)\left(\int_1^3v\,\dd v\right)
+  =\frac12\cdot\frac32\cdot4=3 .
+\end{align*}
+\end{solution}
+
+\begin{pitfall}[换元公式的易错点]\label{pit:ch13-jacobian}
+(1) 雅可比行列式必须取\keyword{绝对值}：变换 $x=-u$、$y=v$ 的雅可比为 $-1$，若忘记取绝对值就会把面积算成负数；正确结果是 $\iint_D1\,\dd x\dd y=\iint_\Delta1\cdot\abs{-1}\,\dd u\dd v$。(2) 积分区域必须同时变换：$D$ 变为 $\Delta$，积分限按 $\Delta$ 确定，不能沿用原来的上下限；积分完成后不必回代。(3) 变换应在区域（除边界外）一一对应且 $J\ne0$，否则要分块；极坐标中 $r\ge0$，$\theta$ 的范围要保证点被表示一次。选择换元后，被积函数、区域与面积元素三样东西要同时改变，缺一不可。
+\end{pitfall}

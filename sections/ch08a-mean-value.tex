@@ -1,0 +1,838 @@
+\chapter{微分中值定理与导数的应用}\label{ch:08}
+
+上一章用极限定义了导数，并把求导归结为一套可以机械执行的法则；然而导数终究是一个\keyword{局部}概念，它只描述函数在某一点附近的变化。一个自然的问题是：这些局部信息能否拼出函数在整个区间上的整体信息？本章给出的回答是肯定的：微分中值定理把函数在两个端点处的差与区间内部某一点的导数联系起来，成为用导数研究函数整体性质的桥梁。以中值定理为工具，我们得到求未定式极限的洛必达法则，以及用多项式逼近函数的泰勒公式。这三部分内容构成了导数应用的理论基础，也是后续讨论单调性、极值、凹凸性与曲率的出发点。
+
+\begin{objectives}
+  \item 理解极值与驻点的概念，掌握费马引理、罗尔定理、拉格朗日中值定理与柯西中值定理的条件、结论及其证明思路；
+  \item 会用中值定理证明恒等式与不等式，并能由导数的符号判断函数的单调性；
+  \item 掌握洛必达法则的使用条件，能熟练计算 $\dfrac00$ 型、$\dfrac{\infty}{\infty}$ 型及各类可化为这两种类型的未定式极限；
+  \item 理解泰勒多项式、佩亚诺余项与拉格朗日余项，掌握常用麦克劳林公式，会用泰勒公式求极限、作近似估计与证明不等式。
+\end{objectives}
+
+\section{微分中值定理}\label{sec:ch08-mvt}
+
+导数刻画的是函数在一点处的变化率，而函数在一个区间上的整体变化，往往只能通过两个端点处的函数值来观察。本节要建立一座连接“局部”与“整体”的桥梁：微分中值定理断言，在满足一定条件的区间上，总存在某个中间点 $\xi$，使函数在该点的导数恰好等于区间上的平均变化率。这类定理不仅是导数应用的理论基础，其证明方法——构造辅助函数、把问题转化为罗尔定理——也极具启发性。
+
+\subsection{极值与费马引理}
+
+在建立中值定理之前，先要弄清极值点处导数的行为。极值刻画的是函数在一点附近的“局部最高”或“局部最低”，它与函数在整段区间上的最大值、最小值是两个不同的概念。
+
+\begin{definition}[极值]\label{def:ch08-extremum}
+设函数 $f$ 在点 $x_0$ 的某邻域 $U(x_0,\delta)$ 内有定义。如果对一切 $x\in U(x_0,\delta)$ 都有
+\[
+  f(x)\le f(x_0)\qquad\bigl(\text{或}\ f(x)\ge f(x_0)\bigr),
+\]
+则称 $x_0$ 为 $f$ 的\term{极大值点}（或\term{极小值点}），$f(x_0)$ 为相应的\term{极大值}（或\term{极小值}）。极大值点与极小值点统称\term{极值点}，极大值与极小值统称\term{极值}。
+\end{definition}
+
+\begin{remark}[极值是局部概念]\label{rem:ch08-extremum-local}
+极值只要求 $f(x_0)$ 在 $x_0$ 的某个小邻域内最大或最小，并不要求它在整个定义域上最大或最小，因此极值是一个\keyword{局部}概念，而最值是一个\keyword{整体}概念。一个函数可以有多个极大值、极小值，并且某个极大值完全可能小于另一个极小值，这与最值截然不同。
+\end{remark}
+
+从几何上看，若曲线在极值点处有切线，那么这条切线必定是水平的。下面的引理把这一观察精确化，它是全部中值定理的出发点。
+
+\begin{lemma}[费马引理]\label{lem:ch08-fermat}
+设函数 $f$ 在点 $x_0$ 的某邻域内有定义，且在 $x_0$ 处可导。若 $x_0$ 是 $f$ 的极值点，则
+\begin{equation}\label{eq:ch08-fermat}
+  f'(x_0)=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+不妨设 $x_0$ 是极大值点，极小值点的情形完全类似。由定义，存在 $\delta>0$，使当 $|x-x_0|<\delta$ 时有 $f(x)\le f(x_0)$。
+
+当 $0<\Delta x<\delta$ 时，$f(x_0+\Delta x)-f(x_0)\le0$，故
+\[
+  \frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}\le0 .
+\]
+令 $\Delta x\to0^+$，得右导数 $f'_+(x_0)\le0$。
+
+当 $-\delta<\Delta x<0$ 时，分母为负而分子仍非正，故
+\[
+  \frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}\ge0 .
+\]
+令 $\Delta x\to0^-$，得左导数 $f'_-(x_0)\ge0$。
+
+由于 $f$ 在 $x_0$ 处可导，左右导数相等，于是
+\[
+  0\le f'_-(x_0)=f'(x_0)=f'_+(x_0)\le0 ,
+\]
+故 $f'(x_0)=0$。
+\end{proof}
+
+使 $f'(x)=0$ 的点称为函数的\term{驻点}。费马引理说明：可导的极值点必为驻点，但这个命题不能反过来使用。
+
+\begin{pitfall}[驻点不一定是极值点]\label{pit:ch08-stationary}
+费马引理给出的是极值点的\keyword{必要}条件，而不是充分条件。例如 $f(x)=x^3$ 在 $x=0$ 处有 $f'(0)=0$，但 $x=0$ 不是极值点，因为 $f$ 在 $0$ 的两侧都严格增加。另一方面，极值点也未必是驻点：$f(x)=|x|$ 在 $x=0$ 处取极小值，可是它在 $0$ 处不可导，“可导”正是费马引理的前提。因此不能仅凭 $f'(x)=0$ 就断定该点是极值点，也不能认为极值点一定可导。
+\end{pitfall}
+
+\subsection{罗尔定理}
+
+费马引理讨论的是函数在一点处的行为。如果函数在区间内部取得最值，那么由费马引理可知该点导数为零；罗尔定理正是把这一想法用于闭区间上的连续函数。为此需要下面的基本事实：闭区间上的连续函数必取得最大值与最小值（最值定理）。
+
+\begin{theorem}[罗尔定理]\label{thm:ch08-rolle}
+设函数 $f$ 在闭区间 $[a,b]$ 上连续，在开区间 $(a,b)$ 内可导，且 $f(a)=f(b)$。则至少存在一点 $\xi\in(a,b)$，使得
+\begin{equation}\label{eq:ch08-rolle}
+  f'(\xi)=0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+由闭区间上连续函数的最值定理，$f$ 在 $[a,b]$ 上取得最大值 $M$ 与最小值 $m$。
+
+若 $M=m$，则 $f$ 在 $[a,b]$ 上恒为常数，从而 $f'(x)=0$ 对一切 $x\in(a,b)$ 成立，任取 $\xi\in(a,b)$ 即可。
+
+若 $M>m$，则由 $f(a)=f(b)$ 知 $M$ 与 $m$ 不可能同时在端点处取得：否则 $M=m=f(a)$，与 $M>m$ 矛盾。于是 $M$ 与 $m$ 中至少有一个在开区间内的某点 $\xi$ 处取得，而该点必为极值点。由条件，$f$ 在 $\xi$ 处可导，再由费马引理得 $f'(\xi)=0$。
+\end{proof}
+
+罗尔定理的几何意义十分直观：若一条连续曲线在两个端点处高度相同，且除端点外处处有切线，则曲线上至少有一点的切线是水平的。这一事实已画在图~\ref{fig:ch08-rolle-lagrange} 的左半部分中。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=0.92]
+    % 左图：罗尔定理
+    \begin{scope}
+      \draw[->,accent] (-0.25,0) -- (4.25,0) node[below left] {$x$};
+      \draw[->,accent] (0,-0.35) -- (0,3.05) node[left] {$y$};
+      \draw[thick,accent,domain=0.6:3.4,samples=90]
+        plot (\x,{2.3-0.5*(\x-2)*(\x-2)});
+      \draw[dashed,accent!60] (0.6,1.32) -- (3.4,1.32);
+      \draw[dashed,pitFrame] (1.05,2.3) -- (2.95,2.3);
+      \draw[dashed,accent!60] (2,0) -- (2,2.3);
+      \fill (0.6,1.32) circle (1.6pt);
+      \fill (3.4,1.32) circle (1.6pt);
+      \fill[pitFrame] (2,2.3) circle (1.6pt);
+      \node[above left,font=\footnotesize] at (0.62,1.38) {$A$};
+      \node[above right,font=\footnotesize] at (3.38,1.38) {$B$};
+      \node[above,font=\footnotesize] at (2,2.4) {$\xi$};
+      \node[below,font=\footnotesize] at (0.6,0) {$a$};
+      \node[below,font=\footnotesize] at (3.4,0) {$b$};
+      \node[font=\footnotesize,accent] at (3.5,2.78) {$y=f(x)$};
+    \end{scope}
+    % 右图：拉格朗日中值定理
+    \begin{scope}[xshift=5.5cm]
+      \draw[->,accent] (-0.25,0) -- (4.25,0) node[below left] {$x$};
+      \draw[->,accent] (0,-0.35) -- (0,3.05) node[left] {$y$};
+      \draw[thick,accent,domain=0.35:3.3,samples=90]
+        plot (\x,{0.22*\x*\x+0.7});
+      \draw[dashed,accent!60] (0.5,0.755) -- (3.2,2.9528);
+      \draw[dashed,pitFrame,domain=0.85:3.25]
+        plot (\x,{1.45295+0.814*(\x-1.85)});
+      \draw[dashed,accent!60] (1.85,0) -- (1.85,1.45295);
+      \fill (0.5,0.755) circle (1.6pt);
+      \fill (3.2,2.9528) circle (1.6pt);
+      \fill[pitFrame] (1.85,1.45295) circle (1.6pt);
+      \node[above left,font=\footnotesize] at (0.52,0.82) {$A$};
+      \node[above left,font=\footnotesize] at (3.18,3.02) {$B$};
+      \node[below,font=\footnotesize] at (1.85,0) {$\xi$};
+      \node[below,font=\footnotesize] at (0.5,0) {$a$};
+      \node[below,font=\footnotesize] at (3.2,0) {$b$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{罗尔定理（左）与拉格朗日中值定理（右）的几何意义：红色虚线为切线，左图中它与 $x$ 轴平行，右图中它与弦 $AB$ 平行}
+  \label{fig:ch08-rolle-lagrange}
+\end{figure}
+
+\begin{example}[验证罗尔定理的条件]\label{ex:ch08-rolle-verify}
+验证函数 $f(x)=x^3-4x$ 在 $[0,2]$ 上满足罗尔定理的条件，并求出定理中的 $\xi$。
+\end{example}
+\begin{solution}
+$f$ 是多项式，在 $[0,2]$ 上连续、在 $(0,2)$ 内可导。又
+\[
+  f(0)=0,\qquad f(2)=8-8=0 ,
+\]
+故 $f(0)=f(2)$，罗尔定理的三个条件都满足。
+
+令 $f'(x)=3x^2-4=0$，得 $x=\pm\dfrac{2}{\sqrt3}$。其中只有 $\xi=\dfrac{2}{\sqrt3}\in(0,2)$（因为 $\dfrac{2}{\sqrt3}\approx1.155$），于是在该点处 $f'(\xi)=0$，罗尔定理的结论成立。
+\end{solution}
+
+\begin{remark}[条件的必要性与罗尔定理的应用]\label{rem:ch08-rolle-cond}
+罗尔定理的三个条件缺一不可：$f(x)=x$ 在 $[0,1]$ 上不满足 $f(a)=f(b)$，而 $f'(x)=1$ 无零点；$f(x)=|x|$ 在 $[-1,1]$ 上端点值相等，但在 $x=0$ 处不可导，且 $f'(x)=\pm1$ 无零点；若函数在区间内某点不连续，结论同样可能失效。
+
+另一方面，罗尔定理常用来证明方程根的唯一性。例如对 $f(x)=x^5+x-1$，若方程在 $(0,1)$ 内有两个根 $\alpha<\beta$，则由罗尔定理存在 $\xi\in(\alpha,\beta)$ 使 $f'(\xi)=5\xi^4+1=0$，矛盾；而 $f(0)=-1<0<f(1)=1$，由零点定理又知至少有一个根，故方程在 $(0,1)$ 内恰有一个根。
+\end{remark}
+
+\subsection{拉格朗日中值定理}
+
+罗尔定理要求 $f(a)=f(b)$，这个条件在许多问题中并不满足。把曲线连同坐标轴一起“旋转”一下，使两个端点等高，罗尔定理便推广为拉格朗日中值定理。
+
+\begin{theorem}[拉格朗日中值定理]\label{thm:ch08-lagrange}
+设函数 $f$ 在闭区间 $[a,b]$ 上连续，在开区间 $(a,b)$ 内可导。则至少存在一点 $\xi\in(a,b)$，使得
+\begin{equation}\label{eq:ch08-lagrange}
+  f(b)-f(a)=f'(\xi)(b-a).
+\end{equation}
+\end{theorem}
+\begin{proof}
+构造辅助函数
+\[
+  \varphi(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a),\qquad x\in[a,b].
+\]
+则 $\varphi$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且
+\[
+  \varphi(a)=0,\qquad
+  \varphi(b)=f(b)-f(a)-\bigl[f(b)-f(a)\bigr]=0 .
+\]
+由罗尔定理，存在 $\xi\in(a,b)$ 使 $\varphi'(\xi)=0$。而
+\[
+  \varphi'(x)=f'(x)-\frac{f(b)-f(a)}{b-a},
+\]
+故 $f'(\xi)=\dfrac{f(b)-f(a)}{b-a}$，即式~\eqref{eq:ch08-lagrange} 成立。
+\end{proof}
+
+上面构造的 $\varphi(x)$ 的几何意义是曲线与弦在同一个 $x$ 处的纵坐标之差：$\varphi(a)=\varphi(b)=0$ 正说明弦的两个端点与曲线重合。式~\eqref{eq:ch08-lagrange} 还可以写成
+\[
+  \frac{f(b)-f(a)}{b-a}=f'(\xi),
+\]
+即区间上的\term{平均变化率}等于区间内某一点的\term{瞬时变化率}。几何上，曲线 $y=f(x)$ 在点 $(\xi,f(\xi))$ 处的切线平行于连接两端点的弦 $AB$（图~\ref{fig:ch08-rolle-lagrange} 的右半部分），这正是“中值定理”这一名称的由来：中间点的导数“取到”了区间上的平均值。
+
+把拉格朗日定理用于区间 $[x_0,x_0+\Delta x]$，便得到\term{有限增量公式}
+\begin{equation}\label{eq:ch08-finite}
+  f(x_0+\Delta x)-f(x_0)=f'(\xi)\,\Delta x,
+\end{equation}
+其中 $\xi$ 介于 $x_0$ 与 $x_0+\Delta x$ 之间，也可写成 $\xi=x_0+\theta\Delta x$（$0<\theta<1$）。与微分近似 $f(x_0+\Delta x)-f(x_0)\approx f'(x_0)\Delta x$ 不同，式~\eqref{eq:ch08-finite} 是一个\keyword{精确}的等式：中间点的位置虽然未知，但误差被完全吸收进 $f'(\xi)$ 之中。这一特点使它成为估计函数增量、证明不等式的有力工具。
+
+拉格朗日定理有两个常用推论，它们把导数的信息转化为函数的整体性质。
+
+\begin{corollary}[导数为零的函数]\label{cor:ch08-constant}
+若函数 $f$ 在区间 $I$ 上可导，且 $f'(x)=0$ 对一切 $x\in I$ 成立，则 $f$ 在 $I$ 上恒为常数。
+\end{corollary}
+\begin{proof}
+任取 $x_1,x_2\in I$ 且 $x_1<x_2$。$f$ 在 $[x_1,x_2]$ 上满足拉格朗日定理的条件，故存在 $\xi\in(x_1,x_2)$ 使
+\[
+  f(x_2)-f(x_1)=f'(\xi)(x_2-x_1)=0 ,
+\]
+即 $f(x_1)=f(x_2)$。由 $x_1,x_2$ 的任意性，$f$ 在 $I$ 上为常数。
+\end{proof}
+
+\begin{corollary}[导数符号与单调性]\label{cor:ch08-monotone}
+设函数 $f$ 在区间 $I$ 上可导。则：
+（1）若 $f'(x)>0$ 对一切 $x\in I$ 成立，则 $f$ 在 $I$ 上严格单调增加；
+（2）若 $f'(x)<0$ 对一切 $x\in I$ 成立，则 $f$ 在 $I$ 上严格单调减少；
+（3）若 $f'(x)\ge0$（或 $f'(x)\le0$）对一切 $x\in I$ 成立，则 $f$ 在 $I$ 上单调不减（或单调不增）。
+\end{corollary}
+\begin{proof}
+只证（1），其余情形同理。任取 $x_1,x_2\in I$ 且 $x_1<x_2$，由拉格朗日定理，存在 $\xi\in(x_1,x_2)$ 使
+\[
+  f(x_2)-f(x_1)=f'(\xi)(x_2-x_1).
+\]
+由 $f'(\xi)>0$ 及 $x_2-x_1>0$ 得 $f(x_2)>f(x_1)$，故 $f$ 在 $I$ 上严格增加。
+\end{proof}
+
+\begin{example}[用中值定理证明不等式]\label{ex:ch08-lagrange-ineq}
+证明：当 $x>0$ 时，
+\[
+  \frac{x}{1+x}<\ln(1+x)<x .
+\]
+\end{example}
+\begin{solution}
+对 $f(t)=\ln(1+t)$ 在 $[0,x]$ 上应用拉格朗日中值定理。$f$ 在 $[0,x]$ 上连续、在 $(0,x)$ 内可导，且 $f'(t)=\dfrac{1}{1+t}$，于是存在 $\xi\in(0,x)$ 使
+\[
+  \ln(1+x)-\ln1=\frac{1}{1+\xi}\,x ,
+\]
+即 $\ln(1+x)=\dfrac{x}{1+\xi}$。由 $0<\xi<x$ 得 $1<1+\xi<1+x$，从而
+\[
+  \frac{1}{1+x}<\frac{1}{1+\xi}<1 .
+\]
+三边同乘正数 $x$，即得
+\[
+  \frac{x}{1+x}<\ln(1+x)<x .
+\]
+\end{solution}
+
+\begin{example}[用中值定理证明恒等式]\label{ex:ch08-arctan}
+证明：对一切实数 $x$，
+\[
+  \arctan x+\arccot x=\frac{\pi}{2}.
+\]
+\end{example}
+\begin{solution}
+令 $F(x)=\arctan x+\arccot x$。由求导公式
+\[
+  (\arctan x)'=\frac{1}{1+x^2},\qquad
+  (\arccot x)'=-\frac{1}{1+x^2},
+\]
+得 $F'(x)=0$ 对一切 $x\in\R$ 成立。由于 $\R$ 是区间，由推论~\ref{cor:ch08-constant}，$F$ 在 $\R$ 上恒为常数。取 $x=1$，得
+\[
+  F(1)=\arctan1+\arccot1=\frac{\pi}{4}+\frac{\pi}{4}=\frac{\pi}{2},
+\]
+故 $F(x)\equiv\dfrac{\pi}{2}$。
+\end{solution}
+
+\subsection{柯西中值定理}
+
+拉格朗日定理还可以进一步推广。如果对两个函数分别使用拉格朗日定理，得到的只是两个彼此独立的等式；柯西中值定理的巧妙之处在于把两个函数“对齐”在同一个中间点上，从而使函数之比与导数之比发生联系。
+
+\begin{theorem}[柯西中值定理]\label{thm:ch08-cauchy}
+设函数 $f,g$ 在闭区间 $[a,b]$ 上连续，在开区间 $(a,b)$ 内可导，且 $g'(x)\ne0$ 对一切 $x\in(a,b)$ 成立。则至少存在一点 $\xi\in(a,b)$，使得
+\begin{equation}\label{eq:ch08-cauchy}
+  \frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(\xi)}{g'(\xi)} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+首先 $g(b)\ne g(a)$：否则 $g$ 在 $[a,b]$ 上满足罗尔定理的条件，存在 $\eta\in(a,b)$ 使 $g'(\eta)=0$，与 $g'(x)\ne0$ 矛盾。因此式~\eqref{eq:ch08-cauchy} 的分母不为零。
+
+构造辅助函数
+\[
+  F(x)=f(x)-f(a)-\frac{f(b)-f(a)}{g(b)-g(a)}\bigl[g(x)-g(a)\bigr].
+\]
+则 $F$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且
+\[
+  F(a)=0,\qquad
+  F(b)=f(b)-f(a)-\frac{f(b)-f(a)}{g(b)-g(a)}\bigl[g(b)-g(a)\bigr]=0 .
+\]
+由罗尔定理，存在 $\xi\in(a,b)$ 使 $F'(\xi)=0$。而
+\[
+  F'(x)=f'(x)-\frac{f(b)-f(a)}{g(b)-g(a)}\,g'(x),
+\]
+故
+\[
+  0=F'(\xi)=f'(\xi)-\frac{f(b)-f(a)}{g(b)-g(a)}\,g'(\xi).
+\]
+由 $g'(\xi)\ne0$，两边同除以 $g'(\xi)$ 并移项，即得式~\eqref{eq:ch08-cauchy}。
+\end{proof}
+
+在柯西中值定理中取 $g(x)=x$，则 $g'(x)=1$、$g(b)-g(a)=b-a$，式~\eqref{eq:ch08-cauchy} 立刻化为拉格朗日公式~\eqref{eq:ch08-lagrange}，可见拉格朗日定理是柯西定理的特例。
+
+需要特别强调的是，式~\eqref{eq:ch08-cauchy} 中的 $\xi$ 是\keyword{同一个点}。若把分子与分母分别用拉格朗日定理，只能得到
+\[
+  \frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(\xi_1)}{g'(\xi_2)},
+\]
+其中 $\xi_1$ 与 $\xi_2$ 一般并不相同，因此这种做法不能给出柯西中值定理的结论。
+
+\begin{example}[用柯西中值定理证明等式]\label{ex:ch08-cauchy}
+设 $f$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，其中 $0<a<b$。证明：存在 $\xi\in(a,b)$，使得
+\[
+  f(b)-f(a)=\xi f'(\xi)\ln\frac{b}{a} .
+\]
+\end{example}
+\begin{solution}
+取 $g(x)=\ln x$。则 $g$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且
+\[
+  g'(x)=\frac1x\ne0,\qquad g(b)-g(a)=\ln\frac{b}{a}\ne0 .
+\]
+由柯西中值定理，存在 $\xi\in(a,b)$ 使
+\[
+  \frac{f(b)-f(a)}{\ln\frac{b}{a}}
+  =\frac{f'(\xi)}{\frac{1}{\xi}}=\xi f'(\xi),
+\]
+两边同乘 $\ln\dfrac{b}{a}$ 即得所需等式。
+\end{solution}
+
+\begin{tip}[怎样构造辅助函数]\label{tip:ch08-auxiliary}
+中值定理的证明几乎都要“造”一个辅助函数，使它在区间两端取值相等，从而可以用罗尔定理。辅助函数通常有两种来源：一是几何直观，例如拉格朗日定理中“曲线减去弦”的 $\varphi(x)$；二是把要证的结论“反推”出来，例如要证 $f'(\xi)+f(\xi)=0$，可尝试令 $F(x)=\ee^{x}f(x)$，因为 $F'(x)=\ee^{x}\bigl[f'(x)+f(x)\bigr]$。常用的搭配是：$f'+f$ 配 $\ee^{x}$，$f'-f$ 配 $\ee^{-x}$，$f'+\lambda f$ 配 $\ee^{\lambda x}$，而形如 $f'g-fg'$ 的式子则配 $\dfrac{f}{g}$。
+\end{tip}
+
+\subsection{三个中值定理的关系}
+
+费马引理、罗尔定理、拉格朗日中值定理与柯西中值定理之间存在清晰的逻辑关系，可以用图~\ref{fig:ch08-mvt-relations} 表示。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      >=Stealth,
+      box/.style={draw=accent,fill=accentlight,rounded corners=2.5pt,
+                  text width=4.6cm,align=center,font=\small,inner sep=4pt},
+      mbox/.style={draw=accent,fill=accentlight,rounded corners=2.5pt,
+                   text width=3.2cm,align=center,font=\small,inner sep=4pt},
+      side/.style={draw=accentdark,dashed,fill=white,rounded corners=2.5pt,
+                   text width=2.6cm,align=center,font=\scriptsize,inner sep=3pt},
+      arr/.style={->,thick,accent},
+      darr/.style={->,thick,accent!60,dashed},
+    ]
+    \node[box] (cauchy) at (0,5.7)
+      {\textbf{柯西中值定理}\\[2pt]$\dfrac{f(b)-f(a)}{g(b)-g(a)}=\dfrac{f'(\xi)}{g'(\xi)}$};
+    \node[box] (lag) at (0,3.8)
+      {\textbf{拉格朗日中值定理}\\[2pt]$f(b)-f(a)=f'(\xi)(b-a)$};
+    \node[box] (rolle) at (0,1.9)
+      {\textbf{罗尔定理}\\[2pt]$f(a)=f(b)\Rightarrow f'(\xi)=0$};
+    \node[mbox] (fermat) at (-6.2,1.9)
+      {\textbf{费马引理}\\[2pt]极值点处 $f'(\xi)=0$};
+    \node[side] (lhop) at (5.4,5.7) {洛必达法则\\（第 8.2 节）};
+    \node[side] (taylor) at (5.4,3.8) {泰勒公式\\（第 8.3 节）};
+    \draw[arr] (cauchy.south) -- node[right,font=\footnotesize]{取 $g(x)=x$} (lag.north);
+    \draw[arr] (lag.south) -- node[right,font=\footnotesize]{取 $f(a)=f(b)$} (rolle.north);
+    \draw[arr] (fermat.east) -- node[above,font=\scriptsize]{最值定理} (rolle.west);
+    \draw[darr] (cauchy.east) -- (lhop.west);
+    \draw[darr] (cauchy.east) -- (taylor.west);
+  \end{tikzpicture}
+  \caption{三个中值定理的逻辑关系：自上而下是逐步特殊化，自下而上是证明依据}
+  \label{fig:ch08-mvt-relations}
+\end{figure}
+
+由图~\ref{fig:ch08-mvt-relations} 可以看出这些定理之间的逻辑关系。自上而下看：在柯西中值定理中取 $g(x)=x$ 便得到拉格朗日中值定理；在拉格朗日中值定理中再加上条件 $f(a)=f(b)$ 便得到罗尔定理。自下而上看，证明的方向恰好相反：罗尔定理的证明用了闭区间上连续函数的最值定理与费马引理；而拉格朗日定理与柯西中值定理的证明都归结为构造辅助函数，再用罗尔定理。因此费马引理是全部理论的基石，而“构造辅助函数以应用罗尔定理”则是证明中值定理的统一方法。
+
+使用中值定理时还应注意三点。第一，定理只断言中间点 $\xi$ 的存在性，既没有指出它的位置，也不保证唯一。第二，条件不可减弱：区间上的连续性、开区间内的可导性以及端点值相等（对罗尔定理而言），任何一个不满足都可能使命题失效，注~\ref{rem:ch08-rolle-cond} 已逐一说明。第三，洛必达法则与泰勒公式的证明都以中值定理为依据，这正是中值定理成为导数应用基础的原因。
+
+\begin{history}[中值定理的历史]\label{his:ch08-mvt}
+微分中值定理的雏形可以追溯到费马 1637 年研究极大、极小值时的方法，不过当时还没有极限与导数的严格概念。1691 年，法国数学家罗尔（M.~Rolle）在讨论多项式方程根的位置时给出了一个命题，其结论相当于今天的罗尔定理。1797 年，拉格朗日在《解析函数论》中把函数展开成幂级数，并把“函数的增量等于某点导数与自变量增量之积”作为基本命题。1823 年，柯西在《无穷小计算概论》中给出了今日通用的形式，并第一次用严格的方法把这三个定理统一起来。今天教材中的证明——先用最值定理与费马引理证明罗尔定理，再用辅助函数逐步推广——正是柯西时代确立的思路。
+\end{history}
+
+\section{洛必达法则}\label{sec:ch08-lhopital}
+
+在极限一章中，我们曾用恒等变形或夹逼准则计算过一些未定式的极限。若当 $x\to a$ 时 $f(x)\to0$ 且 $g(x)\to0$，则比值 $f(x)/g(x)$ 的极限不能由商的极限运算法则确定，称它为 $\dfrac00$ 型未定式；类似地，当分子、分母都趋于无穷大时，称 $\dfrac{\infty}{\infty}$ 型未定式。对这两类未定式，中值定理提供了一个统一的、可以机械执行的方法——洛必达法则。
+
+\subsection{$0/0$ 型与 $\infty/\infty$ 型}
+
+洛必达法则的核心思想是：在未定式中，函数之比的极限可以用导数之比的极限来代替。这一想法正是柯西中值定理的推论。
+
+\begin{theorem}[洛必达法则：$\dfrac00$ 型]\label{thm:ch08-lhopital-00}
+设函数 $f,g$ 在点 $a$ 的某去心邻域内可导，且 $g'(x)\ne0$；又
+\[
+  \lim_{x\to a}f(x)=0,\qquad \lim_{x\to a}g(x)=0 .
+\]
+若 $\dlim_{x\to a}\dfrac{f'(x)}{g'(x)}=A$（$A$ 为有限数或 $\pm\infty$），则
+\begin{equation}\label{eq:ch08-lh00}
+  \dlim_{x\to a}\frac{f(x)}{g(x)}=\dlim_{x\to a}\frac{f'(x)}{g'(x)}=A .
+\end{equation}
+\end{theorem}
+\begin{proof}
+先设 $a$ 为有限数、$A$ 为有限数。在 $a$ 处补充定义 $f(a)=g(a)=0$，则 $f,g$ 在 $a$ 的某邻域内连续。对去心邻域内的任一 $x$，在以 $a$ 与 $x$ 为端点的闭区间上对 $f,g$ 应用柯西中值定理（当 $x>a$ 时用 $[a,x]$，当 $x<a$ 时用 $[x,a]$），存在 $\xi$ 介于 $a$ 与 $x$ 之间，使得
+\[
+  \frac{f(x)-f(a)}{g(x)-g(a)}=\frac{f'(\xi)}{g'(\xi)},
+  \qquad\text{即}\qquad
+  \frac{f(x)}{g(x)}=\frac{f'(\xi)}{g'(\xi)} .
+\]
+对任意 $\eps>0$，由 $\dlim_{t\to a}\dfrac{f'(t)}{g'(t)}=A$，存在 $\delta>0$，使当 $0<|t-a|<\delta$ 时
+\[
+  \left|\frac{f'(t)}{g'(t)}-A\right|<\eps .
+\]
+当 $0<|x-a|<\delta$ 时，$\xi$ 介于 $a$ 与 $x$ 之间，故 $0<|\xi-a|<\delta$，于是
+\[
+  \left|\frac{f(x)}{g(x)}-A\right|
+  =\left|\frac{f'(\xi)}{g'(\xi)}-A\right|<\eps .
+\]
+因此 $\dlim_{x\to a}\dfrac{f(x)}{g(x)}=A$。$A=\pm\infty$ 及 $x\to a^\pm$ 的情形同理可证。若 $a=\pm\infty$，作变量替换 $x=\dfrac1t$ 即可化为 $t\to0$ 的情形，结论不变。
+\end{proof}
+
+当分子、分母同时趋于无穷大时，结论同样成立，但证明要复杂一些：由于 $f(a)$、$g(a)$ 没有意义，不能像上面那样补充定义，而要在 $a$ 附近先固定一个中间点 $y$，再令 $x\to a$。
+
+\begin{theorem}[洛必达法则：$\dfrac{\infty}{\infty}$ 型]\label{thm:ch08-lhopital-inf}
+设函数 $f,g$ 在点 $a$ 的某去心邻域内可导，且 $g'(x)\ne0$；又
+\[
+  \lim_{x\to a}f(x)=\infty,\qquad \lim_{x\to a}g(x)=\infty .
+\]
+若 $\dlim_{x\to a}\dfrac{f'(x)}{g'(x)}=A$（$A$ 为有限数或 $\pm\infty$），则
+\[
+  \dlim_{x\to a}\frac{f(x)}{g(x)}=A .
+\]
+\end{theorem}
+\begin{proof}
+以 $x\to a^+$、$A$ 为有限数为例，其余情形类似。任给 $\eps>0$，由条件，存在 $\delta_1>0$，使当 $0<|x-a|<\delta_1$ 时
+\[
+  \left|\frac{f'(x)}{g'(x)}-A\right|<\frac{\eps}{2}.
+\]
+取定 $y\in(a,a+\delta_1)$。对满足 $a<x<y$ 的 $x$，在 $[x,y]$ 上对 $f,g$ 应用柯西中值定理，存在 $\xi\in(x,y)$ 使
+\[
+  \frac{f(x)-f(y)}{g(x)-g(y)}=\frac{f'(\xi)}{g'(\xi)} .
+\]
+由于 $a<\xi<a+\delta_1$，上式右端与 $A$ 的差小于 $\dfrac{\eps}{2}$。又由 $g(x)\to\infty$ 可知，当 $x\to a^+$ 时
+\[
+  \frac{g(x)-g(y)}{g(x)}\to1,\qquad \frac{f(y)}{g(x)}\to0 .
+\]
+于是
+\[
+  \frac{f(x)}{g(x)}
+  =\frac{f(x)-f(y)}{g(x)-g(y)}\cdot\frac{g(x)-g(y)}{g(x)}+\frac{f(y)}{g(x)}
+  \longrightarrow A\cdot1+0=A ,
+\]
+即 $\dlim_{x\to a^+}\dfrac{f(x)}{g(x)}=A$。$x\to a^-$ 与 $a=\pm\infty$ 的情形同理。
+\end{proof}
+
+\begin{example}[$\dfrac00$ 型]\label{ex:ch08-lh-00}
+求下列极限：（1）$\dlim_{x\to0}\dfrac{\ee^{x}-1-x}{x^2}$；（2）$\dlim_{x\to0}\dfrac{x-\sin x}{x^3}$。
+\end{example}
+\begin{solution}
+（1）当 $x\to0$ 时分子、分母都趋于零，满足洛必达法则的条件。连续使用两次：
+\[
+  \lim_{x\to0}\frac{\ee^{x}-1-x}{x^2}
+  =\lim_{x\to0}\frac{\ee^{x}-1}{2x}
+  =\lim_{x\to0}\frac{\ee^{x}}{2}
+  =\frac12 .
+\]
+每用一次之前都应检查是否仍是 $\dfrac00$ 型：第二个等号前分子 $\ee^{x}-1\to0$、分母 $2x\to0$，仍是 $\dfrac00$ 型；而第三个等号前分子 $\ee^{x}\to1$、分母 $2\to2$，已经不是未定式，不能再求导。
+
+（2）
+\[
+  \lim_{x\to0}\frac{x-\sin x}{x^3}
+  =\lim_{x\to0}\frac{1-\cos x}{3x^2}
+  =\lim_{x\to0}\frac{\sin x}{6x}
+  =\frac16 .
+\]
+\end{solution}
+
+\begin{example}[$\dfrac{\infty}{\infty}$ 型]\label{ex:ch08-lh-inf}
+求 $\dlim_{x\to+\infty}\dfrac{\ln x}{x}$ 与 $\dlim_{x\to+\infty}\dfrac{x^n}{\ee^{x}}$，其中 $n$ 为正整数。
+\end{example}
+\begin{solution}
+两个极限都是 $\dfrac{\infty}{\infty}$ 型。
+
+（1）$\dlim_{x\to+\infty}\dfrac{\ln x}{x}=\dlim_{x\to+\infty}\dfrac{1/x}{1}=0$。
+
+（2）连续使用 $n$ 次洛必达法则，每一步都是 $\dfrac{\infty}{\infty}$ 型：
+\[
+  \lim_{x\to+\infty}\frac{x^n}{\ee^{x}}
+  =\lim_{x\to+\infty}\frac{nx^{n-1}}{\ee^{x}}
+  =\lim_{x\to+\infty}\frac{n(n-1)x^{n-2}}{\ee^{x}}
+  =\cdots
+  =\lim_{x\to+\infty}\frac{n!}{\ee^{x}}=0 .
+\]
+这两个结论说明：当 $x\to+\infty$ 时，$\ee^{x}$ 比任何多项式都增长得快，而 $\ln x$ 比 $x$ 增长得慢。
+\end{solution}
+
+\subsection{其他类型的未定式}
+
+除 $\dfrac00$ 型与 $\dfrac{\infty}{\infty}$ 型外，常见的未定式还有 $0\cdot\infty$ 型、$\infty-\infty$ 型、$1^\infty$ 型、$0^0$ 型与 $\infty^0$ 型。它们都可以通过恒等变形转化为前两种基本类型，具体的转化方法见表~\ref{tab:ch08-indeterminate}。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{未定式的类型与转化方法}
+  \label{tab:ch08-indeterminate}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    类型 & 形式 & 转化方法 \\
+    \midrule
+    $\dfrac00$ 型 & $f\to0,\ g\to0$ & 直接使用洛必达法则 \\
+    $\dfrac{\infty}{\infty}$ 型 & $f\to\infty,\ g\to\infty$ & 直接使用洛必达法则 \\
+    $0\cdot\infty$ 型 & $f\to0,\ g\to\infty$ & $fg=\dfrac{f}{1/g}$ 或 $fg=\dfrac{g}{1/f}$ \\
+    $\infty-\infty$ 型 & $f\to+\infty,\ g\to+\infty$ & 通分或有理化，化为 $\dfrac00$ 型 \\
+    $1^\infty$ 型 & $f\to1,\ g\to\infty$ & 取对数：$f^{g}=\ee^{g\ln f}$ \\
+    $0^0$ 型 & $f\to0^+,\ g\to0$ & 取对数：$f^{g}=\ee^{g\ln f}$ \\
+    $\infty^0$ 型 & $f\to\infty,\ g\to0$ & 取对数：$f^{g}=\ee^{g\ln f}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+对 $\infty-\infty$ 型，先通分或有理化，把它化为 $\dfrac00$ 型。例如
+\[
+  \lim_{x\to0}\left(\frac{1}{\sin x}-\frac{1}{x}\right)
+  =\lim_{x\to0}\frac{x-\sin x}{x\sin x}
+  =\lim_{x\to0}\frac{x-\sin x}{x^2}\cdot\lim_{x\to0}\frac{x}{\sin x}
+  =0\cdot1=0,
+\]
+这里第一个因子可用洛必达法则求得为 $0$，第二个因子由 $\dfrac{\sin x}{x}\to1$ 得到。
+
+对幂指函数 $f(x)^{g(x)}$，总可以写成
+\[
+  f(x)^{g(x)}=\ee^{g(x)\ln f(x)},
+\]
+于是求 $f^{g}$ 的极限就归结为求 $g\ln f$ 的极限，而后者通常是 $0\cdot\infty$ 型；又由于指数函数连续，可以在求得 $g\ln f$ 的极限 $L$ 之后，直接写出 $\dlim f^{g}=\ee^{L}$。
+
+\begin{example}[$0\cdot\infty$ 型]\label{ex:ch08-lh-0inf}
+求 $\dlim_{x\to0^+}x\ln x$。
+\end{example}
+\begin{solution}
+这是 $0\cdot\infty$ 型未定式。把 $x\ln x$ 写成 $\dfrac{\ln x}{1/x}$，便化为 $\dfrac{\infty}{\infty}$ 型：
+\[
+  \lim_{x\to0^+}x\ln x
+  =\lim_{x\to0^+}\frac{\ln x}{1/x}
+  =\lim_{x\to0^+}\frac{1/x}{-1/x^2}
+  =\lim_{x\to0^+}(-x)=0 .
+\]
+这里必须把 $x$ 放到分母上。若改写成 $\dfrac{x}{1/\ln x}$，得到的是 $\dfrac00$ 型，求导后反而更复杂。
+\end{solution}
+
+\begin{example}[$0^0$ 型]\label{ex:ch08-lh-00pow}
+求 $\dlim_{x\to0^+}x^{x}$。
+\end{example}
+\begin{solution}
+这是 $0^0$ 型未定式。把幂指函数写成指数形式：
+\[
+  x^{x}=\ee^{x\ln x}.
+\]
+由例~\ref{ex:ch08-lh-0inf}，$\dlim_{x\to0^+}x\ln x=0$。由于指数函数连续，
+\[
+  \lim_{x\to0^+}x^{x}
+  =\ee^{\lim_{x\to0^+}x\ln x}
+  =\ee^{0}=1 .
+\]
+\end{solution}
+
+\begin{example}[$1^\infty$ 型]\label{ex:ch08-lh-1inf}
+求 $\dlim_{x\to0}(1+x)^{1/x}$。
+\end{example}
+\begin{solution}
+这是 $1^\infty$ 型未定式。记 $y=(1+x)^{1/x}$，两边取对数，并利用洛必达法则：
+\[
+  \lim_{x\to0}\ln y
+  =\lim_{x\to0}\frac{\ln(1+x)}{x}
+  =\lim_{x\to0}\frac{\frac{1}{1+x}}{1}=1 .
+\]
+由指数函数的连续性，
+\[
+  \lim_{x\to0}(1+x)^{1/x}
+  =\ee^{\lim\limits_{x\to0}\ln y}
+  =\ee^{1}=\ee .
+\]
+\end{solution}
+
+\subsection{使用条件与常见错误}
+
+洛必达法则虽然好用，但它是有条件的；条件不满足时，法则不能使用，甚至可能给出荒谬的结果。
+
+\begin{pitfall}[不验证条件就硬用洛必达法则]\label{pit:ch08-lh-cond}
+使用洛必达法则之前必须逐条检查：（1）是否为 $\dfrac00$ 型或 $\dfrac{\infty}{\infty}$ 型；（2）在去心邻域内 $f,g$ 是否可导且 $g'(x)\ne0$；（3）导数之比的极限是否存在。最常见的有两类错误。第一类是\keyword{对非未定式硬用}：例如 $\dlim_{x\to0}\dfrac{x+1}{x+2}$ 的分子、分母分别趋于 $1$、$2$，本来就有极限 $\dfrac12$；若硬用洛必达法则，会得到 $\dlim_{x\to0}\dfrac{1}{1}=1$，与正确结果截然不同。第二类是\keyword{忽略条件（3）}：导数之比的极限不存在时，法则失效，但这并不意味着原极限不存在。例如 $\dlim_{x\to\pm\infty}\dfrac{x+\sin x}{x}$ 是 $\dfrac{\infty}{\infty}$ 型，求导后得到 $1+\cos x$，其极限不存在，但原极限显然是 $1$。
+\end{pitfall}
+
+\begin{pitfall}[循环论证与滥用等价无穷小]\label{pit:ch08-lh-circular}
+用洛必达法则“证明”$\dlim_{x\to0}\dfrac{\sin x}{x}=1$ 是\keyword{循环论证}：这个极限本身正是推导 $(\sin x)'=\cos x$ 的基础，而使用洛必达法则又需要以导数公式为前提。另外，在加减法中随意用等价无穷小替换也会出错。例如求 $\dlim_{x\to0}\dfrac{\tan x-\sin x}{x^3}$，若把分子中的 $\tan x$ 与 $\sin x$ 都换成 $x$，会得到 $0$；但正确的做法是先提取公因子：
+\[
+  \tan x-\sin x=\sin x\left(\frac{1}{\cos x}-1\right)
+  =\frac{\sin x\,(1-\cos x)}{\cos x}
+  \sim\frac{x\cdot\frac{x^2}{2}}{1}=\frac{x^3}{2},
+\]
+故极限为 $\dfrac12$。可见等价无穷小替换只能用于\keyword{整个乘积因子}，不能随意替换加减法中的项。
+\end{pitfall}
+
+\begin{history}[洛必达法则的由来]\label{his:ch08-lhopital}
+洛必达法则并非洛必达（G.~F.~A.~de~l'Hôpital，1661—1704）本人发现。1694 年，瑞士数学家约翰·伯努利（Johann Bernoulli）把自己关于未定式的研究以合同的形式卖给了洛必达侯爵，洛必达随后在 1696 年出版的《无穷小分析》中首次公布了这一法则。伯努利在洛必达去世后曾公开主张这一成果应归功于自己，这段公案至今仍为数学史家所讨论。今天通用的名称“洛必达法则”只是为了纪念这部教科书，而法则本身的思想——用导数之比的极限代替函数之比的极限——已经成为微积分中最常用的工具之一。
+\end{history}
+
+\section{泰勒公式}\label{sec:ch08-taylor}
+
+微分用一次多项式（切线）近似函数，误差是比 $\Delta x$ 高阶的无穷小；如果希望得到更高精度的近似，自然会想到用二次、三次乃至 $n$ 次多项式来代替切线。泰勒公式正是这一想法的实现：它把函数在一点处的全部高阶导数信息打包进一个多项式，使该多项式在这一点附近尽可能地贴近原来的函数。因此，泰勒公式可以看作“以直代曲”思想的高阶版本，也是微分学中最精细的局部逼近工具。
+
+\subsection{泰勒多项式}
+
+设函数 $f$ 在点 $x_0$ 处 $n$ 阶可导。我们希望找一个次数不超过 $n$ 的多项式 $P_n(x)$，使它在 $x_0$ 处不仅与 $f$ 有相同的函数值，而且有相同的直到 $n$ 阶的导数值。逐阶匹配条件 $P_n^{(k)}(x_0)=f^{(k)}(x_0)$，即可确定全部系数。
+
+\begin{definition}[泰勒多项式]\label{def:ch08-taylorpoly}
+设函数 $f$ 在点 $x_0$ 处 $n$ 阶可导。称
+\begin{equation}\label{eq:ch08-poly}
+  P_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k ,
+\end{equation}
+即
+\[
+  P_n(x)=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(x_0)}{2!}(x-x_0)^2
+  +\cdots+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n ,
+\]
+为 $f$ 在点 $x_0$ 处的\term{$n$ 次泰勒多项式}。当 $x_0=0$ 时，相应的多项式称为\term{$n$ 次麦克劳林多项式}。
+\end{definition}
+
+由定义直接验证可知 $P_n^{(k)}(x_0)=f^{(k)}(x_0)$（$k=0,1,\ldots,n$），即泰勒多项式在 $x_0$ 处与 $f$ 有相同的函数值和相同的直到 $n$ 阶的导数值。可以证明，这样的多项式是唯一的。
+
+\begin{remark}[泰勒多项式的唯一性]\label{rem:ch08-taylorunique}
+设 $f$ 在 $x_0$ 处 $n$ 阶可导。若存在多项式
+\[
+  Q(x)=a_0+a_1(x-x_0)+\cdots+a_n(x-x_0)^n
+\]
+使得 $f(x)=Q(x)+o\bigl((x-x_0)^n\bigr)\ (x\to x_0)$，则
+\[
+  a_k=\frac{f^{(k)}(x_0)}{k!},\qquad k=0,1,\ldots,n,
+\]
+从而 $Q(x)$ 就是 $f$ 的 $n$ 次泰勒多项式。事实上，令 $x\to x_0$ 得 $a_0=f(x_0)$；再在两边减去 $a_0$、除以 $x-x_0$ 后令 $x\to x_0$，得 $a_1=f'(x_0)$；如此逐次进行即可得到一般情形。这一唯一性在求极限时非常有用：只要把函数写成“多项式加高阶无穷小”的形式，多项式的系数就一定是泰勒系数。
+\end{remark}
+
+当用 $P_n(x)$ 近似 $f(x)$ 时，记误差为 $R_n(x)=f(x)-P_n(x)$，称为\term{余项}。显然，$f(x)=P_n(x)+R_n(x)$。余项的不同表达方式对应着不同的泰勒公式，其中最重要的是佩亚诺余项与拉格朗日余项。
+
+\subsection{佩亚诺余项与拉格朗日余项}
+
+\begin{theorem}[带佩亚诺余项的泰勒公式]\label{thm:ch08-peano}
+设函数 $f$ 在点 $x_0$ 的某邻域内有 $n$ 阶导数，则当 $x\to x_0$ 时
+\begin{equation}\label{eq:ch08-peano}
+  f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+o\bigl((x-x_0)^n\bigr).
+\end{equation}
+\end{theorem}
+\begin{proof}
+记 $R(x)=f(x)-P_n(x)$。由 $P_n$ 的构造，$P_n^{(k)}(x_0)=f^{(k)}(x_0)$（$k=0,1,\ldots,n$），因此
+\[
+  R^{(k)}(x_0)=0,\qquad k=0,1,\ldots,n .
+\]
+于是当 $x\to x_0$ 时，比值 $\dfrac{R(x)}{(x-x_0)^n}$ 是 $\dfrac00$ 型，且分子、分母在 $x_0$ 的去心邻域内满足洛必达法则的条件。连续使用洛必达法则 $n-1$ 次，得
+\[
+  \lim_{x\to x_0}\frac{R(x)}{(x-x_0)^n}
+  =\lim_{x\to x_0}\frac{R'(x)}{n(x-x_0)^{n-1}}
+  =\cdots
+  =\lim_{x\to x_0}\frac{R^{(n-1)}(x)}{n!\,(x-x_0)} .
+\]
+由 $R^{(n-1)}(x_0)=0$，上式右端正是 $R^{(n-1)}$ 在 $x_0$ 处导数的定义式：
+\[
+  \lim_{x\to x_0}\frac{R^{(n-1)}(x)-R^{(n-1)}(x_0)}{x-x_0}=R^{(n)}(x_0)=0 .
+\]
+故 $R(x)=o\bigl((x-x_0)^n\bigr)$，即式~\eqref{eq:ch08-peano} 成立。
+\end{proof}
+
+佩亚诺余项只说明余项是比 $(x-x_0)^n$ 高阶的无穷小，它适合用来求极限，却无法用来估计误差。若要给出误差的具体大小，就需要拉格朗日余项。
+
+\begin{theorem}[带拉格朗日余项的泰勒公式]\label{thm:ch08-taylorlag}
+设函数 $f$ 在包含 $x_0$ 的开区间 $I$ 内有 $n+1$ 阶导数。则对任意 $x\in I$、$x\ne x_0$，存在 $\xi$ 介于 $x_0$ 与 $x$ 之间，使得
+\begin{equation}\label{eq:ch08-taylorlag}
+  f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
+  +\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+固定 $x\in I$、$x\ne x_0$，令
+\[
+  G(t)=f(x)-\sum_{k=0}^{n}\frac{f^{(k)}(t)}{k!}(x-t)^k,
+  \qquad H(t)=(x-t)^{n+1},\qquad t\in I .
+\]
+则 $G,H$ 在 $I$ 内可导，且 $G(x)=H(x)=0$。求导时，级数中相邻两项的导数相互抵消，只剩
+\[
+  G'(t)=-\frac{f^{(n+1)}(t)}{n!}(x-t)^n,
+  \qquad H'(t)=-(n+1)(x-t)^n .
+\]
+（单独的 $f(x)$ 的导数为零；级数中第 $k$ 项求导产生的两部分，分别与第 $k+1$ 项、第 $k-1$ 项的部分相消。）
+
+在以 $x_0$ 与 $x$ 为端点的区间上对 $G,H$ 应用柯西中值定理，存在 $\xi$ 介于 $x_0$ 与 $x$ 之间，使得
+\[
+  \frac{G(x_0)-G(x)}{H(x_0)-H(x)}=\frac{G'(\xi)}{H'(\xi)} .
+\]
+由于 $G(x)=H(x)=0$，左端等于 $\dfrac{G(x_0)}{H(x_0)}$，而
+\[
+  G(x_0)=f(x)-P_n(x)=R_n(x),\qquad H(x_0)=(x-x_0)^{n+1}.
+\]
+又
+\[
+  \frac{G'(\xi)}{H'(\xi)}
+  =\frac{-\dfrac{f^{(n+1)}(\xi)}{n!}(x-\xi)^n}{-(n+1)(x-\xi)^n}
+  =\frac{f^{(n+1)}(\xi)}{(n+1)!} .
+\]
+代入即得
+\[
+  \frac{R_n(x)}{(x-x_0)^{n+1}}=\frac{f^{(n+1)}(\xi)}{(n+1)!},
+\]
+即式~\eqref{eq:ch08-taylorlag} 成立。
+\end{proof}
+
+\begin{remark}[两种余项的用途]\label{rem:ch08-remainder}
+佩亚诺余项是\keyword{局部}估计：它只刻画 $x\to x_0$ 时余项的阶，条件是 $f$ 在 $x_0$ 处 $n$ 阶可导，适合用来求极限、比较无穷小的阶。拉格朗日余项是\keyword{整体}估计：它给出了余项的显式表达式，条件要求 $f$ 在区间内有 $n+1$ 阶导数，适合用来作近似计算、估计误差与证明不等式。两者各司其职，不能互相替代。
+\end{remark}
+
+泰勒公式的最简单情形 $n=1$ 就是拉格朗日中值定理。事实上，在式~\eqref{eq:ch08-taylorlag} 中取 $n=0$，得
+\[
+  f(x)=f(x_0)+f'(\xi)(x-x_0),
+\]
+这正是拉格朗日公式~\eqref{eq:ch08-lagrange}。由此可见，泰勒公式是拉格朗日中值定理的高阶推广，而拉格朗日余项正是这一推广中的“中值”部分。
+
+取 $x_0=0$，泰勒公式便成为麦克劳林公式。常用初等函数的麦克劳林公式列于表~\ref{tab:ch08-maclaurin} 中，其中 $\dbinom{\alpha}{k}=\dfrac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}$。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{常用函数的麦克劳林公式（$x\to0$，$m,n$ 为正整数，$\alpha$ 为实数）}
+  \label{tab:ch08-maclaurin}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    函数 & 带佩亚诺余项的麦克劳林公式 \\
+    \midrule
+    $\ee^{x}$ & $1+x+\dfrac{x^2}{2!}+\cdots+\dfrac{x^n}{n!}+o(x^n)$ \\
+    $\sin x$ & $x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\cdots+(-1)^{m-1}\dfrac{x^{2m-1}}{(2m-1)!}+o(x^{2m-1})$ \\
+    $\cos x$ & $1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\cdots+(-1)^{m}\dfrac{x^{2m}}{(2m)!}+o(x^{2m})$ \\
+    $\ln(1+x)$ & $x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\cdots+(-1)^{n-1}\dfrac{x^n}{n}+o(x^n)$ \\
+    $(1+x)^{\alpha}$ & $1+\alpha x+\dbinom{\alpha}{2}x^2+\cdots+\dbinom{\alpha}{n}x^n+o(x^n)$ \\
+    $\arctan x$ & $x-\dfrac{x^3}{3}+\dfrac{x^5}{5}-\cdots+(-1)^{m}\dfrac{x^{2m+1}}{2m+1}+o(x^{2m+1})$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+把这些公式中的 $o(x^n)$ 换成相应的拉格朗日余项，就得到带拉格朗日余项的麦克劳林公式。例如
+\[
+  \ee^{x}=1+x+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!}
+  +\frac{\ee^{\theta x}}{(n+1)!}x^{n+1},\qquad 0<\theta<1,
+\]
+图~\ref{fig:ch08-taylor-sin} 画出了 $\sin x$ 与它的 $1$、$3$、$5$ 次麦克劳林多项式，可以直观地看到：阶数越高，多项式与曲线贴合的范围越大，但在远离原点的地方，多项式最终仍会偏离曲线。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        width=11.6cm,height=6.0cm,
+        axis lines=middle,
+        xlabel={$x$},ylabel={$y$},
+        xmin=-6.4,xmax=6.4,ymin=-2.6,ymax=2.6,
+        samples=220,
+        legend style={at={(0.02,0.98)},anchor=north west,font=\scriptsize,
+                      draw=accent!30,fill=accentlight!50},
+        tick label style={font=\scriptsize},
+        label style={font=\small},
+      ]
+      \addplot[thick,accent,domain=-6.3:6.3] {sin(deg(x))};
+      \addplot[dashed,thmFrame,domain=-3.6:3.6] {x};
+      \addplot[densely dotted,exFrame,domain=-5.2:5.2] {x - x^3/6};
+      \addplot[dashdotted,pitFrame,domain=-6.3:6.3] {x - x^3/6 + x^5/120};
+      \legend{$\sin x$,$T_1(x)=x$,$T_3(x)$,$T_5(x)$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{$\sin x$ 与它的 $1$、$3$、$5$ 次麦克劳林多项式：阶数越高，近似的有效范围越大}
+  \label{fig:ch08-taylor-sin}
+\end{figure}
+
+\subsection{泰勒公式的应用}
+
+泰勒公式的用途主要有三类：求极限、近似计算与误差估计、证明不等式。其共同点是：先用多项式代替函数，再把多项式运算的结果翻译回原问题。
+
+\begin{example}[用泰勒公式求极限]\label{ex:ch08-taylor-limit1}
+求 $\dlim_{x\to0}\dfrac{\cos x-\ee^{-x^2/2}}{x^4}$。
+\end{example}
+\begin{solution}
+由带佩亚诺余项的麦克劳林公式，
+\[
+  \cos x=1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4).
+\]
+在 $\ee^{u}=1+u+\dfrac{u^2}{2}+o(u^2)$ 中令 $u=-\dfrac{x^2}{2}$，得
+\[
+  \ee^{-x^2/2}
+  =1-\frac{x^2}{2}+\frac{1}{2}\cdot\frac{x^4}{4}+o(x^4)
+  =1-\frac{x^2}{2}+\frac{x^4}{8}+o(x^4).
+\]
+两式相减，$x^2$ 项恰好相消：
+\[
+  \cos x-\ee^{-x^2/2}
+  =\left(\frac{1}{24}-\frac18\right)x^4+o(x^4)
+  =-\frac{1}{12}x^4+o(x^4).
+\]
+故
+\[
+  \lim_{x\to0}\frac{\cos x-\ee^{-x^2/2}}{x^4}=-\frac{1}{12}.
+\]
+\end{solution}
+
+\begin{example}[近似计算与误差估计]\label{ex:ch08-taylor-approx}
+用带拉格朗日余项的麦克劳林公式计算 $\ee^{0.1}$ 的近似值，使误差不超过 $10^{-6}$。
+\end{example}
+\begin{solution}
+取 $f(x)=\ee^{x}$、$x_0=0$，则 $f^{(k)}(0)=1$ 对一切 $k$ 成立，带拉格朗日余项的麦克劳林公式为
+\[
+  \ee^{x}=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots+\frac{x^n}{n!}+R_n(x),
+  \qquad R_n(x)=\frac{\ee^{\xi}}{(n+1)!}x^{n+1},
+\]
+其中 $\xi$ 介于 $0$ 与 $x$ 之间。
+
+取 $x=0.1$。若取 $n=4$，则
+\[
+  \left|R_4(0.1)\right|
+  =\frac{\ee^{\xi}}{5!}(0.1)^5
+  <\frac{3}{120}\times10^{-5}
+  =2.5\times10^{-7}<10^{-6},
+\]
+这里用到 $\ee^{\xi}<\ee^{0.1}<3$（因为 $0<\xi<0.1$）。因此只需计算前五项：
+\[
+  \ee^{0.1}\approx 1+0.1+\frac{0.01}{2}+\frac{0.001}{6}+\frac{0.0001}{24}
+  =1.105\,170\,8 .
+\]
+与精确值 $\ee^{0.1}=1.105\,170\,918\ldots$ 相比，实际误差约为 $8.5\times10^{-8}$，符合上面的估计。这说明用四次多项式近似 $\ee^{0.1}$，小数点后六位都是可靠的。
+\end{solution}
+
+\begin{example}[用泰勒公式证明不等式]\label{ex:ch08-taylor-ineq}
+证明：当 $x>0$ 时，
+\[
+  \ee^{x}>1+x+\frac{x^2}{2} .
+\]
+\end{example}
+\begin{solution}
+对 $f(t)=\ee^{t}$ 在 $[0,x]$ 上应用带拉格朗日余项的二阶泰勒公式，
+\[
+  \ee^{x}=1+x+\frac{x^2}{2}+\frac{\ee^{\xi}}{3!}x^3,\qquad 0<\xi<x .
+\]
+因为 $\ee^{\xi}>0$ 且 $x^3>0$，所以余项 $\dfrac{\ee^{\xi}}{6}x^3>0$，从而
+\[
+  \ee^{x}>1+x+\frac{x^2}{2} .
+\]
+\end{solution}
+
+\begin{pitfall}[展开的阶数必须足够]\label{pit:ch08-taylor-order}
+用泰勒公式求极限时，分子、分母展开到的阶数必须匹配，并且要保证相减之后最低阶的非零项被保留下来。如果阶数不够，各项可能恰好抵消为零，从而无法确定极限。例如求 $\dlim_{x\to0}\dfrac{\sin x-x}{x^3}$ 时，若只把 $\sin x$ 展开到 $x$ 项，写成 $\sin x=x+o(x^2)$，则分子为 $o(x^2)$，只能断言它比 $x^2$ 高阶，却无法判断它与 $x^3$ 的关系，极限仍然无法确定；必须展开到 $x^3$ 项，即 $\sin x=x-\dfrac{x^3}{6}+o(x^3)$，才能得到正确结果 $-\dfrac16$。一般原则是：分母是 $x$ 的 $n$ 阶无穷小，分子就至少要展开到 $x^n$ 项。
+\end{pitfall}
+
+\begin{tip}[记忆麦克劳林公式的方法]\label{tip:ch08-maclaurin}
+常用展开式不必死记，可以借助微积分的基本关系相互推导：对 $\sin x$ 的展开式逐项求导，即得 $\cos x$ 的展开式；对 $\ln(1+x)$ 的展开式逐项求导，即得 $\dfrac{1}{1+x}=1-x+x^2-\cdots$ 的展开式；把 $\ee^{x}$ 的展开式中的 $x$ 换成 $x\ln a$，即得 $a^{x}$ 的展开式。另外，展开式的结构也可以由函数的奇偶性判断：$\sin x$ 是奇函数，展开式中只出现奇次项；$\cos x$ 是偶函数，展开式中只出现偶次项。记住这些规律，比逐条背诵要可靠得多。
+\end{tip}

@@ -1,0 +1,585 @@
+\chapter{数列的极限}\label{ch:03}
+
+上一章我们用映射的语言重新刻画了函数，并讨论了实数系的基本性质，而这些准备都是为了回答微积分中最基本的问题：当过程无限进行下去时，量究竟“趋向”何处。本章把这一直觉变成可以运算、可以证明的对象，即数列的极限。从刘徽的割圆术到芝诺的“阿基里斯追龟”，古人早已在实践中使用极限，但直到柯西与魏尔斯特拉斯，极限才被 $\eps$-$N$ 语言严格化。我们将先给出极限的定义，再证明收敛数列的基本性质，随后建立四则运算法则、单调有界准则与夹逼准则，并用它们推出第二个重要极限 $\ee$。这些内容既是下一章函数极限与连续性的直接来源，也是级数与积分中一切无限过程论证的模板；学习时请牢记，任何结论都应能回到 $\eps$-$N$ 定义上验证。
+
+
+\begin{objectives}
+  \item 能写出数列的前几项，理解通项与递推关系；
+  \item 会用 $\eps$-$N$ 定义证明数列极限，并估计 $N$；
+  \item 掌握收敛数列的性质、四则法则、单调有界准则与夹逼准则；
+  \item 理解重要极限 $\limn\left(1+\frac1n\right)^n=\ee$ 的单调有界证明与数值意义。
+\end{objectives}
+
+\section{数列的概念}
+
+\begin{definition}[数列]\label{def:ch03-seq}
+设对每个正整数 $n$，按照某一法则都有一个确定的实数 $a_n$ 与之对应，则称按 $n$ 由小到大的次序排成的一列数 $a_1,\,a_2,\,\ldots,\,a_n,\,\ldots$ 为\term{数列}，记作 $\{a_n\}$，其中 $a_n$ 称为该数列的第 $n$ 项，也称作它的\term{通项}。
+\end{definition}
+
+从映射的观点看，数列就是定义在正整数集 $\N^*$ 上的函数 $n\mapsto a_n$，只是自变量取离散值，而我们关心的不是某一项的值，而是 $n$ 无限增大时通项的整体走向。常用表示法有两种：通项公式，如 $a_n=\dfrac1n$、$a_n=(-1)^n$；递推公式，如 $a_1=\sqrt2$，$a_{n+1}=\sqrt{2+a_n}$。
+
+\begin{definition}[有界与单调]\label{def:ch03-bounded}
+设 $\{a_n\}$ 为数列。若存在常数 $M$，使 $a_n\le M$ 对一切正整数 $n$ 成立，则称 $M$ 为 $\{a_n\}$ 的一个\term{上界}；若存在常数 $m$ 使 $a_n\ge m$ 对一切 $n$ 成立，则称 $m$ 为一个\term{下界}。若既有上界又有下界，即存在 $M>0$ 使 $\abs{a_n}\le M$ 对一切 $n$ 成立，则称 $\{a_n\}$ 为\term{有界数列}，否则称为\term{无界数列}。若对一切 $n$ 有 $a_{n+1}\ge a_n$，则称 $\{a_n\}$ \term{单调递增}；若对一切 $n$ 有 $a_{n+1}\le a_n$，则称它\term{单调递减}；两者统称为\term{单调数列}。
+\end{definition}
+
+因此单调递增数列必以 $a_1$ 为下界，单调递减数列必以 $a_1$ 为上界；但单调与有界是两个独立的要求，有界数列未必单调，单调数列也未必有界。
+
+\begin{example}[单调性与有界性]\label{ex:ch03-monobdd}
+讨论数列 $a_n=\dfrac{2n-1}{n+1}$ 的单调性与有界性。
+\end{example}
+
+\begin{solution}
+把通项改写成便于比较的形式：$a_n=\dfrac{2(n+1)-3}{n+1}=2-\dfrac{3}{n+1}$。于是
+\[
+  a_{n+1}-a_n=\frac{3}{n+1}-\frac{3}{n+2}=\frac{3}{(n+1)(n+2)}>0,
+\]
+故 $\{a_n\}$ 严格单调递增。又 $n\ge 1$ 时 $0<\dfrac{3}{n+1}\le\dfrac32$，故 $\dfrac12\le a_n<2$，即 $\{a_n\}$ 有界，$\dfrac12$ 是下界（$n=1$ 时取到），$2$ 是上界（取不到）。
+\end{solution}
+
+\begin{example}[有界但不单调]\label{ex:ch03-alt}
+设 $a_n=(-1)^n\left(1+\dfrac1n\right)$，判断它是否有界、是否单调。
+\end{example}
+
+\begin{solution}
+由 $\abs{a_n}=1+\dfrac1n\le 2$ 知它 $a_n$ 有界。但前几项为 $-2,\,\dfrac32,\,-\dfrac43,\,\dfrac54,\ldots$，符号交替、数值时增时减，故它既非单调递增也非单调递减。
+\end{solution}
+
+\section{数列极限的 \texorpdfstring{$\eps$-$N$}{ε-N} 定义}
+
+数列 $\left\{\dfrac1n\right\}$ 随 $n$ 增大而与 $0$ 越来越接近，且可以小于任何预先指定的正数。但“越来越接近”只是直观描述，无法检验也无法证明。要把极限变成数学对象，必须换一种说法：不描述接近的过程，只要求“任意给定一个精度，总能保证从某一项以后误差不超过这个精度”。
+
+\begin{history}[极限概念的严格化]
+极限思想在芝诺悖论与刘徽的割圆术中都已出现。刘徽用圆内接正多边形逼近圆面积，说“割之弥细，所失弥少，割之又割，以至于不可割，则与圆合体而无所失矣”，这已是朴素的极限观念。但直到 1821 年柯西把极限作为分析学的基本概念，1850 年代魏尔斯特拉斯又用 $\eps$ 与 $N$ 把“无限接近”改写为有限的不等式，极限才真正成为可以严格推理的对象。
+\end{history}
+
+\begin{definition}[数列的极限]\label{def:ch03-lim}
+设 $\{a_n\}$ 为数列，$A$ 为常数。若对任意给定的正数 $\eps$，总存在正整数 $N$，使得当 $n>N$ 时恒有 $\abs{a_n-A}<\eps$，则称数列 $\{a_n\}$ \term{收敛}于 $A$，$A$ 称为它的\term{极限}，记作 $\limn a_n=A$。用逻辑符号完整地写出就是
+\begin{equation}\label{eq:ch03-epsN}
+  \limn a_n=A \iffdef \forall\,\eps>0,\ \ \exists\,N\in\N^*,\ \ \forall\,n>N:\ \ \abs{a_n-A}<\eps .
+\end{equation}
+若不存在这样的常数 $A$，则称 $\{a_n\}$ \term{发散}。
+\end{definition}
+
+这里有三个要点：$\eps$ 是任意给定的，可以要多小有多小；$N$ 依赖于 $\eps$，$\eps$ 变小则 $N$ 通常变大；$N$ 之前的有限项可以完全不满足不等式，定义只约束尾部。因此极限只由数列的尾部决定，改动前有限项不影响收敛性与极限值。
+
+\begin{remark}[几何意义]\label{rem:ch03-geom}
+不等式 $\abs{a_n-A}<\eps$ 等价于 $A-\eps<a_n<A+\eps$，即 $a_n$ 落入点 $A$ 的 $\eps$ 邻域。于是 $\limn a_n=A$ 的几何含义是：无论把 $A$ 的邻域取得多窄，数列中最多只有有限项落在其外，数列的点最终全部聚集在 $A$ 的任意小邻域中，如图~\ref{fig:ch03-epsn} 所示。
+\end{remark}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=0.95]
+    \draw[->,thick] (-0.7,0) -- (10.2,0) node[right] {$x$};
+    \fill[accent!14] (3.4,-0.34) rectangle (6.6,0.34);
+    \draw[accent,thick] (3.4,-0.34) -- (3.4,0.34);
+    \draw[accent,thick] (6.6,-0.34) -- (6.6,0.34);
+    \node[accent,below] at (3.4,-0.42) {$A-\eps$};
+    \node[accent,below] at (6.6,-0.42) {$A+\eps$};
+    \fill[accentdark] (5,0) circle (2.2pt);
+    \node[accentdark] at (5,0.66) {$A$};
+    \fill[pitFrame] (0.6,0) circle (1.9pt);
+    \fill[pitFrame] (8.9,0) circle (1.9pt);
+    \fill[pitFrame] (2.15,0) circle (1.9pt);
+    \node[pitFrame,above] at (0.6,0.08) {$a_1$};
+    \node[pitFrame,below] at (2.15,-0.06) {$a_3$};
+    \node[pitFrame,above] at (8.9,0.08) {$a_2$};
+    \foreach \x in {3.85,4.3,4.75,5.25,5.7,6.15,6.45,4.5,5.95} {
+      \fill[defFrame] (\x,0) circle (1.9pt);
+    }
+    \node[pitFrame,above] at (1.55,0.72) {前有限项可在邻域外};
+    \node[defFrame,above] at (7.6,0.72) {某一项之后全部落入};
+    \draw[->,pitFrame] (1.95,0.55) -- (2.15,0.15);
+    \draw[->,defFrame] (7.9,0.55) -- (7.35,0.12);
+  \end{tikzpicture}
+  \caption{数列收敛于 $A$ 的 $\eps$ 邻域解释：邻域外最多只有有限项}
+  \label{fig:ch03-epsn}
+\end{figure}
+
+\begin{tip}[找 $N$ 的放大技巧]\label{tip:ch03-magnify}
+用定义证明 $\limn a_n=A$ 时，直接解 $\abs{a_n-A}<\eps$ 往往很困难。常用办法是先把误差\keyword{放大}成更简单、且仍趋于零的量，例如化成 $\dfrac{C}{n}$，再令 $\dfrac Cn<\eps$，取 $N=\left[\dfrac C\eps\right]+1$。放大必须朝“更容易解”的方向进行，且放大后的量仍须趋于零，否则得不到结论。
+\end{tip}
+
+\begin{pitfall}[定义使用中的常见错误]\label{pit:ch03-ndef}
+三个常见错误：把“$\exists N$”写成“对一切 $N$”，忘记 $N$ 依赖于 $\eps$ 且只需存在；把 $\abs{a_n-A}<\eps$ 写成 $a_n-A<\eps$ 或 $\le\eps$，漏掉绝对值等于只讨论了一个方向；把“当 $n>N$ 时”与“当 $n\to\infty$ 时”混为一谈。此外 $N$ 不必最小、也不唯一，因此可以放心放大。
+\end{pitfall}
+
+\begin{example}[基本极限]\label{ex:ch03-linvn}
+证明 $\dlim_{n\to\infty}\dfrac1n=0$。
+\end{example}
+
+\begin{solution}
+任给 $\eps>0$，取 $N=\left[\dfrac1\eps\right]+1$，其中 $[x]$ 表示不超过 $x$ 的最大整数。当 $n>N$ 时 $n>\dfrac1\eps$，从而 $\abs{\dfrac1n-0}=\dfrac1n<\eps$。按定义，$\dlim_{n\to\infty}\dfrac1n=0$。
+\end{solution}
+
+\begin{example}[放大法]\label{ex:ch03-ratio}
+证明 $\dlim_{n\to\infty}\dfrac{3n+1}{2n-1}=\dfrac32$。
+\end{example}
+
+\begin{solution}
+任给 $\eps>0$，先估计误差：
+\[
+  \abs{\frac{3n+1}{2n-1}-\frac32}
+  =\abs{\frac{2(3n+1)-3(2n-1)}{2(2n-1)}}=\frac{5}{2(2n-1)} .
+\]
+当 $n\ge 2$ 时 $2n-1>n$，故误差 $<\dfrac{5}{2n}$。取 $N=\left[\dfrac{5}{2\eps}\right]+1$，当 $n>N$ 时 $n>\dfrac{5}{2\eps}$ 且 $n\ge 2$，从而误差 $<\dfrac{5}{2n}<\eps$。按定义极限为 $\dfrac32$。
+\end{solution}
+
+\section{收敛数列的基本性质}
+
+回到定义去找 $N$ 代价太大，本节先建立一批只依赖“收敛”这一前提的性质。
+
+\begin{theorem}[极限的唯一性]\label{thm:ch03-unique}
+若数列 $\{a_n\}$ 收敛，则它的极限唯一。
+\end{theorem}
+
+\begin{proof}
+反证。设 $a_n\to A$ 且 $a_n\to B$，而 $A\ne B$，取 $\eps_0=\dfrac{\abs{A-B}}2>0$。存在 $N_1$，当 $n>N_1$ 时 $\abs{a_n-A}<\eps_0$；存在 $N_2$，当 $n>N_2$ 时 $\abs{a_n-B}<\eps_0$。取 $n>\max\{N_1,N_2\}$，则
+\[
+  \abs{A-B}=\abs{(A-a_n)+(a_n-B)}\le\abs{a_n-A}+\abs{a_n-B}<2\eps_0=\abs{A-B},
+\]
+矛盾，故 $A=B$。
+\end{proof}
+
+\begin{theorem}[收敛数列的有界性]\label{thm:ch03-bounded}
+若数列 $\{a_n\}$ 收敛，则 $\{a_n\}$ 有界。
+\end{theorem}
+
+\begin{proof}
+设 $a_n\to A$。在定义中取 $\eps=1$，存在 $N$，当 $n>N$ 时 $\abs{a_n}\le\abs{a_n-A}+\abs A<1+\abs A$。令
+\[
+  M=\max\bigl\{\abs{a_1},\,\abs{a_2},\,\ldots,\,\abs{a_N},\,1+\abs A\bigr\},
+\]
+则对一切 $n$ 有 $\abs{a_n}\le M$，即 $\{a_n\}$ 有界。
+\end{proof}
+
+\begin{theorem}[保号性]\label{thm:ch03-sign}
+设 $\limn a_n=A$。若 $A>r$，则存在 $N$，当 $n>N$ 时 $a_n>r$；若 $A<r$，则存在 $N$，当 $n>N$ 时 $a_n<r$。特别地，若 $A>0$（或 $A<0$），则当 $n$ 充分大时 $a_n>0$（或 $a_n<0$）。
+\end{theorem}
+
+\begin{proof}
+设 $A>r$，令 $\eps_0=A-r>0$。按定义存在 $N$，当 $n>N$ 时 $A-a_n\le\abs{a_n-A}<\eps_0=A-r$，即 $a_n>r$。$A<r$ 时令 $\eps_0=r-A>0$，同法由 $a_n-A\le\abs{a_n-A}<\eps_0$ 得 $a_n<r$。取 $r=0$ 即得特别情形。
+\end{proof}
+
+\begin{theorem}[保不等式性]\label{thm:ch03-ineq}
+设 $\limn a_n=A$，$\limn b_n=B$，且存在 $N_0$，当 $n>N_0$ 时 $a_n\le b_n$，则 $A\le B$。
+\end{theorem}
+
+\begin{proof}
+反证。若 $A>B$，取 $\eps_0=\dfrac{A-B}{2}>0$。存在 $N_1,N_2$，当 $n>N_1$ 时 $a_n>A-\eps_0=\dfrac{A+B}2$，当 $n>N_2$ 时 $b_n<B+\eps_0=\dfrac{A+B}2$。取 $n>\max\{N_0,N_1,N_2\}$，则 $a_n>\dfrac{A+B}{2}>b_n$，与 $a_n\le b_n$ 矛盾，故 $A\le B$。
+\end{proof}
+
+\begin{pitfall}[不等号不能加严]\label{pit:ch03-ineq}
+保不等式性的结论只能是 $A\le B$。即使对一切 $n$ 有 $a_n<b_n$，也不能推出 $A<B$：取 $a_n=0$、$b_n=\dfrac1n$，恒有 $a_n<b_n$，但两者极限都是 $0$。同样，保号性要求极限严格非零；若 $A=0$，$a_n$ 的符号无法确定，如 $a_n=\dfrac{(-1)^n}{n}$ 收敛于 $0$ 却交替变号。
+\end{pitfall}
+
+\begin{theorem}[子列性质]\label{thm:ch03-subseq}
+设 $\{a_n\}$ 收敛于 $A$，$n_1<n_2<\cdots<n_k<\cdots$ 是严格递增的正整数列，则子列 $\{a_{n_k}\}$ 也收敛于 $A$。
+\end{theorem}
+
+\begin{proof}
+任给 $\eps>0$，存在 $N$，当 $n>N$ 时 $\abs{a_n-A}<\eps$。由 $n_k$ 严格递增可用归纳法得 $n_k\ge k$。取 $K=N$，当 $k>K$ 时 $n_k\ge k>N$，故 $\abs{a_{n_k}-A}<\eps$，即 $a_{n_k}\to A$。
+\end{proof}
+
+\begin{corollary}[子列判别法]\label{cor:ch03-subseq}
+若 $\{a_n\}$ 有两个子列收敛于不同的极限，或有一个子列发散，则 $\{a_n\}$ 发散。
+\end{corollary}
+
+\begin{proof}
+若 $\{a_n\}$ 收敛于 $A$，则它的所有子列都收敛于 $A$，与题设矛盾。
+\end{proof}
+
+\begin{example}[用子列判别发散]\label{ex:ch03-diverge}
+证明数列 $a_n=(-1)^n$ 发散。
+\end{example}
+
+\begin{solution}
+取偶子列 $a_{2k}=1$，它恒等于 $1$，收敛于 $1$；取奇子列 $a_{2k-1}=-1$，它恒等于 $-1$，收敛于 $-1$。两个子列都收敛但极限不同，由推论~\ref{cor:ch03-subseq} 知 $\{a_n\}$ 发散。注意这里不必回到 $\eps$-$N$ 定义去反证。
+\end{solution}
+
+\begin{remark}[有界不是充分条件]\label{rem:ch03-bdd}
+有界性是收敛的必要条件，但不充分：上例中的 $(-1)^n$ 有界却发散，因此“有界”只能用来否定收敛（无界必发散，这是定理~\ref{thm:ch03-bounded} 的逆否命题），要肯定收敛还需别的条件，这正是下一节两个准则要解决的问题。
+\end{remark}
+
+\begin{example}[绝对值与极限]\label{ex:ch03-abs}
+设 $\limn a_n=A$，证明 $\limn\abs{a_n}=\abs A$；并说明反之不成立。
+\end{example}
+
+\begin{solution}
+由绝对值不等式 $\bigl|\abs{a_n}-\abs A\bigr|\le\abs{a_n-A}$，任给 $\eps>0$，取定义中相应的 $N$，当 $n>N$ 时 $\bigl|\abs{a_n}-\abs A\bigr|<\eps$，故 $\limn\abs{a_n}=\abs A$。
+
+反之不成立：取 $a_n=(-1)^n$，则 $\abs{a_n}=1$ 收敛于 $1$，但 $\{a_n\}$ 发散（例~\ref{ex:ch03-diverge}）。所以“绝对值收敛”推不出“原数列收敛”，原因在于绝对值抹去了符号信息。
+\end{solution}
+
+\section{极限的四则运算法则}
+
+\begin{theorem}[四则运算法则]\label{thm:ch03-algebra}
+设 $\limn a_n=A$，$\limn b_n=B$ 都存在且有限，则 $\limn(a_n\pm b_n)=A\pm B$，$\limn(a_nb_n)=AB$；若 $B\ne 0$，则当 $n$ 充分大时 $b_n\ne 0$，且 $\dlim_{n\to\infty}\dfrac{a_n}{b_n}=\dfrac AB$。
+\end{theorem}
+
+\begin{proof}
+和差情形：任给 $\eps>0$，取 $N_1,N_2$ 使 $n>N_1$ 时 $\abs{a_n-A}<\dfrac\eps2$、$n>N_2$ 时 $\abs{b_n-B}<\dfrac\eps2$，则当 $n>\max\{N_1,N_2\}$ 时
+\[
+  \abs{(a_n\pm b_n)-(A\pm B)}\le\abs{a_n-A}+\abs{b_n-B}<\eps .
+\]
+乘积情形：由有界性，可设 $\abs{a_n}\le M$ 对一切 $n$ 成立。对 $\eps>0$，取 $N_1$ 使 $n>N_1$ 时 $\abs{b_n-B}<\dfrac{\eps}{2M}$，取 $N_2$ 使 $n>N_2$ 时 $\abs{a_n-A}<\dfrac{\eps}{2(\abs B+1)}$。由
+\[
+  \abs{a_nb_n-AB}=\abs{a_n(b_n-B)+B(a_n-A)}
+  \le\abs{a_n}\abs{b_n-B}+\abs B\abs{a_n-A}<\eps
+\]
+即得 $\limn a_nb_n=AB$。
+
+商的情形：先证 $\dfrac1{b_n}\to\dfrac1B$。由保号性（定理~\ref{thm:ch03-sign}），存在 $N_1$，当 $n>N_1$ 时 $\abs{b_n}>\dfrac{\abs B}{2}$，从而 $b_n\ne 0$ 且 $\abs{\dfrac1{b_n}-\dfrac1B}=\dfrac{\abs{b_n-B}}{\abs{b_n}\abs B}<\dfrac{2}{\abs B^2}\abs{b_n-B}$。任给 $\eps>0$，取 $N_2\ge N_1$ 使 $n>N_2$ 时 $\abs{b_n-B}<\dfrac{\abs B^2\eps}{2}$，则 $\bigl|\dfrac1{b_n}-\dfrac1B\bigr|<\eps$。再由乘积情形得 $\dfrac{a_n}{b_n}=a_n\cdot\dfrac1{b_n}\to\dfrac AB$。
+\end{proof}
+
+由定理~\ref{thm:ch03-algebra} 与归纳法，有限个收敛数列的和与积仍收敛，且 $\limn(ca_n)=cA$，$\limn a_n^k=A^k$（$c$ 为常数，$k$ 为正整数）。因此计算有理分式的极限时，只要分子分母同除以最高次幂，再用 $\dfrac1{n^k}\to 0$ 即可。
+
+\begin{example}[有理分式]\label{ex:ch03-rational}
+求 $\dlim_{n\to\infty}\dfrac{2n^2-3n+1}{5n^2+n-2}$。
+\end{example}
+
+\begin{solution}
+分子分母同除以 $n^2$：
+\[
+  \frac{2n^2-3n+1}{5n^2+n-2}=\frac{2-\dfrac3n+\dfrac1{n^2}}{5+\dfrac1n-\dfrac2{n^2}} .
+\]
+由 $\limn\dfrac1n=0$ 及乘积法则 $\limn\dfrac1{n^2}=0$，分子的极限为 $2$，分母的极限为 $5\ne 0$。由商法则，原极限为 $\dfrac25$。
+\end{solution}
+
+\begin{example}[有理化]\label{ex:ch03-sqrt}
+求 $\limn\left(\sqrt{n+1}-\sqrt n\right)$。
+\end{example}
+
+\begin{solution}
+这是 $\infty-\infty$ 型，先分子有理化：
+\[
+  \sqrt{n+1}-\sqrt n=\frac{(n+1)-n}{\sqrt{n+1}+\sqrt n}=\frac{1}{\sqrt{n+1}+\sqrt n}<\frac{1}{\sqrt n}.
+\]
+对任意 $\eps>0$，取 $N=\left[\dfrac{1}{\eps^2}\right]+1$，当 $n>N$ 时 $\dfrac1{\sqrt n}<\eps$，故 $\abs{\sqrt{n+1}-\sqrt n}<\eps$，即极限为 $0$。
+\end{solution}
+
+一般地，若 $a_n\ge 0$ 且 $a_n\to 0$，则 $\sqrt{a_n}\to 0$：任给 $\eps>0$，取 $N$ 使 $n>N$ 时 $a_n<\eps^2$，则 $\sqrt{a_n}<\eps$。上例后半段用的正是这一估算。
+
+\begin{example}[先求和再求极限]\label{ex:ch03-sum}
+求 $\dlim_{n\to\infty}\dfrac{1+2+\cdots+n}{n^2}$。
+\end{example}
+
+\begin{solution}
+先用等差数列求和公式化简：
+\[
+  \frac{1+2+\cdots+n}{n^2}=\frac{\dfrac{n(n+1)}{2}}{n^2}=\frac{n^2+n}{2n^2}=\frac12+\frac{1}{2n},
+\]
+再由 $\limn\dfrac1n=0$ 与四则运算法则得极限为 $\dfrac12$。这里分子中的项数随 $n$ 一起增加，不能“逐项取极限后再相加”（那样每个 $\dfrac{k}{n^2}\to 0$，会错误地得到 $0$），必须先求出和式再取极限。
+\end{solution}
+
+\begin{pitfall}[法则的前提与未定式]\label{pit:ch03-algebra}
+四则运算法则要求参与的极限都存在且有限，商还要求分母极限不为零。对 $\infty-\infty$、$0\cdot\infty$、$\dfrac{\infty}{\infty}$、$\dfrac00$ 等\keyword{未定式}不能直接套用公式：$a_n=n$ 与 $b_n=n-1$ 都趋于无穷，但 $a_n-b_n=1\to 1$，若写成“$\infty-\infty=0$”就完全错了；又如 $\dfrac1n\to 0$、$n\to\infty$，而 $\dfrac1n\cdot n=1$，说明 $0\cdot\infty$ 的极限取决于两者的相对速度。
+\end{pitfall}
+
+\section{单调有界准则与夹逼准则}
+
+前面的法则都要求先知道极限值，而由递推公式给出的数列往往无法预猜极限。这时需要只依赖数列结构的存在性判据。
+
+\begin{theorem}[单调有界准则]\label{thm:ch03-monotone}
+单调递增且有上界的数列必收敛，且极限等于该数列的上确界；单调递减且有下界的数列必收敛，且极限等于该数列的下确界。
+\end{theorem}
+
+\begin{proof}
+设 $\{a_n\}$ 单调递增有上界。由确界原理，数集 $S=\{a_n\mid n\in\N^*\}$ 有上确界，记 $A=\sup S$。任给 $\eps>0$，因 $A-\eps$ 不是 $S$ 的上界，存在 $N$ 使 $a_N>A-\eps$；当 $n>N$ 时由单调性 $a_n\ge a_N>A-\eps$，又 $a_n\le A$，故 $\abs{a_n-A}<\eps$，即 $\limn a_n=A$。单调递减情形对 $\{-a_n\}$ 用已证结论即得。
+\end{proof}
+
+\begin{remark}[准则的实质]\label{rem:ch03-sup}
+证明的关键一步是上确界必定存在，这正是实数系的完备性。在有理数范围内准则会失效：取 $x_1=2$，用迭代 $x_{n+1}=\dfrac12\left(x_n+\dfrac2{x_n}\right)$ 生成的数列各项都是有理数，且单调递减、有下界 $0$，但它的“极限”是 $\sqrt2$，不属于有理数集。
+\end{remark}
+
+\begin{example}[递推数列]\label{ex:ch03-recur}
+设 $a_1=\sqrt2$，$a_{n+1}=\sqrt{2+a_n}$（$n=1,2,\ldots$）。证明 $\{a_n\}$ 收敛并求其极限。
+\end{example}
+
+\begin{solution}
+第一步，证明有界性：用归纳法证明 $0<a_n<2$。$a_1=\sqrt2<2$；若 $a_n<2$，则 $a_{n+1}=\sqrt{2+a_n}<\sqrt4=2$。
+
+第二步，证明单调性：由 $a_n>0$ 知 $a_{n+1}>0$，且
+\[
+  a_{n+1}^2-a_n^2=(2+a_n)-a_n^2=(2-a_n)(1+a_n)>0,
+\]
+故 $a_{n+1}>a_n$，即 $\{a_n\}$ 严格单调递增。
+
+第三步，求极限：由单调有界准则，极限 $A=\limn a_n$ 存在，且 $0<A\le 2$。在递推式两边取极限，注意 $a_{n+1}$ 的极限也是 $A$，而被开方项收敛于 $2+A$，故
+\[
+  A=\sqrt{2+A}\quad\Longrightarrow\quad A^2-A-2=0 .
+\]
+解得 $A=2$ 或 $A=-1$。因 $a_n>0$，由保序性 $A\ge 0$，舍去 $-1$，故 $\limn a_n=2$。
+\end{solution}
+
+几何上，曲线 $y=\sqrt{2+x}$ 与直线 $y=x$ 的交点就是极限所满足的不动点 $A=2$，而递推过程可以看成在两者之间反复“竖直—水平”地走阶梯，阶梯单调上升并最终聚集于 $(2,2)$。
+
+\begin{theorem}[夹逼准则]\label{thm:ch03-squeeze}
+若存在 $N_0$，当 $n>N_0$ 时 $a_n\le b_n\le c_n$，且 $\limn a_n=\limn c_n=A$，则 $\limn b_n=A$。
+\end{theorem}
+
+\begin{proof}
+任给 $\eps>0$，存在 $N_1,N_2$，当 $n>N_1$ 时 $A-\eps<a_n$，当 $n>N_2$ 时 $c_n<A+\eps$。取 $N=\max\{N_0,N_1,N_2\}$，当 $n>N$ 时 $A-\eps<a_n\le b_n\le c_n<A+\eps$，即 $\abs{b_n-A}<\eps$，故 $\limn b_n=A$。
+\end{proof}
+
+\begin{example}[夹逼准则求极限]\label{ex:ch03-squeeze}
+求 $\dlim_{n\to\infty}\left(\dfrac{1}{\sqrt{n^2+1}}+\dfrac{1}{\sqrt{n^2+2}}+\cdots+\dfrac{1}{\sqrt{n^2+n}}\right)$。
+\end{example}
+
+\begin{solution}
+记括号中的和为 $S_n$，它共有 $n$ 项。由 $n^2+1\le n^2+k\le n^2+n$（$1\le k\le n$）得
+\[
+  \frac{1}{\sqrt{n^2+n}}\le\frac{1}{\sqrt{n^2+k}}\le\frac{1}{\sqrt{n^2+1}},
+\]
+把 $n$ 个不等式相加：
+\[
+  \frac{n}{\sqrt{n^2+n}}\le S_n\le\frac{n}{\sqrt{n^2+1}} .
+\]
+分子分母同除以 $n$，两端分别为 $\sqrt{1-\dfrac1{n+1}}$ 与 $\sqrt{1-\dfrac1{n^2+1}}$。对 $0\le t\le 1$，记 $u=\sqrt{1-t}\in[0,1]$，则 $u^2\le u$，即 $1-t\le\sqrt{1-t}\le 1$。取 $t=\dfrac1{n+1}$ 与 $t=\dfrac1{n^2+1}$，两端都收敛于 $1$，故由夹逼准则 $\limn S_n=1$。
+\end{solution}
+
+\begin{tip}[两个准则的使用要点]\label{tip:ch03-monotone}
+处理递推数列时建议按固定顺序书写：先归纳证明有界（同时给出界的具体数值），再作差或作比证明单调，最后由准则断言极限存在并在递推式中取极限。用夹逼准则时则要找到两个“好算”的数列，通常对通项逐项作最大、最小估计，使两端极限相同；估计写得越整齐，证明越短。
+\end{tip}
+
+\section{重要极限与常数 \texorpdfstring{$\ee$}{e}}
+
+有一类与“指数型”增长相关的数列无法用四则运算化简，最重要的是 $\left(1+\dfrac1n\right)^n$。计算前几项得 $2,\,2.25,\,2.370,\,2.441,\ldots$，它似乎在增大但有界，而 $\left(1+\dfrac1n\right)^{n+1}$ 则从上方递减。本节用单调有界准则把这一现象严格化。
+
+\begin{lemma}[单调有界性]\label{lem:ch03-e}
+设 $x_n=\left(1+\dfrac1n\right)^n$，$n=1,2,\ldots$，则 $\{x_n\}$ 严格单调递增，且 $x_n<3$ 对一切 $n$ 成立。
+\end{lemma}
+
+\begin{proof}
+由二项式定理，
+\[
+  x_n=\sum_{k=0}^{n}\binom nk\frac{1}{n^k}
+  =\sum_{k=0}^{n}\frac{1}{k!}\left(1-\frac1n\right)\left(1-\frac2n\right)\cdots\left(1-\frac{k-1}{n}\right),
+\]
+其中 $k=0,1$ 时约定相应的乘积为 $1$。对固定 $k\ge 2$，每个因子 $1-\dfrac jn$（$1\le j\le k-1$）都随 $n$ 增大而增大，而 $x_{n+1}$ 的展开式还比 $x_n$ 多一个正项，故 $x_n<x_{n+1}$。
+
+又展开式中每个因子都小于 $1$，故
+\[
+  x_n<\sum_{k=0}^{n}\frac1{k!}\le 1+1+\frac12+\frac1{2^2}+\cdots+\frac1{2^{n-1}}<3,
+\]
+这里用到 $k!\ge 2^{k-1}$（$k\ge 1$）与等比级数部分和小于 $1$。
+\end{proof}
+
+\begin{theorem}[重要极限]\label{thm:ch03-e}
+数列 $\left\{\left(1+\dfrac1n\right)^n\right\}$ 收敛，其极限记为 $\ee$，即
+\begin{equation}\label{eq:ch03-e}
+  \limn\left(1+\frac1n\right)^{n}=\ee\approx 2.718\,281\,828\,459\,045 ,
+\end{equation}
+且 $2<\ee\le 3$，并对一切正整数 $n$ 有
+\begin{equation}\label{eq:ch03-e-bound}
+  \left(1+\frac1n\right)^{n}<\ee<\left(1+\frac1n\right)^{n+1}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+由引理~\ref{lem:ch03-e} 与单调有界准则，$\{x_n\}$ 收敛，记极限为 $\ee$；由 $x_2=\dfrac94$ 与严格递增得 $2<\ee\le 3$。因 $\{x_n\}$ 严格递增，故 $x_n<\ee$，即式~\eqref{eq:ch03-e-bound} 的左半。
+
+再令 $y_n=\left(1+\dfrac1n\right)^{n+1}$，证明 $\{y_n\}$ 严格递减且 $y_n\to\ee$。先看 $z_m=\left(1-\dfrac1m\right)^m$（$m\ge 2$）。对 $m+1$ 个正数：$1$ 以及 $m$ 个 $1-\dfrac1m$，由均值不等式
+\[
+  \left(1-\frac1m\right)^{m/(m+1)}<\frac{1+m\left(1-\frac1m\right)}{m+1}=\frac{m}{m+1}=1-\frac1{m+1},
+\]
+两边取 $m+1$ 次方得 $z_m<z_{m+1}$，即 $\{z_m\}$ 严格递增。而 $y_n=\left(\dfrac{n+1}{n}\right)^{n+1}=\left(1-\dfrac1{n+1}\right)^{-(n+1)}=\dfrac{1}{z_{n+1}}$，故 $\{y_n\}$ 严格递减。又
+\[
+  y_n-x_n=x_n\left[\left(1+\frac1n\right)-1\right]=\frac{x_n}{n}<\frac3n\to 0,
+\]
+于是 $y_n=x_n+(y_n-x_n)\to\ee$。因 $\{y_n\}$ 严格递减且收敛于 $\ee$，故 $y_n>\ee$，即式~\eqref{eq:ch03-e-bound} 的右半。
+\end{proof}
+
+式~\eqref{eq:ch03-e-bound} 表明 $\ee$ 被两个单调数列从两侧夹住，且两端之差 $\dfrac{x_n}{n}$ 趋于零，这既给出 $\ee$ 的近似算法，也给出误差估计。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        width=11.8cm,height=6.0cm,
+        xlabel={$n$},ylabel={$y$},
+        xmin=0.6,xmax=22,ymin=1.9,ymax=3.35,
+        axis lines=left,
+        xtick={1,5,10,15,20},ytick={2,2.5,3},
+        tick label style={font=\small},
+        label style={font=\small},
+        legend style={font=\small,at={(0.98,0.05)},anchor=south east,draw=accent!40},
+        samples=120,domain=1:22,
+      ]
+      \addplot[very thick,accent] {(1+1/x)^x};
+      \addplot[very thick,pitFrame,dashed] {(1+1/x)^(x+1)};
+      \addplot[thick,remFrame,dotted,domain=0.6:22] {2.718281828459045};
+      \legend{$\left(1+\frac1n\right)^{n}$,$\left(1+\frac1n\right)^{n+1}$,$y=\ee$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{数列 $\left(1+\frac1n\right)^{n}$ 与 $\left(1+\frac1n\right)^{n+1}$ 从两侧夹逼 $\ee$}
+  \label{fig:ch03-e}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{$\left(1+\frac1n\right)^{n}$ 与 $\left(1+\frac1n\right)^{n+1}$ 的数值比较}
+  \label{tab:ch03-e}
+  \begin{tabular}{cccccc}
+    \toprule
+    $n$ & $1$ & $2$ & $5$ & $10$ & $100$ \\
+    \midrule
+    $\left(1+\frac1n\right)^{n}$ & $2$ & $2.25$ & $2.488\,32$ & $2.593\,74$ & $2.704\,81$ \\
+    $\left(1+\frac1n\right)^{n+1}$ & $4$ & $3.375$ & $2.985\,98$ & $2.853\,12$ & $2.731\,86$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+由表~\ref{tab:ch03-e} 可见，$x_n$ 单调上升、$y_n$ 单调下降，二者迅速靠近 $\ee\approx 2.718\,28$；这既说明单调有界准则能判定收敛，也说明它能给出可计算的近似值。
+
+\begin{history}[常数 $\ee$ 的由来]
+伯努利在 1683 年研究复利时发现：本金 $1$、年利率 $100\%$、每年结算 $n$ 次，年末本利和为 $\left(1+\frac1n\right)^n$；结算越频繁这个数越大，却趋于固定值。欧拉在 1731 年前后开始用字母 $\ee$ 表示它，1873 年埃尔米特证明 $\ee$ 是超越数。今天 $\ee$ 与 $\pi$ 并列为分析学中最基本的两个常数。
+\end{history}
+
+\begin{corollary}[重要极限的变形]\label{cor:ch03-e}
+(i) $\dlim_{n\to\infty}\left(1+\dfrac1{n+1}\right)^n=\ee$；
+(ii) $\dlim_{n\to\infty}\left(1-\dfrac1n\right)^n=\dfrac1\ee$；
+(iii) $\dlim_{n\to\infty}\left(1+\dfrac1n\right)^{n+1}=\ee$。
+\end{corollary}
+
+\begin{proof}
+(i) 由 $\left(1+\dfrac1{n+1}\right)^n=\dfrac{\left(1+\frac1{n+1}\right)^{n+1}}{1+\frac1{n+1}}$，分子是 $\left\{\left(1+\frac1m\right)^m\right\}$ 的子列，趋于 $\ee$，分母趋于 $1$，故极限为 $\ee$。(ii) 对 $n\ge 2$ 有
+\[
+  \left(1-\frac1n\right)^n=\left(\frac{n-1}{n}\right)^n=\frac{1}{\left(1+\frac1{n-1}\right)^{n-1}\left(1+\frac1{n-1}\right)}\to\frac1\ee .
+\]
+(iii) 即 $y_n$ 的极限。
+\end{proof}
+
+\begin{example}[指数为一次式]\label{ex:ch03-e1}
+求 $\dlim_{n\to\infty}\left(1+\dfrac1n\right)^{3n+2}$ 与 $\dlim_{n\to\infty}\left(\dfrac{n+1}{n-1}\right)^{n}$。
+\end{example}
+
+\begin{solution}
+第一式拆成 $\left[\left(1+\dfrac1n\right)^{n}\right]^{3}\left(1+\dfrac1n\right)^{2}$，第一因子趋于 $\ee^3$，第二因子趋于 $1$，故极限为 $\ee^3$。
+
+第二式先拆底数：$\dfrac{n+1}{n-1}=\dfrac{1+\frac1n}{1-\frac1n}$，于是
+\[
+  \left(\frac{n+1}{n-1}\right)^{n}=\frac{\left(1+\frac1n\right)^{n}}{\left(1-\frac1n\right)^{n}}\to\frac{\ee}{1/\ee}=\ee^2 .
+\]
+\end{solution}
+
+\begin{example}[底数含常数倍]\label{ex:ch03-e2}
+求 $\dlim_{n\to\infty}\left(1+\dfrac{1}{2n}\right)^{n}$。
+\end{example}
+
+\begin{solution}
+先把指数凑成 $2n$ 的形状：$\left(1+\dfrac1{2n}\right)^{n}=\sqrt{\left(1+\dfrac1{2n}\right)^{2n}}$。由子列性质，$\left\{\left(1+\dfrac1{2n}\right)^{2n}\right\}$ 是 $\left\{\left(1+\dfrac1m\right)^m\right\}$ 中下标为偶数的子列，故收敛于 $\ee$。再由
+\[
+  \abs{\sqrt{u_n}-\sqrt{\ee}}=\frac{\abs{u_n-\ee}}{\sqrt{u_n}+\sqrt{\ee}}\le\frac{\abs{u_n-\ee}}{\sqrt{\ee}},
+\]
+其中 $u_n=\left(1+\dfrac1{2n}\right)^{2n}$，可得 $\sqrt{u_n}\to\sqrt{\ee}$。故原极限为 $\sqrt{\ee}$。
+\end{solution}
+
+\begin{tip}[凑出 \texorpdfstring{$\left(1+\frac1n\right)^n$}{(1+1/n)^n} 的形状]\label{tip:ch03-e}
+涉及 $\ee$ 的极限，关键是凑出 $\left(1+\dfrac1n\right)^n$ 的形状：把底数写成 $1+\dfrac1{m_n}$（其中 $m_n\to\infty$），再把指数拆成 $m_n$ 与 $\dfrac{n}{m_n}$ 的乘积，让两部分分别趋于 $\ee$ 与有限值，最后用四则运算法则合并。注意底数必须趋于 $1$、指数必须趋于无穷，否则不能使用重要极限。
+\end{tip}
+
+\section{综合例题与解题技巧}
+
+求数列极限时先判断类型：有理式同除最高次幂；根式先有理化或夹逼；求和型先求和；指数型凑重要极限；递推型用单调有界准则。下面四个例子分别展示裂项求和、放缩估计、取整函数估计与结合子列性质的方法。（若通项是幂指型 $u_n^{v_n}$，还可先取对数把幂化为乘积，这一技巧要等下一章建立了函数极限与连续性之后才真正方便使用。）
+
+\begin{example}[裂项求和]\label{ex:ch03-telescope}
+求 $\dlim_{n\to\infty}\left(\dfrac{1}{1\cdot 2}+\dfrac{1}{2\cdot 3}+\cdots+\dfrac{1}{n(n+1)}\right)$。
+\end{example}
+
+\begin{solution}
+由 $\dfrac{1}{k(k+1)}=\dfrac1k-\dfrac{1}{k+1}$ 逐项裂开，中间项两两相消：
+\[
+  \sum_{k=1}^{n}\frac{1}{k(k+1)}
+  =\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\cdots+\left(\frac1n-\frac1{n+1}\right)
+  =1-\frac{1}{n+1}.
+\]
+由 $\limn\dfrac1{n+1}=0$ 与四则运算法则，原极限为 $1$。
+\end{solution}
+
+\begin{example}[放缩与夹逼]\label{ex:ch03-fact}
+求 $\dlim_{n\to\infty}\dfrac{n!}{n^{n}}$。
+\end{example}
+
+\begin{solution}
+把通项写成连乘积：
+\[
+  \frac{n!}{n^n}=\frac{1}{n}\cdot\frac{2}{n}\cdot\frac{3}{n}\cdots\frac{n}{n}
+  =\frac1n\prod_{k=1}^{n-1}\frac{k}{n}.
+\]
+每个因子 $\dfrac{k}{n}\le 1$，故
+\[
+  0<\frac{n!}{n^n}\le\frac1n .
+\]
+由 $\limn\dfrac1n=0$ 及夹逼准则，$\dlim_{n\to\infty}\dfrac{n!}{n^n}=0$。这里的关键是把 $n!$ 与 $n^n$ 都拆成 $n$ 个因子逐一配对，再对每个因子作不超过 $1$ 的放缩。
+\end{solution}
+
+\begin{example}[含取整函数：夹逼]\label{ex:ch03-floor}
+求 $\dlim_{n\to\infty}\dfrac{\left[n\sqrt2\right]}{n}$，其中 $[x]$ 表示不超过 $x$ 的最大整数。
+\end{example}
+
+\begin{solution}
+由取整函数的性质 $x-1<[x]\le x$，取 $x=n\sqrt2$ 得 $n\sqrt2-1<\left[n\sqrt2\right]\le n\sqrt2$。三边同除以 $n>0$：
+\[
+  \sqrt2-\frac1n<\frac{\left[n\sqrt2\right]}{n}\le\sqrt2 .
+\]
+由 $\limn\dfrac1n=0$ 与四则运算法则，左端趋于 $\sqrt2$，右端恒为 $\sqrt2$，故由夹逼准则原极限为 $\sqrt2$。
+\end{solution}
+
+\begin{example}[结合子列性质与重要极限]\label{ex:ch03-e3}
+求 $\dlim_{n\to\infty}\left(\dfrac{n^2+1}{n^2-1}\right)^{n^2}$。
+\end{example}
+
+\begin{solution}
+先拆成两个幂的商：
+\[
+  \left(\frac{n^2+1}{n^2-1}\right)^{n^2}
+  =\frac{\left(1+\dfrac{1}{n^2}\right)^{n^2}}{\left(1-\dfrac{1}{n^2}\right)^{n^2}} .
+\]
+注意 $n^2$（$n=1,2,\ldots$）是严格递增的正整数列，故 $\left\{\left(1+\dfrac1{n^2}\right)^{n^2}\right\}$ 是 $\left\{\left(1+\dfrac1m\right)^{m}\right\}$ 的子列，由子列性质（定理~\ref{thm:ch03-subseq}）它收敛于 $\ee$；同理分母的极限为 $\dfrac1\ee\ne 0$。由商法则，原极限为 $\dfrac{\ee}{1/\ee}=\ee^2$。
+\end{solution}
+
+\begin{summary}
+本章要点：
+\begin{enumerate}
+  \item 数列是定义在 $\N^*$ 上的函数；\keyword{有界}与\keyword{单调}是描述其整体形态的两个基本概念。
+  \item 极限的 $\eps$-$N$ 定义（式~\eqref{eq:ch03-epsN}）是本章一切结论的基础：$\eps$ 任意、$N$ 依赖 $\eps$、$n>N$ 之后恒成立，顺序不可交换；极限只由数列的尾部决定。
+  \item 收敛数列的极限唯一、有界，并保持符号与不等式；但保不等式性只能给出非严格不等号，有界也不是收敛的充分条件。
+  \item 收敛数列的任一子列收敛于同一极限，由此可用两个子列的不同极限来判定发散。
+  \item 四则运算法则把新数列的极限化归为已知极限，前提是参与运算的极限都存在且有限，商还要求分母极限非零；未定式不能直接套用。
+  \item 单调有界准则与夹逼准则是判定存在性的两大工具：前者依赖实数系的完备性，后者依赖对通项的放大与缩小。
+  \item 由 $\left(1+\dfrac1n\right)^n$ 的单调有界性得到重要极限 $\dlim_{n\to\infty}\left(1+\dfrac1n\right)^n=\ee\approx 2.718\,28$，它刻画了一切连续增长过程的共同尺度。
+\end{enumerate}
+\end{summary}
+
+\begin{exercises}
+  \item 用 $\eps$-$N$ 定义证明 $\dlim_{n\to\infty}\dfrac{2n+3}{n+1}=2$。
+  \item 判断下列命题的真假并说明理由：有界数列一定收敛；收敛数列一定有界；无界数列一定发散；单调数列一定收敛。
+  \item 求下列极限：
+  \[
+    (1)\ \limn\frac{3n^2-2n+1}{2n^2+5};\qquad
+    (2)\ \limn\left(\sqrt{n^2+n}-n\right);
+  \]
+  \[
+    (3)\ \limn\frac{1+2+\cdots+n}{n^2+1}.
+  \]
+  \item 设 $a_1=1$，$a_{n+1}=\sqrt{6+a_n}$（$n\ge 1$）。证明 $\{a_n\}$ 收敛并求其极限。
+  \item 用夹逼准则求 $\dlim_{n\to\infty}\left(\dfrac{1}{\sqrt{n^2+1}}+\dfrac{1}{\sqrt{n^2+2}}+\cdots+\dfrac{1}{\sqrt{n^2+n}}\right)$。
+  \item 求 $\dlim_{n\to\infty}\left(1+\dfrac1n\right)^{2n-1}$ 与 $\dlim_{n\to\infty}\left(\dfrac{n+1}{n}\right)^{n+2}$。
+  \item 设 $\limn a_n=A$。证明 $\dlim_{n\to\infty}\dfrac{a_1+a_2+\cdots+a_n}{n}=A$。
+\end{exercises}
+
+\begin{answers}
+1. 由 $\left|\dfrac{2n+3}{n+1}-2\right|=\dfrac{1}{n+1}<\dfrac1n$，取 $N=\left[\dfrac1\eps\right]+1$ 即可。
+
+2. 有界不一定收敛，如 $(-1)^n$；收敛必有界（定理~\ref{thm:ch03-bounded}）；无界必发散，这是上一条的逆否命题；单调不一定收敛，如 $a_n=n$。
+
+3. (1) 同除 $n^2$ 得 $\dfrac32$；(2) 有理化后夹逼，得 $\dfrac12$；(3) 先求和得 $\dfrac{n(n+1)}{2(n^2+1)}$，再同除 $n^2$，得 $\dfrac12$。
+
+4. 先归纳证明 $a_n<3$，再由 $a_{n+1}^2-a_n^2=(3-a_n)(a_n+2)>0$ 知单调递增有上界；设极限为 $A$，由 $A=\sqrt{6+A}$ 及 $A\ge 0$ 得 $A=3$。
+
+5. 记为 $S_n$，则 $\dfrac{n}{\sqrt{n^2+n}}\le S_n\le\dfrac{n}{\sqrt{n^2+1}}$，两端极限均为 $1$，故极限为 $1$。
+
+6. $\left(1+\dfrac1n\right)^{2n-1}=\left[\left(1+\dfrac1n\right)^{n}\right]^2\left(1+\dfrac1n\right)^{-1}\to\ee^2$；$\left(\dfrac{n+1}{n}\right)^{n+2}=\left(1+\dfrac1n\right)^{n}\left(1+\dfrac1n\right)^{2}\to\ee$。
+
+7. 取 $M$ 使 $\abs{a_n}\le M$。对 $\eps>0$ 取 $N_1$ 使 $n>N_1$ 时 $\abs{a_n-A}<\dfrac\eps2$，再取 $N>\max\left\{N_1,\dfrac{2N_1(M+\abs A)}{\eps}\right\}$，则 $n>N$ 时前 $N_1$ 项的平均部分与 $A$ 的偏差、其余项的平均偏差都小于 $\dfrac\eps2$，故整体平均值与 $A$ 的误差小于 $\eps$。
+\end{answers}

@@ -1,0 +1,336 @@
+\chapter{微分方程}\label{ch:16}
+
+在前面各章里，我们处理的典型问题是“已知函数，求它的导数、积分或级数展开”；而许多实际规律却是反过来的：已知的是未知函数与它的导数（或微分）之间的关系，要求出这个函数本身。人口的增长速率与人口数成正比，物体冷却的速率与它和环境的温差成正比，弹簧振子的加速度与位移成正比——把这些话翻译成数学，就得到含未知函数及其导数的方程，即微分方程。本章先建立微分方程的基本概念与方向场，再系统讨论可分离变量、齐次、一阶线性、伯努利、全微分方程以及可降阶的高阶方程；下一半讨论线性方程的结构、常系数线性方程、欧拉方程，并用微分方程建立若干经典模型。解方程时用到的积分技巧正是前面第 9、10 章的内容，而线性方程的通解结构则处处体现着“叠加”这一线性问题的共同思想。
+
+\begin{objectives}
+  \item 理解微分方程、阶、通解、特解与初值问题等概念，会用方向场与积分曲线解释一阶方程的解；
+  \item 熟练掌握可分离变量方程与齐次方程的解法，能识别并处理分离时丢失的常数解；
+  \item 掌握一阶线性方程的通解公式与常数变易法，会用代换 $z=y^{1-n}$ 解伯努利方程；
+  \item 理解全微分方程的判定与求原函数的方法，会求只依赖 $x$ 或 $y$ 的积分因子；
+  \item 掌握三类可降阶高阶方程的降阶方法，初步会用微分方程建立并求解简单的实际模型。
+\end{objectives}
+
+\section{微分方程的基本概念}\label{sec:ch16-basic}
+
+\subsection{几个引例}
+
+先看几个来自不同领域的例子，它们表面上互不相干，却都归结为同一类数学对象。
+
+\textbf{（1）人口模型。}\quad 设 $P(t)$ 为 $t$ 时刻人口数，资源充足时增长率与人口数成正比（$k>0$），即 $\frac{\dd P}{\dd t}=kP$。
+
+\textbf{（2）Newton 冷却。}\quad 设物体温度为 $T(t)$，环境温度为常数 $T_m$，Newton 冷却定律给出 $\frac{\dd T}{\dd t}=-k(T-T_m)$，$k>0$。
+
+\textbf{（3）简谐振动。}\quad 设弹簧振子位移为 $x(t)$，质量为 $m$，劲度系数为 $k$，由牛顿第二定律 $mx''=-kx$ 得 $x''+\omega^2x=0$，$\omega=\sqrt{k/m}$。
+
+\subsection{微分方程、阶与线性}
+
+\begin{definition}[微分方程、阶与线性]\label{def:ch16-ode}
+含有未知函数、未知函数的导数（或微分）与自变量的等式称为\term{微分方程}（\eng{differential equation}）。方程中出现的未知函数导数的最高阶数称为微分方程的\term{阶}（\eng{order}）。未知函数是一元函数的微分方程称为\term{常微分方程}（\eng{ordinary differential equation}，ODE）；未知函数是多元函数、方程中出现偏导数的微分方程称为\term{偏微分方程}（\eng{partial differential equation}，PDE）。
+
+若 $n$ 阶微分方程可以写成
+\[
+  a_n(x)y^{(n)}+a_{n-1}(x)y^{(n-1)}+\cdots+a_1(x)y'+a_0(x)y=f(x),
+\]
+其中 $a_i(x)$、$f(x)$ 是只含 $x$ 的已知函数且 $a_n(x)\not\equiv0$，则称它为\term{线性微分方程}，否则称为\term{非线性微分方程}。当 $f(x)\equiv0$ 时称方程是\term{齐次}的，否则称为\term{非齐次}的。
+\end{definition}
+
+本章只讨论常微分方程，以下简称为微分方程或方程。例如 $y'+xy=x^2$ 是一阶的，$y''+4y=0$ 是二阶的，$y'''=6x$ 是三阶的。这里“线性”是对未知函数 $y$ 及其各阶导数而言的：$y'+\frac yx=\sin x$ 虽然含 $\frac1x$，对 $y$ 仍是一阶线性方程；$y'=y^2$、$y''+\sin y=0$、$yy'=x$ 则是非线性的。
+
+\begin{definition}[解、通解与特解]\label{def:ch16-solution}
+设 $y=\varphi(x)$ 在区间 $I$ 上有 $n$ 阶导数。若把 $y=\varphi(x)$ 代入方程后得到 $I$ 上的恒等式，则称 $\varphi$ 为该方程在 $I$ 上的\term{解}（\eng{solution}）。若 $n$ 阶方程的解 $\varphi(x,C_1,\dots,C_n)$ 中含有 $n$ 个任意常数，且这些常数不能由少于 $n$ 个任意常数代替，则称它为方程的\term{通解}（\eng{general solution}）；通解中任意常数取定后得到的解称为\term{特解}（\eng{particular solution}）。解在平面上的图形称为方程的\term{积分曲线}（\eng{integral curve}）。
+\end{definition}
+
+\begin{definition}[初值问题]\label{def:ch16-ivp}
+$n$ 阶方程连同在一点 $x_0$ 处给出的 $n$ 个条件
+\[
+  y(x_0)=y_0,\quad y'(x_0)=y_0',\quad \dots,\quad y^{(n-1)}(x_0)=y_0^{(n-1)}
+\]
+合在一起称为一个\term{初值问题}（\eng{initial value problem}）；其中 $x_0$ 属于解的定义区间，$y_0,y_0',\dots$ 为给定常数。这些条件称为\term{初始条件}，初值问题的解就是满足这些条件的特解。
+\end{definition}
+
+当 $f$ 与 $\pd f y$ 在包含 $(x_0,y_0)$ 的矩形区域内连续时，一阶初值问题在 $x_0$ 的某邻域内有唯一解（Picard--Lindelöf 定理）；这一事实保证了“通解加一个初始条件”通常唯一确定一个特解。
+
+\subsection{方向场与积分曲线}
+
+对一阶方程 $y'=f(x,y)$，即使暂时求不出解，也可以直接在平面上“画”出解的走向：每一点 $(x,y)$ 处，积分曲线的切线斜率应为 $f(x,y)$。
+
+在 $xy$ 平面上，在区域 $D$ 内每一点 $(x,y)$ 处画一条斜率为 $f(x,y)$ 的小线段，这些线段组成的图形称为方程 $y'=f(x,y)$ 的\term{方向场}（\eng{direction field}）；若曲线 $y=\varphi(x)$ 上每点处的切线斜率都等于 $f(x,\varphi(x))$，则称它为\term{积分曲线}。方程 $y'=y-x$ 的方向场如图~\ref{fig:ch16-field} 所示：等倾线 $y-x=c$ 是斜率为 $c$ 的平行直线，直线 $y=x+1$ 上方向场斜率为 $1$，故它本身是积分曲线；当 $x$ 很负时各积分曲线都贴近该直线，$x$ 增大后位于直线上方的向上弯、下方的向下弯。16.3 节将求得它们正是 $y=C\ee^x+x+1$。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=1.02]
+    \begin{scope}
+      \clip (-2.35,-2.35) rectangle (2.35,3.25);
+      \foreach \x in {-2,-1,0,1,2}{
+        \foreach \y in {-2,-1,0,1,2,3}{
+          \pgfmathsetmacro{\mm}{\y-\x}
+          \pgfmathsetmacro{\nn}{sqrt(1+\mm*\mm)}
+          \draw[accent!55,line width=0.45pt,-{Stealth[length=2pt,width=1.4pt]}]
+            ({\x-0.17/\nn},{\y-0.17*\mm/\nn}) -- ({\x+0.17/\nn},{\y+0.17*\mm/\nn});
+        }
+      }
+      \foreach \cc/\col in {-2/exFrame,-1/solFrame,0/accent,1/defFrame,2/pitFrame}{
+        \draw[thick,\col,samples=70,domain=-2.35:2.35,smooth]
+          plot (\x,{\cc*exp(\x)+\x+1});
+      }
+    \end{scope}
+    \draw[->,thick] (-2.45,0) -- (2.65,0) node[below] {$x$};
+    \draw[->,thick] (0,-2.45) -- (0,3.4) node[left] {$y$};
+    \node[font=\scriptsize,accent] at (1.35,2.72) {$y=x+1$};
+  \end{tikzpicture}
+  \caption{方程 $y'=y-x$ 的方向场（短箭头）与积分曲线 $y=C\ee^x+x+1$：自下而上依次为 $C=-2,-1,0,1,2$，其中 $C=0$ 是直线 $y=x+1$}
+  \label{fig:ch16-field}
+\end{figure}
+
+\begin{history}[微分方程的诞生]\label{his:ch16-birth}
+微分方程与微积分几乎同时诞生：牛顿用“流数”关系刻画运动，莱布尼茨于 1676 年引入 \eng{aequatio differentialis}（微分方程）这一名称；1695 年雅各布·伯努利研究的方程推动了分离变量与变量代换技巧；18 世纪欧拉系统研究了常系数线性方程；19 世纪柯西、皮卡等人建立了初值问题解的存在唯一性理论。
+\end{history}
+
+\begin{example}[验证通解并求特解]\label{ex:ch16-verify}
+验证 $y=C_1\ee^x+C_2\ee^{-x}$ 是方程 $y''-y=0$ 的通解，并求满足 $y(0)=1$、$y'(0)=2$ 的特解。
+\end{example}
+\begin{solution}
+$y'=C_1\ee^x-C_2\ee^{-x}$，$y''=C_1\ee^x+C_2\ee^{-x}=y$，故 $y''-y=0$ 对任意 $C_1,C_2$ 成立；二阶方程的解含两个独立任意常数，故它是通解。代入初始条件得
+\[
+  C_1+C_2=1,\qquad C_1-C_2=2,
+\]
+解得 $C_1=\frac32$、$C_2=-\frac12$，故所求特解为 $y=\frac32\ee^x-\frac12\ee^{-x}$。
+\end{solution}
+
+\section{可分离变量方程与齐次方程}\label{sec:ch16-separable}
+
+\subsection{可分离变量方程}
+
+\begin{definition}[可分离变量方程]\label{def:ch16-separable}
+形如
+\begin{equation}\label{eq:ch16-sep}
+  \frac{\dd y}{\dd x}=f(x)g(y)
+\end{equation}
+的方程称为\term{可分离变量方程}。
+\end{definition}
+
+若 $g(y)\ne0$，把式~\eqref{eq:ch16-sep} 写成 $\frac{\dd y}{g(y)}=f(x)\,\dd x$，两边积分：
+\begin{equation}\label{eq:ch16-sepint}
+  \int\frac{\dd y}{g(y)}=\int f(x)\,\dd x+C .
+\end{equation}
+左端只是 $y$ 的函数，右端只是 $x$ 的函数，由此确定了 $y$ 与 $x$ 的隐式关系。若 $g(y_0)=0$，则 $y\equiv y_0$ 也是解（两边导数都为零），这种解可能在分离变量时被除掉，需要单独补回。
+
+\begin{example}[分离变量法]\label{ex:ch16-sep}
+求下列方程的通解或特解：(1) $\dfrac{\dd y}{\dd x}=-2xy$；(2) $\dfrac{\dd y}{\dd x}=y^2$，$y(0)=1$。
+\end{example}
+\begin{solution}
+(1) 当 $y\ne0$ 时，$\dfrac{\dd y}{y}=-2x\,\dd x$，积分得 $\ln\abs{y}=-x^2+C_1$，即 $y=C\ee^{-x^2}$（$C\ne0$）；当 $C=0$ 时 $y=0$ 也满足方程，故通解为 $y=C\ee^{-x^2}$，$C$ 为任意常数。图~\ref{fig:ch16-separable} 画出了 $C=-2,-1,0,1,2,3$ 时的积分曲线，其中 $C=0$ 即 $x$ 轴。
+
+(2) 当 $y\ne0$ 时，$\dfrac{\dd y}{y^2}=\dd x$，积分得 $-\dfrac1y=x+C$，即 $y=-\dfrac1{x+C}$。此外 $y\equiv0$ 也是解，它不能由上式得到，是分离变量时丢失的常数解。代入 $y(0)=1$ 得 $C=-1$，故特解为 $y=\dfrac1{1-x}$，其存在区间为 $(-\infty,1)$：当 $x\to1^-$ 时 $y\to+\infty$。
+\end{solution}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=8.0cm,height=5.0cm,axis lines=middle,
+        xlabel={$x$},ylabel={$y$},xmin=-2.35,xmax=2.35,ymin=-2.7,ymax=3.4,
+        samples=90,xtick={-2,-1,0,1,2},ytick={-2,-1,0,1,2,3},
+        tick label style={font=\scriptsize}]
+      \addplot[thick,accent!70,domain=-2.2:2.2] {-2*exp(-x^2)};
+      \addplot[thick,accent!70,domain=-2.2:2.2] {-exp(-x^2)};
+      \addplot[thick,exFrame,domain=-2.2:2.2] {0};
+      \addplot[thick,accent!70,domain=-2.2:2.2] {exp(-x^2)};
+      \addplot[thick,accent!70,domain=-2.2:2.2] {2*exp(-x^2)};
+      \addplot[thick,accent!70,domain=-2.2:2.2] {3*exp(-x^2)};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{方程 $y'=-2xy$ 的积分曲线族 $y=C\ee^{-x^2}$：由下至上对应 $C=-2,-1,0,1,2,3$，所有曲线都以 $x$ 轴为水平渐近线（$C=0$ 时就是 $x$ 轴本身）}
+  \label{fig:ch16-separable}
+\end{figure}
+
+\begin{pitfall}[分离变量时不要丢掉常数解]\label{pit:ch16-lost}
+分离变量要除以 $g(y)$，这默认了 $g(y)\ne0$。若 $g(y_0)=0$，则 $y\equiv y_0$ 也是解，必须单独检查是否已在通解中：例如 $y'=y^2$ 的通解 $y=-1/(x+C)$ 不含 $y=0$，而 $y=0$ 确实是解。判断是否丢失，最可靠的是代回原方程检验。
+\end{pitfall}
+
+\begin{example}[Newton 冷却定律]\label{ex:ch16-cooling}
+设环境温度为 $T_m=20\,{}^\circ\mathrm{C}$，物体初温 $T(0)=100\,{}^\circ\mathrm{C}$，$10\,\mathrm{min}$ 后温度降为 $60\,{}^\circ\mathrm{C}$。已知冷却速率与温差成正比，求温度 $T(t)$ 及温度降到 $30\,{}^\circ\mathrm{C}$ 所需的时间。
+\end{example}
+\begin{solution}
+设 $T=T(t)$，由 Newton 冷却定律 $\frac{\dd T}{\dd t}=-k(T-20)$，$k>0$。分离变量并积分得通解 $T=20+C\ee^{-kt}$。由 $T(0)=100$ 得 $C=80$；再由 $T(10)=60$ 得 $60=20+80\ee^{-10k}$，即 $\ee^{-10k}=\frac12$，故 $k=\frac{\ln2}{10}\approx0.0693$。于是
+\[
+  T(t)=20+80\ee^{-\frac{\ln2}{10}t}=20+80\cdot2^{-t/10}.
+\]
+令 $T=30$，得 $2^{-t/10}=\frac18$，故 $t=30\,\mathrm{min}$。冷却曲线见图~\ref{fig:ch16-cooling}。
+\end{solution}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=8.2cm,height=5.0cm,axis lines=middle,
+        xlabel={$t/\mathrm{min}$},ylabel={$T/{}^\circ\mathrm{C}$},
+        xmin=0,xmax=32,ymin=0,ymax=112,
+        samples=90,xtick={0,10,20,30},ytick={20,40,60,80,100},
+        tick label style={font=\scriptsize}]
+      \addplot[thick,accent,domain=0:31] {20+80*2^(-x/10)};
+      \addplot[thick,exFrame,domain=0:31] {20+60*2^(-x/10)};
+      \addplot[thick,solFrame,domain=0:31] {20+40*2^(-x/10)};
+      \addplot[thick,defFrame,domain=0:31] {20+20*2^(-x/10)};
+      \addplot[dashed,thick,pitFrame,domain=0:31] {20};
+      \node[font=\scriptsize,pitFrame] at (axis cs:26,13) {$T_m=20$};
+      \node[font=\scriptsize,accent] at (axis cs:9,96) {$T_0=100$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Newton 冷却曲线 $T(t)=20+(T_0-20)\,2^{-t/10}$，初温 $T_0=100,80,60,40\,{}^\circ\mathrm{C}$；所有曲线都趋于环境温度 $T_m=20\,{}^\circ\mathrm{C}$}
+  \label{fig:ch16-cooling}
+\end{figure}
+
+\subsection{齐次方程}
+
+若一阶方程能写成 $\frac{\dd y}{\dd x}=\varphi\!\left(\frac yx\right)$ 的形式，则称它为\term{齐次方程}。这里“齐次”指 $x,y$ 的齐次，与线性方程中“非齐次”的含义不同，须注意区分。令 $u=\frac yx$，即 $y=ux$，则 $\frac{\dd y}{\dd x}=u+x\frac{\dd u}{\dd x}$，代入得
+\[
+  u+x\frac{\dd u}{\dd x}=\varphi(u)\quad\Longrightarrow\quad \frac{\dd u}{\varphi(u)-u}=\frac{\dd x}{x},
+\]
+这是关于 $u$ 与 $x$ 的可分离变量方程；求出 $u$ 后再用 $y=ux$ 代回。若 $\varphi(u_0)=u_0$，则 $y=u_0x$ 也是解。例如对 $y'=(y/x)^2$，令 $u=y/x$ 得 $u+xu'=u^2$，即 $xu'=u(u-1)$；分离变量积分得 $(u-1)/u=Cx$，故通解为 $y=\frac{x}{1-Cx}$，另有解 $y=0$、$y=x$。
+
+\section{一阶线性方程与伯努利方程}\label{sec:ch16-linear}
+
+\begin{definition}[一阶线性方程]\label{def:ch16-firstlinear}
+形如
+\begin{equation}\label{eq:ch16-linearstd}
+  y'+P(x)y=Q(x)
+\end{equation}
+的方程称为\term{一阶线性微分方程}；$Q(x)\equiv0$ 时称为\term{齐次}的，否则称为\term{非齐次}的。
+\end{definition}
+
+先解齐次方程 $y'+Py=0$：分离变量得 $\frac{\dd y}{y}=-P\,\dd x$，故 $y=C\ee^{-\int P\dd x}$。对非齐次方程，把常数 $C$ 换成待定函数 $C(x)$（常数变易法），令 $y=C(x)\ee^{-\int P\dd x}$，代入式~\eqref{eq:ch16-linearstd} 得
+\[
+  C'(x)\ee^{-\int P\dd x}=Q(x)\quad\Longrightarrow\quad C'(x)=Q(x)\ee^{\int P\dd x}.
+\]
+积分得 $C(x)=\int Q(x)\ee^{\int P\dd x}\dd x+C$，于是得到通解公式
+\begin{equation}\label{eq:ch16-linearsol}
+  y=\ee^{-\int P(x)\dd x}\left[\int Q(x)\ee^{\int P(x)\dd x}\dd x+C\right].
+\end{equation}
+也可以从积分因子看：取 $\mu(x)=\ee^{\int P\dd x}$，两边乘 $\mu$ 后左边恰为 $(\mu y)'$，即 $(\mu y)'=\mu Q$，积分即得式~\eqref{eq:ch16-linearsol}。公式中的 $\int P\dd x$ 只取一个原函数（不写常数），因为常数因子会与括号外的 $C$ 合并。
+
+\begin{example}[一阶线性方程]\label{ex:ch16-linear}
+(1) 求方程 $y'+\dfrac2xy=4x$ 满足 $y(1)=2$ 的特解（$x>0$）；
+
+(2) 求方程 $y'-y=-x$ 的通解，并说明它与图~\ref{fig:ch16-field} 的关系。
+\end{example}
+\begin{solution}
+(1) $P=\frac2x$，$Q=4x$，$\int P\dd x=2\ln x$，取积分因子 $\mu=x^2$。两边乘 $x^2$ 得 $(x^2y)'=4x^3$，即 $x^2y=x^4+C$，$y=x^2+\frac{C}{x^2}$。由 $y(1)=2$ 得 $C=1$，故特解为 $y=x^2+\dfrac1{x^2}$。
+
+(2) $P=-1$，$Q=-x$，取 $\mu=\ee^{-x}$。两边乘 $\ee^{-x}$ 得 $(\ee^{-x}y)'=-x\ee^{-x}$，而 $\int(-x\ee^{-x})\dd x=(x+1)\ee^{-x}+C$，故
+\[
+  \ee^{-x}y=(x+1)\ee^{-x}+C\quad\Longrightarrow\quad y=C\ee^x+x+1 .
+\]
+这正是图~\ref{fig:ch16-field} 中画出的积分曲线族（$C=0$ 时为直线 $y=x+1$）。
+\end{solution}
+
+形如
+\begin{equation}\label{eq:ch16-bernoulli}
+  y'+P(x)y=Q(x)y^n\qquad(n\ne0,1)
+\end{equation}
+的方程称为\term{伯努利方程}。$n=0$ 时它是一阶线性方程，$n=1$ 时可分离变量。对一般的 $n$，两边除以 $y^n$ 得 $y^{-n}y'+Py^{1-n}=Q$。令 $z=y^{1-n}$，则 $z'=(1-n)y^{-n}y'$，即 $y^{-n}y'=\frac{z'}{1-n}$。代入得
+\[
+  \frac{z'}{1-n}+Pz=Q\quad\Longrightarrow\quad z'+(1-n)Pz=(1-n)Q,
+\]
+这是关于 $z$ 的一阶线性方程，求出 $z$ 后再用 $y=z^{1/(1-n)}$ 回代。当 $n>0$ 时 $y=0$ 也是解，除以 $y^n$ 时可能将其丢失。
+
+\begin{example}[伯努利方程]\label{ex:ch16-bernoulli}
+求方程 $y'+y=y^2$ 满足 $y(0)=\frac12$ 的特解。
+\end{example}
+\begin{solution}
+这是 $n=2$ 的伯努利方程。令 $z=y^{-1}$，则 $z'=-y^{-2}y'$；原方程两边除以 $y^2$ 得 $y^{-2}y'+y^{-1}=1$，即 $-z'+z=1$，$z'-z=-1$。其通解为 $z=1+C\ee^x$，故 $y=\dfrac1{1+C\ee^x}$。由 $y(0)=\frac12$ 得 $C=1$，故 $y=\dfrac1{1+\ee^x}$。此外 $y\equiv0$ 也是原方程的解，它不在上述通解中。
+\end{solution}
+
+\section{全微分方程与积分因子}\label{sec:ch16-exact}
+
+\subsection{全微分方程}
+
+\begin{definition}[全微分方程]\label{def:ch16-exact}
+若方程
+\begin{equation}\label{eq:ch16-sym}
+  P(x,y)\,\dd x+Q(x,y)\,\dd y=0
+\end{equation}
+的左端是某函数 $u(x,y)$ 的全微分，即 $\dd u=P\,\dd x+Q\,\dd y$，则称它为\term{全微分方程}（\eng{exact differential equation}），而 $u(x,y)=C$ 就是它的通解（隐式）。
+\end{definition}
+
+\begin{theorem}[全微分方程的判定]\label{thm:ch16-exact}
+设 $P,Q$ 在单连通区域 $D$ 内有连续的一阶偏导数。则 $P\,\dd x+Q\,\dd y$ 在 $D$ 内为全微分的充分必要条件是
+\begin{equation}\label{eq:ch16-exactcond}
+  \pd{P}{y}=\pd{Q}{x}
+\end{equation}
+在 $D$ 内处处成立。
+\end{theorem}
+\begin{proof}[证明思路]
+必要性：由 $\dd u=P\dd x+Q\dd y$ 得 $P=u_x$、$Q=u_y$，故 $P_y=u_{xy}=u_{yx}=Q_x$。
+
+充分性：由 $P_y=Q_x$ 及第 14 章的格林公式，$D$ 内任一闭曲线 $L$ 上的积分
+\[
+  \oint_L P\,\dd x+Q\,\dd y=\iint_{D_L}\left(\pd{Q}{x}-\pd{P}{y}\right)\dd\sigma=0,
+\]
+故线积分与路径无关（这里用到 $D$ 单连通，即 $L$ 所围区域 $D_L$ 含于 $D$）。于是 $u(x,y)=\int_{(x_0,y_0)}^{(x,y)}P\,\dd x+Q\,\dd y$ 满足 $u_x=P$、$u_y=Q$，即 $\dd u=P\dd x+Q\dd y$。
+\end{proof}
+
+求原函数 $u$ 常用偏积分法：由 $u_x=P$ 得 $u=\int P\,\dd x+\varphi(y)$，再对 $y$ 求导与 $Q$ 比较定出 $\varphi(y)$；也可直接凑微分，如 $\dd(xy)=y\dd x+x\dd y$。注意定理要求区域单连通，否则 $P_y=Q_x$ 不一定保证存在单值原函数（参见第 14 章）。
+
+\begin{example}[全微分方程]\label{ex:ch16-exact}
+求解 $(2xy+3)\,\dd x+(x^2-4y)\,\dd y=0$，并求满足 $y(0)=1$ 的特解。
+\end{example}
+\begin{solution}
+这里 $P=2xy+3$，$Q=x^2-4y$，$P_y=2x=Q_x$，故方程为全微分方程。由 $u_x=2xy+3$ 得 $u=x^2y+3x+\varphi(y)$；再由 $u_y=x^2+\varphi'(y)=x^2-4y$ 得 $\varphi(y)=-2y^2$。于是通解为
+\[
+  x^2y+3x-2y^2=C .
+\]
+代入 $y(0)=1$ 得 $C=-2$，故特解为 $x^2y+3x-2y^2=-2$。
+\end{solution}
+
+\subsection{积分因子}
+
+若 $P_y\ne Q_x$，可乘一个非零函数 $\mu(x,y)$ 使 $\mu P\dd x+\mu Q\dd y=0$ 成为全微分方程，称 $\mu$ 为\term{积分因子}，它应满足 $\partial_y(\mu P)=\partial_x(\mu Q)$。一般情形下这是偏微分方程，不易求解；但有两种常见情形，$\mu$ 只依赖一个变量。
+
+\begin{proposition}[只依赖一个变量的积分因子]\label{prop:ch16-mu}
+(1) 若 $\dfrac{P_y-Q_x}{Q}$ 只与 $x$ 有关，记为 $f(x)$，则 $\mu(x)=\ee^{\int f(x)\dd x}$ 是积分因子；
+
+(2) 若 $\dfrac{Q_x-P_y}{P}$ 只与 $y$ 有关，记为 $g(y)$，则 $\mu(y)=\ee^{\int g(y)\dd y}$ 是积分因子。
+\end{proposition}
+\begin{proof}
+设 $\mu=\mu(x)$，由 $\partial_y(\mu P)=\partial_x(\mu Q)$ 得 $\mu P_y=\mu'Q+\mu Q_x$，即 $\mu'/\mu=(P_y-Q_x)/Q=f(x)$，故 $\mu=\ee^{\int f\dd x}$；对 $\mu=\mu(y)$ 同理可得 $\mu'/\mu=(Q_x-P_y)/P=g(y)$。直接验证可知二者均为积分因子。
+\end{proof}
+
+\begin{example}[积分因子]\label{ex:ch16-mu}
+求下列方程的通解：(1) $(x^2+y^2)\,\dd x+xy\,\dd y=0$；(2) $2x\,\dd x+\left(\dfrac{x^2}{y}+y\right)\dd y=0$。
+\end{example}
+\begin{solution}
+(1) $P=x^2+y^2$，$Q=xy$，$\dfrac{P_y-Q_x}{Q}=\dfrac{2y-y}{xy}=\dfrac1x$，故取 $\mu=x$。乘 $\mu$ 得 $(x^3+xy^2)\dd x+x^2y\,\dd y=0$。由 $u_x=x^3+xy^2$ 得 $u=\frac{x^4}{4}+\frac{x^2y^2}{2}+\varphi(y)$，再由 $u_y=x^2y+\varphi'(y)=x^2y$ 得 $\varphi'(y)=0$，故通解为 $x^4+2x^2y^2=C$。
+
+(2) $P=2x$，$Q=\dfrac{x^2}{y}+y$，$\dfrac{Q_x-P_y}{P}=\dfrac{2x/y}{2x}=\dfrac1y$，故取 $\mu=y$（$y\ne0$）。乘 $\mu$ 得 $2xy\,\dd x+(x^2+y^2)\,\dd y=0$。由 $u_x=2xy$ 得 $u=x^2y+\psi(y)$，再由 $u_y=x^2+\psi'(y)=x^2+y^2$ 得 $\psi(y)=\frac{y^3}{3}$，故通解为 $x^2y+\frac{y^3}{3}=C$。
+\end{solution}
+
+\section{可降阶的高阶方程}\label{sec:ch16-reducible}
+
+对高阶方程，若能通过代换降低阶数，就可化为已会解的一阶方程。下面三类方程可降阶。
+
+\subsection{型一：$y^{(n)}=f(x)$}
+
+逐次积分 $n$ 次，每次出现一个任意常数，共得 $n$ 个任意常数的通解。例如 $y'''=6x$，积分三次得
+\[
+  y''=3x^2+C_1,\qquad y'=x^3+C_1x+C_2,\qquad y=\frac{x^4}{4}+\frac{C_1}{2}x^2+C_2x+C_3 .
+\]
+
+\subsection{型二：$F(x,y',y'')=0$（缺 $y$）}
+
+令 $p=y'$，则 $y''=p'$，方程化为关于 $p$ 与 $x$ 的一阶方程 $F(x,p,p')=0$。解出 $p=\varphi(x,C_1)$ 后再积分一次：$y=\int\varphi(x,C_1)\dd x+C_2$。
+
+\subsection{型三：$F(y,y',y'')=0$（缺 $x$）}
+
+令 $p=y'$，并把 $p$ 看作 $y$ 的函数，则 $y''=\frac{\dd p}{\dd x}=\frac{\dd p}{\dd y}\frac{\dd y}{\dd x}=p\frac{\dd p}{\dd y}$。代入得 $F\!\left(y,p,p\frac{\dd p}{\dd y}\right)=0$，这是关于 $p$ 与 $y$ 的一阶方程。解出 $p=\psi(y,C_1)$ 后，再由 $\frac{\dd y}{\dd x}=\psi(y,C_1)$ 分离变量求解。
+
+\begin{example}[可降阶方程]\label{ex:ch16-reducible}
+求下列方程的通解或特解：(1) $y''+y'=x$；(2) $yy''=(y')^2$，$y(0)=1$，$y'(0)=2$。
+\end{example}
+\begin{solution}
+(1) 方程缺 $y$。令 $p=y'$，则 $p'+p=x$，其通解为 $p=x-1+C\ee^{-x}$。再积分得
+\[
+  y=\frac{x^2}{2}-x+C_1\ee^{-x}+C_2
+\]
+（把 $-\!C$ 吸收进任意常数 $C_1$）。
+
+(2) 方程缺 $x$。令 $p=y'$，则 $y''=p\frac{\dd p}{\dd y}$，代入得 $yp\frac{\dd p}{\dd y}=p^2$。当 $p\ne0$ 时，$\frac{\dd p}{\dd y}=\frac py$，积分得 $p=C_1y$，即 $\frac{\dd y}{\dd x}=C_1y$，再分离变量得 $y=C_2\ee^{C_1x}$。由 $y(0)=1$、$y'(0)=2$ 得 $C_2=1$、$C_1=2$，故 $y=\ee^{2x}$。若 $p\equiv0$，则 $y$ 为常数，它已包含在通解中（$C_1=0$）。
+\end{solution}

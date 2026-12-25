@@ -1,0 +1,541 @@
+\chapter{函数}\label{ch:02}
+
+在上一章中，我们把函数看作一种特殊的映射，即从实数集的子集到实数集的映射。本章沿着这条线索，把中学阶段关于函数的零散知识整理成一个严谨的体系：先明确函数的定义域、对应法则与值域这“三要素”，再讨论有界性、单调性、奇偶性与周期性这四条基本性质，然后考察反函数与复合函数这两种由已知函数构造新函数的基本手段，最后介绍基本初等函数与图像变换的一般规律。这些内容既是后续讨论极限、连续与导数的语言基础，也是把一个实际问题“翻译”成数学对象的入口。
+
+
+\begin{objectives}
+  \item 能判断两个函数是否相等，并熟练求出常见函数的定义域；
+  \item 会判断函数的有界性、单调性、奇偶性与周期性；
+  \item 会求反函数、分解复合函数，理解函数变换的顺序；
+  \item 掌握基本初等函数的图像与性质，能用它们描述实际问题。
+\end{objectives}
+
+\section{函数的概念}\label{sec:ch02-concept}
+
+函数是微积分研究的基本对象。本节从映射出发给出函数的严格定义，并介绍函数的表示方法与几个常用的分段函数。
+
+\subsection{从映射到函数}
+
+映射的一般定义只要求两个集合非空；微积分中使用的映射，其定义域与值域都是实数集的子集。加上这一限制，就得到“函数”。
+
+\begin{definition}[函数]\label{def:ch02-function}
+设 $D$ 是非空实数集。若按照某个确定的对应法则 $f$，对每个 $x\in D$，都有唯一确定的实数 $y$ 与之对应，则称 $f$ 为定义在 $D$ 上的\term{函数}，记作
+\[
+  y=f(x),\qquad x\in D .
+\]
+其中 $x$ 称为\keyword{自变量}，$y$ 称为\keyword{因变量}，$D$ 称为函数的\keyword{定义域}，记作 $D_f$；数集
+\[
+  f(D)=\set{\,f(x)\mid x\in D\,}
+\]
+称为函数的\keyword{值域}，记作 $R_f$。若 $x_0\in D$，则称 $f$ 在 $x_0$ 处有定义，$f(x_0)$ 称为 $f$ 在该点处的函数值。
+\end{definition}
+
+\begin{remark}[函数的三要素]
+函数就是定义域与值域均为实数集的映射。确定一个函数，本质上只需要确定\keyword{定义域}与\keyword{对应法则}两件事；值域由它们唯一决定，并不是独立的信息。若两个函数的定义域相同，并且对定义域中每个 $x$ 都取相同的函数值，则称这两个函数\term{相等}。因此判断两个函数是否相等，必须先比较定义域。
+\end{remark}
+
+\begin{example}[判断函数是否相等]
+判断下列各组函数是否相等：
+（1）$f(x)=\ln x^2$ 与 $g(x)=2\ln x$；
+（2）$f(x)=\abs{x}$ 与 $g(x)=\sqrt{x^2}$。
+\end{example}
+
+\begin{solution}
+（1）$f$ 的定义域为 $\set{x\mid x\ne0}$，而 $g$ 的定义域为 $\set{x\mid x>0}$，两者不同，故 $f\ne g$。
+
+（2）对一切 $x\in\R$ 有 $g(x)=\sqrt{x^2}=\abs{x}=f(x)$，且两者的定义域都是 $\R$，故 $f=g$。
+\end{solution}
+
+\begin{example}[求定义域]
+求下列函数的定义域：
+（1）$f(x)=\dfrac{\sqrt{4-x^2}}{\ln(x+1)}$；
+（2）$g(x)=\arcsin(2x-1)+\dfrac{1}{\sqrt{x}}$。
+\end{example}
+
+\begin{solution}
+（1）需同时满足 $4-x^2\ge0$、$x+1>0$ 且 $\ln(x+1)\ne0$，即 $-2\le x\le2$、$x>-1$、$x\ne0$，故定义域为 $(-1,0)\cup(0,2]$。
+
+（2）需满足 $-1\le2x-1\le1$ 且 $x>0$，即 $0\le x\le1$ 且 $x>0$，故定义域为 $(0,1]$。
+\end{solution}
+
+\subsection{函数的表示法}
+
+函数有三种常用的表示法：\keyword{解析法}（用公式给出对应法则）、\keyword{表格法}（用数表列出自变量与函数值的对应关系）与\keyword{图像法}（用平面点集 $\set{(x,f(x))\mid x\in D}$ 表示）。解析法便于计算与推理，图像法最为直观。许多实际问题需要用\term{分段函数}来描述，即把定义域分成若干部分，在每一部分上分别用不同的解析式表示。
+
+\begin{example}[分段函数的函数值与方程]
+设
+\[
+  f(x)=\begin{cases}
+    x+1, & x<0,\\
+    x^2, & 0\le x\le2,\\
+    2x-1, & x>2.
+  \end{cases}
+\]
+求 $f(-2)$、$f(0)$、$f(2)$、$f(3)$，并解方程 $f(x)=3$。
+\end{example}
+
+\begin{solution}
+由各段的范围得 $f(-2)=-1$，$f(0)=0$，$f(2)=4$，$f(3)=5$。
+
+当 $x<0$ 时，由 $x+1=3$ 得 $x=2$，不属于该段，舍去；当 $0\le x\le2$ 时，由 $x^2=3$ 得 $x=\sqrt3$，符合；当 $x>2$ 时，由 $2x-1=3$ 得 $x=2$，不符合 $x>2$，舍去。故方程的解为 $x=\sqrt3$。
+\end{solution}
+
+\begin{pitfall}
+写分段函数时，分界点只能归属于其中一段，否则该点的函数值或被重复计算，或被漏掉；每一段的解析式只在本段区间上有效。解方程 $f(x)=a$ 时必须逐段求解，并把求得的根放回该段区间检验。
+\end{pitfall}
+
+\subsection{几个常用的特殊函数}
+
+\begin{definition}[几个特殊函数]\label{def:ch02-special}
+（1）\term{绝对值函数}：
+\[
+  y=\abs{x}=\begin{cases}
+    x, & x\ge0,\\
+    -x, & x<0 .
+  \end{cases}
+\]
+（2）\term{符号函数}：
+\[
+  y=\sgn x=\begin{cases}
+    1, & x>0,\\
+    0, & x=0,\\
+    -1, & x<0 .
+  \end{cases}
+\]
+（3）\term{取整函数}：$\lfloor x\rfloor$ 表示不超过 $x$ 的最大整数，等价地说，它是满足 $k\le x<k+1$ 的唯一整数 $k$；称 $y=\lfloor x\rfloor$ 为取整函数，也称为高斯函数。
+\end{definition}
+
+绝对值函数与符号函数满足恒等式 $\abs{x}=x\,\sgn x$，并且当 $x\ne0$ 时 $\sgn x=\dfrac{x}{\abs{x}}$。取整函数的典型例子是 $\lfloor2.7\rfloor=2$，$\lfloor-0.3\rfloor=-1$，$\lfloor3\rfloor=3$；函数 $y=x-\lfloor x\rfloor$ 称为 $x$ 的\term{小数部分}，其值总在 $[0,1)$ 内。这三个函数都是分段函数，其图像由若干条水平线段（或射线）组成，作分段函数的图像时要注意分界点是实心点还是空心点。
+
+\begin{history}[函数概念的演变]
+“函数”一词最早由莱布尼茨在 17 世纪的手稿中使用，最初用来表示曲线上点的横坐标、纵坐标等几何量。1718 年，约翰·伯努利把函数理解为“由变量与常量组成的解析式”；欧拉在《无穷小分析引论》中把函数看作一个变量依赖于另一个变量的方式，并引入了 $f(x)$ 这一记号。1837 年，狄利克雷给出了“对应关系”式的定义，并构造出“有理数取 $1$、无理数取 $0$”的函数，说明函数未必能写成解析式。此后，函数概念逐步演变为今天所说的“映射”。
+\end{history}
+
+\section{函数的特性}\label{sec:ch02-properties}
+
+本节讨论函数在区间上的四条基本性质：有界性、单调性、奇偶性与周期性。它们都是“区间性质”，必须相对于定义域或定义域的子区间来讨论。
+
+\subsection{有界性}
+
+\begin{definition}[有界性]\label{def:ch02-bounded}
+设函数 $f$ 在数集 $X\subseteq D_f$ 上有定义。若存在常数 $M>0$，使得对一切 $x\in X$ 都有
+\[
+  \abs{f(x)}\le M,
+\]
+则称 $f$ 在 $X$ 上\term{有界}，否则称 $f$ 在 $X$ 上\term{无界}。
+\end{definition}
+
+若有数 $M_1$ 使 $f(x)\le M_1$ 在 $X$ 上恒成立，则称 $M_1$ 为 $f$ 在 $X$ 上的一个\keyword{上界}；\keyword{下界}类似定义。几何上，有界意味着函数的图像夹在两条水平直线 $y=-M$ 与 $y=M$ 之间。
+
+$f$ 在 $X$ 上有界，等价于它既有上界又有下界：若 $\abs{f(x)}\le M$，则 $-M$ 与 $M$ 分别是下界与上界；反之，若 $A\le f(x)\le B$，取 $M=\max\set{\abs{A},\abs{B},1}$ 即得 $\abs{f(x)}\le M$。
+
+\begin{example}[证明函数有界]
+证明 $f(x)=\dfrac{x^2}{x^2+1}$ 在 $\R$ 上有界。
+\end{example}
+
+\begin{solution}
+对一切 $x\in\R$，有 $x^2\ge0$，$x^2+1\ge1>0$，于是
+\[
+  0\le f(x)=\frac{x^2}{x^2+1}=1-\frac{1}{x^2+1}<1 .
+\]
+故 $0$ 是下界，$1$ 是上界，$f$ 在 $\R$ 上有界。其中 $0$ 在 $x=0$ 处取到，而由 $1-f(x)>0$ 知上确界 $1$ 永远取不到。
+\end{solution}
+
+\begin{pitfall}
+有界不等于能取到最值：$f(x)=x$ 在开区间 $(0,1)$ 上有界，却既无最大值也无最小值。反过来，$f(x)=\dfrac1x$ 在 $(0,1]$ 上无界：对任意 $M>0$，取 $x=\dfrac{1}{M+1}\in(0,1]$ 就有 $f(x)=M+1>M$。
+\end{pitfall}
+
+\subsection{单调性}
+
+\begin{definition}[单调性]\label{def:ch02-monotone}
+设函数 $f$ 在区间 $I$ 上有定义。若对任意 $x_1,x_2\in I$，当 $x_1<x_2$ 时都有 $f(x_1)<f(x_2)$，则称 $f$ 在 $I$ 上\term{严格单调增加}；若当 $x_1<x_2$ 时都有 $f(x_1)>f(x_2)$，则称 $f$ 在 $I$ 上\term{严格单调减少}。把严格不等号换成 $\le$ 或 $\ge$，相应称谓改为\keyword{单调增加}与\keyword{单调减少}；单调增加与单调减少的函数统称为\term{单调函数}。
+\end{definition}
+
+\begin{remark}
+单调性相对于区间而言：$y=x^2$ 在 $(-\infty,0]$ 上单调减少、在 $[0,+\infty)$ 上单调增加；$y=\dfrac1x$ 在 $(-\infty,0)$ 与 $(0,+\infty)$ 上各自严格单调减少，但在整个定义域上并不单调。几何上，严格单调增加意味着图像沿 $x$ 轴正向上升；单调函数与任何水平直线的交点至多一个，这正是反函数存在的直观依据。
+\end{remark}
+
+\begin{example}[用定义证明单调性]
+证明 $f(x)=\dfrac{x}{1+x}$ 在 $[0,+\infty)$ 上严格单调增加。
+\end{example}
+
+\begin{solution}
+任取 $0\le x_1<x_2$，则
+\[
+  f(x_2)-f(x_1)=\frac{x_2}{1+x_2}-\frac{x_1}{1+x_1}
+  =\frac{x_2-x_1}{(1+x_1)(1+x_2)} .
+\]
+因为 $x_2-x_1>0$，且 $1+x_1>0$、$1+x_2>0$，所以 $f(x_2)-f(x_1)>0$，即 $f(x_1)<f(x_2)$。故 $f$ 在 $[0,+\infty)$ 上严格单调增加。
+\end{solution}
+
+\subsection{奇偶性}
+
+\begin{definition}[奇偶性]\label{def:ch02-parity}
+设函数 $f$ 的定义域 $D_f$ 关于原点对称。若对一切 $x\in D_f$ 都有 $f(-x)=f(x)$，则称 $f$ 为\term{偶函数}；若对一切 $x\in D_f$ 都有 $f(-x)=-f(x)$，则称 $f$ 为\term{奇函数}。
+\end{definition}
+
+\begin{remark}[几何意义与运算]
+偶函数的图像关于 $y$ 轴对称，奇函数的图像关于原点对称；定义域关于原点对称是讨论奇偶性的前提。两个奇函数之和为奇函数，两个偶函数之和为偶函数；两个奇函数之积为偶函数，两个偶函数之积为偶函数，奇函数与偶函数之积为奇函数（均可由定义直接验证）。若奇函数在 $x=0$ 处有定义，则必有 $f(0)=0$。
+\end{remark}
+
+\begin{example}[判断奇偶性]
+判断下列函数的奇偶性：
+（1）$f(x)=\ln\bigl(x+\sqrt{x^2+1}\bigr)$；
+（2）$g(x)=x\sin x$；
+（3）$h(x)=x+x^2$。
+\end{example}
+
+\begin{solution}
+（1）定义域为 $\R$，关于原点对称。因为
+\[
+  f(-x)+f(x)=\ln\bigl(-x+\sqrt{x^2+1}\bigr)+\ln\bigl(x+\sqrt{x^2+1}\bigr)
+  =\ln\bigl((x^2+1)-x^2\bigr)=\ln1=0,
+\]
+所以 $f(-x)=-f(x)$，$f$ 为奇函数。
+
+（2）定义域为 $\R$，关于原点对称，且 $g(-x)=(-x)\sin(-x)=x\sin x=g(x)$，故 $g$ 为偶函数。
+
+（3）定义域为 $\R$，而 $h(-x)=-x+x^2$ 既不恒等于 $h(x)$，也不恒等于 $-h(x)$，故 $h$ 既不是奇函数也不是偶函数。
+\end{solution}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=6.2cm,height=4.2cm,axis lines=middle,
+      xlabel={$x$},ylabel={$y$},xmin=-2.3,xmax=2.3,ymin=-4.4,ymax=4.4,
+      samples=120,xtick={-2,-1,0,1,2},ytick={-2,2}]
+      \addplot[thick,accent,domain=-1.6:1.6] {x*x*x};
+      \addplot[thick,defFrame,domain=-2.05:2.05] {x*x};
+      \node[accent] at (axis cs:1.55,3.3) {\scriptsize $y=x^3$};
+      \node[defFrame] at (axis cs:1.55,1.15) {\scriptsize $y=x^2$};
+    \end{axis}
+  \end{tikzpicture}
+  \hspace{0.5cm}
+  \begin{tikzpicture}
+    \begin{axis}[width=6.2cm,height=4.2cm,axis lines=middle,
+      xlabel={$x$},ylabel={$y$},xmin=-3.3,xmax=3.3,ymin=-0.35,ymax=1.42,
+      samples=120,ytick={0,0.5,1}]
+      \addplot[thick,accent,domain=-3.1:3.1] {x*x/(x*x+1)};
+      \addplot[densely dashed,gray,domain=-3.2:3.2] {1};
+      \node[gray] at (axis cs:-2.1,1.14) {\scriptsize $y=1$};
+      \node[accent] at (axis cs:2.1,0.85) {\scriptsize $y=\frac{x^2}{x^2+1}$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{左：$y=x^3$（奇函数、严格增）与 $y=x^2$（偶函数）；右：$y=\dfrac{x^2}{x^2+1}$ 的图像夹在 $y=0$ 与 $y=1$ 之间}
+  \label{fig:ch02-monotone-bounded}
+\end{figure}
+
+\subsection{周期性}
+
+\begin{definition}[周期性]\label{def:ch02-periodic}
+设函数 $f$ 的定义域 $D_f$ 无界。若存在常数 $T\ne0$，使得对一切 $x\in D_f$ 都有 $x+T\in D_f$ 且 $f(x+T)=f(x)$，则称 $f$ 为\term{周期函数}，$T$ 称为 $f$ 的一个\keyword{周期}。若在所有的正周期中存在最小值，则称之为\term{最小正周期}。
+\end{definition}
+
+\begin{remark}[周期的性质]
+若 $T$ 是 $f$ 的周期，则 $-T$ 也是周期，从而任意非零整数倍 $nT$ 都是周期；若 $T_1,T_2$ 都是周期，则当 $T_1\pm T_2\ne0$ 时它也是周期。此外，周期函数不一定有最小正周期：狄利克雷函数 $D(x)$ 在 $x$ 为有理数时取 $1$、为无理数时取 $0$，它以任意非零有理数为周期，而正有理数没有最小值。
+\end{remark}
+
+\begin{example}[求最小正周期]
+求下列函数的最小正周期：
+（1）$f(x)=\sin2x$；
+（2）$g(x)=\sin^2x$。
+\end{example}
+
+\begin{solution}
+（1）设 $T\ne0$ 是周期。取 $x=0$ 得 $\sin2T=0$，故 $2T=k\pi$，即 $T=\dfrac{k\pi}{2}$（$k$ 为非零整数）。此时
+\[
+  \sin2\left(x+\frac{k\pi}{2}\right)=\sin(2x+k\pi)=(-1)^k\sin2x ,
+\]
+它恒等于 $\sin2x$ 当且仅当 $k$ 为偶数，即 $T$ 是 $\pi$ 的整数倍。故最小正周期为 $\pi$。
+
+（2）设 $T\ne0$ 是周期，取 $x=0$ 得 $\sin^2T=0$，故 $T=k\pi$。而当 $k=\pm1$ 时 $g(x+\pi)=\sin^2(x+\pi)=\sin^2x$，即 $\pi$ 确实是周期。故最小正周期为 $\pi$。
+\end{solution}
+
+\section{反函数与复合函数}\label{sec:ch02-inverse-composite}
+
+本节讨论由已知函数构造新函数的两种基本手段：反函数与复合函数。
+
+\subsection{反函数}
+
+\begin{definition}[反函数]\label{def:ch02-inverse}
+设函数 $f$ 定义在 $D$ 上，值域为 $R_f$。若对每个 $y\in R_f$，都恰有一个 $x\in D$ 使 $f(x)=y$，则规定
+\[
+  f^{-1}(y)=x \iffdef f(x)=y,\qquad y\in R_f,
+\]
+于是得到定义在 $R_f$ 上的函数 $f^{-1}$，称为 $f$ 的\term{反函数}。$f^{-1}$ 的定义域为 $R_f$，值域为 $D$。
+\end{definition}
+
+\begin{remark}[求反函数的步骤]
+（1）由 $y=f(x)$ 解出 $x$，得到 $x=f^{-1}(y)$；（2）交换 $x$ 与 $y$ 的记号，写成 $y=f^{-1}(x)$，并注明定义域。反函数的图像与原函数的图像关于直线 $y=x$ 对称：点 $(a,b)$ 在原函数图像上，当且仅当点 $(b,a)$ 在反函数图像上。
+\end{remark}
+
+\begin{theorem}[反函数存在定理]\label{thm:ch02-inverse}
+若函数 $f$ 在区间 $I$ 上严格单调，则 $f$ 存在反函数 $f^{-1}$，它定义在 $f(I)$ 上，并且 $f^{-1}$ 与 $f$ 具有相同的单调性。
+\end{theorem}
+
+\begin{proof}
+设 $f$ 在 $I$ 上严格单调增加。对任意 $x_1,x_2\in I$ 且 $x_1\ne x_2$，不妨设 $x_1<x_2$，则 $f(x_1)<f(x_2)$，故 $f$ 是单射，从而反函数存在，定义在 $f(I)$ 上。
+
+再证单调性。设 $y_1,y_2\in f(I)$ 且 $y_1<y_2$，记 $x_1=f^{-1}(y_1)$，$x_2=f^{-1}(y_2)$，则 $f(x_1)=y_1<y_2=f(x_2)$。若 $x_1\ge x_2$，由 $f$ 严格单调增加得 $f(x_1)\ge f(x_2)$，矛盾；故 $x_1<x_2$，即 $f^{-1}(y_1)<f^{-1}(y_2)$。所以 $f^{-1}$ 在 $f(I)$ 上严格单调增加，严格单调减少的情形同理。
+\end{proof}
+
+\begin{example}[求反函数]
+求 $f(x)=\dfrac{2x+1}{x-1}$ 的反函数。
+\end{example}
+
+\begin{solution}
+设 $y=\dfrac{2x+1}{x-1}$（$x\ne1$），去分母得 $x(y-2)=y+1$，故 $x=\dfrac{y+1}{y-2}$（$y\ne2$）。交换 $x$ 与 $y$ 得
+\[
+  f^{-1}(x)=\frac{x+1}{x-2},\qquad x\ne2 .
+\]
+原函数的值域为 $\set{y\mid y\ne2}$，恰为反函数的定义域，两者一致。
+\end{solution}
+
+\begin{pitfall}
+记号 $f^{-1}(x)$ 表示\keyword{反函数}，而不是 $\dfrac{1}{f(x)}$：$f(x)=x^3$ 的反函数是 $f^{-1}(x)=\sqrt[3]{x}$，与 $\dfrac{1}{x^3}$ 完全不同。此外，只有严格单调的函数才保证存在反函数；$y=x^2$ 在 $\R$ 上没有反函数，限制在 $[0,+\infty)$ 上才有反函数 $y=\sqrt x$。
+\end{pitfall}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=9.4cm,height=5.0cm,axis lines=middle,
+      xlabel={$x$},ylabel={$y$},xmin=-2.6,xmax=3.3,ymin=-2.6,ymax=3.3,
+      samples=160,xtick={-2,-1,1,2,3},ytick={-2,-1,1,2,3}]
+      \addplot[thick,accent,domain=-2.2:1.15] {exp(x)};
+      \addplot[thick,defFrame,domain=0.11:3.0] {ln(x)};
+      \addplot[densely dashed,gray,domain=-2.3:3.1] {x};
+      \node[accent] at (axis cs:1.6,2.55) {\scriptsize $y=\ee^x$};
+      \node[defFrame] at (axis cs:2.4,1.4) {\scriptsize $y=\ln x$};
+      \node[gray] at (axis cs:2.8,2.95) {\scriptsize $y=x$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{互为反函数的 $y=\ee^x$ 与 $y=\ln x$ 的图像关于直线 $y=x$ 对称}
+  \label{fig:ch02-inverse}
+\end{figure}
+
+\subsection{复合函数}
+
+\begin{definition}[复合函数]\label{def:ch02-composite}
+设函数 $y=f(u)$ 的定义域为 $D_f$，$u=g(x)$ 的定义域为 $D_g$，且 $R_g\cap D_f\ne\varnothing$。对满足 $g(x)\in D_f$ 的 $x$，规定
+\[
+  y=f\bigl(g(x)\bigr),\qquad x\in D=\set{\,x\in D_g\mid g(x)\in D_f\,},
+\]
+则得到定义在 $D$ 上的函数，称为由 $f$ 与 $g$ 复合而成的\term{复合函数}，记作 $y=f[g(x)]$ 或 $y=(f\circ g)(x)$，其中 $u$ 称为\keyword{中间变量}。
+\end{definition}
+
+\begin{remark}
+复合函数的关键在于“先算内层，再算外层”。内层函数的值域不必等于外层函数的定义域，只需有公共部分；复合函数的定义域由条件 $g(x)\in D_f$ 决定，而不是简单地取 $D_g$。复合运算不满足交换律，$f[g(x)]$ 与 $g[f(x)]$ 一般是两个不同的函数。把复合函数拆成若干简单函数的复合，称为\term{分解}，这是后续学习链式法则的基础。
+\end{remark}
+
+\begin{example}[复合函数的定义域]
+设 $f(u)=\ln u$，$g(x)=\sqrt{1-x}$，求复合函数 $f[g(x)]$ 的定义域。
+\end{example}
+
+\begin{solution}
+$g$ 的定义域为 $(-\infty,1]$，值域为 $[0,+\infty)$；$f$ 的定义域为 $(0,+\infty)$。复合函数有意义的条件是
+\[
+  g(x)=\sqrt{1-x}>0 \iffdef 1-x>0 \iffdef x<1 .
+\]
+又需 $x\le1$，故 $f[g(x)]=\ln\sqrt{1-x}$ 的定义域为 $(-\infty,1)$。
+\end{solution}
+
+\begin{example}[复合函数的分解]
+把 $y=\sin^2(3x+1)$ 分解为基本初等函数的复合，并求其定义域。
+\end{example}
+
+\begin{solution}
+可分解为 $y=u^2$，$u=\sin v$，$v=3x+1$，即先作线性变换，再取正弦，最后平方。由于每一步对一切实数都有意义，故定义域为 $\R$。分解不唯一，例如也可把内层直接取为 $u=\sin(3x+1)$，外层为 $y=u^2$。
+\end{solution}
+
+\section{初等函数}\label{sec:ch02-elementary}
+
+微积分中绝大多数具体的函数都由几类最基本的函数复合而成。本节先列出六类基本初等函数，再给出初等函数的定义。
+
+\subsection{基本初等函数}
+
+\begin{definition}[基本初等函数]\label{def:ch02-basic-elementary}
+下列六类函数统称为\term{基本初等函数}：
+（1）常数函数 $y=C$（$C$ 为常数）；
+（2）幂函数 $y=x^{\mu}$（$\mu\in\R$ 且 $\mu\ne0$）；
+（3）指数函数 $y=a^x$（$a>0$ 且 $a\ne1$）；
+（4）对数函数 $y=\log_a x$（$a>0$ 且 $a\ne1$）；
+（5）三角函数 $y=\sin x$，$\cos x$，$\tan x$，$\cot x$，$\sec x$，$\csc x$；
+（6）反三角函数 $y=\arcsin x$，$\arccos x$，$\arctan x$，$\arccot x$。
+\end{definition}
+
+\begin{remark}[幂函数、指数函数与对数函数]
+幂函数 $y=x^{\mu}$ 的定义域随 $\mu$ 而变：$y=x^2$ 在 $\R$ 上有定义，$y=\sqrt x$ 只在 $[0,+\infty)$ 上有定义，$y=x^{-1}$ 在 $x\ne0$ 处有定义；作幂函数的图像时，先看它在 $(0,+\infty)$ 上的形状，再按定义域与奇偶性补全（如图~\ref{fig:ch02-power}）。指数函数 $y=a^x$ 的定义域为 $\R$，值域为 $(0,+\infty)$，恒过点 $(0,1)$；当 $a>1$ 时严格单调增加，当 $0<a<1$ 时严格单调减少。对数函数 $y=\log_a x$ 是 $y=a^x$ 的反函数，定义域为 $(0,+\infty)$，值域为 $\R$，恒过点 $(1,0)$，单调性与 $y=a^x$ 一致。以 $\ee$ 为底的对数记作 $\ln x$，称为\term{自然对数}。
+\end{remark}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=8.6cm,height=4.8cm,axis lines=middle,
+      xlabel={$x$},ylabel={$y$},xmin=-2.6,xmax=3.0,ymin=-2.8,ymax=4.6,
+      samples=160,legend pos=outer north east,legend style={font=\scriptsize,draw=none,fill=white}]
+      \addplot[thick,accent,domain=-2.1:2.1] {x*x};
+      \addplot[thick,exFrame,domain=-1.6:1.6] {x*x*x};
+      \addplot[thick,defFrame,domain=0:2.9] {sqrt(x)};
+      \legend{$y=x^2$,$y=x^3$,$y=\sqrt{x}$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{三个常用幂函数的图像：定义域与奇偶性决定了图像的形状}
+  \label{fig:ch02-power}
+\end{figure}
+
+\begin{remark}[三角函数与反三角函数]
+$y=\sin x$ 与 $y=\cos x$ 的定义域为 $\R$，值域为 $[-1,1]$，最小正周期为 $2\pi$；$y=\tan x$ 的定义域为 $\set{x\mid x\ne k\pi+\frac{\pi}{2},\,k\in\Z}$，值域为 $\R$，最小正周期为 $\pi$。三角函数在其整个定义域上不是单调的，因此只能在其严格单调的区间上取反函数：
+\[
+  \arcsin x\in\Bigl[-\frac{\pi}{2},\frac{\pi}{2}\Bigr],\qquad
+  \arccos x\in[0,\pi],\qquad
+  \arctan x\in\Bigl(-\frac{\pi}{2},\frac{\pi}{2}\Bigr).
+\]
+其中 $\arcsin x$ 与 $\arctan x$ 是奇函数，且 $\arcsin x+\arccos x=\dfrac{\pi}{2}$（$x\in[-1,1]$）。
+\end{remark}
+
+\begin{remark}[双曲函数简介]
+$\sinh x=\dfrac{\ee^x-\ee^{-x}}{2}$，$\cosh x=\dfrac{\ee^x+\ee^{-x}}{2}$，$\tanh x=\dfrac{\sinh x}{\cosh x}$ 分别称为\term{双曲正弦}、\term{双曲余弦}与\term{双曲正切}函数。它们不是基本初等函数，但与三角函数有许多形式上的相似之处，例如 $\cosh^2x-\sinh^2x=1$，$(\sinh x)'=\cosh x$。其反函数分别记作 $\arsinh x$，$\arcosh x$，$\artanh x$。
+\end{remark}
+
+\begin{example}[双曲函数的恒等式]
+证明：对任意 $x\in\R$，有 $\cosh^2x-\sinh^2x=1$，并且 $\cosh x\ge1$。
+\end{example}
+
+\begin{solution}
+记 $a=\ee^x$，$b=\ee^{-x}$，则 $ab=1$，且
+\[
+  \cosh^2x-\sinh^2x
+  =\left(\frac{a+b}{2}\right)^2-\left(\frac{a-b}{2}\right)^2
+  =\frac{4ab}{4}=1 .
+\]
+又由均值不等式，$\ee^x+\ee^{-x}\ge2\sqrt{\ee^x\ee^{-x}}=2$，故 $\cosh x=\dfrac{\ee^x+\ee^{-x}}{2}\ge1$，等号在 $x=0$ 时成立。
+\end{solution}
+
+\subsection{初等函数}
+
+\begin{definition}[初等函数]\label{def:ch02-elementary}
+由基本初等函数经过\keyword{有限次}四则运算与\keyword{有限次}复合，并且能用一个解析式表示的函数，称为\term{初等函数}。
+\end{definition}
+
+\begin{remark}
+基本初等函数是“砖块”，初等函数是用砖块搭起来的“建筑”。例如 $y=x^2+2x-1$、$y=\ee^{-x^2}$、$y=\ln(\sin x)$ 都是初等函数。分段函数一般不是初等函数，取整函数与符号函数都不是初等函数；但也有些分段函数是初等函数，例如 $y=\abs{x}=\sqrt{x^2}$。
+\end{remark}
+
+\begin{example}[比较对数的大小]
+不借助计算器，比较 $\log_2 3$ 与 $\log_3 4$ 的大小。
+\end{example}
+
+\begin{solution}
+因为 $y=\log_2 x$ 严格单调增加，且 $3>2\sqrt2=2^{3/2}$，所以 $\log_2 3>\log_2 2^{3/2}=\dfrac32$。同理，由 $4<3\sqrt3=3^{3/2}$ 得 $\log_3 4<\log_3 3^{3/2}=\dfrac32$。于是 $\log_2 3>\dfrac32>\log_3 4$，即 $\log_2 3>\log_3 4$。
+\end{solution}
+
+\section{函数的变换}\label{sec:ch02-transform}
+
+已知函数 $y=f(x)$ 的图像，可以通过平移、伸缩与翻转三种基本变换，直接得到一批相关函数的图像。掌握这些规律，对作图和理解函数性质都很有帮助。
+
+\subsection{平移变换}
+
+\begin{proposition}[平移变换]\label{prop:ch02-shift}
+设 $y=f(x)$ 的图像为曲线 $C$，$a>0$，$b>0$，则
+（1）$y=f(x-a)$ 的图像是把 $C$ 向右平移 $a$ 个单位；
+（2）$y=f(x+a)$ 的图像是把 $C$ 向左平移 $a$ 个单位；
+（3）$y=f(x)+b$ 的图像是把 $C$ 向上平移 $b$ 个单位；
+（4）$y=f(x)-b$ 的图像是把 $C$ 向下平移 $b$ 个单位。
+\end{proposition}
+
+\begin{proof}
+以（1）为例。设 $(x_0,y_0)$ 在 $C$ 上，即 $y_0=f(x_0)$；令 $x=x_0+a$、$y=y_0$，则 $(x,y)$ 正是 $(x_0,y_0)$ 向右平移 $a$ 个单位所得的点，且 $y=y_0=f(x_0)=f(x-a)$，故它在新图像上。反之，新图像上任一点 $(x,y)$ 满足 $y=f(x-a)$，令 $x_0=x-a$、$y_0=y$，则 $(x_0,y_0)$ 在 $C$ 上，且 $(x,y)$ 由它向右平移 $a$ 个单位得到。其余情形同理。
+\end{proof}
+
+\begin{example}[平移变换]
+说明 $y=\dfrac{1}{x-2}+1$ 的图像可由 $y=\dfrac1x$ 的图像经过怎样的变换得到，并指出它的定义域、值域与两条渐近线。
+\end{example}
+
+\begin{solution}
+把 $y=\dfrac1x$ 的图像先向右平移 $2$ 个单位得到 $y=\dfrac{1}{x-2}$，再向上平移 $1$ 个单位即得。它的定义域为 $\set{x\mid x\ne2}$，值域为 $\set{y\mid y\ne1}$，两条渐近线分别是 $x=2$ 与 $y=1$。
+\end{solution}
+
+\subsection{伸缩变换与翻转变换}
+
+\begin{proposition}[伸缩与翻转变换]\label{prop:ch02-stretch}
+设 $y=f(x)$ 的图像为曲线 $C$，$A>0$，$\omega>0$，则
+（1）$y=Af(x)$ 的图像是把 $C$ 上每一点的横坐标保持不变、纵坐标变为原来的 $A$ 倍得到的；
+（2）$y=f(\omega x)$ 的图像是把 $C$ 上每一点的纵坐标保持不变、横坐标变为原来的 $\dfrac{1}{\omega}$ 倍得到的；
+（3）$y=-f(x)$ 的图像与 $C$ 关于 $x$ 轴对称，$y=f(-x)$ 的图像与 $C$ 关于 $y$ 轴对称；
+（4）当 $f$ 存在反函数时，$y=f^{-1}(x)$ 的图像与 $C$ 关于直线 $y=x$ 对称。
+\end{proposition}
+
+\begin{proof}
+（1）若 $(x_0,y_0)\in C$，则点 $(x_0,Ay_0)$ 满足 $Ay_0=Af(x_0)$，故在新图像上，且其横坐标不变、纵坐标变为原来的 $A$ 倍。（2）若 $(x_0,y_0)\in C$，则点 $\bigl(\tfrac{x_0}{\omega},y_0\bigr)$ 满足 $y_0=f(x_0)=f\bigl(\omega\cdot\tfrac{x_0}{\omega}\bigr)$，故在新图像上，且其纵坐标不变、横坐标变为原来的 $\dfrac{1}{\omega}$ 倍。（3）由点的对称关系直接得到。（4）已在反函数一节讨论。
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=10.2cm,height=5.0cm,axis lines=middle,
+      xlabel={$x$},ylabel={$y$},xmin=-3.2,xmax=4.4,ymin=-4.4,ymax=5.5,
+      samples=200,legend pos=south west,legend style={font=\scriptsize,draw=none,fill=white}]
+      \addplot[thick,gray,densely dashed,domain=-1.9:1.9] {x*x};
+      \addplot[thick,accent,domain=-0.2:2.9] {(x-1)*(x-1)+2};
+      \addplot[thick,defFrame,domain=0.4:2.6] {-2*(x-1)*(x-1)+2};
+      \legend{$y=x^2$,$y=(x-1)^2+2$,$y=-2(x-1)^2+2$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{由 $y=x^2$ 经平移、纵向伸缩与翻转得到 $y=-2(x-1)^2+2$}
+  \label{fig:ch02-transform}
+\end{figure}
+
+\begin{example}[伸缩与翻转变换]
+说明如何由 $y=x^2$ 的图像得到 $y=-2(x+1)^2+3$ 的图像。
+\end{example}
+
+\begin{solution}
+先把 $y=x^2$ 的图像向左平移 $1$ 个单位得 $y=(x+1)^2$，再把纵坐标伸长为原来的 $2$ 倍得 $y=2(x+1)^2$，最后关于 $x$ 轴翻转并向上平移 $3$ 个单位，即得 $y=-2(x+1)^2+3$。
+\end{solution}
+
+\begin{pitfall}
+平移变换中最容易把方向弄反：$y=f(x-a)$ 是把图像向\keyword{右}平移，而不是向左；$y=f(x)+b$ 才是向上平移。判断时牢记“左加右减、上加下减”。另外，伸缩变换 $y=f(\omega x)$ 中横坐标变为原来的 $\dfrac{1}{\omega}$ 倍，当 $0<\omega<1$ 时图像是横向伸长，而不是压缩。
+\end{pitfall}
+
+\begin{summary}
+本章要点：
+\begin{enumerate}
+  \item 函数是定义域与值域均为实数集的映射，由定义域与对应法则唯一确定；判断两个函数是否相等，首先要比较定义域。
+  \item 有界性、单调性、奇偶性与周期性都是区间性质；有界等价于既有上界又有下界，但有界不等于能取到最值。
+  \item 严格单调的函数一定存在反函数，且反函数与原函数单调性相同，图像关于直线 $y=x$ 对称；复合函数的定义域由内层函数的值域落在外层函数定义域内这一条件决定。
+  \item 六类基本初等函数经过有限次四则运算与有限次复合得到初等函数；双曲函数由指数函数构造，是常用的非基本初等函数。
+  \item 图像变换有三类：平移（左加右减、上加下减）、伸缩（纵向乘 $A$、横向乘 $\dfrac{1}{\omega}$）与翻转（关于坐标轴或直线 $y=x$ 对称）。
+\end{enumerate}
+\end{summary}
+
+\begin{exercises}
+  \item 求函数 $f(x)=\dfrac{\ln(2-x)}{\sqrt{x+1}}$ 的定义域。
+  \item 判断下列各组函数是否相等，并说明理由：
+  （1）$f(x)=\ln x^2$ 与 $g(x)=2\ln\abs{x}$；
+  （2）$f(x)=x$ 与 $g(x)=\sqrt{x^2}$。
+  \item 证明 $f(x)=x^3+x$ 在 $\R$ 上严格单调增加。
+  \item 判断下列函数的奇偶性：
+  （1）$f(x)=\dfrac{\ee^x-1}{\ee^x+1}$；（2）$g(x)=x^2\cos x$；（3）$h(x)=\ln\dfrac{1-x}{1+x}$。
+  \item 求 $y=\dfrac{x-1}{x+2}$ 的反函数及其定义域。
+  \item 设 $f(u)=\ln u$，$g(x)=\sin x$，求复合函数 $f[g(x)]$ 的定义域。
+  \item 设 $f$ 定义在 $\R$ 上，证明 $g(x)=f(x)+f(-x)$ 是偶函数，$h(x)=f(x)-f(-x)$ 是奇函数。
+  \item 说明如何由 $y=x^2$ 的图像经过变换得到 $y=2(x+1)^2-3$ 的图像。
+\end{exercises}
+
+\begin{answers}
+1. 需 $2-x>0$ 且 $x+1>0$，定义域为 $(-1,2)$。
+
+2.（1）相等：两者定义域都是 $\set{x\mid x\ne0}$，且 $\ln x^2=2\ln\abs{x}$；（2）不相等：$g(x)=\abs{x}$，与 $f(x)=x$ 在 $x<0$ 处的函数值不同。
+
+3. 提示：对 $x_1<x_2$，有 $f(x_2)-f(x_1)=(x_2-x_1)\bigl(x_1^2+x_1x_2+x_2^2+1\bigr)>0$。
+
+4.（1）奇函数；（2）偶函数；（3）奇函数（提示：定义域为 $(-1,1)$，关于原点对称，且 $h(-x)=-h(x)$）。
+
+5. $y=\dfrac{2x+1}{1-x}$，定义域为 $\set{x\mid x\ne1}$。
+
+6. 需 $\sin x>0$，定义域为 $\bigcup_{k\in\Z}(2k\pi,(2k+1)\pi)$。
+
+7. 提示：$g(-x)=f(-x)+f(x)=g(x)$，故 $g$ 为偶函数；$h(-x)=f(-x)-f(x)=-h(x)$，故 $h$ 为奇函数。
+
+8. 先向左平移 $1$ 个单位得 $y=(x+1)^2$，再把纵坐标伸长为原来的 $2$ 倍得 $y=2(x+1)^2$，最后向下平移 $3$ 个单位。
+\end{answers}

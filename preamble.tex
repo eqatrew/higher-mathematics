@@ -1,0 +1,361 @@
+% ============================================================
+%  高等数学（Advanced Mathematics）· 从映射到分析学
+%  统一样式文件 preamble.tex
+%  编译方式：xelatex（详见 build.ps1 与《编译说明.md》）
+% ============================================================
+
+\documentclass[12pt,a4paper,openany,UTF8,oneside]{ctexbook}
+
+% ------------------------------------------------------------
+%  一、页面与基础宏包
+% ------------------------------------------------------------
+\usepackage[a4paper,top=2.6cm,bottom=2.6cm,left=2.4cm,right=2.4cm,
+            headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage[breakable,skins]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.markings,
+                decorations.pathreplacing,patterns,intersections,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{booktabs,array,longtable,tabularx,multirow}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{afterpage}
+\usepackage{xstring}
+\usepackage{hyperref}
+
+% ------------------------------------------------------------
+%  二、配色方案
+% ------------------------------------------------------------
+\definecolor{accent}{HTML}{1F5C7A}        % 主色：深青蓝
+\definecolor{accentlight}{HTML}{EAF2F6}   % 极浅主色
+\definecolor{accentdark}{HTML}{163F55}    % 深主色
+
+\definecolor{defFrame}{HTML}{20636B}   \definecolor{defBack}{HTML}{F1F8F8}   % 定义：青绿
+\definecolor{thmFrame}{HTML}{2B4C7E}   \definecolor{thmBack}{HTML}{F3F6FB}   % 定理：靛蓝
+\definecolor{exFrame}{HTML}{7A5A2B}    \definecolor{exBack}{HTML}{FBF7EF}    % 例题：赭石
+\definecolor{remFrame}{HTML}{6B4E8A}   \definecolor{remBack}{HTML}{F8F4FA}   % 注：紫
+\definecolor{tipFrame}{HTML}{A85B28}   \definecolor{tipBack}{HTML}{FDF5EC}   % 提示：橙
+\definecolor{pitFrame}{HTML}{A33B3B}   \definecolor{pitBack}{HTML}{FCF2F2}   % 易错：红
+\definecolor{prfFrame}{HTML}{5C5C66}   \definecolor{prfBack}{HTML}{F7F7F9}   % 证明：灰
+\definecolor{hisFrame}{HTML}{6E6A5A}   \definecolor{hisBack}{HTML}{FAF8F2}   % 史料：褐
+\definecolor{sumFrame}{HTML}{1F5C7A}   \definecolor{sumBack}{HTML}{EDF4F7}   % 小结：主色
+\definecolor{solFrame}{HTML}{3F6B45}   \definecolor{solBack}{HTML}{F5FAF5}   % 解：墨绿
+
+% ------------------------------------------------------------
+%  三、章节标题样式
+% ------------------------------------------------------------
+\ctexset{
+  chapter = {
+    format    = \huge\bfseries\sffamily\color{accent},
+    name      = {第,章},
+    number    = \arabic{chapter},
+    aftername = \hspace{0.35em},
+    beforeskip = 14pt,
+    afterskip  = 22pt,
+    pagestyle  = fancy,
+  },
+  section = {
+    format    = \Large\bfseries\sffamily\color{accent},
+    number    = \thechapter.\arabic{section},
+    aftername = \enspace,
+    beforeskip = 1.4ex plus .3ex,
+    afterskip  = .7ex plus .1ex,
+  },
+  subsection = {
+    format    = \large\bfseries\sffamily\color{accentdark},
+    number    = \thechapter.\arabic{section}.\arabic{subsection},
+    aftername = \enspace,
+    beforeskip = 1.1ex plus .2ex,
+    afterskip  = .5ex plus .1ex,
+  },
+  subsubsection = {
+    format    = \normalsize\bfseries\sffamily\color{accentdark},
+    number    = \thechapter.\arabic{section}.\arabic{subsection}.\arabic{subsubsection},
+    aftername = \enspace,
+    beforeskip = .9ex plus .1ex,
+    afterskip  = .4ex plus .1ex,
+  },
+}
+
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{3}
+
+\renewcommand{\contentsname}{目\hspace{1em}录}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\proofname}{证明}
+
+% ------------------------------------------------------------
+%  四、行距、段落与版式微调
+% ------------------------------------------------------------
+\linespread{1.28}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.15em}
+\setlist{itemsep=0.2em,topsep=0.35em,parsep=0.15em,leftmargin=2.2em}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2.5em}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=6pt}
+\renewcommand{\arraystretch}{1.25}
+
+% ------------------------------------------------------------
+%  五、页眉页脚
+% ------------------------------------------------------------
+\newcommand{\fangweiID}{BRGS-2026-1221-7E4A9C}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}冰绒\,·\,高等数学\,·\,从映射到分析学}
+\fancyhead[R]{\small\sffamily\color{accent}\leftmark}
+\fancyfoot[C]{\small\sffamily\color{accent}—\ \thepage\ —}
+\fancyfoot[L]{\fontsize{3.5pt}{4.2pt}\selectfont\sffamily\color{accent!55}%
+  冰绒\,·\,2026\,·\,\fangweiID\,·\,\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent!35}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\chaptermark}[1]{\markboth{第\thechapter 章\quad #1}{}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\sffamily\color{accent}—\ \thepage\ —}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% ------------------------------------------------------------
+%  五之二、隐蔽防伪：淡色底纹与微缩暗码
+%  （淡色底纹由 shipout/background 画在每页底层；微缩暗码在页脚左侧）
+% ------------------------------------------------------------
+\newif\ifdshwm
+\AddToHook{shipout/background}{%
+  \ifdshwm
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=30, text=accent!3,
+          font=\sffamily\bfseries\fontsize{42}{42}\selectfont,
+          inner sep=0pt]
+      at (current page.center) {冰绒\,·\,高等数学};
+    \node[rotate=30, text=accent!9,
+          font=\sffamily\fontsize{8.5}{8.5}\selectfont,
+          inner sep=0pt]
+      at ([yshift=-1.45cm]current page.center) {\fangweiID};
+  \end{tikzpicture}%
+  \fi
+}
+
+% ------------------------------------------------------------
+%  六、tcolorbox 基础样式
+% ------------------------------------------------------------
+\tcbset{
+  mathbox/.style={
+    enhanced,
+    breakable,
+    boxrule=0.7pt,
+    arc=2.5pt,
+    left=9pt,right=9pt,top=7pt,bottom=7pt,
+    toptitle=4.5pt,bottomtitle=4.5pt,
+    fonttitle=\sffamily\bfseries\small,
+    coltitle=white,
+    before skip=10pt,after skip=10pt,
+  },
+  notitlebox/.style={
+    mathbox,
+    colbacktitle=white,
+  },
+}
+
+% 每章开头的学习目标：紧凑、可扫读，不打断正文
+\newenvironment{objectives}[1][本章学习目标]{%
+  \begin{tcolorbox}[mathbox,colframe=accent,colback=accentlight,
+    colbacktitle=accent,title={#1},fontupper=\small,
+    before skip=8pt,after skip=12pt]%
+  \begin{itemize}[label=\textcolor{accent}{\scriptsize$\blacktriangleright$},
+    leftmargin=1.7em,itemsep=0.25em,topsep=0.2em,parsep=0pt]%
+}{%
+  \end{itemize}\end{tcolorbox}%
+}
+
+% ------------------------------------------------------------
+%  七、计数器（定义、定理等按章编号）
+% ------------------------------------------------------------
+\newcounter{cdefn}[chapter]   \renewcommand{\thecdefn}{\thechapter.\arabic{cdefn}}
+\newcounter{cthm}[chapter]    \renewcommand{\thecthm}{\thechapter.\arabic{cthm}}
+\newcounter{cprop}[chapter]   \renewcommand{\thecprop}{\thechapter.\arabic{cprop}}
+\newcounter{clem}[chapter]    \renewcommand{\theclem}{\thechapter.\arabic{clem}}
+\newcounter{ccor}[chapter]    \renewcommand{\theccor}{\thechapter.\arabic{ccor}}
+\newcounter{cex}[chapter]     \renewcommand{\thecex}{\thechapter.\arabic{cex}}
+\newcounter{crem}[chapter]    \renewcommand{\thecrem}{\thechapter.\arabic{crem}}
+
+% ------------------------------------------------------------
+%  八、数学环境（带边框的定理类盒子）
+%  usage: \begin{definition}[名称] ... \end{definition}
+% ------------------------------------------------------------
+\newenvironment{definition}[1][]{%
+  \refstepcounter{cdefn}%
+  \begin{tcolorbox}[mathbox,colframe=defFrame,colback=defBack,colbacktitle=defFrame,
+    title={定义~\thecdefn\ifblank{#1}{}{\normalfont\ （#1）}}]%
+}{\end{tcolorbox}}
+
+\newenvironment{theorem}[1][]{%
+  \refstepcounter{cthm}%
+  \begin{tcolorbox}[mathbox,colframe=thmFrame,colback=thmBack,colbacktitle=thmFrame,
+    title={定理~\thecthm\ifblank{#1}{}{\normalfont\ （#1）}}]%
+}{\end{tcolorbox}}
+
+\newenvironment{proposition}[1][]{%
+  \refstepcounter{cprop}%
+  \begin{tcolorbox}[mathbox,colframe=thmFrame,colback=thmBack,colbacktitle=thmFrame,
+    title={命题~\thecprop\ifblank{#1}{}{\normalfont\ （#1）}}]%
+}{\end{tcolorbox}}
+
+\newenvironment{lemma}[1][]{%
+  \refstepcounter{clem}%
+  \begin{tcolorbox}[mathbox,colframe=thmFrame,colback=thmBack,colbacktitle=thmFrame,
+    title={引理~\theclem\ifblank{#1}{}{\normalfont\ （#1）}}]%
+}{\end{tcolorbox}}
+
+\newenvironment{corollary}[1][]{%
+  \refstepcounter{ccor}%
+  \begin{tcolorbox}[mathbox,colframe=thmFrame,colback=thmBack,colbacktitle=thmFrame,
+    title={推论~\theccor\ifblank{#1}{}{\normalfont\ （#1）}}]%
+}{\end{tcolorbox}}
+
+\newenvironment{example}[1][]{%
+  \refstepcounter{cex}%
+  \begin{tcolorbox}[mathbox,colframe=exFrame,colback=exBack,colbacktitle=exFrame,
+    title={例~\thecex\ifblank{#1}{}{\normalfont\ （#1）}}]%
+}{\end{tcolorbox}}
+
+\newenvironment{remark}[1][]{%
+  \refstepcounter{crem}%
+  \begin{tcolorbox}[mathbox,colframe=remFrame,colback=remBack,colbacktitle=remFrame,
+    title={注~\thecrem\ifblank{#1}{}{\normalfont\ （#1）}}]%
+}{\end{tcolorbox}}
+
+% ------------------------------------------------------------
+%  九、证明、解与提示类盒子（不编号）
+% ------------------------------------------------------------
+\renewenvironment{proof}[1][\proofname]{%
+  \begin{tcolorbox}[mathbox,colframe=prfFrame,colback=prfBack,title={#1}]%
+  \noindent\ignorespaces
+}{%
+  \hfill$\square$\end{tcolorbox}%
+}
+
+\newenvironment{solution}[1][解]{%
+  \begin{tcolorbox}[mathbox,colframe=solFrame,colback=solBack,title={#1}]%
+  \noindent\ignorespaces
+}{\end{tcolorbox}}
+
+\newenvironment{tip}[1][提示]{%
+  \begin{tcolorbox}[mathbox,colframe=tipFrame,colback=tipBack,
+    title={#1},colbacktitle=tipFrame]%
+  \noindent\ignorespaces
+}{\end{tcolorbox}}
+
+\newenvironment{pitfall}[1][易错点]{%
+  \begin{tcolorbox}[mathbox,colframe=pitFrame,colback=pitBack,
+    title={#1},colbacktitle=pitFrame]%
+  \noindent\ignorespaces
+}{\end{tcolorbox}}
+
+\newenvironment{history}[1][数学史话]{%
+  \begin{tcolorbox}[mathbox,colframe=hisFrame,colback=hisBack,
+    title={#1},colbacktitle=hisFrame]%
+  {\sffamily\small\color{hisFrame!80!black}\ignorespaces}%
+}{\end{tcolorbox}}
+
+\newenvironment{summary}[1][本章小结]{%
+  \begin{tcolorbox}[mathbox,colframe=sumFrame,colback=sumBack,
+    title={#1},colbacktitle=sumFrame]%
+  \noindent\ignorespaces
+}{\end{tcolorbox}}
+
+\newenvironment{exercises}[1][习题]{%
+  \begin{tcolorbox}[mathbox,colframe=accent,colback=accentlight,
+    title={#1~\thechapter},colbacktitle=accent]%
+  \begin{enumerate}[label=\textbf{\arabic*.},itemsep=0.55em,topsep=0.4em,leftmargin=2.4em]%
+}{\end{enumerate}\end{tcolorbox}}
+
+\newenvironment{answers}[1][参考答案与提示]{%
+  \begin{tcolorbox}[mathbox,colframe=prfFrame,colback=prfBack,
+    title={#1},colbacktitle=prfFrame,fontupper=\small]%
+  \noindent\ignorespaces
+}{\end{tcolorbox}}
+
+% ------------------------------------------------------------
+%  十、常用数学符号与命令
+% ------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\bkt}[1]{\left\langle#1\right\rangle}
+\newcommand{\ip}[2]{\left\langle #1,\, #2 \right\rangle}
+\DeclareMathOperator{\arccot}{arccot}
+\DeclareMathOperator{\arcsec}{arcsec}
+\DeclareMathOperator{\arccsc}{arccsc}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\artanh}{artanh}
+\newcommand{\dlim}{\displaystyle\lim}
+\newcommand{\vect}[1]{\overrightarrow{#1}}
+\newcommand{\keyword}[1]{\textbf{\color{accent!90!black}#1}}
+\newcommand{\term}[1]{\textbf{\color{accentdark}#1}}
+\newcommand{\eng}[1]{\textit{#1}}
+
+% 常用“等价”与“当且仅当”
+\newcommand{\iffdef}{\;\Longleftrightarrow\;}
+\newcommand{\imp}{\;\Longrightarrow\;}
+
+% 竖排的“度”：常用于角度，如 30^{\circ}；此处提供便捷命令
+\newcommand{\du}{\ensuremath{^{\circ}}}
+
+% 极限、连续等常用短语（便于统一写法）
+\newcommand{\limx}[1]{\lim_{x\to #1}}
+\newcommand{\limn}{\lim_{n\to\infty}}
+
+% 多元微积分、场论与级数中常用的记号
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[3]{\frac{\partial^{2} #1}{\partial #2\,\partial #3}}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\divg}{div}
+\DeclareMathOperator{\rot}{rot}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+
+% ------------------------------------------------------------
+%  十一、超链接设置
+% ------------------------------------------------------------
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=1,
+  pdftitle={高等数学：从映射到分析学},
+  pdfauthor={冰绒},
+  pdfsubject={高等数学笔记（编写：DeepSeek；校对：冰绒、GPT；防伪编号 BRGS-2026-1221-7E4A9C）},
+  pdfkeywords={高等数学, 微积分, 极限, 连续, 导数, 微分, 中值定理, 不定积分, 定积分, 向量代数, 空间解析几何, 多元函数微分学, 重积分, 曲线积分, 曲面积分, 无穷级数, 微分方程, 积分深化, 经济应用, 学习笔记, 冰绒, DeepSeek, GPT, 防伪编号 BRGS-2026-1221-7E4A9C},
+  pdfcreator={XeLaTeX},
+  pdflang={zh-CN},
+}
+
+% 图片搜索路径
+\graphicspath{{figures/}}

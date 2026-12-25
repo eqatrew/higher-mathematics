@@ -1,0 +1,93 @@
+% ============================================================
+%  高等数学（Advanced Mathematics）· 从映射到分析学
+%  主文件
+%
+%  编译：在本目录下运行 build.ps1（推荐），或手动执行
+%        xelatex 高等数学.tex  三遍
+%  依赖：TinyTeX（xelatex）+ 本地 texmf-local 中的 pgf / tcolorbox / pgfplots
+% ============================================================
+
+\input{preamble.tex}
+
+\begin{document}
+
+% ------------------------------------------------------------
+%  前置部分：封面、前言、目录、符号表
+% ------------------------------------------------------------
+\frontmatter
+
+\input{front/titlepage}
+\dshwmtrue
+\input{front/preface}
+\tableofcontents
+\input{front/symbols}
+
+% ------------------------------------------------------------
+%  正文
+% ------------------------------------------------------------
+\mainmatter
+
+% 上半程：极限与微分
+\input{sections/ch01-sets-maps}
+\input{sections/ch02-functions}
+\input{sections/ch03-sequence-limits}
+\input{sections/ch04-function-limits}
+\input{sections/ch05-continuity}
+\input{sections/ch06-derivatives}
+\input{sections/ch07-differentials}
+
+% 下半程：中值定理与积分
+\input{sections/ch08a-mean-value}
+\input{sections/ch08b-derivative-apps}
+\input{sections/ch09a-indefinite-basics}
+\input{sections/ch09b-indefinite-techniques}
+\input{sections/ch10a-definite-basics}
+\input{sections/ch10b-definite-apps}
+
+% ------------------------------------------------------------
+%  下篇：高维微积分、级数、微分方程与专题应用
+% ------------------------------------------------------------
+% 向量代数与空间解析几何
+\input{sections/ch11a-vectors}
+\input{sections/ch11b-geometry}
+
+% 多元函数微分学
+\input{sections/ch12a-multivar-basics}
+\input{sections/ch12b-multivar-apps}
+
+% 重积分
+\input{sections/ch13a-double-integrals}
+\input{sections/ch13b-triple-apps}
+
+% 曲线积分与曲面积分
+\input{sections/ch14a-line-integrals}
+\input{sections/ch14b-surface-integrals}
+
+% 无穷级数
+\input{sections/ch15a-series-constants}
+\input{sections/ch15b-series-functions}
+
+% 微分方程
+\input{sections/ch16a-first-order-ode}
+\input{sections/ch16b-higher-order-ode}
+
+% 积分深化
+\input{sections/ch17a-improper-param}
+\input{sections/ch17b-euler-numeric}
+
+% 数学的经济应用
+\input{sections/ch18a-econ-marginal}
+\input{sections/ch18b-econ-models}
+
+% ------------------------------------------------------------
+%  附录
+% ------------------------------------------------------------
+\appendix
+\input{sections/appendix-formulas}
+
+% ------------------------------------------------------------
+%  编写信息与防伪说明
+% ------------------------------------------------------------
+\input{sections/colophon}
+
+\end{document}

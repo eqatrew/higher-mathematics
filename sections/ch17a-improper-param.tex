@@ -1,0 +1,355 @@
+\chapter{积分深化}\label{ch:17}
+
+第 9、10 章建立了不定积分、定积分的基本理论与常用技巧，但仍留下几个问题：变号函数或带参数的反常积分何时收敛？积分号下能否对参数求导、两个积分能否交换次序？原函数不是初等函数时，定积分怎样计算？本章沿这些问题深入：先补充区间再现、对称配对与递推等技巧，再系统讨论反常积分的收敛判别，继而介绍含参变量积分与一致收敛，最后讨论 Euler 积分、数值积分与积分不等式。
+
+\begin{objectives}
+  \item 掌握区间再现、对称配对、倒代换与分部积分递推等积分技巧；
+  \item 掌握反常积分的比较判别法、极限形式与 Dirichlet 判别法，区分绝对收敛与条件收敛；
+  \item 了解含参变量积分的连续性、积分号下求导与交换积分次序，理解一致收敛与 Weierstrass M-判别法；
+  \item 掌握 Gamma 与 Beta 函数的定义、收敛域、递推关系及其与 Wallis 公式、正态积分的联系；
+  \item 掌握复化梯形与复化 Simpson 公式的误差阶，了解 Romberg 外推，会用 Cauchy--Schwarz 不等式与加权积分中值定理作估计和证明。
+\end{objectives}
+
+\section{积分技巧深化}\label{sec:ch17-techniques}
+
+第 10 章的换元、分部、奇偶性与 Wallis 公式已能处理多数常规积分。本节补充四件工具：区间再现、对称配对、倒代换与指数代换、分部积分递推；它们都强调先观察结构，再决定是否求原函数。
+
+\subsection{区间再现与对称配对}
+
+设 $f$ 在 $[a,b]$ 上连续。作代换 $x=a+b-t$，则 $x=a$ 对应 $t=b$，$x=b$ 对应 $t=a$，$\dd x=-\dd t$。于是
+\[
+  \int_a^b f(x)\,\dd x=\int_b^a f(a+b-t)\,(-\dd t)=\int_a^b f(a+b-t)\,\dd t .
+\]
+把积分变量改记为 $x$，便得到区间再现公式。
+
+\begin{theorem}[区间再现公式]\label{thm:ch17-repro}
+设 $f$ 在 $[a,b]$ 上连续，则
+\begin{equation}\label{eq:ch17-repro}
+  \int_a^b f(x)\,\dd x=\int_a^b f(a+b-x)\,\dd x .
+\end{equation}
+\end{theorem}
+\begin{proof}
+令 $x=a+b-t$，则 $\dd x=-\dd t$；当 $x=a$ 时 $t=b$，当 $x=b$ 时 $t=a$。由定积分换元公式（第 10 章）与交换上下限的约定，
+\[
+  \int_a^b f(x)\,\dd x=\int_b^a f(a+b-t)(-\dd t)=\int_a^b f(a+b-t)\,\dd t .
+\]
+定积分与积分变量的记号无关，把 $t$ 写回 $x$ 即得式~\eqref{eq:ch17-repro}。
+\end{proof}
+
+公式~\eqref{eq:ch17-repro} 的几何意义如图~\ref{fig:ch17-symmetry} 所示：换元把曲线 $y=f(x)$ 变为 $y=f(a+b-x)$，左右两段曲边梯形互为镜像，总面积不变。它的价值在于：当 $f(x)$ 与 $f(a+b-x)$ 相加或相减能化简时，可以“配对”求解，而不必求原函数。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.92,>=Stealth]
+    \fill[accent!25] plot[domain=1:2,samples=40] (\x,{0.4+0.7*\x-0.08*\x*\x}) -- (2,0) -- (1,0) -- cycle;
+    \fill[accent!35] plot[domain=4:5,samples=40] (\x,{0.4+0.7*(6-\x)-0.08*(6-\x)*(6-\x)}) -- (5,0) -- (4,0) -- cycle;
+    \draw[->,accent] (0.4,0) -- (6.2,0) node[below] {$x$};
+    \draw[->,accent] (0.4,-0.15) -- (0.4,2.55) node[left] {$y$};
+    \draw[thick,accent] plot[domain=1:5,samples=100] (\x,{0.4+0.7*\x-0.08*\x*\x});
+    \draw[thick,accent!70,dashed] plot[domain=1:5,samples=100] (\x,{0.4+0.7*(6-\x)-0.08*(6-\x)*(6-\x)});
+    \draw[dashed,accent!55] (2,0) -- (2,{0.4+0.7*2-0.08*4});
+    \draw[dashed,accent!55] (4,0) -- (4,{0.4+0.7*4-0.08*16});
+    \draw[dashed,accent!35] (3,0) -- (3,{0.4+0.7*3-0.08*9});
+    \node[below,font=\scriptsize] at (1,0) {$a$};
+    \node[below,font=\scriptsize] at (2,0) {$x$};
+    \node[below,font=\scriptsize] at (3,-0.55) {$m$};
+    \node[below,font=\scriptsize] at (4,0) {$a+b-x$};
+    \node[below,font=\scriptsize] at (5,0) {$b$};
+    \node[font=\scriptsize,accent] at (1.55,0.72) {$S$};
+    \node[font=\scriptsize,accent] at (4.45,0.72) {$S$};
+    \node[accent,font=\footnotesize] at (5.0,2.22) {$y=f(x)$};
+    \node[accent!75,font=\footnotesize] at (1.35,2.22) {$y=f(a+b-x)$};
+  \end{tikzpicture}
+  \caption{区间再现公式的几何意义（$m=\frac{a+b}{2}$）：换元 $x\mapsto a+b-x$ 把曲线 $y=f(x)$ 变为 $y=f(a+b-x)$（虚线），并把 $[a,x]$ 上的曲边梯形翻到 $[a+b-x,b]$ 上；两块阴影面积相等}
+  \label{fig:ch17-symmetry}
+\end{figure}
+
+\begin{corollary}[对称配对]\label{cor:ch17-pair}
+设 $f$ 在 $[a,b]$ 上连续，$m=\dfrac{a+b}{2}$。若 $f(a+b-x)=f(x)$，则 $\displaystyle\int_a^b f=2\int_a^m f$；若 $f(a+b-x)=-f(x)$，则 $\displaystyle\int_a^b f=0$。
+\end{corollary}
+\begin{proof}
+把积分拆成 $\int_a^m+\int_m^b$。对第二个积分作 $x=a+b-t$，得 $\int_m^b f(x)\dd x=\int_a^m f(a+b-t)\dd t$。当 $f(a+b-t)=f(t)$ 时它等于 $\int_a^m f$，两段相加得 $2\int_a^m f$；当 $f(a+b-t)=-f(t)$ 时两段相消得 $0$。
+\end{proof}
+
+取 $[a,b]=[-c,c]$ 即得第 10 章的奇偶性结论；在 $\left[0,\dfrac{\pi}{2}\right]$ 上配对关系为 $x\leftrightarrow\dfrac{\pi}{2}-x$。
+
+\begin{example}[配对积分]\label{ex:ch17-sym-pair}
+设 $n>0$，计算 $\displaystyle I=\int_0^{\pi/2}\frac{\sin^n x}{\sin^n x+\cos^n x}\,\dd x$。
+\end{example}
+\begin{solution}
+记 $f(x)=\dfrac{\sin^n x}{\sin^n x+\cos^n x}$。由 $\sin\left(\dfrac{\pi}{2}-x\right)=\cos x$ 得 $f\left(\dfrac{\pi}{2}-x\right)=\dfrac{\cos^n x}{\cos^n x+\sin^n x}=1-f(x)$。由区间再现公式，$I=\displaystyle\int_0^{\pi/2}\bigl[1-f(x)\bigr]\dd x=\frac{\pi}{2}-I$，故 $I=\dfrac{\pi}{4}$（与 $n$ 无关；$n>0$ 保证被积函数连续）。
+\end{solution}
+
+\subsection{倒代换、指数代换与递推}
+
+作倒代换 $x=\dfrac1t$ 可把无穷区间化为有限区间，或化简 $1/x^2$ 型被积表达式：
+\[
+  \int_0^1 f(x)\,\dd x=\int_1^{+\infty}\frac{f(1/t)}{t^2}\,\dd t,\qquad
+  \int_0^{+\infty}f(x)\,\dd x=\int_0^{+\infty}\frac{f(1/t)}{t^2}\,\dd t .
+\]
+指数代换 $x=\ee^t$（或 $t=\ln x$）用于含 $\ee^x$、$\ln x$ 的积分，根式则常用 $t=\sqrt x$；它们仍是第 9 章的换元法，只是选定代换前先观察结构。
+
+对含参数 $n$ 的积分，更有效的手段是分部积分建立递推。下面是一个典型例子，它的结果与第 10 章的 Wallis 公式一脉相承。
+
+\begin{example}[分部积分递推]\label{ex:ch17-recur}
+设 $I_n=\displaystyle\int_0^1(1-x^2)^n\,\dd x$（$n$ 为非负整数），求 $I_n$ 的递推式与通项公式。
+\end{example}
+\begin{solution}
+$I_0=1$。当 $n\ge1$ 时，取 $u=(1-x^2)^n$、$\dd v=\dd x$，则 $\dd u=-2nx(1-x^2)^{n-1}\dd x$，$v=x$。由分部积分公式，
+\[
+  I_n=\Bigl[x(1-x^2)^n\Bigr]_0^1+2n\int_0^1x^2(1-x^2)^{n-1}\,\dd x .
+\]
+边界项为零；再把 $x^2=1-(1-x^2)$ 代入得 $I_n=2nI_{n-1}-2nI_n$，故 $(2n+1)I_n=2nI_{n-1}$，即 $I_n=\dfrac{2n}{2n+1}I_{n-1}$，从而
+\[
+  I_n=\frac{2n}{2n+1}\cdot\frac{2n-2}{2n-1}\cdots\frac{2}{3}\cdot I_0
+  =\frac{(2n)!!}{(2n+1)!!}.
+\]
+例如 $I_2=\dfrac{8}{15}$。作代换 $x=\sin\theta$ 可知 $I_n=\int_0^{\pi/2}\cos^{2n+1}\theta\,\dd\theta$，这正是第 10 章 Wallis 公式中奇数指数的情形。
+\end{solution}
+
+\section{反常积分的收敛判别}\label{sec:ch17-improper}
+
+第 10 章用“先积分、再取极限”定义了反常积分。现在要回答：不求原函数，如何判断收敛？以下以无穷限积分为主；瑕积分的情形把 $x\to+\infty$ 换成 $x\to b^-$ 或 $x\to a^+$ 即可。
+
+\subsection{定义回顾与 p-积分基准}
+
+设 $f$ 在任意有限区间 $[a,A]$ 上可积。若 $\displaystyle\lim_{A\to+\infty}\int_a^A f(x)\,\dd x$ 存在且有限，则称 $\displaystyle\int_a^{+\infty}f(x)\,\dd x$ \term{收敛}，否则称其\term{发散}。若 $b$ 是瑕点，则定义 $\displaystyle\int_a^b f(x)\,\dd x=\lim_{\varepsilon\to0^+}\int_a^{b-\varepsilon}f(x)\,\dd x$；$a$ 为瑕点、下限为 $-\infty$ 的情形类似。$\int_{-\infty}^{+\infty}f$ 需拆成两段，两段都收敛才收敛。若区间内既有瑕点又是无穷区间，或有多个瑕点，必须在中间选点拆开，分别判断每一段，全部收敛才称原积分收敛；收敛时其值与分法无关。
+
+常用的“尺子”是 $p$-积分：
+\begin{equation}\label{eq:ch17-p}
+  \int_1^{+\infty}\frac{\dd x}{x^p}\ \text{收敛}\iff p>1,\qquad
+  \int_0^1\frac{\dd x}{x^p}\ \text{收敛}\iff p<1 .
+\end{equation}
+$p\ne1$ 时 $\int_1^A x^{-p}\dd x=\frac{A^{1-p}-1}{1-p}$，$p=1$ 时为 $\ln A$，由此即得式~\eqref{eq:ch17-p}。图~\ref{fig:ch17-improper} 用尾面积说明了收敛的含义。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.76\textwidth, height=0.36\textwidth,
+      axis lines=left, xmin=0, xmax=7.6, ymin=0, ymax=2.6,
+      xlabel={$x$}, ylabel={$y$},
+      tick label style={font=\scriptsize}, label style={font=\small},
+      legend pos=north east, legend style={font=\scriptsize, draw=none, fill=none},
+    ]
+      \addplot[fill=accent!22, draw=none, domain=2:7.5, samples=120] {1/x^2} \closedcycle;
+      \addplot[accent, very thick, domain=1:7.5, samples=150] {1/x^2};
+      \addlegendentry{$y=1/x^2$}
+      \addplot[pitFrame, thick, dashed, domain=1:7.5, samples=150] {1/x};
+      \addlegendentry{$y=1/x$}
+      \draw[dashed, accent!70] (axis cs:2,0) -- (axis cs:2,0.25);
+      \node[below, font=\scriptsize] at (axis cs:2,0) {$A$};
+      \node[font=\scriptsize, accent!80!black, align=left] at (axis cs:5.35,1.25)
+        {尾面积 $\displaystyle\int_A^{+\infty}\frac{\dd x}{x^2}=\frac1A\to0$};
+      \node[font=\scriptsize, pitFrame, align=left] at (axis cs:5.1,0.72)
+        {$\displaystyle\int_A^{+\infty}\frac{\dd x}{x}=+\infty$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{反常积分的尾面积：$\int_A^{+\infty}f(x)\,\dd x$ 随 $A$ 增大而趋于零是收敛的几何表现；$1/x^2$ 的尾面积为 $1/A$，而 $1/x$ 的尾面积无界，对应 $p$-积分在 $p=1$ 处的临界情形}
+  \label{fig:ch17-improper}
+\end{figure}
+
+\begin{definition}[绝对收敛与条件收敛]\label{def:ch17-absconv}
+设 $\displaystyle\int_a^{+\infty}f(x)\,\dd x$ 收敛。若 $\displaystyle\int_a^{+\infty}\abs{f(x)}\,\dd x$ 也收敛，则称其\term{绝对收敛}；若 $\displaystyle\int_a^{+\infty}\abs{f(x)}\,\dd x$ 发散，则称其\term{条件收敛}。瑕积分同样定义。
+\end{definition}
+
+\subsection{非负函数的比较判别法}
+
+\begin{theorem}[比较判别法]\label{thm:ch17-compare}
+设 $f,g$ 在 $[a,+\infty)$ 上非负，且 $0\le f(x)\le g(x)$。若 $\displaystyle\int_a^{+\infty}g\,\dd x$ 收敛，则 $\displaystyle\int_a^{+\infty}f\,\dd x$ 收敛；若 $\displaystyle\int_a^{+\infty}f\,\dd x$ 发散，则 $\displaystyle\int_a^{+\infty}g\,\dd x$ 发散。
+\end{theorem}
+\begin{proof}
+非负函数的变上限积分 $F(A)=\int_a^A f$ 与 $G(A)=\int_a^A g$ 都随 $A$ 单调增加，且 $F(A)\le G(A)$。若 $\int_a^{+\infty}g$ 收敛，则 $G(A)$ 有上界，从而 $F(A)$ 单调增加且有上界，极限存在，即 $\int_a^{+\infty}f$ 收敛；若 $\int_a^{+\infty}f$ 发散，则 $F(A)\to+\infty$，由 $G(A)\ge F(A)$ 得 $\int_a^{+\infty}g$ 发散。
+\end{proof}
+
+\begin{proposition}[比较判别法的极限形式]\label{prop:ch17-limit-compare}
+设 $f,g$ 在 $[a,+\infty)$ 上非负，$g(x)>0$，且 $\displaystyle\lim_{x\to+\infty}\frac{f(x)}{g(x)}=c$。则：
+(1) 若 $0<c<+\infty$，则 $\int_a^{+\infty}f$ 与 $\int_a^{+\infty}g$ 同敛散；
+(2) 若 $c=0$ 且 $\int_a^{+\infty}g$ 收敛，则 $\int_a^{+\infty}f$ 收敛；
+(3) 若 $c=+\infty$ 且 $\int_a^{+\infty}f$ 收敛，则 $\int_a^{+\infty}g$ 收敛。
+\end{proposition}
+\begin{proof}
+(1) 取 $\eps=\dfrac c2$，则 $x$ 充分大时 $\dfrac c2g\le f\le\dfrac{3c}{2}g$，用比较判别法。(2) $f/g\to0$ 说明 $x$ 充分大时 $f\le g$，再用比较判别法。(3) $g/f\to0$ 说明 $x$ 充分大时 $g\le f$，再用比较判别法。
+\end{proof}
+
+使用比较判别法的关键是抓住被积函数在无穷远处（或瑕点附近）的主部，把它与 $x^{-p}$ 比较：若主部为 $x^{-p}$，则无穷限情形 $p>1$ 时收敛，瑕积分情形 $p<1$ 时收敛。
+
+\begin{example}[主部法与混合情形]\label{ex:ch17-improper-calc}
+判断敛散性并求值：$\displaystyle\int_0^{+\infty}\frac{\dd x}{\sqrt x\,(1+x)}$。
+\end{example}
+\begin{solution}
+区间 $[0,+\infty)$ 在 $x=0$ 处有瑕点，又在无穷远处反常，故拆成 $\int_0^1+\int_1^{+\infty}$。在 $(0,1]$ 上被积函数与 $x^{-1/2}$ 同阶（$p=\dfrac12<1$），收敛；在 $[1,+\infty)$ 上与 $x^{-3/2}$ 同阶（$p=\dfrac32>1$），收敛。故原积分收敛。令 $t=\sqrt x$，则
+\[
+  \int_0^{+\infty}\frac{\dd x}{\sqrt x\,(1+x)}
+  =\int_0^{+\infty}\frac{2t\,\dd t}{t(1+t^2)}
+  =2\int_0^{+\infty}\frac{\dd t}{1+t^2}
+  =\pi .
+\]
+\end{solution}
+
+\begin{pitfall}[比较判别法的前提]\label{pit:ch17-compare}
+比较判别法只适用于\keyword{非负}（或非正）函数，对变号函数不能直接比较：$\int_1^{+\infty}\frac{\sin x}{x}\dd x$ 收敛，而 $\frac{\abs{\sin x}}{x}\le\frac1x$ 右边的积分发散，既不能说明 $\int_1^{+\infty}\frac{\abs{\sin x}}{x}\dd x$ 发散，也不能说明原积分发散。又 $f(x)\to0$ 不是收敛的充分条件（$\frac1x\to0$ 但 $\int_1^{+\infty}\frac{\dd x}{x}$ 发散）。混合情形或多瑕点必须拆开，每段都收敛才算收敛，不能借奇偶性“抵消”：$\int_{-1}^1\frac{\dd x}{x}$ 在 $x=0$ 两侧都发散，按定义发散。
+\end{pitfall}
+
+\subsection{绝对收敛与 Dirichlet 判别法}
+
+\begin{theorem}[绝对收敛蕴含收敛]\label{thm:ch17-abs}
+若 $\displaystyle\int_a^{+\infty}\abs{f(x)}\,\dd x$ 收敛，则 $\displaystyle\int_a^{+\infty}f(x)\,\dd x$ 收敛，且 $\displaystyle\abs{\int_a^{+\infty}f(x)\,\dd x}\le\int_a^{+\infty}\abs{f(x)}\,\dd x$。
+\end{theorem}
+\begin{proof}
+由反常积分的 Cauchy 收敛准则：$\int_a^{+\infty}h\,\dd x$ 收敛当且仅当对任意 $\eps>0$，存在 $A_0\ge a$，使 $A'>A\ge A_0$ 时 $\abs{\int_A^{A'}h\,\dd x}<\eps$。设 $\int_a^{+\infty}\abs f$ 收敛，则 $\abs{\int_A^{A'}f\,\dd x}\le\int_A^{A'}\abs f\,\dd x<\eps$，故 $f$ 满足 Cauchy 准则，$\int_a^{+\infty}f$ 收敛；再由 $\abs{\int_a^A f}\le\int_a^A\abs f$ 令 $A\to+\infty$ 得不等式。
+\end{proof}
+
+绝对收敛一定收敛，反之不然。对变号函数，常把它写成“有界振荡因子 $\times$ 单调衰减因子”，此时下面的判别法非常有效。
+
+\begin{theorem}[Dirichlet 判别法]\label{thm:ch17-dirichlet}
+设 $f$ 在 $[a,+\infty)$ 上连续，$F(A)=\int_a^A f(x)\,\dd x$ 有界（$\abs{F(A)}\le M$）；$g$ 在 $[a,+\infty)$ 上单调减少且 $\lim_{x\to+\infty}g(x)=0$。则 $\displaystyle\int_a^{+\infty}f(x)g(x)\,\dd x$ 收敛。
+\end{theorem}
+\begin{proof}
+为书写简便设 $g$ 连续可导（一般单调情形由积分第二中值定理得到）。对 $A'>A\ge a$，分部积分得
+\[
+  \int_A^{A'}f(x)g(x)\,\dd x
+  =\Bigl[F(x)g(x)\Bigr]_A^{A'}-\int_A^{A'}F(x)g'(x)\,\dd x .
+\]
+因 $g$ 单调减少，$g'\le0$，故 $\abs{\int_A^{A'}Fg'}\le M\bigl(g(A)-g(A')\bigr)$；又 $\abs{F(A)g(A)}\le Mg(A)$，$\abs{F(A')g(A')}\le Mg(A')$。于是 $\abs{\int_A^{A'}fg}\le 2Mg(A)+M(g(A)-g(A'))\le3Mg(A)\to0$，由 Cauchy 收敛准则，$\int_a^{+\infty}fg$ 收敛。
+\end{proof}
+
+\begin{example}[条件收敛的典型例子]\label{ex:ch17-dirichlet}
+判断 $\displaystyle\int_1^{+\infty}\frac{\sin x}{x}\,\dd x$ 的敛散性；若收敛，说明是绝对收敛还是条件收敛。
+\end{example}
+\begin{solution}
+取 $f(x)=\sin x$，$g(x)=\dfrac1x$。对任意 $A\ge1$，$\abs{\int_1^A\sin x\,\dd x}=\abs{\cos1-\cos A}\le2$，且 $g$ 单调减少、趋于 $0$。由 Dirichlet 判别法，$\int_1^{+\infty}\frac{\sin x}{x}\dd x$ 收敛。
+
+再考察绝对收敛性。当 $x\ge1$ 时 $\abs{\sin x}\ge\sin^2x$，故
+\[
+  \frac{\abs{\sin x}}{x}\ge\frac{\sin^2x}{x}
+  =\frac{1}{2x}-\frac{\cos2x}{2x}.
+\]
+由 Dirichlet 判别法，$\int_1^{+\infty}\frac{\cos2x}{x}\dd x$ 收敛，而 $\int_1^{+\infty}\frac{\dd x}{2x}$ 发散，所以 $\int_1^{+\infty}\frac{\sin^2x}{x}\dd x$ 发散，从而 $\int_1^{+\infty}\frac{\abs{\sin x}}{x}\dd x$ 发散。故原积分为条件收敛。
+\end{solution}
+
+\section{含参变量积分}\label{sec:ch17-param}
+
+许多积分还带有一个参数，例如 $\int_0^1x^t\,\dd x$、$\int_0^{+\infty}\ee^{-tx}\,\dd x$。把 $t$ 看作参数，积分定义了一个新函数 $I(t)$。本节关心：$I(t)$ 是否连续？能否在积分号下对 $t$ 求导？两个积分能否交换次序？对正常积分，这些问题由 $f(x,t)$ 的连续性保证；对反常积分，还需要“一致收敛”。
+
+\begin{definition}[含参变量积分]\label{def:ch17-paramint}
+设 $f(x,t)$ 在区域 $D$（如矩形 $[a,b]\times[c,d]$，或 $[a,+\infty)\times[c,d]$）上有定义。对每个固定的 $t$，若积分
+\[
+  I(t)=\int_a^b f(x,t)\,\dd x\quad\text{或}\quad I(t)=\int_a^{+\infty}f(x,t)\,\dd x
+\]
+存在，则称 $I(t)$ 为\term{含参变量积分}（后者称为\term{含参反常积分}），$t$ 称为\term{参变量}。若 $f$ 在 $[a,b]\times[c,d]$ 上连续，则称 $\int_a^b f(x,t)\,\dd x$ 为\term{含参正常积分}。
+\end{definition}
+
+\subsection{含参正常积分的三个性质}
+
+\begin{theorem}[连续性]\label{thm:ch17-param-cont}
+设 $f(x,t)$ 在矩形 $[a,b]\times[c,d]$ 上连续，则 $I(t)=\displaystyle\int_a^b f(x,t)\,\dd x$ 在 $[c,d]$ 上连续。
+\end{theorem}
+\begin{proof}
+$f$ 在紧矩形上一致连续：对任意 $\eps>0$，存在 $\delta>0$，使 $\abs{x_1-x_2}<\delta$、$\abs{t_1-t_2}<\delta$ 时 $\abs{f(x_1,t_1)-f(x_2,t_2)}<\eps$。于是当 $\abs{t-t_0}<\delta$ 时，$\abs{I(t)-I(t_0)}\le\int_a^b\abs{f(x,t)-f(x,t_0)}\dd x\le\eps(b-a)$，故 $I$ 在 $t_0$ 处连续；由 $t_0$ 的任意性，$I$ 在 $[c,d]$ 上连续。
+\end{proof}
+
+\begin{theorem}[积分号下求导]\label{thm:ch17-param-diff}
+设 $f(x,t)$ 与 $\pd{f}{t}$ 都在矩形 $[a,b]\times[c,d]$ 上连续，则 $I(t)$ 在 $[c,d]$ 上可导，且
+\begin{equation}\label{eq:ch17-param-diff}
+  I'(t)=\int_a^b\pd{f}{t}(x,t)\,\dd x .
+\end{equation}
+\end{theorem}
+\begin{proof}
+设 $t\in(c,d)$，$\Delta t\ne0$ 且 $t+\Delta t\in[c,d]$。由拉格朗日中值定理，对每个 $x$ 存在 $\theta_x\in(0,1)$ 使
+\[
+  \frac{I(t+\Delta t)-I(t)}{\Delta t}
+  =\int_a^b\pd{f}{t}(x,t+\theta_x\Delta t)\,\dd x .
+\]
+因为 $\pd{f}{t}$ 在矩形上连续从而一致连续，当 $\abs{\Delta t}$ 充分小时，对一切 $x$ 有 $\abs{\pd{f}{t}(x,t+\theta_x\Delta t)-\pd{f}{t}(x,t)}<\eps$，故差商与 $\int_a^b\pd{f}{t}(x,t)\dd x$ 之差不超过 $\eps(b-a)$。令 $\Delta t\to0$ 即得式~\eqref{eq:ch17-param-diff}；端点处考虑单侧导数，论证相同。
+\end{proof}
+
+\begin{theorem}[交换积分次序]\label{thm:ch17-exchange}
+设 $f(x,t)$ 在矩形 $[a,b]\times[c,d]$ 上连续，则
+\begin{equation}\label{eq:ch17-exchange}
+  \int_c^d\dd t\int_a^b f(x,t)\,\dd x
+  =\int_a^b\dd x\int_c^d f(x,t)\,\dd t .
+\end{equation}
+\end{theorem}
+\begin{proof}
+令 $H(t)=\int_a^b\dd x\int_c^t f(x,s)\,\dd s$，记 $G(x,t)=\int_c^t f(x,s)\,\dd s$，则 $G$ 与 $G_t=f(x,t)$ 都在矩形上连续。由定理~\ref{thm:ch17-param-diff}，$H'(t)=\int_a^b f(x,t)\,\dd x$。又 $H(c)=0$，由牛顿–莱布尼茨公式，
+\[
+  \int_c^d\dd t\int_a^b f(x,t)\,\dd x
+  =H(d)-H(c)=H(d)
+  =\int_a^b\dd x\int_c^d f(x,t)\,\dd t .
+\]
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=1.0]
+    \fill[accentlight] (0.8,1.0) rectangle (4.8,3.6);
+    \fill[accent!30] (2.15,1.0) rectangle (2.45,3.6);
+    \fill[accent!18] (0.8,2.0) rectangle (4.8,2.3);
+    \draw[accent] (0.8,1.0) rectangle (4.8,3.6);
+    \draw[->,accent] (0.35,1.0) -- (5.45,1.0) node[below] {$x$};
+    \draw[->,accent] (0.8,0.65) -- (0.8,4.0) node[left] {$t$};
+    \node[below,font=\scriptsize] at (1.05,0.88) {$a$};
+    \node[below,font=\scriptsize] at (4.85,0.88) {$b$};
+    \node[left,font=\scriptsize] at (0.68,1.0) {$c$};
+    \node[left,font=\scriptsize] at (0.68,3.6) {$d$};
+  \end{tikzpicture}
+  \caption{交换积分次序的几何解释：把矩形 $[a,b]\times[c,d]$ 先按竖条（固定 $x$，对 $t$ 积分）累加，或先按横条（固定 $t$，对 $x$ 积分）累加，结果相同}
+  \label{fig:ch17-param}
+\end{figure}
+
+例如，设 $0<a<b$，在 $\int_0^1\frac{x^b-x^a}{\ln x}\,\dd x$ 中把被积函数写成 $\int_a^b x^y\,\dd y$（$0<x<1$），补充定义 $x=0,1$ 处的值后，$x^y$ 在矩形 $[0,1]\times[a,b]$ 上连续；交换次序得
+\[
+  \int_0^1\frac{x^b-x^a}{\ln x}\,\dd x
+  =\int_a^b\dd y\int_0^1x^y\,\dd x
+  =\int_a^b\frac{\dd y}{1+y}
+  =\ln\frac{1+b}{1+a}.
+\]
+
+\subsection{含参反常积分与一致收敛}
+
+对含参反常积分，仅知道“对每个 $t$ 都收敛”还不够：$I(t)$ 可能不连续、不可导。问题出在极限 $\lim_{A\to+\infty}\int_a^A f(x,t)\,\dd x$ 对 $t$ 不一致。为此引入一致收敛。
+
+\begin{definition}[一致收敛]\label{def:ch17-unifconv}
+设 $f(x,t)$ 对 $x\ge a$、$t\in T$ 有定义，且对每个 $t\in T$，$\int_a^{+\infty}f(x,t)\,\dd x$ 收敛。若对任意 $\eps>0$，存在 $A_0\ge a$，使当 $A>A_0$ 时对一切 $t\in T$ 都有 $\abs{\int_A^{+\infty}f(x,t)\,\dd x}<\eps$，则称 $\int_a^{+\infty}f(x,t)\,\dd x$ 在 $T$ 上\term{一致收敛}；等价地，$\sup_{t\in T}\abs{\int_A^{+\infty}f(x,t)\,\dd x}\to0$（$A\to+\infty$）。瑕积分的一致收敛同理定义。
+\end{definition}
+
+\begin{theorem}[Weierstrass M-判别法]\label{thm:ch17-weierstrass}
+设 $f(x,t)$ 在 $[a,+\infty)\times T$ 上连续。若存在与 $t$ 无关的函数 $M(x)$，使 $\abs{f(x,t)}\le M(x)$（$x\ge a,\ t\in T$）且 $\int_a^{+\infty}M(x)\,\dd x$ 收敛，则 $\int_a^{+\infty}f(x,t)\,\dd x$ 在 $T$ 上一致收敛（从而对每个 $t$ 收敛）。
+\end{theorem}
+\begin{proof}
+对 $A'>A\ge a$，有 $\abs{\int_A^{A'}f(x,t)\,\dd x}\le\int_A^{A'}M(x)\,\dd x$。由 $\int_a^{+\infty}M$ 的 Cauchy 准则，当 $A,A'$ 充分大时右端小于任意给定的 $\eps$，且与 $t$ 无关。故对每个 $t$，积分满足 Cauchy 准则而收敛；再令 $A'\to+\infty$ 得 $\abs{\int_A^{+\infty}f(x,t)\,\dd x}\le\int_A^{+\infty}M(x)\,\dd x<\eps$，即一致收敛。
+\end{proof}
+
+\begin{theorem}[一致收敛与连续性]\label{thm:ch17-unif-cont}
+设 $f(x,t)$ 在 $[a,+\infty)\times[c,d]$ 上连续，且 $\int_a^{+\infty}f(x,t)\,\dd x$ 在 $[c,d]$ 上一致收敛，则 $I(t)=\int_a^{+\infty}f(x,t)\,\dd x$ 在 $[c,d]$ 上连续。
+\end{theorem}
+\begin{proof}
+任取 $t_0\in[c,d]$。由一致收敛，存在 $A$ 使 $A'>A$ 时对一切 $t\in[c,d]$ 有 $\abs{\int_A^{+\infty}f(x,t)\,\dd x}<\frac{\eps}{3}$。固定此 $A$，由定理~\ref{thm:ch17-param-cont}，$\int_a^A f(x,t)\,\dd x$ 在 $[c,d]$ 上连续，故 $t$ 充分接近 $t_0$ 时它与在 $t_0$ 处的值之差小于 $\frac{\eps}{3}$。于是 $\abs{I(t)-I(t_0)}<\frac{\eps}{3}+\frac{\eps}{3}+\frac{\eps}{3}=\eps$，故 $I$ 连续。
+\end{proof}
+
+\begin{theorem}[含参反常积分的求导]\label{thm:ch17-unif-diff}
+设 $f(x,t)$ 与 $\pd{f}{t}(x,t)$ 在 $[a,+\infty)\times[c,d]$ 上连续，$\int_a^{+\infty}f(x,t_0)\,\dd x$ 对某个 $t_0\in[c,d]$ 收敛，且 $\int_a^{+\infty}\pd{f}{t}(x,t)\,\dd x$ 在 $[c,d]$ 上一致收敛，则 $I(t)=\int_a^{+\infty}f(x,t)\,\dd x$ 在 $[c,d]$ 上可导，且 $I'(t)=\int_a^{+\infty}\pd{f}{t}(x,t)\,\dd x$。
+\end{theorem}
+\begin{proof}[证明思路]
+记 $g(t)=\int_a^{+\infty}\pd{f}{t}(x,t)\,\dd x$，由定理~\ref{thm:ch17-unif-cont} 知 $g$ 连续。对有限的 $A$，由定理~\ref{thm:ch17-exchange} 得 $\int_a^A[f(x,t)-f(x,t_0)]\dd x=\int_{t_0}^t\dd s\int_a^A\pd{f}{t}(x,s)\dd x$。令 $A\to+\infty$，由一致收敛得 $I(t)=I(t_0)+\int_{t_0}^t g(s)\,\dd s$；由 $g$ 连续，对 $t$ 求导得 $I'(t)=g(t)$。
+\end{proof}
+
+\begin{example}[用含参积分求 Dirichlet 积分]\label{ex:ch17-dirichlet-val}
+证明 $\displaystyle\int_0^{+\infty}\frac{\sin x}{x}\,\dd x=\frac{\pi}{2}$。
+\end{example}
+\begin{solution}
+对 $t\ge0$ 令 $I(t)=\displaystyle\int_0^{+\infty}\ee^{-tx}\frac{\sin x}{x}\,\dd x$，约定 $x=0$ 时被积函数取 $1$。
+
+\textbf{第一步：一致收敛与连续。} 对 $A>0$、$t\ge0$，由分部积分并估计得
+\[
+  \abs{\int_A^{+\infty}\ee^{-tx}\frac{\sin x}{x}\,\dd x}
+  \le\frac{\ee^{-tA}}{A}+\int_A^{+\infty}\ee^{-tx}\Bigl(\frac tx+\frac1{x^2}\Bigr)\dd x
+  \le\frac1A+\frac1A+\frac1A=\frac3A ,
+\]
+其中 $\int_A^{+\infty}\frac{t\ee^{-tx}}{x}\dd x\le\frac{\ee^{-tA}}{A}$，$\int_A^{+\infty}\frac{\ee^{-tx}}{x^2}\dd x\le\frac1A$。右端与 $t$ 无关且趋于 $0$，故积分在 $[0,+\infty)$ 上一致收敛；由定理~\ref{thm:ch17-unif-cont}，$I(t)$ 在 $[0,+\infty)$ 上连续。
+
+\textbf{第二步：求导。} 对任意 $\delta>0$、$t\ge\delta$，$\abs{\pd{}{t}\left(\ee^{-tx}\frac{\sin x}{x}\right)}=\ee^{-tx}\abs{\sin x}\le\ee^{-\delta x}$，而 $\int_0^{+\infty}\ee^{-\delta x}\dd x=\frac1\delta$ 收敛。由 M-判别法与定理~\ref{thm:ch17-unif-diff}，$I'(t)=-\int_0^{+\infty}\ee^{-tx}\sin x\,\dd x=-\dfrac{1}{1+t^2}$（$t>0$）。
+
+\textbf{第三步：积分并取极限。} 由 $\abs{I(t)}\le\frac1t$ 得 $I(+\infty)=0$，故 $I(t)=\displaystyle\int_t^{+\infty}\frac{\dd s}{1+s^2}=\frac{\pi}{2}-\arctan t$。由 $I$ 在 $0$ 处连续，$\displaystyle\int_0^{+\infty}\frac{\sin x}{x}\dd x=I(0)=\lim_{t\to0^+}I(t)=\frac{\pi}{2}$。
+\end{solution}

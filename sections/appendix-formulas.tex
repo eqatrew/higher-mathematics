@@ -1,0 +1,303 @@
+% ============================================================
+%  附录 A  常用公式与结论速查
+% ============================================================
+\chapter{常用公式与结论速查}\label{app:formulas}
+
+本附录把全书涉及的常用公式集中列出，供复习与查阅。表格中的 $x\to 0$ 均指 $x$ 趋于 $0$ 且 $x\ne 0$。
+
+\section{常用极限与等价无穷小}
+
+\subsection{基本极限}
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.36\textwidth}
+                  >{\centering\arraybackslash}p{0.26\textwidth}
+                  >{\raggedright\arraybackslash}p{0.30\textwidth}}
+\toprule
+\textbf{极限} & \textbf{结果} & \textbf{条件} \\
+\midrule
+\endhead
+$\dlim_{x\to 0}\dfrac{\sin x}{x}$ & $1$ & 重要极限 \\
+$\dlim_{x\to 0}\dfrac{\tan x}{x}$ & $1$ & 由 $\dfrac{\sin x}{x}\cdot\dfrac{1}{\cos x}$ 得到 \\
+$\dlim_{x\to 0}\dfrac{\arcsin x}{x}$ & $1$ & 令 $t=\arcsin x$ \\
+$\dlim_{x\to 0}\dfrac{\arctan x}{x}$ & $1$ & 令 $t=\arctan x$ \\
+$\dlim_{x\to 0}\dfrac{1-\cos x}{x^2}$ & $\dfrac12$ & $1-\cos x\sim\dfrac{x^2}{2}$ \\
+$\dlim_{x\to 0}\dfrac{\ln(1+x)}{x}$ & $1$ & 重要极限 \\
+$\dlim_{x\to 0}\dfrac{\ee^x-1}{x}$ & $1$ & 令 $t=\ee^x-1$ \\
+$\dlim_{x\to 0}\dfrac{a^x-1}{x}$ & $\ln a$ & $a>0$ \\
+$\dlim_{x\to 0}\left(1+x\right)^{1/x}$ & $\ee$ & 重要极限 \\
+$\dlim_{x\to\infty}\left(1+\dfrac1x\right)^{x}$ & $\ee$ & 重要极限 \\
+$\dlim_{x\to 0}\dfrac{(1+x)^{\alpha}-1}{x}$ & $\alpha$ & 等价无穷小 \\
+$\dlim_{x\to 0^+}x\ln x$ & $0$ & 用洛必达法则或换元 \\
+\bottomrule
+\end{longtable}
+
+\subsection{等价无穷小（当 $x\to 0$ 时）}
+
+当 $x\to 0$ 时，下列各对无穷小是等价的：
+\[
+\begin{aligned}
+  &\sin x\sim \tan x\sim \arcsin x\sim \arctan x\sim \ln(1+x)\sim \ee^x-1\sim x, \\
+  &1-\cos x\sim \frac{x^2}{2},\qquad (1+x)^{\alpha}-1\sim \alpha x, \\
+  &a^x-1\sim x\ln a,\qquad x-\sin x\sim \frac{x^3}{6},\qquad \tan x-x\sim \frac{x^3}{3}.
+\end{aligned}
+\]
+
+\begin{pitfall}
+等价无穷小替换只能用于\textbf{乘除}关系中的因子，不能随意用于加减关系：
+例如 $\dlim_{x\to 0}\dfrac{\tan x-\sin x}{x^3}$ 中若把 $\tan x$ 与 $\sin x$ 都换成 $x$，
+会得到 $0$，而正确答案是 $\dfrac12$。
+\end{pitfall}
+
+\section{基本导数公式}
+
+\begingroup
+\renewcommand{\arraystretch}{1.55}
+\begin{longtable}{>{\centering\arraybackslash}p{0.14\textwidth}
+                  >{\centering\arraybackslash}p{0.29\textwidth}
+                  >{\centering\arraybackslash}p{0.14\textwidth}
+                  >{\centering\arraybackslash}p{0.29\textwidth}}
+\toprule
+\textbf{函数} & \textbf{导数} & \textbf{函数} & \textbf{导数} \\
+\midrule
+\endhead
+$C$（常数） & $0$ & $\sin x$ & $\cos x$ \\
+$x^{\mu}$ & $\mu x^{\mu-1}$ & $\cos x$ & $-\sin x$ \\
+$a^{x}\ (a>0)$ & $a^{x}\ln a$ & $\tan x$ & $\sec^2 x=\frac{1}{\cos^2x}$ \\
+$\ee^{x}$ & $\ee^{x}$ & $\cot x$ & $-\csc^2 x=-\frac{1}{\sin^2x}$ \\
+$\log_a x$ & $\frac{1}{x\ln a}$ & $\sec x$ & $\sec x\tan x$ \\
+$\ln x$ & $\frac{1}{x}$ & $\csc x$ & $-\csc x\cot x$ \\
+$\arcsin x$ & $\frac{1}{\sqrt{1-x^2}}$ & $\sinh x$ & $\cosh x$ \\
+$\arccos x$ & $-\frac{1}{\sqrt{1-x^2}}$ & $\cosh x$ & $\sinh x$ \\
+$\arctan x$ & $\frac{1}{1+x^2}$ & $\tanh x$ & $\frac{1}{\cosh^2x}$ \\
+$\arccot x$ & $-\frac{1}{1+x^2}$ & $\ln\abs{x}$ & $\frac{1}{x}$ \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{求导法则}
+
+设 $u=u(x)$，$v=v(x)$ 均可导，则
+\[
+\begin{aligned}
+  &(u\pm v)'=u'\pm v',\qquad (uv)'=u'v+uv',\qquad
+   \left(\frac{u}{v}\right)'=\frac{u'v-uv'}{v^2}\quad(v\ne 0),\\[2pt]
+  &\bigl(Cu\bigr)'=Cu',\qquad
+   \frac{\dd y}{\dd x}=\frac{\dd y}{\dd u}\cdot\frac{\dd u}{\dd x}
+   \quad\text{（链式法则）},\\[2pt]
+  &f'(x)=\frac{1}{\varphi'(y)}\quad\text{（反函数求导，其中 }y=f(x)\text{ 与 }x=\varphi(y)\text{ 互为反函数）}.
+\end{aligned}
+\]
+
+\section{基本微分公式}
+
+当 $u$ 是自变量或可微函数时，一阶微分形式不变性都成立：
+\[
+  \dd f(u)=f'(u)\,\dd u .
+\]
+常用的微分公式为：
+\[
+\begin{aligned}
+  &\dd(C)=0,\qquad \dd(u\pm v)=\dd u\pm\dd v,\qquad \dd(uv)=v\,\dd u+u\,\dd v,\\
+  &\dd\left(\frac{u}{v}\right)=\frac{v\,\dd u-u\,\dd v}{v^2}\quad(v\ne0),\\[2pt]
+  &\dd(x^{\mu})=\mu x^{\mu-1}\dd x,\qquad \dd(\sin x)=\cos x\,\dd x,\qquad
+   \dd(\cos x)=-\sin x\,\dd x,\\
+  &\dd(\tan x)=\sec^2x\,\dd x,\qquad \dd(\ln x)=\frac{\dd x}{x},\qquad
+   \dd(\ee^x)=\ee^x\,\dd x,\\
+  &\dd(\arcsin x)=\frac{\dd x}{\sqrt{1-x^2}},\qquad
+   \dd(\arctan x)=\frac{\dd x}{1+x^2}.
+\end{aligned}
+\]
+
+\subsection{常用近似公式（$\abs{x}$ 很小时）}
+
+\[
+\begin{aligned}
+  &\sin x\approx x,\qquad \tan x\approx x,\qquad \cos x\approx 1-\frac{x^2}{2},\\
+  &\ee^{x}\approx 1+x,\qquad \ln(1+x)\approx x,\qquad (1+x)^{\alpha}\approx 1+\alpha x,\\
+  &\sqrt[n]{1+x}\approx 1+\frac{x}{n},\qquad \frac{1}{1+x}\approx 1-x .
+\end{aligned}
+\]
+更一般地，当 $\abs{\Delta x}$ 很小时，
+\[
+  f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\,\Delta x .
+\]
+
+\section{基本积分公式}
+
+\subsection{不定积分基本表}
+
+以下 $C$ 为任意常数；公式在右端有意义的区间上成立。
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.20\textwidth}
+                  >{\centering\arraybackslash}p{0.24\textwidth}
+                  >{\centering\arraybackslash}p{0.20\textwidth}
+                  >{\centering\arraybackslash}p{0.24\textwidth}}
+\toprule
+\textbf{被积式} & \textbf{原函数} & \textbf{被积式} & \textbf{原函数} \\
+\midrule
+\endhead
+$\displaystyle\int x^{\mu}\,\dd x$ & $\dfrac{x^{\mu+1}}{\mu+1}+C$ & $\displaystyle\int \sec^2x\,\dd x$ & $\tan x+C$ \\
+$\displaystyle\int \frac{\dd x}{x}$ & $\ln\abs{x}+C$ & $\displaystyle\int \csc^2x\,\dd x$ & $-\cot x+C$ \\
+$\displaystyle\int \ee^x\,\dd x$ & $\ee^x+C$ & $\displaystyle\int \sec x\tan x\,\dd x$ & $\sec x+C$ \\
+$\displaystyle\int a^x\,\dd x$ & $\dfrac{a^x}{\ln a}+C$ & $\displaystyle\int \csc x\cot x\,\dd x$ & $-\csc x+C$ \\
+$\displaystyle\int \sin x\,\dd x$ & $-\cos x+C$ & $\displaystyle\int \frac{\dd x}{1+x^2}$ & $\arctan x+C$ \\
+$\displaystyle\int \cos x\,\dd x$ & $\sin x+C$ & $\displaystyle\int \frac{\dd x}{\sqrt{1-x^2}}$ & $\arcsin x+C$ \\
+$\displaystyle\int \frac{\dd x}{a^2+x^2}$ & $\dfrac1a\arctan\dfrac xa+C$ & $\displaystyle\int \frac{\dd x}{\sqrt{a^2-x^2}}$ & $\arcsin\dfrac xa+C$ \\
+$\displaystyle\int \frac{\dd x}{x^2-a^2}$ & $\dfrac{1}{2a}\ln\abs{\dfrac{x-a}{x+a}}+C$ & $\displaystyle\int \frac{\dd x}{\sqrt{x^2\pm a^2}}$ & $\ln\abs{x+\sqrt{x^2\pm a^2}}+C$ \\
+$\displaystyle\int \tan x\,\dd x$ & $-\ln\abs{\cos x}+C$ & $\displaystyle\int \cot x\,\dd x$ & $\ln\abs{\sin x}+C$ \\
+$\displaystyle\int \sec x\,\dd x$ & $\ln\abs{\sec x+\tan x}+C$ & $\displaystyle\int \csc x\,\dd x$ & $\ln\abs{\csc x-\cot x}+C$ \\
+\bottomrule
+\end{longtable}
+
+\subsection{积分法则与常用定积分}
+
+\begin{itemize}[leftmargin=2.6em,itemsep=0.5em]
+  \item 分部积分：$\displaystyle\int u\,\dd v=uv-\int v\,\dd u$，定积分形式为
+        $\displaystyle\int_a^b u\,\dd v=\Bigl[uv\Bigr]_a^b-\int_a^b v\,\dd u$。
+  \item 定积分换元：若 $x=\varphi(t)$ 单调可导，且 $\varphi(\alpha)=a$、$\varphi(\beta)=b$，则
+        \[
+          \int_a^b f(x)\,\dd x=\int_{\alpha}^{\beta}f(\varphi(t))\,\varphi'(t)\,\dd t .
+        \]
+  \item 奇偶性：若 $f$ 在 $[-a,a]$ 上连续，则
+        \[
+          \int_{-a}^{a}f(x)\,\dd x=
+          \begin{cases}
+            0, & f\ \text{为奇函数},\\[2pt]
+            2\displaystyle\int_0^{a}f(x)\,\dd x, & f\ \text{为偶函数}.
+          \end{cases}
+        \]
+  \item Wallis 公式（$n\in\N^*$）：
+        \[
+          \int_0^{\pi/2}\sin^n x\,\dd x=\int_0^{\pi/2}\cos^n x\,\dd x=
+          \begin{cases}
+            \dfrac{(n-1)!!}{n!!}\cdot\dfrac{\pi}{2}, & n\ \text{为偶数},\\[8pt]
+            \dfrac{(n-1)!!}{n!!}, & n\ \text{为奇数}.
+          \end{cases}
+        \]
+  \item 常用结果：
+        \[
+          \int_0^1 x^m(1-x)^n\,\dd x=\frac{m!\,n!}{(m+n+1)!},
+          \qquad
+          \int_0^{+\infty}\ee^{-x^2}\,\dd x=\frac{\sqrt{\pi}}{2}.
+        \]
+\end{itemize}
+
+关于反常积分的收敛性：$\displaystyle\int_1^{+\infty}\frac{\dd x}{x^p}$ 当 $p>1$ 时收敛、$p\le 1$ 时发散；
+$\displaystyle\int_0^{1}\frac{\dd x}{x^p}$ 当 $p<1$ 时收敛、$p\ge 1$ 时发散。
+
+\section{常用不等式}
+
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=2.6em,itemsep=0.5em]
+  \item 三角不等式：$\abs{\abs{a}-\abs{b}}\le\abs{a\pm b}\le\abs{a}+\abs{b}$。
+  \item 对任意 $x\in\R$：$\abs{\sin x}\le\abs{x}$，且 $\ee^{x}\ge 1+x$（等号仅在 $x=0$ 成立）。
+  \item 当 $0<x<\dfrac{\pi}{2}$ 时：$\sin x<x<\tan x$。
+  \item 当 $x>-1$ 时：$\ln(1+x)\le x$，且 $\ln(1+x)\ge\dfrac{x}{1+x}$。
+  \item 伯努利不等式：当 $x>-1$ 且 $n\in\N^*$ 时，$(1+x)^{n}\ge 1+nx$。
+  \item 均值不等式：对 $a_1,a_2,\dots,a_n>0$，
+        \[
+          \frac{n}{\dfrac{1}{a_1}+\cdots+\dfrac{1}{a_n}}\le
+          \sqrt[n]{a_1a_2\cdots a_n}\le
+          \frac{a_1+a_2+\cdots+a_n}{n}.
+        \]
+  \item 柯西–施瓦茨不等式：对实数 $a_i,b_i$，
+        \[
+          \left(\sum_{i=1}^{n}a_ib_i\right)^2\le
+          \left(\sum_{i=1}^{n}a_i^2\right)\left(\sum_{i=1}^{n}b_i^2\right).
+        \]
+\end{enumerate}
+
+\section{常用级数展开与微分方程速查}
+
+\subsection{常用麦克劳林展开}
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.19\textwidth}
+                  >{\centering\arraybackslash}p{0.55\textwidth}
+                  >{\centering\arraybackslash}p{0.18\textwidth}}
+\toprule
+\textbf{函数} & \textbf{幂级数展开} & \textbf{收敛域} \\
+\midrule
+\endhead
+$\ee^{x}$ & $\displaystyle\sum_{n=0}^{\infty}\frac{x^n}{n!}$ & $x\in\R$ \\
+$\sin x$ & $\displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)!}$ & $x\in\R$ \\
+$\cos x$ & $\displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n}}{(2n)!}$ & $x\in\R$ \\
+$\ln(1+x)$ & $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^n}{n}$ & $-1<x\le1$ \\
+$(1+x)^{\alpha}$ & $\displaystyle 1+\sum_{n=1}^{\infty}\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}\,x^n$ & $\abs{x}<1$（端点视 $\alpha$ 而定） \\
+$\dfrac{1}{1-x}$ & $\displaystyle\sum_{n=0}^{\infty}x^n$ & $\abs{x}<1$ \\
+$\arctan x$ & $\displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{2n+1}$ & $\abs{x}\le1$ \\
+\bottomrule
+\end{longtable}
+
+常用的级数和与判别基准：
+\[
+\sum_{n=0}^{\infty}q^n=\frac{1}{1-q}\ (\abs{q}<1),\qquad
+\sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6},\qquad
+\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}=\ln2,
+\]
+\[
+\sum_{n=1}^{\infty}\frac{1}{n(n+1)}=1,\qquad
+\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{2n-1}=\frac{\pi}{4},\qquad
+\sum_{n=1}^{\infty}\frac{1}{n^p}\ \text{当且仅当}\ p>1\ \text{时收敛}.
+\]
+
+\subsection{一阶线性方程与二阶常系数线性方程}
+
+一阶线性方程 $y'+P(x)y=Q(x)$ 的通解为
+\[
+y=\ee^{-\int P(x)\,\dd x}\left(\int Q(x)\,\ee^{\int P(x)\,\dd x}\,\dd x+C\right).
+\]
+
+二阶常系数齐次方程 $y''+py'+qy=0$ 的通解由特征方程 $r^2+pr+q=0$ 的根决定：
+\[
+y_h=
+\begin{cases}
+C_1\ee^{r_1x}+C_2\ee^{r_2x}, & r_1\ne r_2\ \text{为实根},\\[2pt]
+(C_1+C_2x)\ee^{rx}, & r_1=r_2=r,\\[2pt]
+\ee^{\alpha x}\bigl(C_1\cos\beta x+C_2\sin\beta x\bigr), & r=\alpha\pm\ii\beta\ (\beta\ne0).
+\end{cases}
+\]
+
+当 $f(x)=P_m(x)\ee^{\lambda x}$ 时，非齐次方程 $y''+py'+qy=f(x)$ 的特解取
+\[
+y^*=x^k Q_m(x)\ee^{\lambda x},
+\]
+其中 $Q_m$ 是与 $P_m$ 同次的多项式，$k$ 是 $\lambda$ 作为特征根的重数（$0,1,2$）。
+当 $f(x)=\ee^{\lambda x}\bigl(P_l(x)\cos\omega x+Q_n(x)\sin\omega x\bigr)$ 时，
+取 $y^*=x^k\ee^{\lambda x}\bigl(R_m(x)\cos\omega x+S_m(x)\sin\omega x\bigr)$，
+其中 $m=\max\{l,n\}$，$k$ 为 $\lambda\pm\ii\omega$ 作为特征根的重数（$0$ 或 $1$）。
+
+\section{从一元到高维：全书路线与后续方向}
+
+这本笔记从映射出发，经过极限、连续、导数与微分，在第 8 章用中值定理把导数用于研究函数，
+在第 9、10 章完成了积分学（不定积分、定积分及其应用）。到这里，一元微积分的两条主干——微分与积分——已经打通。
+后八章把这条线继续往前推：第 11 章先补上向量代数与空间解析几何的语言；
+第 12、13、14 章分别处理多元函数的微分、区域上的重积分，以及沿曲线、曲面的积分，
+并在格林、高斯、斯托克斯公式中看到“边界上的积分”与“内部上的积分”如何相互转化；
+第 15 章用无穷多个数或函数去逼近对象，得到幂级数与傅里叶级数；
+第 16 章反过来研究“已知导数关系求函数”的微分方程；
+第 17 章把积分再向前推一步（反常积分判别、含参积分、Euler 积分、数值积分与积分不等式）；
+第 18 章则把这些工具带回经济学，讨论边际、弹性、剩余、现值、Cobb–Douglas 生产函数与差分模型。
+
+回头看去，这些内容仍只是分析学的入口。若还想往深处走，大致有几条路：
+\begin{itemize}[leftmargin=2.4em,itemsep=0.7em]
+  \item \textbf{实变函数与测度论。} 把“长度、面积、体积”推广为测度，把积分推广为 Lebesgue 积分，回答“哪些函数可积”的更一般问题。
+  \item \textbf{复变函数。} 把可导性搬到复平面，得到解析函数、留数定理与共形映射，与级数、积分密切相连。
+  \item \textbf{泛函分析与偏微分方程。} 把函数看成空间中的点，在无穷维空间里讨论极限、微分与方程；这是量子力学、流体与金融数学的常用语言。
+  \item \textbf{微分几何与拓扑。} 把曲线、曲面的微分与积分语言推广到流形上，理解 Gauss–Bonnet 定理与 Stokes 公式的统一形式。
+  \item \textbf{数值分析与优化。} 研究如何用有限步计算逼近极限、积分与方程的解，是科学与工程计算的直接工具。
+  \item \textbf{概率统计与随机过程。} 级数、积分、微分方程在概率分布、随机游走与连续时间过程里反复出现，构成现代数据科学的数学基础。
+\end{itemize}
+
+微积分的两条主线其实是一件事的两面：\textbf{微分}把整体拆成局部的线性近似，
+\textbf{积分}再把局部累加成整体。这本笔记从“映射”走到“分析学”，
+走的正是这条“拆开—累加”的路。愿你在合上它之后，仍愿意在某个安静的时刻，想起那条把曲线轻轻托住的切线。
+
+\begin{center}
+\color{accent}\sffamily
+从映射到分析学是一条线，而这条线的尽头，是整个分析学。
+\end{center}
+
+\vspace{1em}
+
+\begin{flushright}
+\textit{——正文完——}
+\end{flushright}

@@ -1,0 +1,615 @@
+\chapter{函数的连续性}\label{ch:05}
+
+上一章用极限刻画了当自变量无限接近某一点时函数值的变化趋势，却没有回答“这个趋势是否恰好等于函数在该点处的函数值”。把极限与函数值联系起来，就得到了本章的主角——\term{连续函数}。连续性是对“函数图象不断裂”这一直观现象的严格刻画，也是导数、中值定理与定积分得以建立的前提。本章先给出连续的两种等价定义与间断点的分类，再讨论连续函数的运算性质，然后证明闭区间上连续函数的四条整体性质，最后引入一致连续性。
+
+
+\begin{objectives}
+  \item 能判断函数在一点处的连续性，并对间断点正确分类；
+  \item 掌握连续函数的四则运算、复合与初等函数的连续性；
+  \item 会用闭区间上连续函数的四大性质证明方程根的存在性；
+  \item 理解一致连续与连续的区别，掌握常见判定方法。
+\end{objectives}
+
+\section{连续函数的概念}\label{sec:ch05-concept}
+
+\subsection{连续的增量定义}
+
+设函数 $y=f(x)$ 在点 $x_0$ 的某邻域内有定义。当自变量由 $x_0$ 变到 $x_0+\Delta x$ 时，函数值相应地由 $f(x_0)$ 变到 $f(x_0+\Delta x)$，称
+\[
+  \Delta y=f(x_0+\Delta x)-f(x_0)
+\]
+为函数在点 $x_0$ 处相应于自变量增量 $\Delta x$ 的\term{函数增量}。所谓“图象不断裂”，直观上就是：当自变量的改变很小时，函数值的改变也很小，如图~\ref{fig:ch05-increment} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=0.9]
+    \draw[->] (-0.3,0) -- (4.7,0) node[right] {$x$};
+    \draw[->] (0,-1.3) -- (0,4.7) node[above] {$y$};
+    \draw[thick,accent,domain=0.3:3.75,smooth,variable=\x]
+      plot ({\x},{0.5*\x+0.15*\x*\x+0.4});
+    \fill[accent] (1,1.05) circle (1.6pt);
+    \fill[accent] (2.2,2.226) circle (1.6pt);
+    \draw[dashed,accent!60] (1,0) -- (1,1.05);
+    \draw[dashed,accent!60] (2.2,0) -- (2.2,2.226);
+    \draw[dashed,accent!60] (1,1.05) -- (2.2,1.05);
+    \node[below right,font=\small] at (1,1.05) {$(x_0,f(x_0))$};
+    \node[above,font=\small] at (2.45,2.72) {$(x_0+\Delta x,\,f(x_0+\Delta x))$};
+    \draw[decorate,decoration={brace,amplitude=4pt,mirror},accent]
+      (1,-0.55) -- (2.2,-0.55) node[midway,below=5pt,font=\small] {$\Delta x$};
+    \draw[decorate,decoration={brace,amplitude=4pt},accent]
+      (2.55,1.05) -- (2.55,2.226) node[midway,right=5pt,font=\small] {$\Delta y$};
+    \node[below left,font=\small] at (1,0) {$x_0$};
+    \node[below right,font=\small] at (2.2,0) {$x_0+\Delta x$};
+  \end{tikzpicture}
+  \caption{函数的增量：自变量的增量 $\Delta x$ 与相应的函数增量 $\Delta y$}
+  \label{fig:ch05-increment}
+\end{figure}
+
+\begin{definition}[连续：增量形式]\label{def:ch05-incr}
+设函数 $f$ 在点 $x_0$ 的某邻域内有定义。若当 $\Delta x\to 0$ 时 $\Delta y\to 0$，即
+\begin{equation}\label{eq:ch05-incr}
+  \lim_{\Delta x\to 0}\Delta y
+  =\lim_{\Delta x\to 0}\bigl[f(x_0+\Delta x)-f(x_0)\bigr]=0,
+\end{equation}
+则称 $f$ 在点 $x_0$ 处\term{连续}，$x_0$ 称为 $f$ 的\term{连续点}；否则称 $f$ 在点 $x_0$ 处\term{间断}，$x_0$ 称为 $f$ 的\term{间断点}。
+\end{definition}
+
+由于 $\Delta x=x-x_0$，当 $\Delta x\to0$ 时 $x\to x_0$，式~\eqref{eq:ch05-incr} 等价于 $\dlim_{x\to x_0}f(x)=f(x_0)$。由此得到更常用的形式。
+
+\begin{definition}[连续：极限形式]\label{def:ch05-limit}
+设函数 $f$ 在点 $x_0$ 的某邻域内有定义。若
+\begin{equation}\label{eq:ch05-limit}
+  \lim_{x\to x_0}f(x)=f(x_0),
+\end{equation}
+则称 $f$ 在点 $x_0$ 处\term{连续}。
+\end{definition}
+
+\begin{remark}[连续的三要素]\label{rem:ch05-three}
+式~\eqref{eq:ch05-limit} 包含三层含义：（1）$f$ 在 $x_0$ 处有定义；（2）极限 $\dlim_{x\to x_0}f(x)$ 存在且为有限数；（3）该极限值恰好等于函数值 $f(x_0)$。三者缺一不可，这也是判断间断的出发点。
+\end{remark}
+
+\begin{definition}[左连续与右连续]\label{def:ch05-side}
+设 $f$ 在 $x_0$ 的某左邻域（右邻域）内有定义。若 $\dlim_{x\to x_0^-}f(x)=f(x_0)$，则称 $f$ 在 $x_0$ 处\term{左连续}；若 $\dlim_{x\to x_0^+}f(x)=f(x_0)$，则称 $f$ 在 $x_0$ 处\term{右连续}。
+\end{definition}
+
+\begin{theorem}[连续的充要条件]\label{thm:ch05-side}
+$f$ 在点 $x_0$ 处连续，当且仅当 $f$ 在 $x_0$ 处既左连续又右连续。
+\end{theorem}
+
+\begin{proof}
+由双侧极限与单侧极限的关系，$\dlim_{x\to x_0}f(x)=f(x_0)$ 当且仅当两个单侧极限都存在且都等于 $f(x_0)$。
+\end{proof}
+
+若 $f$ 在开区间 $(a,b)$ 内的每一点都连续，则称 $f$ 在 $(a,b)$ 内连续；若 $f$ 还在 $a$ 处右连续、在 $b$ 处左连续，则称 $f$ 在闭区间 $[a,b]$ 上连续，记作 $f\in C[a,b]$。
+
+\begin{example}[用增量定义验证连续性]\label{ex:ch05-x2}
+证明函数 $f(x)=x^2$ 在点 $x_0=1$ 处连续。
+\end{example}
+
+\begin{solution}
+在 $x_0=1$ 处给自变量增量 $\Delta x$，则函数增量为
+\[
+  \Delta y=f(1+\Delta x)-f(1)=(1+\Delta x)^2-1=2\Delta x+(\Delta x)^2\to0
+  \quad(\Delta x\to0),
+\]
+故由定义~\ref{def:ch05-incr}，$f$ 在 $x_0=1$ 处连续。
+\end{solution}
+
+\begin{example}[振荡因子不影响连续性]\label{ex:ch05-xsin}
+设 $f(x)=x\sin\dfrac1x$（$x\neq0$），$f(0)=0$。证明 $f$ 在 $x=0$ 处连续。
+\end{example}
+
+\begin{solution}
+由定义 $f(0)=0$，且对任意 $x\neq0$ 有 $\abs{f(x)-f(0)}=\abs{x\sin\frac1x}\le\abs{x}$。当 $x\to0$ 时 $\abs{x}\to0$，由夹逼准则 $\dlim_{x\to0}f(x)=0=f(0)$。故 $f$ 在 $x=0$ 处连续。
+\end{solution}
+
+\begin{pitfall}
+函数在 $x_0$ 处连续，并不意味着它在 $x_0$ 附近“光滑”或“单调”。上例中的 $f$ 在 $x=0$ 附近无限次振荡，但因子 $x$ 把振荡“压平”了，于是它在 $x=0$ 处连续。判断连续性只看 $\abs{f(x)-f(x_0)}$ 能否任意小，与图象是否“好看”无关。
+\end{pitfall}
+
+\begin{history}[连续性概念的严格化]
+“连续”一词在牛顿、莱布尼茨时代已被使用，但多停留在“图象一笔画成”的直观理解上。19 世纪，柯西（A.-L. Cauchy）用极限给出了连续的定义，魏尔斯特拉斯（K. Weierstrass）进一步用 $\eps$-$\delta$ 语言排除了“无限小”的含糊说法。定义~\ref{def:ch05-limit} 正是这一严格化过程的产物。
+\end{history}
+
+\section{间断点及其分类}\label{sec:ch05-disc}
+
+使函数发生“断裂”的点称为间断点。为了刻画断点处函数的行为，我们考察两个单侧极限是否存在。
+
+\begin{definition}[间断点]\label{def:ch05-disc}
+设函数 $f$ 在点 $x_0$ 的某去心邻域内有定义（$f$ 在 $x_0$ 处可以没有定义）。若 $f$ 在 $x_0$ 处不连续，则称 $x_0$ 为 $f$ 的\term{间断点}。
+\end{definition}
+
+\begin{definition}[间断点的分类]\label{def:ch05-class}
+设 $x_0$ 是 $f$ 的间断点。
+（1）若 $\dlim_{x\to x_0^-}f(x)$ 与 $\dlim_{x\to x_0^+}f(x)$ 都存在且为有限数，则称 $x_0$ 为\term{第一类间断点}。其中若两个单侧极限相等（但不等于 $f(x_0)$，或 $f$ 在 $x_0$ 处无定义），则称 $x_0$ 为\term{可去间断点}；若两个单侧极限不相等，则称 $x_0$ 为\term{跳跃间断点}，并把 $\abs{f(x_0^+)-f(x_0^-)}$ 称为\term{跳跃度}。
+（2）若两个单侧极限中至少有一个不存在（包括极限为无穷大的情形），则称 $x_0$ 为\term{第二类间断点}。其中若至少有一个单侧极限为无穷大，则称 $x_0$ 为\term{无穷间断点}；若函数值在 $x_0$ 附近无限次振荡而无极限，则称 $x_0$ 为\term{振荡间断点}。
+\end{definition}
+
+\begin{example}[可去间断点]\label{ex:ch05-removable}
+设 $f(x)=\dfrac{x^2-1}{x-1}$（$x\neq1$），$f(1)=1$。讨论 $f$ 在 $x=1$ 处的连续性并指出间断点类型。
+\end{example}
+
+\begin{solution}
+$f$ 在 $x=1$ 处有定义。当 $x\neq1$ 时 $f(x)=\dfrac{(x-1)(x+1)}{x-1}=x+1$，故
+\[
+  \lim_{x\to1^-}f(x)=\lim_{x\to1^+}f(x)=\lim_{x\to1}(x+1)=2\neq f(1)=1 .
+\]
+两个单侧极限都存在且相等却不等于函数值，故 $x=1$ 是\term{可去间断点}。只要把 $f(1)$ 重新定义为 $2$，间断便被“去掉”了，这正是名称的由来。如图~\ref{fig:ch05-disc1} 左图所示，图象是直线 $y=x+1$ 上挖去点 $(1,2)$ 后再单独添上点 $(1,1)$。
+\end{solution}
+
+\begin{example}[跳跃间断点]\label{ex:ch05-jump}
+讨论符号函数 $f(x)=\sgn x$ 在 $x=0$ 处的连续性。
+\end{example}
+
+\begin{solution}
+由 $f(0)=0$ 及
+\[
+  \lim_{x\to0^-}f(x)=-1,\qquad \lim_{x\to0^+}f(x)=1,
+\]
+两个单侧极限都存在但不相等，故 $x=0$ 是\term{跳跃间断点}，跳跃度为 $2$。函数值 $0$ 恰好介于两个单侧极限之间，但这不影响判断：只要左右极限不相等，就一定是跳跃间断点。图象如图~\ref{fig:ch05-disc1} 右图所示。
+\end{solution}
+
+\begin{example}[无穷间断点]\label{ex:ch05-infinite}
+讨论 $f(x)=\dfrac1x$ 在 $x=0$ 处的连续性。
+\end{example}
+
+\begin{solution}
+$f$ 在 $x=0$ 处没有定义。当 $x\to0^-$ 时 $\dfrac1x\to-\infty$，当 $x\to0^+$ 时 $\dfrac1x\to+\infty$，两个单侧极限都不存在，故 $x=0$ 是\term{无穷间断点}，属于第二类间断点。函数图象以 $y$ 轴为垂直渐近线，如图~\ref{fig:ch05-disc2} 左图所示。
+\end{solution}
+
+\begin{example}[振荡间断点]\label{ex:ch05-osc}
+讨论 $f(x)=\sin\dfrac1x$（$x\neq0$）在 $x=0$ 处的连续性。
+\end{example}
+
+\begin{solution}
+$f$ 在 $x=0$ 处没有定义。取 $x_n=\dfrac{1}{2n\pi}\to0^+$，$y_n=\dfrac{1}{2n\pi+\frac{\pi}{2}}\to0^+$，则 $f(x_n)=0$ 而 $f(y_n)=1$。两数列都趋于 $0$，对应的函数值却趋于不同的数，故 $\dlim_{x\to0^+}f(x)$ 不存在；又因 $\abs{f(x)}\le1$，函数值并不趋于无穷大。因此 $x=0$ 是\term{振荡间断点}，属于第二类间断点，同理左侧极限也不存在。图象如图~\ref{fig:ch05-disc2} 右图所示。
+\end{solution}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=6.7cm,height=4.2cm,axis lines=middle,
+        xlabel={$x$},ylabel={$y$},xmin=-1.2,xmax=3.3,ymin=-0.6,ymax=4.3,
+        samples=60,xtick={-1,0,1,2,3},ytick={0,1,2,3,4},
+        tick label style={font=\scriptsize}]
+      \addplot[thick,accent,domain=-0.9:0.94] {x+1};
+      \addplot[thick,accent,domain=1.06:3.1] {x+1};
+      \addplot[only marks,mark=o,mark size=1.8pt,
+        mark options={draw=accent,fill=white,line width=0.8pt}] coordinates {(1,2)};
+      \addplot[only marks,mark=*,mark size=1.5pt,mark options={fill=accent}] coordinates {(1,1)};
+      \node[accent,font=\scriptsize] at (axis cs:2.1,1.85) {挖去 $(1,2)$};
+      \node[accent,font=\scriptsize] at (axis cs:1.95,0.5) {$f(1)=1$};
+    \end{axis}
+  \end{tikzpicture}\hspace{0.45cm}%
+  \begin{tikzpicture}
+    \begin{axis}[width=6.7cm,height=4.2cm,axis lines=middle,
+        xlabel={$x$},ylabel={$y$},xmin=-2.3,xmax=2.3,ymin=-2.1,ymax=3.0,
+        samples=40,xtick={-2,-1,0,1,2},ytick={-2,-1,0,1,2},
+        tick label style={font=\scriptsize}]
+      \addplot[thick,accent,domain=-2.2:-0.02] {x+2};
+      \addplot[thick,accent,domain=0.02:2.2] {x};
+      \addplot[only marks,mark=o,mark size=1.8pt,
+        mark options={draw=accent,fill=white,line width=0.8pt}] coordinates {(0,2)};
+      \addplot[only marks,mark=*,mark size=1.5pt,mark options={fill=accent}] coordinates {(0,0)};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{第一类间断点：左为可去间断点（挖去 $(1,2)$ 并令 $f(1)=1$），右为跳跃间断点（$f(0^-)=2$，$f(0^+)=f(0)=0$）}
+  \label{fig:ch05-disc1}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=6.7cm,height=4.2cm,axis lines=middle,
+        xlabel={$x$},ylabel={$y$},xmin=-2.5,xmax=2.5,ymin=-4.6,ymax=5.6,
+        samples=100,xtick={-2,-1,0,1,2},ytick={-4,-2,0,2,4},
+        restrict y to domain=-4.7:5.7,tick label style={font=\scriptsize}]
+      \addplot[thick,accent,domain=-2.35:-0.27] {1/x};
+      \addplot[thick,accent,domain=0.27:2.35] {1/x};
+    \end{axis}
+  \end{tikzpicture}\hspace{0.45cm}%
+  \begin{tikzpicture}
+    \begin{axis}[width=6.7cm,height=4.2cm,axis lines=middle,
+        xlabel={$x$},ylabel={$y$},xmin=-0.02,xmax=0.52,ymin=-1.75,ymax=1.75,
+        samples=2400,domain=0.003:0.5,ytick={-1,0,1},
+        tick label style={font=\scriptsize}]
+      \addplot[thick,accent] {sin(deg(1/x))};
+      \draw[dashed,accent!50] (axis cs:0,1) -- (axis cs:0.52,1);
+      \draw[dashed,accent!50] (axis cs:0,-1) -- (axis cs:0.52,-1);
+    \end{axis}
+  \end{tikzpicture}
+  \caption{第二类间断点：左为无穷间断点，右为振荡间断点}
+  \label{fig:ch05-disc2}
+\end{figure}
+
+四种类型汇总于表~\ref{tab:ch05-class}。
+
+\begin{table}[htbp]
+  \centering
+  \caption{间断点分类一览}
+  \label{tab:ch05-class}
+  \begin{tabular}{lll}
+    \toprule
+    类别 & 判别特征 & 典型例子 \\
+    \midrule
+    第一类（可去） & 左右极限存在且相等 & $\dfrac{\sin x}{x}$，$x=0$ \\
+    第一类（跳跃） & 左右极限存在但不相等 & $\sgn x$，$x=0$ \\
+    第二类（无穷） & 至少一侧极限为无穷大 & $\dfrac{1}{x}$，$x=0$ \\
+    第二类（振荡） & 极限不存在且不为无穷大 & $\sin\dfrac1x$，$x=0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{连续函数的运算与初等函数的连续性}\label{sec:ch05-operations}
+
+连续性是“对极限运算封闭”的性质：连续函数经四则运算、复合与取反函数后仍然连续。这使得我们不必每次都回到定义逐点验证。
+
+\begin{theorem}[连续函数的四则运算]\label{thm:ch05-arith}
+设 $f,g$ 在点 $x_0$ 处连续，则 $f\pm g$、$fg$ 在 $x_0$ 处连续；若 $g(x_0)\neq0$，则 $\dfrac fg$ 也在 $x_0$ 处连续。
+\end{theorem}
+
+\begin{proof}
+由极限的四则运算法则及 $f,g$ 的连续性，
+\[
+  \lim_{x\to x_0}\bigl[f(x)\pm g(x)\bigr]
+  =\lim_{x\to x_0}f(x)\pm\lim_{x\to x_0}g(x)=f(x_0)\pm g(x_0),
+\]
+积的情形同理。商的情形还需注意：由 $g(x_0)\neq0$ 及局部保号性，$g$ 在 $x_0$ 的某去心邻域内不为零，故 $\dfrac fg$ 有定义，且由极限的商法则知其极限为 $\dfrac{f(x_0)}{g(x_0)}$。
+\end{proof}
+
+\begin{corollary}[多项式与有理函数]\label{cor:ch05-poly}
+多项式函数在 $\R$ 上处处连续；有理函数在其分母不为零的点处连续，从而在其定义区间内连续。
+\end{corollary}
+
+由推论~\ref{cor:ch05-poly}，验证多项式与有理函数在一点处的连续性只需“代入”；而实际问题中的函数大多由基本初等函数复合而成，因此还需要讨论复合运算。
+
+\begin{theorem}[复合函数的连续性]\label{thm:ch05-comp}
+设 $u=g(x)$ 在点 $x_0$ 处连续，$u_0=g(x_0)$；又设 $y=f(u)$ 在点 $u_0$ 处连续。则 $y=f(g(x))$ 在 $x_0$ 处连续，且
+\begin{equation}\label{eq:ch05-comp}
+  \lim_{x\to x_0}f\bigl(g(x)\bigr)
+  =f\Bigl(\lim_{x\to x_0}g(x)\Bigr)=f\bigl(g(x_0)\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+任给 $\eps>0$。由 $f$ 在 $u_0$ 处连续，存在 $\eta>0$，使 $\abs{u-u_0}<\eta$ 时 $\abs{f(u)-f(u_0)}<\eps$。由 $g$ 在 $x_0$ 处连续，对上述 $\eta$ 存在 $\delta>0$，使 $\abs{x-x_0}<\delta$ 时 $\abs{g(x)-g(x_0)}<\eta$，从而 $\abs{f(g(x))-f(g(x_0))}<\eps$。这正是复合函数连续的定义。
+\end{proof}
+
+式~\eqref{eq:ch05-comp} 的意义是：当外层函数连续时，极限符号可以“搬进”函数符号里面去。
+
+\begin{tip}[求极限的“代入法”]
+若 $f$ 在 $x_0$ 处连续，则 $\dlim_{x\to x_0}f(x)=f(x_0)$，代入即可。若代入后出现 $\dfrac00$ 型，说明函数在 $x_0$ 处没有定义，应先用恒等变形（约去零因子、有理化、利用重要极限等）把函数化为在 $x_0$ 处连续的形式，再代入求值。
+\end{tip}
+
+\begin{theorem}[反函数的连续性]\label{thm:ch05-inverse}
+若 $y=f(x)$ 在区间 $I$ 上严格单调且连续，则其值域 $f(I)$ 是一个区间，且反函数 $x=f^{-1}(y)$ 在 $f(I)$ 上严格单调且连续。
+\end{theorem}
+
+\begin{proof}[证明思路]
+严格单调保证 $f$ 是 $I$ 到 $f(I)$ 的一一对应，$f^{-1}$ 与 $f$ 同向严格单调，故只需证连续。设 $y_0=f(x_0)$ 是 $f(I)$ 的内点，任给 $\eps>0$ 使 $x_0\pm\eps\in I$。由严格单调性 $f(x_0-\eps)<y_0<f(x_0+\eps)$，令
+\[
+  \eta=\min\bigl\{y_0-f(x_0-\eps),\,f(x_0+\eps)-y_0\bigr\}>0 .
+\]
+则当 $y\in f(I)$ 且 $\abs{y-y_0}<\eta$ 时，$y$ 介于 $f(x_0-\eps)$ 与 $f(x_0+\eps)$ 之间；若 $f^{-1}(y)\le x_0-\eps$，则由单调性 $y\le f(x_0-\eps)$，矛盾，同理 $f^{-1}(y)<x_0+\eps$，故 $\abs{f^{-1}(y)-f^{-1}(y_0)}<\eps$。值域 $f(I)$ 是区间这一结论由下一节的介值定理得到。
+\end{proof}
+
+\begin{theorem}[初等函数的连续性]\label{thm:ch05-elem}
+基本初等函数（幂函数、指数函数、对数函数、三角函数、反三角函数）在其定义区间内连续；有限个连续函数经四则运算与复合仍连续。因此，一切初等函数都在其定义区间内连续。
+\end{theorem}
+
+这里\term{定义区间}指函数定义域内的区间。例如 $\tan x$ 的定义域是 $\bigcup_{k\in\Z}\bigl(k\pi-\frac{\pi}{2},\,k\pi+\frac{\pi}{2}\bigr)$，它在其中每个区间内连续；但定义域本身不是区间，故只说它在“定义区间内”连续。
+
+\begin{example}[利用连续性求极限]\label{ex:ch05-limits}
+求下列极限：（1）$\dlim_{x\to0}\ln\dfrac{\sin x}{x}$；（2）$\dlim_{x\to0}(1+3x)^{\frac1x}$；（3）$\dlim_{x\to1}\dfrac{x^2-1}{x^2+2x-3}$。
+\end{example}
+
+\begin{solution}
+（1）$\ln u$ 在 $u=1$ 处连续，而 $\dlim_{x\to0}\dfrac{\sin x}{x}=1$，故由定理~\ref{thm:ch05-comp}，
+\[
+  \lim_{x\to0}\ln\frac{\sin x}{x}
+  =\ln\Bigl(\lim_{x\to0}\frac{\sin x}{x}\Bigr)=\ln1=0 .
+\]
+（2）幂指函数化为指数形式 $(1+3x)^{\frac1x}=\exp\Bigl(\dfrac{\ln(1+3x)}{x}\Bigr)$。由重要极限 $\dlim_{t\to0}\dfrac{\ln(1+t)}{t}=1$（取 $t=3x$）得
+\[
+  \lim_{x\to0}\frac{\ln(1+3x)}{x}
+  =3\lim_{x\to0}\frac{\ln(1+3x)}{3x}=3,
+\]
+再由 $\exp$ 的连续性，原极限为 $\ee^3$。
+（3）直接代入得 $\dfrac00$，说明函数在 $x=1$ 处没有定义。约去公因子 $x-1$：
+\[
+  \frac{x^2-1}{x^2+2x-3}
+  =\frac{(x-1)(x+1)}{(x-1)(x+3)}
+  =\frac{x+1}{x+3}\qquad(x\neq1),
+\]
+右端有理函数在 $x=1$ 处连续且分母为 $4\neq0$，故原极限为 $\dfrac{1+1}{1+3}=\dfrac12$。
+\end{solution}
+
+\section{闭区间上连续函数的性质}\label{sec:ch05-global}
+
+前面讨论的连续性都是逐点的局部性质。本节转向整体：当函数在整个闭区间 $[a,b]$ 上连续时，它的行为受到区间“封闭且有界”的强烈约束，由此得到四条重要性质：有界性、最值性、零点性与介值性。条件中的“闭区间”与“连续”缺一不可：$f(x)=\dfrac1x$ 在 $(0,1]$ 上连续却无界，说明把闭区间换成半开区间后这些整体性质不再成立。以下总设 $f\in C[a,b]$。
+
+\begin{theorem}[有界性与最值定理]\label{thm:ch05-bounded}
+设 $f\in C[a,b]$，则（1）$f$ 在 $[a,b]$ 上有界，即存在 $M>0$ 使 $\abs{f(x)}\le M$ 对一切 $x\in[a,b]$ 成立；（2）$f$ 在 $[a,b]$ 上取到最大值与最小值，即存在 $\xi,\eta\in[a,b]$ 使
+\[
+  f(\xi)=\max_{x\in[a,b]}f(x),\qquad f(\eta)=\min_{x\in[a,b]}f(x).
+\]
+\end{theorem}
+
+\begin{proof}
+（1）反设 $f$ 无上界，则对每个 $n\in\N^*$ 存在 $x_n\in[a,b]$ 使 $f(x_n)>n$。由致密性定理（有界数列必有收敛子列），存在子列 $x_{n_k}\to x_0\in[a,b]$。由连续性 $f(x_{n_k})\to f(x_0)$ 为有限数，与 $f(x_{n_k})>n_k\to+\infty$ 矛盾。故 $f$ 有上界，对 $-f$ 同理得下界。
+（2）令 $M=\sup_{[a,b]}f$，则存在 $x_n\in[a,b]$ 使 $f(x_n)>M-\dfrac1n$。由致密性定理，有子列 $x_{n_k}\to\xi\in[a,b]$，由连续性与极限的保序性 $f(\xi)=\lim f(x_{n_k})\ge M$；又由上确界意义 $f(\xi)\le M$，故 $f(\xi)=M$。对 $-f$ 同理得最小值。
+\end{proof}
+
+\begin{theorem}[零点定理]\label{thm:ch05-zero}
+设 $f\in C[a,b]$ 且 $f(a)f(b)<0$，则至少存在一点 $\xi\in(a,b)$，使 $f(\xi)=0$。
+\end{theorem}
+
+\begin{proof}
+不妨设 $f(a)<0<f(b)$（否则考虑 $-f$）。取 $a_0=a$，$b_0=b$，令中点 $c_0=\dfrac{a_0+b_0}{2}$：若 $f(c_0)=0$ 则已得 $\xi=c_0$；否则 $f(a_0),f(c_0),f(b_0)$ 中恰有一对异号，取其端点为 $a_1,b_1$，使 $f(a_1)<0<f(b_1)$ 且 $b_1-a_1=\dfrac{b-a}{2}$。重复此步骤。若有限步内某中点为函数零点，结论已成立；否则得区间套
+\[
+  [a_0,b_0]\supset[a_1,b_1]\supset\cdots\supset[a_n,b_n]\supset\cdots,
+\]
+其中 $f(a_n)<0<f(b_n)$，$b_n-a_n=\dfrac{b-a}{2^n}\to0$。由区间套定理，存在唯一 $\xi$ 属于所有区间，且 $a_n\to\xi$，$b_n\to\xi$。由连续性，
+\[
+  f(\xi)=\lim_{n\to\infty}f(a_n)\le0,\qquad f(\xi)=\lim_{n\to\infty}f(b_n)\ge0,
+\]
+故 $f(\xi)=0$；又因端点处函数值异号，故 $\xi\in(a,b)$。
+\end{proof}
+
+\begin{theorem}[介值定理]\label{thm:ch05-ivt}
+设 $f\in C[a,b]$，$f(a)\neq f(b)$。则对任意介于 $f(a)$ 与 $f(b)$ 之间的实数 $\mu$，至少存在一点 $\xi\in(a,b)$，使 $f(\xi)=\mu$。
+\end{theorem}
+
+\begin{proof}
+作辅助函数 $F(x)=f(x)-\mu$，则 $F$ 连续且 $F(a)$ 与 $F(b)$ 异号，由零点定理存在 $\xi\in(a,b)$ 使 $F(\xi)=0$，即 $f(\xi)=\mu$。
+\end{proof}
+
+\begin{corollary}[值域是区间]\label{cor:ch05-range}
+设 $f\in C[a,b]$，$m=\min f$，$M=\max f$，则 $f$ 的值域为闭区间 $[m,M]$。
+\end{corollary}
+
+\begin{proof}
+显然 $f([a,b])\subseteq[m,M]$。反之任取 $\mu\in[m,M]$，由最值定理存在 $x_1,x_2$ 使 $f(x_1)=m\le\mu\le M=f(x_2)$；若 $\mu=m$ 或 $M$ 已取到，否则在以 $x_1,x_2$ 为端点的区间上用介值定理得 $\xi$ 使 $f(\xi)=\mu$。
+\end{proof}
+
+零点定理与介值定理的几何意义如图~\ref{fig:ch05-ivt} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=0.85]
+    \draw[->] (-0.2,0) -- (4.5,0) node[right] {$x$};
+    \draw[->] (0,-1.9) -- (0,1.5) node[above] {$y$};
+    \draw[thick,accent,domain=0.3:3.5,samples=90]
+      plot ({\x},{0.8-0.4*(\x-1)*(\x-1)});
+    \draw[dashed,accent!60] (1,0) -- (1,0.8);
+    \draw[dashed,accent!60] (3,0) -- (3,-0.8);
+    \fill[accent] (2.4142,0) circle (1.7pt);
+    \node[below,font=\small] at (1,0) {$a$};
+    \node[below,font=\small] at (3,0) {$b$};
+    \node[below,font=\small] at (2.4142,0) {$\xi$};
+    \node[font=\small,above right] at (1,0.8) {$f(a)>0$};
+    \node[font=\small,below left] at (3,-0.8) {$f(b)<0$};
+    \begin{scope}[xshift=6.6cm]
+      \draw[->] (-0.2,0) -- (4.5,0) node[right] {$x$};
+      \draw[->] (0,-1.9) -- (0,1.5) node[above] {$y$};
+      \draw[thick,accent,domain=0.3:3.5,samples=90]
+        plot ({\x},{0.8-0.4*(\x-1)*(\x-1)});
+      \draw[dashed,accent!60] (1,0) -- (1,0.8);
+      \draw[dashed,accent!60] (3,0) -- (3,-0.8);
+      \draw[dashed,accent!60] (0,0.2) -- (2.2247,0.2);
+      \draw[dashed,accent!60] (2.2247,0.2) -- (2.2247,0);
+      \fill[accent] (2.2247,0.2) circle (1.7pt);
+      \node[font=\small,right] at (0,0.2) {$\mu$};
+      \node[below,font=\small] at (1,0) {$a$};
+      \node[below,font=\small] at (3,0) {$b$};
+      \node[below,font=\small] at (2.2247,0) {$\xi$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{零点定理（左）与介值定理（右）的几何意义}
+  \label{fig:ch05-ivt}
+\end{figure}
+
+\begin{example}[根的个数]\label{ex:ch05-root}
+证明方程 $x^5-3x+1=0$ 在开区间 $(-2,2)$ 内至少有三个不同的实根。
+\end{example}
+
+\begin{solution}
+令 $f(x)=x^5-3x+1$，则 $f$ 在 $\R$ 上连续。计算
+\[
+  f(-2)=-25<0,\quad f(-1)=3>0,\quad f(0)=1>0,
+\]
+\[
+  f(1)=-1<0,\quad f(2)=27>0 .
+\]
+于是 $f(-2)f(-1)<0$，$f(0)f(1)<0$，$f(1)f(2)<0$。分别在 $[-2,-1]$、$[0,1]$、$[1,2]$ 上使用零点定理，得到三个不同的零点，分别落在 $(-2,-1)$、$(0,1)$、$(1,2)$ 内。故方程在 $(-2,2)$ 内至少有三个不同的实根。
+\end{solution}
+
+\begin{example}[根的唯一性]\label{ex:ch05-unique}
+证明方程 $x=\cos x$ 在 $\left(0,\dfrac{\pi}{2}\right)$ 内有且仅有一个实根。
+\end{example}
+
+\begin{solution}
+令 $F(x)=x-\cos x$，则 $F$ 在 $\left[0,\dfrac{\pi}{2}\right]$ 上连续，且 $F(0)=-1<0$，$F\Bigl(\dfrac{\pi}{2}\Bigr)=\dfrac{\pi}{2}>0$。由零点定理，存在 $\xi\in\left(0,\dfrac{\pi}{2}\right)$ 使 $F(\xi)=0$，存在性得证。
+
+再证唯一性。设 $0<x_1<x_2<\dfrac{\pi}{2}$。由于 $y=x$ 严格递增而 $y=\cos x$ 在 $\left(0,\dfrac{\pi}{2}\right)$ 内严格递减，故 $y=-\cos x$ 严格递增，从而
+\[
+  F(x_2)-F(x_1)=(x_2-x_1)-(\cos x_2-\cos x_1)>0 ,
+\]
+即 $F$ 严格递增，至多有一个零点。结合存在性，根唯一。
+\end{solution}
+
+\begin{example}[含参数问题]\label{ex:ch05-lambda}
+设 $f\in C[a,b]$，$\lambda\in(0,1)$。证明存在 $\xi\in[a,b]$，使 $f(\xi)=\lambda f(a)+(1-\lambda)f(b)$。
+\end{example}
+
+\begin{solution}
+记 $\mu=\lambda f(a)+(1-\lambda)f(b)$。由于 $\lambda>0$ 且 $1-\lambda>0$，$\mu$ 介于 $f(a)$ 与 $f(b)$ 之间。若 $\mu=f(a)$ 或 $\mu=f(b)$，取 $\xi=a$ 或 $\xi=b$ 即可；否则 $\mu$ 严格介于两者之间，由介值定理（定理~\ref{thm:ch05-ivt}）存在 $\xi\in(a,b)$ 使 $f(\xi)=\mu$。
+\end{solution}
+
+\begin{pitfall}
+零点定理只保证零点的\keyword{存在性}，既不保证唯一，也不指出位置。例如 $f(x)=x^2-1$ 在 $[-2,2]$ 上满足 $f(-2)f(2)=9>0$，但它在 $(-2,2)$ 内仍有零点 $x=\pm1$。可见“端点异号”只是零点存在的\keyword{充分条件}而非必要条件；要证明唯一，还需附加单调性等条件。
+\end{pitfall}
+
+\section{一致连续性}\label{sec:ch05-uniform}
+
+连续性逐点定义：对每个 $x_0$ 和每个 $\eps>0$ 都能找到 $\delta>0$，但 $\delta$ 一般既依赖于 $\eps$，也依赖于 $x_0$。若要求同一个 $\delta$ 对整个区间内的所有点都适用，便得到更强的一致连续性。
+
+\begin{definition}[一致连续]\label{def:ch05-uniform}
+设函数 $f$ 在区间 $I$ 上有定义。若对任意给定的 $\eps>0$，存在只依赖于 $\eps$ 的 $\delta>0$，使得对任意 $x_1,x_2\in I$，当 $\abs{x_1-x_2}<\delta$ 时都有
+\begin{equation}\label{eq:ch05-uniform}
+  \abs{f(x_1)-f(x_2)}<\eps ,
+\end{equation}
+则称 $f$ 在区间 $I$ 上\term{一致连续}。
+\end{definition}
+
+\begin{remark}[与连续的区别]\label{rem:ch05-uniform-diff}
+两者的区别本质上是量词顺序的区别。连续的定义可写成
+\[
+  \forall x_0\in I,\ \forall\eps>0,\ \exists\delta>0,\ \forall x\in I:\ 
+  \abs{x-x_0}<\delta\imp\abs{f(x)-f(x_0)}<\eps ,
+\]
+而一致连续的定义是
+\[
+  \forall\eps>0,\ \exists\delta>0,\ \forall x_1,x_2\in I:\ 
+  \abs{x_1-x_2}<\delta\imp\abs{f(x_1)-f(x_2)}<\eps .
+\]
+前者中 $\delta$ 出现在 $\forall x_0$ 之后，允许随 $x_0$ 改变；后者中 $\delta$ 出现在 $x_1,x_2$ 之前，必须对全区间“一视同仁”。因此一致连续必然连续，反之不然。
+\end{remark}
+
+\begin{example}[一致连续与不一致连续]\label{ex:ch05-1x}
+证明 $f(x)=\dfrac1x$ 在 $(0,1)$ 内连续但不一致连续；而 $g(x)=x^2$ 在 $(0,1)$ 上一致连续，在 $\R$ 上不一致连续。
+\end{example}
+
+\begin{solution}
+（1）$f$ 在 $(0,1)$ 内连续。取 $\eps_0=\dfrac12$，对任意 $\delta>0$ 取正整数 $n>\dfrac1\delta$，令 $x_n=\dfrac1n$，$y_n=\dfrac1{n+1}$，则 $x_n,y_n\in(0,1)$ 且
+\[
+  \abs{x_n-y_n}=\frac{1}{n(n+1)}<\frac1n<\delta,\qquad
+  \abs{f(x_n)-f(y_n)}=\abs{n-(n+1)}=1>\eps_0 .
+\]
+故 $f$ 在 $(0,1)$ 内不一致连续。
+
+（2）任给 $\eps>0$，取 $\delta=\dfrac{\eps}{2}$。对任意 $x_1,x_2\in(0,1)$，当 $\abs{x_1-x_2}<\delta$ 时
+\[
+  \abs{g(x_1)-g(x_2)}=\abs{x_1+x_2}\abs{x_1-x_2}<2\abs{x_1-x_2}<\eps ,
+\]
+故 $g$ 在 $(0,1)$ 上一致连续。而在 $\R$ 上取 $\eps_0=1$，对任意 $\delta>0$ 取正整数 $n>\dfrac1\delta$，令 $x_n=n$，$y_n=n+\dfrac1n$，则 $\abs{x_n-y_n}<\delta$，但
+\[
+  \abs{g(x_n)-g(y_n)}=\Bigl(n+\frac1n\Bigr)^2-n^2>2>\eps_0 ,
+\]
+故 $g$ 在 $\R$ 上不一致连续。可见一致连续是“函数与区间”共同的属性。
+\end{solution}
+
+\begin{theorem}[Cantor 定理]\label{thm:ch05-cantor}
+若 $f$ 在闭区间 $[a,b]$ 上连续，则 $f$ 在 $[a,b]$ 上一致连续。
+\end{theorem}
+
+\begin{proof}
+反设 $f$ 在 $[a,b]$ 上不一致连续，则存在 $\eps_0>0$，使得对每个 $n\in\N^*$ 都能找到 $x_n,y_n\in[a,b]$ 满足
+\[
+  \abs{x_n-y_n}<\frac1n,\qquad \abs{f(x_n)-f(y_n)}\ge\eps_0 .
+\]
+数列 $\{x_n\}$ 有界，由致密性定理存在子列 $x_{n_k}\to x_0\in[a,b]$，再由 $\abs{x_{n_k}-y_{n_k}}<\dfrac1{n_k}\to0$ 知 $y_{n_k}\to x_0$。由 $f$ 在 $x_0$ 处连续，$f(x_{n_k})\to f(x_0)$，$f(y_{n_k})\to f(x_0)$，故 $\abs{f(x_{n_k})-f(y_{n_k})}\to0$，与 $\abs{f(x_{n_k})-f(y_{n_k})}\ge\eps_0$ 矛盾。因此 $f$ 在 $[a,b]$ 上一致连续。
+\end{proof}
+
+\begin{tip}[判定一致连续的常用方法]
+（1）定义法：估计 $\abs{f(x_1)-f(x_2)}$，若可放大为 $L\abs{x_1-x_2}$，则 $f$ 一致连续；（2）Cantor 定理：闭区间上的连续函数必一致连续；（3）否定法：若能找到两列点 $x_n,y_n$ 使 $\abs{x_n-y_n}\to0$ 而 $\abs{f(x_n)-f(y_n)}$ 不趋于 $0$，则 $f$ 不一致连续。
+\end{tip}
+
+\begin{remark}[一致连续性的意义]\label{rem:ch05-uniform-mean}
+一致连续性保证函数值对自变量误差的响应是“整体可控”的：只要两个自变量足够接近，不论它们落在区间何处，函数值就足够接近。它是讨论可积性与函数列一致收敛等后续理论的重要工具。此外可以证明：若 $f$ 在 $(a,b)$ 上一致连续，则 $\dlim_{x\to a^+}f(x)$ 与 $\dlim_{x\to b^-}f(x)$ 都存在且有限。
+\end{remark}
+
+\section{连续性综合应用}\label{sec:ch05-applications}
+
+本节综合运用前述概念与方法，处理含参数的分段函数、间断点分类与连续性求极限三类典型问题。
+
+\begin{example}[由连续性确定参数]\label{ex:ch05-params}
+设
+\[
+  f(x)=\begin{cases}
+    \dfrac{\sin 2x}{x}+a, & x>0,\\[2mm]
+    b, & x=0,\\[1mm]
+    \dfrac{\sqrt{1+x}-1}{x}, & x<0 .
+  \end{cases}
+\]
+问 $a,b$ 取何值时 $f$ 在 $x=0$ 处连续？
+\end{example}
+
+\begin{solution}
+先求单侧极限。当 $x\to0^+$ 时，由重要极限 $\dlim_{x\to0}\dfrac{\sin 2x}{x}=2$ 得
+\[
+  f(0^+)=\lim_{x\to0^+}\Bigl(\frac{\sin 2x}{x}+a\Bigr)=2+a ;
+\]
+当 $x\to0^-$ 时，有理化得
+\[
+  f(0^-)=\lim_{x\to0^-}\frac{\sqrt{1+x}-1}{x}
+  =\lim_{x\to0^-}\frac{x}{x\bigl(\sqrt{1+x}+1\bigr)}=\frac12 .
+\]
+$f$ 在 $x=0$ 处连续当且仅当 $f(0^-)=f(0)=f(0^+)$，即 $\dfrac12=b=2+a$，故 $a=-\dfrac32$，$b=\dfrac12$。
+\end{solution}
+
+\begin{example}[讨论间断点]\label{ex:ch05-exp}
+讨论 $f(x)=\ee^{1/x}$ 的间断点及其类型。
+\end{example}
+
+\begin{solution}
+$f$ 在 $x=0$ 处没有定义，故 $x=0$ 是间断点；在其他点处 $f$ 是初等函数，连续。当 $x\to0^+$ 时 $\dfrac1x\to+\infty$，故 $f(x)\to+\infty$；当 $x\to0^-$ 时 $\dfrac1x\to-\infty$，故 $f(x)\to0$。右极限为无穷大，因此 $x=0$ 是\term{无穷间断点}（第二类）。注意左极限存在且为 $0$，但这不能使 $x=0$ 成为第一类间断点——只要有一侧极限不存在，就归入第二类。
+\end{solution}
+
+\begin{example}[用连续性求极限]\label{ex:ch05-limit}
+求 $\dlim_{x\to0}\dfrac{\ln(1+x+x^2)}{x}$。
+\end{example}
+
+\begin{solution}
+由于 $\dlim_{t\to0}\dfrac{\ln(1+t)}{t}=1$，取 $t=x+x^2$（当 $x\to0$ 时 $t\to0$），并注意 $\dfrac{x+x^2}{x}=1+x\to1$，得
+\[
+  \lim_{x\to0}\frac{\ln(1+x+x^2)}{x}
+  =\lim_{x\to0}\frac{\ln(1+x+x^2)}{x+x^2}\cdot\frac{x+x^2}{x}=1\cdot1=1 .
+\]
+这里第一个因子用到了对数函数的连续性（或重要极限），第二个因子用到了有理函数的连续性。
+\end{solution}
+
+\begin{summary}
+本章要点：
+\begin{enumerate}
+  \item 连续的定义是 $\dlim_{x\to x_0}f(x)=f(x_0)$，等价于当 $\Delta x\to0$ 时 $\Delta y\to0$；左连续与右连续同时成立是连续的充要条件。
+  \item 间断点按两个单侧极限是否都存在分为两类：第一类包括可去与跳跃间断点，第二类包括无穷与振荡间断点。
+  \item 连续函数的和、差、积、商（分母不为零）、复合与反函数仍连续；一切初等函数在其定义区间内连续，这是“代入法”求极限的依据。
+  \item 闭区间上的连续函数具有有界性、最值性、零点性与介值性，常用它们证明方程根的存在性并讨论根的个数。
+  \item 一致连续要求 $\delta$ 只依赖于 $\eps$ 而与点的位置无关；闭区间上的连续函数必一致连续（Cantor 定理），而开区间上的连续函数未必。
+\end{enumerate}
+\end{summary}
+
+\begin{exercises}
+  \item 用定义证明 $f(x)=x^3$ 在点 $x=1$ 处连续。
+  \item 求函数 $f(x)=\dfrac{x^2+x-2}{x^2-1}$ 的间断点，并指出其类型。
+  \item 设
+  \[
+    f(x)=\begin{cases}
+      \dfrac{\ee^{2x}-1}{x}, & x<0,\\[2mm]
+      a, & x=0,\\[1mm]
+      \dfrac{\ln(1+2x)}{x}, & x>0,
+    \end{cases}
+  \]
+  试确定常数 $a$，使 $f$ 在 $x=0$ 处连续。
+  \item 证明方程 $x^3+2x-5=0$ 在区间 $(1,2)$ 内有且仅有一个实根。
+  \item 设 $f\in C[0,2]$，且 $f(0)+f(1)+f(2)=0$。证明存在 $\xi\in[0,2]$，使 $f(\xi)=0$。
+  \item 证明 $f(x)=\sin\dfrac1x$ 在 $(0,1)$ 内连续，但在 $(0,1)$ 内不一致连续。
+  \item 设 $f,g\in C[a,b]$，证明 $h(x)=\max\{f(x),g(x)\}$ 在 $[a,b]$ 上连续。
+\end{exercises}
+
+\begin{answers}
+1. 提示：$\Delta y=(1+\Delta x)^3-1=3\Delta x+3(\Delta x)^2+(\Delta x)^3\to0$（$\Delta x\to0$）。
+
+2. 当 $x\neq\pm1$ 时 $f(x)=\dfrac{x+2}{x+1}$；$x=1$ 是可去间断点，$x=-1$ 是无穷间断点。
+
+3. 左极限为 $2$，右极限为 $2$，故 $a=2$。
+
+4. 提示：$f(1)=-2<0$，$f(2)=7>0$，由零点定理存在根；又 $x^3$ 与 $2x$ 均在 $\R$ 上严格递增，故 $f$ 严格递增，根唯一。
+
+5. 提示：若某个 $f(k)=0$（$k=0,1,2$），结论已成立；否则三个数之和为 $0$，其中必有正有负，在相应两点构成的区间上使用零点定理。
+
+6. 提示：连续性由初等函数的复合得到；取 $x_n=\dfrac{1}{2n\pi+\pi/2}$，$y_n=\dfrac{1}{2n\pi+3\pi/2}$，则 $\abs{x_n-y_n}\to0$，而 $\abs{f(x_n)-f(y_n)}=2$。
+
+7. 提示：$h(x)=\dfrac{f(x)+g(x)+\abs{f(x)-g(x)}}{2}$，利用连续函数的四则运算与复合（$u\mapsto\abs u$ 连续）。
+\end{answers}

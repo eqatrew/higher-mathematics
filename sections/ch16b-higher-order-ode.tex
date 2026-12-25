@@ -1,0 +1,410 @@
+\section{线性微分方程的结构}\label{sec:ch16-structure}
+
+从本节起讨论高阶线性方程。二阶线性方程的一般形式为
+\begin{equation}\label{eq:ch16-2ndlin}
+  y''+P(x)y'+Q(x)y=f(x),
+\end{equation}
+其中 $P,Q,f$ 是区间 $I$ 上的连续函数；$f\equiv0$ 时称为\term{齐次}的，否则称为\term{非齐次}的。记 $L[y]=y''+Py'+Qy$，则 $L$ 是\term{线性算子}：对任意常数 $C_1,C_2$ 与函数 $y_1,y_2$，有 $L[C_1y_1+C_2y_2]=C_1L[y_1]+C_2L[y_2]$。这一线性性是本节全部结论的根源。
+
+\begin{definition}[线性相关与线性无关]\label{def:ch16-indep}
+设 $y_1,\dots,y_n$ 是区间 $I$ 上的函数。若存在不全为零的常数 $c_1,\dots,c_n$，使 $c_1y_1(x)+\cdots+c_ny_n(x)\equiv0$ 于 $I$，则称它们\term{线性相关}；否则称为\term{线性无关}。两个函数线性相关当且仅当其中一个是另一个的常数倍。
+\end{definition}
+
+\begin{definition}[Wronskian 行列式]\label{def:ch16-wronskian}
+设 $y_1,y_2$ 在 $I$ 上可导，称
+\[
+  W(x)=W[y_1,y_2](x)=\begin{vmatrix} y_1 & y_2 \\ y_1' & y_2' \end{vmatrix}=y_1y_2'-y_2y_1'
+\]
+为它们的\term{朗斯基行列式}（\eng{Wronskian}）。
+\end{definition}
+
+\begin{theorem}[叠加原理]\label{thm:ch16-superpos}
+设 $y_1,y_2$ 是 $L[y]=0$ 的解，则 $C_1y_1+C_2y_2$ 仍是 $L[y]=0$ 的解；若 $y_1^*,y_2^*$ 分别是 $L[y]=f_1$、$L[y]=f_2$ 的解，则 $y_1^*+y_2^*$ 是 $L[y]=f_1+f_2$ 的解。
+\end{theorem}
+由 $L$ 的线性直接得到：$L[C_1y_1+C_2y_2]=C_1L[y_1]+C_2L[y_2]=0$，$L[y_1^*+y_2^*]=f_1+f_2$。
+
+\begin{theorem}[Wronskian 判别法]\label{thm:ch16-wronskian}
+设 $y_1,y_2$ 是 $y''+Py'+Qy=0$ 在 $I$ 上的两个解，则
+\begin{enumerate}
+  \item $W(x)=W(x_0)\exp\left(-\int_{x_0}^xP(t)\,\dd t\right)$，故 $W$ 在 $I$ 上要么恒为零，要么处处不为零；
+  \item $y_1,y_2$ 线性无关 $\iffdef$ $W(x)\not\equiv0$ $\iffdef$ 对任意 $x_0\in I$，$W(x_0)\ne0$。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 由 $y_i''=-Py_i'-Qy_i$ 得
+\[
+  W'=y_1y_2''-y_2y_1''=y_1(-Py_2'-Qy_2)-y_2(-Py_1'-Qy_1)=-P(y_1y_2'-y_2y_1')=-PW.
+\]
+解此一阶线性方程即得 $W=W(x_0)\ee^{-\int_{x_0}^xP\dd t}$；指数因子恒正，故 $W$ 与 $W(x_0)$ 同为零或同不为零。
+
+(2) 若 $y_1=Cy_2$，显然 $W=0$。反之设 $W\equiv0$ 且 $y_2\not\equiv0$。在 $y_2\ne0$ 的区间上，
+\[
+  \left(\frac{y_1}{y_2}\right)'=\frac{y_1'y_2-y_1y_2'}{y_2^2}=-\frac{W}{y_2^2}=0,
+\]
+故 $y_1/y_2$ 为常数；由连续性（在 $y_2$ 的零点处利用 $W=0$）可延拓到整个 $I$，于是 $y_1=Cy_2$。结合 (1) 即得结论。
+\end{proof}
+
+\begin{theorem}[齐次方程的通解结构]\label{thm:ch16-hom-structure}
+设 $y_1,y_2$ 是齐次方程 $y''+Py'+Qy=0$ 的两个线性无关解，则它的通解为
+\begin{equation}\label{eq:ch16-homgen}
+  y=C_1y_1+C_2y_2,
+\end{equation}
+其中 $C_1,C_2$ 为任意常数。
+\end{theorem}
+\begin{proof}
+由叠加原理，$C_1y_1+C_2y_2$ 是解且含两个任意常数。设 $y$ 是任一解，取 $x_0\in I$。由定理~\ref{thm:ch16-wronskian}，$W(x_0)\ne0$，故方程组
+\[
+  C_1y_1(x_0)+C_2y_2(x_0)=y(x_0),\qquad C_1y_1'(x_0)+C_2y_2'(x_0)=y'(x_0)
+\]
+有唯一解 $C_1,C_2$。于是 $Y=C_1y_1+C_2y_2$ 与 $y$ 满足相同的初始条件；由二阶线性方程初值问题解的唯一性（当 $P,Q$ 连续时成立，此处从略），$y\equiv Y$。
+\end{proof}
+
+由初值问题解的存在唯一性，取初始条件 $y_1(x_0)=1,y_1'(x_0)=0$ 与 $y_2(x_0)=0,y_2'(x_0)=1$，所得两个解的 Wronskian 在 $x_0$ 处等于 $1$，故线性无关。因此齐次方程总存在由两个线性无关解组成的基本解组。
+
+\begin{theorem}[非齐次方程的通解结构]\label{thm:ch16-nonhom-structure}
+设 $y^*$ 是 $L[y]=f$ 的一个特解，$Y=C_1y_1+C_2y_2$ 是对应齐次方程的通解，则非齐次方程的通解为
+\begin{equation}\label{eq:ch16-nonhomgen}
+  y=Y+y^*=C_1y_1+C_2y_2+y^* .
+\end{equation}
+\end{theorem}
+\begin{proof}
+由叠加原理，$Y+y^*$ 是 $L[y]=f$ 的解且含两个任意常数；反之，若 $y$ 是任一解，则 $L[y-y^*]=0$，即 $y-y^*$ 是齐次方程的解，故 $y=y^*+Y$。
+\end{proof}
+
+特别地，非齐次方程任意两个解之差是对应齐次方程的解。
+
+\begin{example}[Wronskian 判别]\label{ex:ch16-structure}
+验证 $y_1=\cos x$、$y_2=\sin x$ 是 $y''+y=0$ 的线性无关解，并写出通解。
+\end{example}
+\begin{solution}
+代入可验证二者均为解；$W=\begin{vmatrix}\cos x&\sin x\\-\sin x&\cos x\end{vmatrix}=1\ne0$，故线性无关，通解为 $y=C_1\cos x+C_2\sin x$。又如 $y^*=x$ 满足 $(x)''+x=x$，由定理~\ref{thm:ch16-nonhom-structure}，$y''+y=x$ 的通解为 $y=C_1\cos x+C_2\sin x+x$。
+\end{solution}
+
+\section{常系数齐次线性方程}\label{sec:ch16-constcoef}
+
+考虑
+\begin{equation}\label{eq:ch16-constcoef}
+  y''+py'+qy=0,
+\end{equation}
+其中 $p,q$ 为实常数。指数函数求导后仍为指数函数，试探 $y=\ee^{rx}$，代入得 $(r^2+pr+q)\ee^{rx}=0$。由于 $\ee^{rx}\ne0$，$y=\ee^{rx}$ 是解当且仅当
+\begin{equation}\label{eq:ch16-char}
+  r^2+pr+q=0 .
+\end{equation}
+称式~\eqref{eq:ch16-char} 为方程~\eqref{eq:ch16-constcoef} 的\term{特征方程}，其根称为\term{特征根}。记 $\chi(r)=r^2+pr+q$。
+
+\begin{theorem}[常系数齐次方程的通解]\label{thm:ch16-char}
+设特征方程 $r^2+pr+q=0$ 的两个根为 $r_1,r_2$（按重数计），则方程 $y''+py'+qy=0$ 的通解如表~\ref{tab:ch16-char} 所示。
+\end{theorem}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    判别式 & 特征根 & 通解 \\
+    \midrule
+    $\Delta=p^2-4q>0$ & 相异实根 $r_1\ne r_2$ & $y=C_1\ee^{r_1x}+C_2\ee^{r_2x}$ \\
+    $\Delta=0$ & 二重实根 $r_1=r_2=r$ & $y=(C_1+C_2x)\ee^{rx}$ \\
+    $\Delta<0$ & 共轭复根 $\alpha\pm\ii\beta$ & $y=\ee^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{二阶常系数齐次线性方程的通解，其中 $\alpha=-\frac p2$，$\beta=\frac{\sqrt{4q-p^2}}{2}>0$}
+  \label{tab:ch16-char}
+\end{table}
+
+\begin{proof}
+$\Delta>0$ 时，$\ee^{r_1x}$、$\ee^{r_2x}$ 是解且 $W=(r_2-r_1)\ee^{(r_1+r_2)x}\ne0$，由定理~\ref{thm:ch16-hom-structure} 得通解。
+
+$\Delta=0$ 时 $r=-p/2$。令 $y_2=x\ee^{rx}$，则 $y_2'=(1+rx)\ee^{rx}$，$y_2''=(2r+r^2x)\ee^{rx}$，代入得
+\[
+  y_2''+py_2'+qy_2=\ee^{rx}\bigl[x(r^2+pr+q)+(2r+p)\bigr]=0 ;
+\]
+又 $W(\ee^{rx},x\ee^{rx})=\ee^{2rx}\ne0$，故通解为 $(C_1+C_2x)\ee^{rx}$。
+
+$\Delta<0$ 时设 $r=\alpha\pm\ii\beta$，其中 $\alpha=-p/2$，$\beta=\sqrt{4q-p^2}/2>0$。因为 $r=\alpha+\ii\beta$ 满足特征方程，复值函数 $\ee^{(\alpha+\ii\beta)x}=\ee^{\alpha x}(\cos\beta x+\ii\sin\beta x)$ 满足方程；由 $p,q$ 为实数，取实部与虚部知 $y_1=\ee^{\alpha x}\cos\beta x$、$y_2=\ee^{\alpha x}\sin\beta x$ 都是解。计算得 $W(y_1,y_2)=\beta\ee^{2\alpha x}\ne0$，故通解为 $y=\ee^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$。
+\end{proof}
+
+对 $n$ 阶常系数齐次方程 $y^{(n)}+p_1y^{(n-1)}+\cdots+p_ny=0$，特征方程为 $r^n+p_1r^{n-1}+\cdots+p_n=0$。其通解按如下规则写出（证明略）：每个 $m$ 重实根 $r$ 对应 $\ee^{rx}(C_1+C_2x+\cdots+C_mx^{m-1})$；每对 $m$ 重共轭复根 $\alpha\pm\ii\beta$ 对应 $\ee^{\alpha x}\bigl[(A_1+\cdots+A_mx^{m-1})\cos\beta x+(B_1+\cdots+B_mx^{m-1})\sin\beta x\bigr]$。全部项相加，任意常数总数为 $n$。
+
+\begin{example}[三种特征根情形]\label{ex:ch16-charcases}
+求下列方程的通解：(1) $y''-5y'+6y=0$；(2) $y''+4y'+4y=0$；(3) $y''+2y'+5y=0$。
+\end{example}
+\begin{solution}
+(1) 特征方程 $r^2-5r+6=0$，根 $r_1=2,r_2=3$，通解 $y=C_1\ee^{2x}+C_2\ee^{3x}$。
+
+(2) 特征方程 $r^2+4r+4=(r+2)^2=0$，二重根 $r=-2$，通解 $y=(C_1+C_2x)\ee^{-2x}$。
+
+(3) 特征方程 $r^2+2r+5=0$，根 $r=-1\pm2\ii$，通解 $y=\ee^{-x}(C_1\cos2x+C_2\sin2x)$。
+\end{solution}
+
+\section{常系数非齐次线性方程}\label{sec:ch16-nonhom}
+
+设
+\begin{equation}\label{eq:ch16-constnonhom}
+  y''+py'+qy=f(x),\qquad p,q\in\R .
+\end{equation}
+由定理~\ref{thm:ch16-nonhom-structure}，其通解等于对应齐次方程的通解加上一个特解。齐次通解已由 16.7 节解决，剩下的问题是求特解。当 $f(x)$ 具有特殊形式时，可用\term{待定系数法}：根据 $f$ 的形式“猜测”特解的形状，再代入确定系数。
+
+\subsection{第一类右端：$f(x)=P_m(x)\ee^{\lambda x}$}
+
+设 $P_m(x)$ 是 $m$ 次多项式，$\lambda$ 为实常数。取
+\[
+  y^*=x^kQ_m(x)\ee^{\lambda x},
+\]
+其中 $Q_m$ 是与 $P_m$ 同次的待定系数多项式，
+\[
+  k=\begin{cases}
+    0, & \lambda\ \text{不是特征根},\\
+    1, & \lambda\ \text{是单特征根},\\
+    2, & \lambda\ \text{是二重特征根}.
+  \end{cases}
+\]
+理由如下：把 $y=Q(x)\ee^{\lambda x}$ 代入 $L[y]$ 得
+\[
+  L[y]=\ee^{\lambda x}\Bigl[Q''+(2\lambda+p)Q'+\chi(\lambda)Q\Bigr].
+\]
+若 $\lambda$ 不是特征根，则 $\chi(\lambda)\ne0$，$L[y]$ 与 $Q$ 同次，可按 $P_m$ 的次数设 $Q$；若 $\lambda$ 是单根，则 $\chi(\lambda)=0$ 而 $2\lambda+p\ne0$，$L[y]$ 的次数比 $Q$ 低一次，须让 $y^*$ 多乘一个 $x$；若 $\lambda$ 是二重根，则 $\chi(\lambda)=2\lambda+p=0$，还须再多乘一个 $x$。这就是 $k$ 的取法。当 $f$ 为多项式时 $\lambda=0$，此时 $k$ 就是 $0$ 作为特征根的重数。
+
+\subsection{第二类右端：$f(x)=\ee^{\lambda x}\bigl(P_l(x)\cos\omega x+Q_n(x)\sin\omega x\bigr)$}
+
+其中 $P_l,Q_n$ 分别是 $l$ 次、$n$ 次多项式，$\lambda,\omega$ 为实常数（$\omega\ne0$）。取
+\[
+  y^*=x^k\ee^{\lambda x}\bigl(R_m(x)\cos\omega x+S_m(x)\sin\omega x\bigr),
+\]
+其中 $m=\max\{l,n\}$，$R_m,S_m$ 是两个 $m$ 次待定系数多项式，且
+\[
+  k=\begin{cases}0,&\lambda\pm\ii\omega\ \text{不是特征根},\\ 1,&\lambda\pm\ii\omega\ \text{是特征根}.\end{cases}
+\]
+注意：即使 $f$ 中只出现 $\cos\omega x$ 或只出现 $\sin\omega x$，试解中也要同时设 $\cos$ 与 $\sin$ 两项，否则一般无法配平。两种情形的试解形式汇总于表~\ref{tab:ch16-trial}。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+    \toprule
+    右端 $f(x)$ & 特解形式 $y^*$ & $k$ 的取法 \\
+    \midrule
+    $P_m(x)\ee^{\lambda x}$ & $x^kQ_m(x)\ee^{\lambda x}$ & $\lambda$ 作为特征根的重数（$0,1,2$） \\
+    $\ee^{\lambda x}\bigl(P_l(x)\cos\omega x+Q_n(x)\sin\omega x\bigr)$ & $x^k\ee^{\lambda x}\bigl(R_m(x)\cos\omega x+S_m(x)\sin\omega x\bigr)$ & $\lambda\pm\ii\omega$ 作为特征根的重数（$0$ 或 $1$） \\
+    \bottomrule
+  \end{tabularx}
+  \caption{待定系数法中特解形式的选取（$m=\max\{l,n\}$，$Q_m,R_m,S_m$ 为同次待定系数多项式）}
+  \label{tab:ch16-trial}
+\end{table}
+
+\begin{example}[二重特征根情形的共振]\label{ex:ch16-trial1}
+求 $y''-2y'+y=\ee^{x}$ 的通解。
+\end{example}
+\begin{solution}
+特征方程 $r^2-2r+1=(r-1)^2=0$，二重根 $r=1$，齐次通解为 $Y=(C_1+C_2x)\ee^x$。$\lambda=1$ 是二重特征根，应取 $y^*=Ax^2\ee^x$。计算得
+\[
+  (Ax^2\ee^x)''-2(Ax^2\ee^x)'+Ax^2\ee^x=2A\ee^x,
+\]
+故 $A=\frac12$，$y^*=\frac12x^2\ee^x$，通解为 $y=(C_1+C_2x)\ee^x+\frac12x^2\ee^x$。若只设 $Ax\ee^x$，它其实是齐次解，代入会得到 $0=\ee^x$，故必须乘 $x^2$。
+\end{solution}
+
+\begin{example}[叠加原理与三角右端]\label{ex:ch16-trial2}
+求 $y''+y=\ee^x+\cos x$ 满足 $y(0)=1$、$y'(0)=0$ 的特解。
+\end{example}
+\begin{solution}
+齐次方程 $y''+y=0$ 的通解为 $Y=C_1\cos x+C_2\sin x$。由叠加原理，分别求 $y''+y=\ee^x$ 与 $y''+y=\cos x$ 的特解。
+
+对 $f_1=\ee^x$：$\lambda=1$ 不是特征根，取 $y_1^*=A\ee^x$，得 $2A=1$，$y_1^*=\frac12\ee^x$。
+
+对 $f_2=\cos x$：$\lambda=0,\omega=1$，$\pm\ii$ 是特征根，取 $y_2^*=x(A\cos x+B\sin x)$。直接求导得
+\[
+  (y_2^*)''+y_2^*=2(-A\sin x+B\cos x)=2B\cos x-2A\sin x,
+\]
+故 $B=\frac12$、$A=0$，$y_2^*=\frac12x\sin x$。通解为
+\[
+  y=C_1\cos x+C_2\sin x+\frac12\ee^x+\frac12x\sin x.
+\]
+由 $y(0)=1$ 得 $C_1=\frac12$；又 $y'=-C_1\sin x+C_2\cos x+\frac12\ee^x+\frac12\sin x+\frac12x\cos x$，由 $y'(0)=0$ 得 $C_2=-\frac12$。故所求特解为
+\[
+  y=\frac12\cos x-\frac12\sin x+\frac12\ee^x+\frac12x\sin x.
+\]
+\end{solution}
+
+\begin{pitfall}[待定系数法的三个常见错误]\label{pit:ch16-trial}
+第一，忘记判断“共振”：若右端的 $\lambda$（或 $\lambda\pm\ii\omega$）恰是特征根，试解必须乘 $x^k$，否则无法配平；反之，若它不是特征根，就不要再乘 $x$。第二，只设 $\cos$ 不设 $\sin$（或反之）：三角右端即使只含一项，试解中也要两项齐全。第三，漏掉齐次通解：待定系数法求出的只是特解 $y^*$，最终通解必须加上 $Y=C_1y_1+C_2y_2$。
+\end{pitfall}
+
+待定系数法只适用于右端为上述两类的常系数方程。对一般右端 $f(x)$，若已知齐次方程的基础解组 $y_1,y_2$，可用\term{常数变易法}：设 $y^*=C_1(x)y_1+C_2(x)y_2$，并要求 $C_1'y_1+C_2'y_2=0$，代入原方程得 $C_1'y_1'+C_2'y_2'=f$。解得 $C_1'=-y_2f/W$、$C_2'=y_1f/W$，积分后得特解
+\begin{equation}\label{eq:ch16-variation}
+  y^*=-y_1\int\frac{y_2f}{W}\,\dd x+y_2\int\frac{y_1f}{W}\,\dd x .
+\end{equation}
+
+\section{欧拉方程与微分方程应用}\label{sec:ch16-euler-apps}
+
+\subsection{欧拉方程}
+
+形如
+\begin{equation}\label{eq:ch16-euler}
+  x^2y''+pxy'+qy=f(x)\qquad(x>0)
+\end{equation}
+的方程称为\term{欧拉方程}（\eng{Euler equation}），其中 $p,q$ 为常数。它的特点是 $y''$、$y'$、$y$ 的系数分别是 $x^2$、$x$、$1$ 的常数倍；作代换 $x=\ee^t$（即 $t=\ln x$）可化为常系数线性方程。
+
+\begin{theorem}[欧拉方程的代换]\label{thm:ch16-euler}
+作代换 $x=\ee^t$，记 $y=y(t)$ 及 $\dot y=\frac{\dd y}{\dd t}$、$\ddot y=\frac{\dd^2y}{\dd t^2}$，则
+\[
+  xy'=\dot y,\qquad x^2y''=\ddot y-\dot y,
+\]
+从而欧拉方程~\eqref{eq:ch16-euler} 化为常系数方程
+\begin{equation}\label{eq:ch16-euler-t}
+  \ddot y+(p-1)\dot y+qy=f(\ee^t).
+\end{equation}
+求出关于 $t$ 的通解后，再用 $t=\ln x$ 代回，即得原方程的通解。
+\end{theorem}
+\begin{proof}
+由 $t=\ln x$ 得 $\frac{\dd t}{\dd x}=\frac1x$，故 $y'=\frac1x\frac{\dd y}{\dd t}$，即 $xy'=\dot y$。再求导：
+\[
+  y''=\frac{\dd}{\dd x}\left(\frac1x\frac{\dd y}{\dd t}\right)
+  =-\frac1{x^2}\dot y+\frac1x\cdot\frac1x\frac{\dd^2y}{\dd t^2}
+  =\frac1{x^2}(\ddot y-\dot y),
+\]
+故 $x^2y''=\ddot y-\dot y$；代入式~\eqref{eq:ch16-euler} 即得式~\eqref{eq:ch16-euler-t}。
+\end{proof}
+
+\begin{example}[欧拉方程]\label{ex:ch16-euler}
+求方程 $x^2y''-2xy'+2y=x^3$ 的通解（$x>0$）。
+\end{example}
+\begin{solution}
+$p=-2,q=2$，方程化为 $\ddot y-3\dot y+2y=\ee^{3t}$。特征根为 $1,2$，齐次通解为 $C_1\ee^t+C_2\ee^{2t}$；因 $3$ 不是特征根，取 $y^*=A\ee^{3t}$，代入得 $2A=1$，$A=\frac12$。故
+\[
+  y=C_1\ee^t+C_2\ee^{2t}+\frac12\ee^{3t}=C_1x+C_2x^2+\frac12x^3 .
+\]
+\end{solution}
+
+\subsection{微分方程建模}
+
+建模的一般步骤是：设变量（明确自变量、未知函数与单位）；根据规律把“变化率”写成导数，列出方程；由初始状态定初始条件；判断类型并求解；最后检验量纲、极限行为与实际意义。
+
+\textbf{指数增长与衰减}\quad $N'=kN$ 的通解为 $N=N_0\ee^{kt}$：$k>0$ 时增长，$k<0$ 时衰减，半衰期为 $T=\frac{\ln2}{\abs{k}}$。例如细菌初始 $1000$ 个、$1$ 小时后 $1500$ 个，则 $N(t)=1000\ee^{kt}$，$\ee^k=\frac32$，$N(3)=1000\left(\frac32\right)^3=3375$ 个。
+
+\textbf{Newton 冷却}\quad 由 16.2 节，$T(t)=T_m+(T_0-T_m)\ee^{-kt}$，$k$ 由一次测温数据确定。
+
+\textbf{混合问题}\quad 设容器内盐水体积为 $V$，$t$ 时刻含盐 $x(t)$，浓度为 $x(t)/V$。以速率 $r$ 注入浓度 $c_{\mathrm{in}}$ 的盐水，并以相同速率排出搅拌均匀的盐水，则
+\[
+  \frac{\dd x}{\dd t}=rc_{\mathrm{in}}-\frac rVx,\qquad x(0)=x_0,
+\]
+其解为 $x(t)=Vc_{\mathrm{in}}+(x_0-Vc_{\mathrm{in}})\ee^{-rt/V}$；当 $t\to+\infty$ 时 $x\to Vc_{\mathrm{in}}$。
+
+\begin{example}[混合问题]\label{ex:ch16-mixing}
+容器内盛有 $100\,\mathrm{L}$ 盐水，含盐 $10\,\mathrm{kg}$。以 $5\,\mathrm{L/min}$ 注入浓度 $0.2\,\mathrm{kg/L}$ 的盐水，同时以相同速率排出搅拌均匀的盐水。求 $x(t)$，并求盐量降到 $15\,\mathrm{kg}$ 所需时间。
+\end{example}
+\begin{solution}
+$V=100$，$r=5$，$c_{\mathrm{in}}=0.2$，$x_0=10$，故 $x'=1-0.05x$，即 $x'+0.05x=1$，通解为 $x=20+C\ee^{-0.05t}$。由 $x(0)=10$ 得 $C=-10$，故
+\[
+  x(t)=20-10\ee^{-t/20}.
+\]
+当 $t\to+\infty$ 时 $x\to20\,\mathrm{kg}$，浓度趋于 $0.2\,\mathrm{kg/L}$。令 $x=15$ 得 $\ee^{-t/20}=\frac12$，故 $t=20\ln2\approx13.9\,\mathrm{min}$。示意图见图~\ref{fig:ch16-mixing}。
+\end{solution}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.0,>=Stealth]
+    \fill[accentlight] (0,0) rectangle (3,2.6);
+    \draw[thick,accent] (0,0) rectangle (3,3.2);
+    \node[font=\scriptsize] at (1.5,1.95) {$V=100\,\mathrm{L}$};
+    \node[font=\scriptsize] at (1.5,1.4) {$x(t)\,\mathrm{kg}$};
+    \node[font=\scriptsize] at (1.5,0.7) {浓度 $\frac{x(t)}{V}$};
+    \draw[->,thick,defFrame] (0.75,4.05) -- (0.75,3.28);
+    \node[font=\scriptsize,align=left,anchor=west] at (0.85,4.0) {注入 $5\,\mathrm{L/min}$\\$0.2\,\mathrm{kg/L}$};
+    \draw[->,thick,exFrame] (2.25,0) -- (2.25,-0.95);
+    \node[font=\scriptsize,anchor=west] at (2.35,-0.65) {流出 $5\,\mathrm{L/min}$};
+    \node[font=\scriptsize] at (1.5,-1.35) {充分搅拌};
+  \end{tikzpicture}
+  \caption{混合问题示意图：$V=100\,\mathrm{L}$，注入与流出速率均为 $5\,\mathrm{L/min}$；盐量 $x(t)=20-10\ee^{-t/20}$ 趋于 $20\,\mathrm{kg}$}
+  \label{fig:ch16-mixing}
+\end{figure}
+
+\textbf{简谐振动与阻尼振动}\quad 质量为 $m$ 的物体在恢复力 $-kx$ 与阻尼力 $-cx'$ 作用下运动，由牛顿第二定律得
+\[
+  x''+2\delta x'+\omega_0^2x=0,\qquad \delta=\frac c{2m},\quad \omega_0=\sqrt{\frac km}.
+\]
+特征根为 $r=-\delta\pm\sqrt{\delta^2-\omega_0^2}$，分四种情形：(1) $\delta=0$：$x=A\cos(\omega_0t+\varphi)$，简谐振动，周期 $2\pi/\omega_0$；(2) $0<\delta<\omega_0$：$x=\ee^{-\delta t}(C_1\cos\omega_dt+C_2\sin\omega_dt)$，$\omega_d=\sqrt{\omega_0^2-\delta^2}$，衰减振动；(3) $\delta=\omega_0$：$x=(C_1+C_2t)\ee^{-\delta t}$，临界阻尼；(4) $\delta>\omega_0$：$x=C_1\ee^{r_1t}+C_2\ee^{r_2t}$，$r_{1,2}<0$，大阻尼，不发生振动。图~\ref{fig:ch16-oscillation} 给出了四种情形的典型曲线。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=11.4cm,height=5.2cm,axis lines=middle,
+        xlabel={$t$},ylabel={$x$},xmin=0,xmax=13,ymin=-1.08,ymax=1.2,
+        samples=120,xtick={0,2,4,6,8,10,12},ytick={-1,-0.5,0,0.5,1},
+        tick label style={font=\scriptsize},
+        legend pos=north east,legend cell align=left,
+        legend style={font=\scriptsize,draw=none,fill=white,fill opacity=0.75,text opacity=1}]
+      \addplot[thick,dashed,accent!70,domain=0:12.6] {cos(deg(x))};
+      \addlegendentry{$\delta=0$}
+      \addplot[thick,accent,domain=0:12.6] {exp(-0.3*x)*(cos(deg(0.953939*x))+0.314485*sin(deg(0.953939*x)))};
+      \addlegendentry{$\delta=0.3$}
+      \addplot[thick,exFrame,domain=0:12.6] {(1+x)*exp(-x)};
+      \addlegendentry{$\delta=1$}
+      \addplot[thick,solFrame,domain=0:12.6] {1.170820*exp(-0.381966*x)-0.170820*exp(-2.618034*x)};
+      \addlegendentry{$\delta=1.5$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{不同阻尼下的位移曲线（$\omega_0=1$，$x(0)=1$，$x'(0)=0$）：$\delta=0$ 为等幅振动，$\delta=0.3$ 为衰减振动，$\delta=1$ 为临界阻尼，$\delta=1.5$ 为大阻尼}
+  \label{fig:ch16-oscillation}
+\end{figure}
+
+\textbf{Logistic 方程}\quad 资源有限时，种群增长率与剩余环境容量成正比：
+\[
+  \frac{\dd P}{\dd t}=rP\left(1-\frac PK\right),\qquad P(0)=P_0.
+\]
+分离变量得 $\int\left(\frac1P+\frac1{K-P}\right)\dd P=rt+C$，积分并整理得
+\begin{equation}\label{eq:ch16-logistic}
+  P(t)=\frac{K}{1+\left(\frac K{P_0}-1\right)\ee^{-rt}}.
+\end{equation}
+当 $t\to+\infty$ 时 $P\to K$；曲线呈“S”形，在 $P=K/2$ 处增长最快，增长率为 $rK/4$。例如 $K=1000$、$r=0.2$、$P_0=100$ 时，$P(t)=\frac{1000}{1+9\ee^{-0.2t}}$，达到 $500$ 所需时间为 $t=5\ln9\approx10.99$ 天，此时增长率最大，为 $50$ 个/天。
+
+\begin{summary}
+本章要点：
+\begin{enumerate}
+  \item $n$ 阶方程的通解含 $n$ 个独立任意常数，加初始条件可定特解；方向场给出积分曲线的切线方向，可用于定性分析。
+  \item 一阶方程：可分离变量方程（注意 $g(y)=0$ 的常数解）；齐次方程令 $u=y/x$；一阶线性方程 $y=\ee^{-\int P\dd x}\bigl(\int Q\ee^{\int P\dd x}\dd x+C\bigr)$；伯努利方程令 $z=y^{1-n}$；全微分方程 $P_y=Q_x$，积分因子取 $\ee^{\int(P_y-Q_x)/Q\,\dd x}$ 或 $\ee^{\int(Q_x-P_y)/P\,\dd y}$。
+  \item 可降阶：$y^{(n)}=f(x)$ 逐次积分；缺 $y$ 令 $p=y'$；缺 $x$ 令 $p=y'$ 且 $y''=p\frac{\dd p}{\dd y}$。
+  \item 线性结构：齐次通解 $C_1y_1+C_2y_2$（$y_1,y_2$ 线性无关，$W\ne0$）；非齐次通解 $Y+y^*$，两解之差为齐次解。
+  \item 常系数齐次方程的特征方程 $r^2+pr+q=0$：相异实根给 $\ee^{r_1x},\ee^{r_2x}$；二重根给 $\ee^{rx},x\ee^{rx}$；共轭复根 $\alpha\pm\ii\beta$ 给 $\ee^{\alpha x}\cos\beta x,\ee^{\alpha x}\sin\beta x$；$n$ 阶按重数补多项式因子。
+  \item 待定系数法：$f=P_m\ee^{\lambda x}$ 设 $x^kQ_m\ee^{\lambda x}$；$f=\ee^{\lambda x}(P_l\cos\omega x+Q_n\sin\omega x)$ 设 $x^k\ee^{\lambda x}(R_m\cos\omega x+S_m\sin\omega x)$，$k$ 为相应特征根的重数；右端为和时用叠加原理；其他右端用常数变易法 $y^*=-y_1\int\frac{y_2f}{W}\dd x+y_2\int\frac{y_1f}{W}\dd x$。
+  \item 欧拉方程令 $x=\ee^t$ 化为 $\ddot y+(p-1)\dot y+qy=f(\ee^t)$，解出后以 $t=\ln x$ 代回。
+  \item 建模：$N=N_0\ee^{kt}$；$T=T_m+(T_0-T_m)\ee^{-kt}$；混合 $x=Vc_{\mathrm{in}}+(x_0-Vc_{\mathrm{in}})\ee^{-rt/V}$；阻尼振动分四种情形；Logistic $P=\frac{K}{1+(K/P_0-1)\ee^{-rt}}$。易错点：丢常数解；公式符号或漏写 $C$；忽略单连通；降阶漏解；待定系数法漏乘 $x^k$ 或只设 $\cos$；忘记回代；单位不统一。
+\end{enumerate}
+\end{summary}
+
+\begin{exercises}
+  \item 验证 $y=C_1\cos2x+C_2\sin2x$ 是 $y''+4y=0$ 的通解，并求满足 $y(0)=1$、$y'(0)=2$ 的特解。
+  \item 求可分离变量方程 $\dfrac{\dd y}{\dd x}=\dfrac{1+y^2}{1+x^2}$ 的通解。
+  \item 求初值问题 $\dfrac{\dd y}{\dd x}=y(1-y)$，$y(0)=\dfrac13$ 的解。
+  \item 求齐次方程 $\dfrac{\dd y}{\dd x}=\dfrac yx+\left(\dfrac yx\right)^2$（$x>0$）的通解。
+  \item 求一阶线性方程 $y'+\dfrac1xy=\dfrac{\sin x}{x}$（$x>0$）的通解。
+  \item 求初值问题 $y'+y=\ee^{-x}$，$y(0)=0$ 的解。
+  \item 求伯努利方程 $y'+\dfrac1xy=y^2$（$x>0$）满足 $y(1)=1$ 的特解。
+  \item 求全微分方程 $(\ee^x+y)\,\dd x+(x+2y)\,\dd y=0$ 满足 $y(0)=1$ 的特解。
+  \item 求方程 $(x+y^2)\,\dd x-2xy\,\dd y=0$ 满足 $y(1)=1$ 的特解。
+  \item 求下列可降阶方程的通解：(1) $y''=\dfrac1{1+x^2}$；(2) $(1+x^2)y''=2xy'$。
+  \item 求初值问题 $yy''+(y')^2=0$，$y(0)=2$，$y'(0)=1$ 的解。
+  \item 验证 $y_1=\ee^x\cos x$、$y_2=\ee^x\sin x$ 是 $y''-2y'+2y=0$ 的线性无关解，并写出通解。
+  \item 求下列常系数齐次方程的通解：(1) $y''-4y'+3y=0$；(2) $y''+6y'+9y=0$；(3) $y''-2y'+5y=0$；(4) 求 $y''-4y'+4y=0$ 满足 $y(0)=1$、$y'(0)=0$ 的特解。
+  \item 用待定系数法求下列方程的通解：(1) $y''-3y'+2y=x^2$；(2) $y''+4y=\sin2x$；(3) $y''-2y'+2y=\ee^x\sin x$；(4) $y''-3y'+2y=\ee^x$。
+  \item 求欧拉方程 $x^2y''-xy'+5y=0$（$x>0$）的通解。
+  \item 某种群数量 $P(t)$ 满足 $\dfrac{\dd P}{\dd t}=0.5P\left(1-\dfrac{P}{100}\right)$，$P(0)=10$，$t$ 以小时计。求 $P(t)$，并求种群达到 $50$ 的时间及此时的最大增长率。
+\end{exercises}
+
+\begin{answers}
+  1. 代入可验证；由初值得 $C_1=C_2=1$，故 $y=\cos2x+\sin2x$。\\
+  2. $\arctan y=\arctan x+C$，即 $y=\tan(\arctan x+C)$（在相应区间内）。\\
+  3. 分离变量得 $\frac{y}{1-y}=\frac12\ee^x$，故 $y=\dfrac1{1+2\ee^{-x}}$。\\
+  4. $y=-\dfrac{x}{\ln x+C}$；另有解 $y=0$。\\
+  5. 积分因子为 $x$，$(xy)'=\sin x$，故 $y=\dfrac{C-\cos x}{x}$。\\
+  6. $(y\ee^x)'=1$，$y=(x+C)\ee^{-x}$；由 $y(0)=0$ 得 $y=x\ee^{-x}$。\\
+  7. 令 $z=1/y$，得 $z'-\frac zx=-1$；由 $y(1)=1$ 得 $y=\dfrac1{x(1-\ln x)}$，$0<x<\ee$。\\
+  8. $P_y=Q_x=1$，故 $\ee^x+xy+y^2=C$；由 $y(0)=1$ 得 $C=2$。\\
+  9. 取 $\mu=x^{-2}$，通解 $\ln x-\frac{y^2}{x}=C$；由 $y(1)=1$ 得 $y^2=x(1+\ln x)$（$y>0$）。\\
+  10. (1) $y=x\arctan x-\frac12\ln(1+x^2)+C_1x+C_2$；(2) $p=C_1(1+x^2)$，$y=C_1\left(x+\frac{x^3}{3}\right)+C_2$。\\
+  11. $(yy')'=0$，由初值得 $y^2=4x+4$，取正支 $y=2\sqrt{x+1}$（$x>-1$）。\\
+  12. 代入可验证；$W=\ee^{2x}\ne0$，故通解 $y=\ee^x(C_1\cos x+C_2\sin x)$。\\
+  13. (1) $C_1\ee^x+C_2\ee^{3x}$；(2) $(C_1+C_2x)\ee^{-3x}$；(3) $\ee^x(C_1\cos2x+C_2\sin2x)$；(4) $(1-2x)\ee^{2x}$。\\
+  14. (1) $C_1\ee^x+C_2\ee^{2x}+\frac12x^2+\frac32x+\frac74$；(2) $C_1\cos2x+C_2\sin2x-\frac x4\cos2x$；(3) $\ee^x(C_1\cos x+C_2\sin x)-\frac12x\ee^x\cos x$；(4) $C_1\ee^x+C_2\ee^{2x}-x\ee^x$。\\
+  15. 令 $x=\ee^t$ 得 $\ddot y-2\dot y+5y=0$，故 $y=x\bigl[C_1\cos(2\ln x)+C_2\sin(2\ln x)\bigr]$。\\
+  16. $P(t)=\dfrac{100}{1+9\ee^{-0.5t}}$；$t=2\ln9\approx4.39\,\mathrm{h}$；最大增长率 $\frac{rK}{4}=12.5$ 个/小时。
+\end{answers}

@@ -1,0 +1,301 @@
+% ============================================================
+%  符号说明
+% ============================================================
+\chapter*{符号说明}
+\addcontentsline{toc}{chapter}{符号说明}
+\markboth{符号说明}{符号说明}
+
+下表汇总了本书中出现的主要符号。个别符号在具体章节中另有说明，以当处为准。
+
+\section*{一、集合与映射}
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.20\textwidth}
+                  >{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.42\textwidth}}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{说明 / 示例} \\
+\midrule
+\endhead
+$a\in A$ & $a$ 属于集合 $A$ & $2\in\N$ \\
+$a\notin A$ & $a$ 不属于集合 $A$ & $\sqrt{2}\notin\Q$ \\
+$A\subseteq B$ & $A$ 是 $B$ 的子集 & 对任意 $x\in A$ 有 $x\in B$ \\
+$A\subsetneqq B$ & $A$ 是 $B$ 的真子集 & $A\subseteq B$ 且 $A\ne B$ \\
+$A\cup B$ & 并集 & $\set{x\mid x\in A\ \text{或}\ x\in B}$ \\
+$A\cap B$ & 交集 & $\set{x\mid x\in A\ \text{且}\ x\in B}$ \\
+$A\setminus B$ & 差集 & $\set{x\mid x\in A,\ x\notin B}$ \\
+$A\times B$ & 笛卡尔积 & $\set{(a,b)\mid a\in A,\ b\in B}$ \\
+$\varnothing$ & 空集 & 不含任何元素的集合 \\
+$f:A\to B$ & 从 $A$ 到 $B$ 的映射 & $A$ 为定义域，$f(A)$ 为值域 \\
+$a\mapsto f(a)$ & 元素 $a$ 在 $f$ 下的像 & 与 $f:A\to B$ 配合使用 \\
+$g\circ f$ & 复合映射（复合函数） & $(g\circ f)(x)=g(f(x))$ \\
+$f^{-1}$ & 逆映射（反函数） & 仅当 $f$ 为双射时存在 \\
+\bottomrule
+\end{longtable}
+
+\section*{二、函数与数集}
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.20\textwidth}
+                  >{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.42\textwidth}}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{说明 / 示例} \\
+\midrule
+\endhead
+$\N,\ \Z,\ \Q,\ \R,\ \C$ & 自然数、整数、有理数、实数、复数集 & 本书默认 $\N=\set{0,1,2,\dots}$ \\
+$D_f$ & 函数 $f$ 的定义域 & $D_f=\set{x\mid f(x)\ \text{有意义}}$ \\
+$R_f$ 或 $f(D)$ & 函数 $f$ 的值域 & $R_f=\set{f(x)\mid x\in D_f}$ \\
+$[x]$ & 取整函数（不超过 $x$ 的最大整数） & $[2.7]=2$，$[-1.2]=-2$ \\
+$\sgn x$ & 符号函数 & $x>0$ 时为 $1$，$x<0$ 时为 $-1$，$x=0$ 时为 $0$ \\
+$\abs{x}$ & 绝对值 & $\abs{-3}=3$ \\
+$U(x_0,\delta)$ & 点 $x_0$ 的 $\delta$ 邻域 & $(x_0-\delta,\,x_0+\delta)$ \\
+$\mathring U(x_0,\delta)$ & 去心 $\delta$ 邻域 & $0<\abs{x-x_0}<\delta$ \\
+\bottomrule
+\end{longtable}
+
+\section*{三、极限与连续}
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.20\textwidth}
+                  >{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.42\textwidth}}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{说明 / 示例} \\
+\midrule
+\endhead
+$\dlim_{x\to x_0}f(x)=A$ & 当 $x$ 趋于 $x_0$ 时 $f(x)$ 的极限为 $A$ & 不要求 $f$ 在 $x_0$ 处有定义 \\
+$\dlim_{n\to\infty}a_n=A$ & 数列 $\set{a_n}$ 的极限为 $A$ & 记作 $a_n\to A\ (n\to\infty)$ \\
+$f(x_0-0)$ & 左极限 & 即 $\dlim_{x\to x_0^-}f(x)$ \\
+$f(x_0+0)$ & 右极限 & 即 $\dlim_{x\to x_0^+}f(x)$ \\
+$f(x)=o(g(x))$ & $f$ 是比 $g$ 高阶的无穷小 & $\dlim \dfrac{f(x)}{g(x)}=0$ \\
+$f(x)\sim g(x)$ & $f$ 与 $g$ 是等价无穷小 & $\dlim \dfrac{f(x)}{g(x)}=1$ \\
+$f(x)=O(g(x))$ & 同阶（有界比值） & $\abs{f(x)}\le M\abs{g(x)}$ \\
+$\forall,\ \exists$ & “对任意”、“存在” & $\forall\eps>0,\ \exists\delta>0,\dots$ \\
+$\imp,\ \iffdef$ & 推出、当且仅当 & 逻辑联结词 \\
+\bottomrule
+\end{longtable}
+
+\section*{四、导数与微分}
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.20\textwidth}
+                  >{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.42\textwidth}}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{说明 / 示例} \\
+\midrule
+\endhead
+$f'(x_0)$ & $f$ 在 $x_0$ 处的导数 & $\dlim_{\Delta x\to 0}\dfrac{\Delta y}{\Delta x}$ \\
+$f'_-(x_0),\ f'_+(x_0)$ & 左导数、右导数 & 二者相等时 $f'(x_0)$ 存在 \\
+$\dfrac{\dd y}{\dd x}$ & 导数记号（莱布尼茨记号） & 强调对 $x$ 求导 \\
+$f^{(n)}(x)$ & $f$ 的 $n$ 阶导数 & $f^{(0)}=f$，$f^{(1)}=f'$ \\
+$\dfrac{\dd^2y}{\dd x^2}$ & 二阶导数 & $=\dfrac{\dd}{\dd x}\left(\dfrac{\dd y}{\dd x}\right)$ \\
+$\dd y$ & 函数的微分 & $\dd y=f'(x)\,\dd x$ \\
+$\Delta x,\ \Delta y$ & 自变量的增量、函数的增量 & $\Delta y=f(x_0+\Delta x)-f(x_0)$ \\
+$\Delta x\to 0$ & 自变量增量趋于零 & 也写作 $x\to x_0$ \\
+\bottomrule
+\end{longtable}
+
+\section*{五、积分}
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.20\textwidth}
+                  >{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.42\textwidth}}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{说明 / 示例} \\
+\midrule
+\endhead
+$F(x)$ & $f$ 的一个原函数 & $F'(x)=f(x)$ \\
+$\displaystyle\int f(x)\,\dd x$ & $f$ 的不定积分 & $=F(x)+C$ \\
+$\displaystyle\int_a^b f(x)\,\dd x$ & $f$ 在 $[a,b]$ 上的定积分 & 黎曼和的极限 \\
+$a,\ b$ & 积分下限、积分上限 & 可以 $a>b$，此时积分变号 \\
+$[a,b]$ & 积分区间 & 被积函数在区间上须有界 \\
+$\Phi(x)=\displaystyle\int_a^x f(t)\,\dd t$ & 变上限积分函数 & 连续时 $\Phi'(x)=f(x)$ \\
+$\displaystyle\int_a^{+\infty} f(x)\,\dd x$ & 无穷限反常积分 & 按极限定义 \\
+$\displaystyle\int_a^b f(x)\,\dd x$（$b$ 为瑕点） & 无界函数的反常积分 & 也称瑕积分 \\
+$\displaystyle F(b)-F(a)$ & 牛顿–莱布尼茨公式 & 记作 $\Bigl[F(x)\Bigr]_a^b$ \\
+$\displaystyle\sum_{i=1}^{n}f(\xi_i)\Delta x_i$ & 黎曼和 & 定积分定义中的和式 \\
+\bottomrule
+\end{longtable}
+
+\section*{六、向量代数与空间解析几何}
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.21\textwidth}
+                  >{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.41\textwidth}}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{说明 / 示例} \\
+\midrule
+\endhead
+$\bm a,\ \bm b,\ \bm c$ & 空间向量 & 坐标表示 $\bm a=(a_x,a_y,a_z)$；$\vect{AB}$ 为以 $A$ 为起点、$B$ 为终点的向量 \\
+$\abs{\bm a}$ & 向量的模（长度） & $\abs{\bm a}=\sqrt{a_x^2+a_y^2+a_z^2}$；$\abs{\vect{AB}}=\abs{AB}$ \\
+$\bm a^{\circ}$ & 与 $\bm a$ 同向的单位向量 & $\bm a^{\circ}=\bm a/\abs{\bm a}$（$\bm a\ne\bm 0$） \\
+$\bm i,\ \bm j,\ \bm k$ & 坐标单位向量 & 分别沿 $x$ 轴、$y$ 轴、$z$ 轴正向 \\
+$\cos\alpha,\ \cos\beta,\ \cos\gamma$ & 方向余弦 & 向量与三坐标轴正向夹角的余弦；满足 $\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1$ \\
+$\bm a\cdot\bm b$ & 数量积（点积） & $=\abs{\bm a}\abs{\bm b}\cos\theta$；用于求夹角、投影与判定垂直 \\
+$\bm a\times\bm b$ & 向量积（叉积） & 模为以 $\bm a,\bm b$ 为邻边的平行四边形面积；方向由右手法则确定；非零向量满足 $\bm a\times\bm b=\bm0\iffdef\bm a\parallel\bm b$ \\
+$(\bm a,\bm b,\bm c)$ & 混合积 & $=\bm a\cdot(\bm b\times\bm c)$；绝对值为平行六面体体积，为零时三向量共面 \\
+$\operatorname{Prj}_{\bm b}\bm a$ & $\bm a$ 在 $\bm b$ 方向上的投影 & $=\bm a\cdot\bm b/\abs{\bm b}$，可正可负 \\
+$Ax+By+Cz+D=0$ & 平面的一般式方程 & 法向量 $\bm n=(A,B,C)$；点法式 $A(x-x_0)+B(y-y_0)+C(z-z_0)=0$ \\
+$\pi_1+\lambda\pi_2=0$ & 平面束方程 & 过两平面 $\pi_1=0$、$\pi_2=0$ 交线的平面族（不含 $\pi_2$ 本身） \\
+$\bm s=(m,n,p)$ & 直线的方向向量 & 对称式 $\frac{x-x_0}{m}=\frac{y-y_0}{n}=\frac{z-z_0}{p}$；参数式 $x=x_0+mt$ 等 \\
+$d$ & 点到平面或直线的距离 & 点到平面：$d=\frac{\abs{Ax_0+By_0+Cz_0+D}}{\sqrt{A^2+B^2+C^2}}$；点到直线：$d=\frac{\abs{\vect{M_0P}\times\bm s}}{\abs{\bm s}}$ \\
+$\theta,\ \varphi$ & 两平面（两直线）的夹角、直线与平面的夹角 & 面面、线线用 $\cos\theta$：$\cos\theta=\frac{\abs{\bm n_1\cdot\bm n_2}}{\abs{\bm n_1}\abs{\bm n_2}}$ 或 $\frac{\abs{\bm s_1\cdot\bm s_2}}{\abs{\bm s_1}\abs{\bm s_2}}$；线面用 $\sin\varphi=\frac{\abs{\bm s\cdot\bm n}}{\abs{\bm s}\abs{\bm n}}$ \\
+$F(x,y,z)=0$ & 曲面的一般方程 & 显式 $z=f(x,y)$；柱面方程缺哪个变量，母线就平行于哪个坐标轴 \\
+$f(y,z)=0$ 绕 $z$ 轴 & 旋转曲面的方程 & 旋转后为 $f(\pm\sqrt{x^2+y^2},z)=0$；绕 $y$ 轴旋转得 $f(y,\pm\sqrt{x^2+z^2})=0$ \\
+$H(x,y)=0$ & 空间曲线在 $xOy$ 面上的投影柱面 & 由曲线方程消去 $z$ 得 $H(x,y)=0$，再与 $z=0$ 联立得投影曲线 \\
+$x^2+y^2+z^2=R^2$ & 球心在原点、半径为 $R$ 的球面 & 一般球面 $(x-x_0)^2+(y-y_0)^2+(z-z_0)^2=R^2$ \\
+$\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1$ & 椭球面的标准方程 & 椭圆抛物面、双曲抛物面、单叶/双叶双曲面、圆锥面用截痕法识别（第 11 章表 11.1） \\
+\bottomrule
+\end{longtable}
+
+\section*{七、多元函数微分学}
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.21\textwidth}
+                  >{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.41\textwidth}}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{说明 / 示例} \\
+\midrule
+\endhead
+$z=f(x,y)$ & 二元函数 & 定义域 $D\subset\R^2$，图形是空间中的曲面 \\
+$\dlim_{P\to P_0}f(P)=A$ & 二重极限 & $P=(x,y)$、$P_0=(x_0,y_0)$；要求 $P$ 以任意路径趋于 $P_0$ 时极限相同 \\
+$\pd{f}{x}$、$f_x$、$z_x$ & 对 $x$ 的偏导数 & 把 $y$ 看作常数，按一元函数求导 \\
+$\pd{f}{y}$、$f_y$、$z_y$ & 对 $y$ 的偏导数 & 把 $x$ 看作常数求导 \\
+$\pdd{f}{x}{y}$、$f_{xy}$ & 二阶混合偏导数 & 先对 $x$、再对 $y$ 求偏导；$f_{xy},f_{yx}$ 连续时相等 \\
+$\dd z$ & 全微分 & $\dd z=f_x\dd x+f_y\dd y$；$\Delta z=\dd z+o(\rho)$ \\
+$\rho$ & 自变量的增量距离 & $\rho=\sqrt{(\Delta x)^2+(\Delta y)^2}$；判别可微时用 \\
+$\grad f$ & 梯度 & $(f_x,f_y)$ 或 $(f_x,f_y,f_z)$；也写作 $\nabla f$ \\
+$\bm e_l$ & 方向 $l$ 的单位向量 & 方向导数 $\pd{f}{l}=\grad f\cdot\bm e_l$（$f$ 可微时） \\
+$\bm r(t)$ & 空间曲线的向量参数式 & 曲线的切向量为 $\bm r'(t_0)$，法平面与切向量垂直 \\
+$F(x,y,z)=0$ & 曲面的隐式方程 & 法向量为 $\grad F$；显式曲面 $z=f(x,y)$ 的法向量为 $(f_x,f_y,-1)$ \\
+$y'=-F_x/F_y$ & 一元隐函数求导公式 & 由 $F(x,y)=0$ 确定 $y=y(x)$；类似地 $z_x=-F_x/F_z$、$z_y=-F_y/F_z$ \\
+$L=f+\lambda g$ & 拉格朗日函数 & 条件极值；两个约束时 $L=f+\lambda g+\mu h$，$\lambda,\mu$ 为拉格朗日乘数 \\
+$\Delta=AC-B^2$ & 二元函数极值的判别式 & $A=f_{xx}$、$B=f_{xy}$、$C=f_{yy}$；$\Delta>0$ 且 $A<0$ 时为极大值 \\
+\bottomrule
+\end{longtable}
+
+\section*{八、重积分}
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.21\textwidth}
+                  >{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.41\textwidth}}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{说明 / 示例} \\
+\midrule
+\endhead
+$\iint_D f(x,y)\,\dd\sigma$ & 二重积分 & $D$ 为平面区域；$\dd\sigma=\dd x\dd y$；$f\equiv1$ 时为区域面积 \\
+$\iiint_\Omega f(x,y,z)\,\dd V$ & 三重积分 & $\Omega$ 为空间区域；$\dd V=\dd x\dd y\dd z$ \\
+$\dd\sigma,\ \dd V$ & 面积微元、体积微元 & 极坐标下 $\dd\sigma=r\,\dd r\dd\theta$；球面坐标下 $\dd V=r^2\sin\varphi\,\dd r\dd\varphi\dd\theta$ \\
+$(r,\theta)$ & 极坐标 & $x=r\cos\theta$，$y=r\sin\theta$；$\dd\sigma=r\,\dd r\dd\theta$ \\
+$(r,\theta,z)$ & 柱面坐标 & $x=r\cos\theta$，$y=r\sin\theta$，$z=z$；$\dd V=r\,\dd r\dd\theta\dd z$ \\
+$(r,\varphi,\theta)$ & 球面坐标 & $x=r\sin\varphi\cos\theta$，$y=r\sin\varphi\sin\theta$，$z=r\cos\varphi$；$\varphi$ 为与 $z$ 轴正向的夹角 \\
+$J=\pd{(x,y)}{(u,v)}$ & 雅可比行列式 & 换元公式 $\iint_D f\,\dd x\dd y=\iint_\Delta f\,\abs{J}\,\dd u\dd v$；极坐标是 $J=r$ 的特例 \\
+$A(D),\ V(\Omega)$ & 平面区域面积、空间区域体积 & $A=\iint_D\dd\sigma$，$V=\iiint_\Omega\dd V$ \\
+$m$ & 质量 & $m=\iint_D\rho\,\dd\sigma$ 或 $\iiint_\Omega\rho\,\dd V$ \\
+$\bar x,\ \bar y,\ \bar z$ & 质心（形心）坐标 & 平面薄片为 $(\bar x,\bar y)$，空间物体为 $(\bar x,\bar y,\bar z)$；密度为常数时为形心 \\
+$I_x,\ I_y,\ I_z$ & 转动惯量 & 质量微元乘到轴距离的平方再积分；二维与三维公式不同（第 13 章表 13.1） \\
+$S$ & 曲面面积 & $S=\iint_D\sqrt{1+z_x^2+z_y^2}\,\dd\sigma$ \\
+\bottomrule
+\end{longtable}
+
+\section*{九、曲线积分与曲面积分}
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.21\textwidth}
+                  >{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.41\textwidth}}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{说明 / 示例} \\
+\midrule
+\endhead
+$\int_L f(x,y)\,\dd s$ & 第一类曲线积分 & 对弧长；与曲线走向无关；$\int_L\dd s$ 为弧长 \\
+$\int_L P\,\dd x+Q\,\dd y$ & 第二类曲线积分 & 对坐标；与方向有关：$\int_{-L}=-\int_L$；参数式 $\int_\alpha^\beta(P\varphi'+Q\psi')\,\dd t$ \\
+$\oint_L P\,\dd x+Q\,\dd y$ & 沿闭曲线 $L$ 的积分 & $L$ 取正向（区域在左侧）时，等于 $\iint_D(\pd{Q}{x}-\pd{P}{y})\,\dd\sigma$（格林公式） \\
+$\iint_\Sigma f(x,y,z)\,\dd S$ & 第一类曲面积分 & 对面积；与曲面所取的一侧无关；$\dd S=\sqrt{1+z_x^2+z_y^2}\,\dd x\dd y$ \\
+$\iint_\Sigma\bm F\cdot\bm n\,\dd S$ & 第二类曲面积分 & 对坐标（通量）；坐标形式 $\iint_\Sigma P\,\dd y\dd z+Q\,\dd z\dd x+R\,\dd x\dd y$，与曲面侧有关；$\Sigma$ 为闭曲面且取外侧时，等于 $\iiint_\Omega\divg\bm F\,\dd V$（高斯公式） \\
+$\oint_\Gamma\bm F\cdot\dd\bm r$ & 斯托克斯公式左端 & 沿空间闭曲线的环量；坐标形式 $\oint_\Gamma P\,\dd x+Q\,\dd y+R\,\dd z$；等于 $\iint_\Sigma(\rot\bm F)\cdot\bm n\,\dd S$，$\Gamma$ 与 $\Sigma$ 的侧成右手系 \\
+$\divg\bm F$ & 散度 & $\divg\bm F=\pd{P}{x}+\pd{Q}{y}+\pd{R}{z}$；通量密度，正为源、负为汇 \\
+$\rot\bm F$ & 旋度 & $\rot\bm F=(R_y-Q_z)\bm i+(P_z-R_x)\bm j+(Q_x-P_y)\bm k$；环量面密度 \\
+$\bm n$ & 曲面的单位法向量 & $\bm n=(\cos\alpha,\cos\beta,\cos\gamma)$，与曲面所取的一侧对应；高斯公式中 $\Sigma$ 取外侧；闭曲面积分仍写作 $\iint_\Sigma$ \\
+$\bm F=\grad u$ & 势函数与保守场 & $u$ 为势函数；单连通区域内 $\rot\bm F=\bm 0$ 时积分与路径无关，$\bm F$ 为保守场 \\
+$\rot(\grad f)$ & 梯度场的旋度 & 恒为 $\bm 0$：$\rot(\grad f)=\bm 0$，即梯度场无旋 \\
+$\divg(\rot\bm F)$ & 旋度场的散度 & 恒为 $0$：$\divg(\rot\bm F)=0$，即旋度场无源 \\
+\bottomrule
+\end{longtable}
+
+\section*{十、无穷级数}
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.21\textwidth}
+                  >{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.41\textwidth}}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{说明 / 示例} \\
+\midrule
+\endhead
+$\sum_{n=1}^{\infty}a_n$ & 无穷级数 & 一般项 $a_n$；部分和 $S_n=\sum_{k=1}^{n}a_k$；收敛指 $\limn S_n$ 存在且有限，否则称发散 \\
+$S_n$ & 部分和 & 收敛时级数的和 $S=\limn S_n$ \\
+$r_n$ & 级数的余项 & $r_n=S-S_n=\sum_{k=n+1}^{\infty}a_k$；收敛的必要条件是 $a_n\to0$ \\
+$\sum_{n=0}^{\infty}q^n$ & 几何级数 & $\abs{q}<1$ 时收敛，和为 $\frac{1}{1-q}$；$\abs{q}\ge1$ 时发散 \\
+$\sum_{n=1}^{\infty}\frac{1}{n^p}$ & $p$-级数 & $p>1$ 时收敛，$p\le1$ 时发散 \\
+$\sum_{n=1}^{\infty}(-1)^{n-1}a_n$ & 交错级数 & 莱布尼茨判别法：$a_n$ 单调减少且 $a_n\to0$ 时收敛，$\abs{r_n}\le a_{n+1}$ \\
+$\sum\abs{a_n}$ & 绝对收敛 & 绝对收敛必收敛；$\sum a_n$ 收敛而 $\sum\abs{a_n}$ 发散时称为条件收敛 \\
+$\sum_{n=0}^{\infty}a_n(x-x_0)^n$ & 幂级数 & 收敛半径 $R$；$\abs{x-x_0}<R$ 内绝对收敛，端点单独判断 \\
+$R$ & 收敛半径 & $R=1/\rho$，其中 $\rho=\limn\abs{a_{n+1}/a_n}$ 或 $\rho=\limn\sqrt[n]{\abs{a_n}}$（极限存在时） \\
+$a_0,\ a_n,\ b_n$ & 傅里叶系数 & 周期 $2\pi$ 时 $a_0=\frac1\pi\int_{-\pi}^{\pi}f(x)\,\dd x$，$a_n,b_n$ 分别为 $f\cos nx$、$f\sin nx$ 的积分除以 $\pi$；周期 $2l$ 时把 $\pi$ 换成 $l$、$nx$ 换成 $\frac{n\pi x}{l}$ \\
+$R_n(x)$ & 泰勒余项 & $R_n(x)=f(x)-P_n(x)$；泰勒级数收敛于 $f$ 的充要条件是 $\limn R_n(x)=0$ \\
+\bottomrule
+\end{longtable}
+
+\section*{十一、微分方程}
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.21\textwidth}
+                  >{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.41\textwidth}}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{说明 / 示例} \\
+\midrule
+\endhead
+$y'$、$y''$、$y^{(n)}$ & 一阶、二阶、$n$ 阶导数 & 也写作 $\frac{\dd y}{\dd x}$、$\frac{\dd^2y}{\dd x^2}$、$\frac{\dd^ny}{\dd x^n}$；方程中导数的最高阶数称为方程的阶 \\
+$n$ & 微分方程的阶 & $n$ 阶方程的通解含 $n$ 个独立任意常数 \\
+$C_1,C_2,\dots,C_n$ & 通解中的任意常数 & 由初始条件确定后得到特解 \\
+$y^*$ & 非齐次方程的特解 & 非齐次通解 $y=Y+y^*$，其中 $Y$ 为对应齐次方程的通解 \\
+$r^2+pr+q=0$ & 二阶常系数齐次方程的特征方程 & 用于 $y''+py'+qy=0$；根 $r_1,r_2$ 分相异实根、二重根、共轭复根三种情形 \\
+$W(x)$ & 朗斯基行列式（Wronskian） & $W=y_1y_2'-y_2y_1'$；$W\ne0$ 判别 $y_1,y_2$ 线性无关 \\
+$\mu(x)$ & 积分因子 & 使 $\mu P\,\dd x+\mu Q\,\dd y=0$ 成为全微分方程；一阶线性方程常取 $\mu=\ee^{\int P\,\dd x}$ \\
+$z=y^{1-n}$ & 伯努利方程的代换 & 把 $y'+P(x)y=Q(x)y^n$ 化为关于 $z$ 的一阶线性方程 \\
+$y^*=x^kQ_m(x)\ee^{\lambda x}$ & 第一种右端特解形式 & $f=P_m(x)\ee^{\lambda x}$ 时；$k$ 为 $\lambda$ 作为特征根的重数（0,1,2），$Q_m$ 为与 $P_m$ 同次的多项式 \\
+$y^*$（三角型右端） & 第二种右端特解形式 & $f=\ee^{\lambda x}(P_l\cos\omega x+Q_n\sin\omega x)$ 时，设 $y^*=x^k\ee^{\lambda x}(R_m\cos\omega x+S_m\sin\omega x)$，$m=\max\{l,n\}$，$k$ 为 $\lambda\pm\ii\omega$ 作为特征根的重数 \\
+$x=\ee^t$ & 欧拉方程的代换 & 把 $x^2y''+pxy'+qy=f(x)$ 化为常系数线性方程（设 $x>0$），解出后用 $t=\ln x$ 代回 \\
+$P(x),\ Q(x)$ & 一阶线性方程 $y'+P(x)y=Q(x)$ 的系数与右端 & 通解 $y=\ee^{-\int P\,\dd x}\bigl(\int Q\ee^{\int P\,\dd x}\,\dd x+C\bigr)$ \\
+\bottomrule
+\end{longtable}
+
+\section*{十二、经济应用}
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.21\textwidth}
+                  >{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.41\textwidth}}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{说明 / 示例} \\
+\midrule
+\endhead
+$Q_d,\ Q_s$ & 需求函数、供给函数 & $Q_d=D(P)$，$Q_s=S(P)$；通常 $D$ 严格单调减少、$S$ 严格单调增加；反函数记作 $P_d(Q)$、$P_s(Q)$ \\
+$P^*,\ Q^*$ & 均衡价格、均衡数量 & 由 $D(P^*)=S(P^*)$、$Q^*=D(P^*)=S(P^*)$ 确定 \\
+$C(Q),R(Q),L(Q)$ & 总成本、总收益、总利润 & $R=PQ$，$L=R-C$；18.6 节 $L$ 表示劳动，利润改记 $\Pi$ \\
+$\Pi$ & 18.6 节的利润记号 & 该节用 $L$ 表示劳动投入，为避免混淆把利润记作 $\Pi$；其余各节 $L$ 表示利润 \\
+$\mathrm{AC},\ \mathrm{AR}$ & 平均成本、平均收益 & $\mathrm{AC}=C/Q$，$\mathrm{AR}=R/Q$ \\
+$\mathrm{MC},\ \mathrm{MR},\ \mathrm{ML}$ & 边际成本、边际收益、边际利润 & 分别为 $C'(Q)$、$R'(Q)$、$L'(Q)$；内部利润最大满足 $\mathrm{MR}=\mathrm{MC}$ \\
+$E_{y/x}$ & 点弹性 & $E_{y/x}=\frac{x}{y}\frac{\dd y}{\dd x}$；表示 $x$ 增加 $1\%$ 时 $y$ 近似变化 $E_{y/x}\%$ \\
+$E_d$ & 需求价格弹性 & $E_d=-\frac{P}{Q_d}\frac{\dd Q_d}{\dd P}$（取正值）；$E_d>1$ 富有弹性，$E_d<1$ 缺乏弹性 \\
+$\mathrm{CS}$ & 消费者剩余 & $\mathrm{CS}=\int_0^{Q_0}P_d(Q)\,\dd Q-P_0Q_0$；也可写为 $\int_{P_0}^{P_{\max}}Q_d(P)\,\dd P$ \\
+$\mathrm{PS}$ & 生产者剩余 & $\mathrm{PS}=P_0Q_0-\int_0^{Q_0}P_s(Q)\,\dd Q$；也可写为 $\int_{P_{\min}}^{P_0}Q_s(P)\,\dd P$ \\
+$\mathrm{PV}$ & 连续现金流的现值 & $\mathrm{PV}=\int_0^T f(t)\ee^{-rt}\,\dd t$，$r$ 为连续复利利率；$f(t)=A$ 且 $T\to+\infty$ 时为 $A/r$ \\
+$\mathrm{NPV}$ & 净现值 & $\mathrm{NPV}=\mathrm{PV}-I_0$，$I_0$ 为初始投资；$\mathrm{NPV}>0$ 时值得投资 \\
+$Q=AK^\alpha L^\beta$ & Cobb--Douglas 生产函数 & $A>0$，$\alpha,\beta>0$ 为产出弹性；$\alpha+\beta$ 与 $1$ 的大小决定规模报酬 \\
+$\mathrm{MP}_K,\ \mathrm{MP}_L$ & 资本、劳动的边际产量 & $\mathrm{MP}_K=\alpha Q/K$，$\mathrm{MP}_L=\beta Q/L$；$K\mathrm{MP}_K+L\mathrm{MP}_L=(\alpha+\beta)Q$ \\
+$\mathrm{MRTS}_{L,K}$ & 边际技术替代率 & $=-\frac{\dd K}{\dd L}=\frac{\mathrm{MP}_L}{\mathrm{MP}_K}=\frac{\beta K}{\alpha L}$ \\
+$\lambda$ & 拉格朗日乘数 & 又称影子价格；经济最优化中 $\mathcal{L}=f-\lambda(g-c)$，$\lambda=\frac{\dd f^*}{\dd c}$ 表示约束放松一单位时最优值的增量 \\
+$y_{t+1}=ay_t+b$ & 一阶线性差分方程 & 常系数；通解 $y_t=y^*+a^t(y_0-y^*)$（$a\ne1$），$y^*=\frac{b}{1-a}$；稳定当且仅当 $\abs{a}<1$ \\
+$Y_t=cY_{t-1}+C_0+I$ & 乘数模型 & 均衡收入 $Y^*=\frac{C_0+I}{1-c}$，乘数为 $\frac{1}{1-c}$；$c$ 为边际消费倾向 \\
+$G$ & 基尼系数 & $G=1-2\int_0^1L(x)\,\dd x$，其中 $L(x)$ 为收入分配曲线（Lorenz 曲线） \\
+\bottomrule
+\end{longtable}
+
+\clearpage

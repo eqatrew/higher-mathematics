@@ -1,0 +1,520 @@
+\chapter{微分}\label{ch:07}
+
+上一章我们用极限定义了导数，它刻画的是函数在一点处的瞬时变化率。导数是“变化快慢”的度量，而本章要回答另一个同样自然的问题：当自变量改变一点点时，函数值究竟改变了多少？答案藏在“以直代曲”这个朴素的想法里——在很小的尺度上，曲线几乎就是它的切线。把这句话精确化，便得到本章的主角——微分。微分既是一元微分学的收束，也是通向中值定理与积分的桥梁；作为全书的最后一章，我们会在末尾对这段旅程稍作回望。
+
+
+\begin{objectives}
+  \item 理解微分的定义，掌握“可微 $\iffdef$ 可导”及其证明；
+  \item 掌握微分法则与一阶微分形式不变性，能正确写出 $\dd y$；
+  \item 会用微分做近似计算与误差估计，理解其几何意义；
+  \item 理解高阶微分，为后面学习积分学做好准备。
+\end{objectives}
+
+\section{微分的定义}
+
+考虑一个边长为 $x$ 的正方形，当边长增加到 $x+\Delta x$ 时，面积 $S=x^2$ 的增量为
+\[
+  \Delta S=(x+\Delta x)^2-x^2=2x\,\Delta x+(\Delta x)^2 .
+\]
+这个式子把面积的变化分成两部分：第一部分 $2x\,\Delta x$ 是关于 $\Delta x$ 的一次函数，第二部分 $(\Delta x)^2$ 在 $\Delta x\to0$ 时不仅趋于零，而且比 $\Delta x$ 更快地趋于零。用极限的语言说，
+\[
+  \lim_{\Delta x\to0}\frac{(\Delta x)^2}{\Delta x}=\lim_{\Delta x\to0}\Delta x=0,
+\]
+所以 $(\Delta x)^2$ 是比 $\Delta x$ \term{高阶的无穷小}，记作 $o(\Delta x)$。于是当 $\Delta x$ 很小时，
+\[
+  \Delta S\approx2x\,\Delta x ,
+\]
+误差是 $o(\Delta x)$。也就是说，面积增量的“主要部分”是一个线性函数，而它的系数 $2x$ 恰好是面积函数在 $x$ 处的导数。图~\ref{fig:ch07-area} 把这个分解画了出来。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.95,>=Stealth]
+    \fill[accentlight] (0,0) rectangle (3.2,3.2);
+    \fill[accent!20] (3.2,0) rectangle (4.2,3.2);
+    \fill[accent!20] (0,3.2) rectangle (3.2,4.2);
+    \fill[accent!45] (3.2,3.2) rectangle (4.2,4.2);
+    \draw[thick,accent] (0,0) rectangle (3.2,3.2);
+    \draw[thick,accent] (0,0) rectangle (4.2,4.2);
+    \draw[dashed,accent] (3.2,0) -- (3.2,3.2) -- (0,3.2);
+    \node at (1.6,1.6) {$x^2$};
+    \node[font=\footnotesize,rotate=90] at (3.7,1.6) {$x\,\Delta x$};
+    \node[font=\footnotesize] at (1.6,3.7) {$x\,\Delta x$};
+    \node[font=\scriptsize] at (3.7,3.7) {$(\Delta x)^2$};
+    \draw[<->,accent] (0,-0.45) -- (3.2,-0.45) node[midway,below] {$x$};
+    \draw[<->,accent] (3.2,-0.45) -- (4.2,-0.45) node[midway,below,font=\scriptsize] {$\Delta x$};
+    \draw[<->,accent] (-0.45,0) -- (-0.45,3.2) node[midway,left] {$x$};
+    \draw[<->,accent] (-0.45,3.2) -- (-0.45,4.2) node[midway,left,font=\scriptsize] {$\Delta x$};
+  \end{tikzpicture}
+  \caption{正方形面积增量的分解：$2x\,\Delta x$ 是线性主部，$(\Delta x)^2$ 是高阶无穷小}
+  \label{fig:ch07-area}
+\end{figure}
+
+这个观察具有普遍性。许多函数的增量都可以拆成一个线性部分与一个高阶无穷小之和，而线性部分的系数由函数本身在某一点的性质决定。把这一现象提炼出来，就得到下面的定义。
+
+\begin{definition}[微分]\label{def:ch07-diff}
+设函数 $y=f(x)$ 在点 $x_0$ 的某邻域内有定义。如果存在只与 $x_0$ 有关、而与 $\Delta x$ 无关的常数 $A$，使得当 $\Delta x\to0$ 时
+\[
+  \Delta y=f(x_0+\Delta x)-f(x_0)=A\,\Delta x+o(\Delta x),
+\]
+则称 $f$ 在点 $x_0$ 处\term{可微}，并称 $A\,\Delta x$ 为 $f$ 在点 $x_0$ 处的\term{微分}，记作
+\[
+  \left.\dd y\right|_{x=x_0}=A\,\Delta x
+  \quad\text{或}\quad
+  \dd f(x_0)=A\,\Delta x .
+\]
+如果 $f$ 在区间 $I$ 内的每一点都可微，就称 $f$ 在 $I$ 上可微。
+\end{definition}
+\begin{remark}[自变量的微分]\label{rem:ch07-dx}
+在微分的定义中，$A\,\Delta x$ 是 $\Delta x$ 的线性函数。为了书写方便，我们规定自变量的微分等于自变量的增量：
+\begin{equation}\label{eq:ch07-dy-def}
+  \dd x=\Delta x .
+\end{equation}
+于是可微函数的微分可以写成 $\dd y=A\,\dd x$，即它是自变量微分 $\dd x$ 的线性函数。由于 $\Delta y-\dd y=o(\Delta x)$，所以 $\dd y$ 是函数增量 $\Delta y$ 的\term{线性主部}：它抓住了增量中最主要的部分，而把高阶无穷小留在外面。这正是“以直代曲”在增量上的表现。
+\end{remark}
+\begin{example}[正方形面积的增量与微分]\label{ex:ch07-square}
+设正方形的边长由 $x=3$ 增加到 $3.05$。分别求面积的增量 $\Delta S$ 与微分 $\dd S$，并比较二者之差。
+\end{example}
+\begin{solution}
+取 $x=3$，$\Delta x=0.05$，则
+\[
+  \Delta S=(3.05)^2-3^2=0.3025,
+  \qquad
+  \dd S=2x\,\Delta x=2\times3\times0.05=0.3 .
+\]
+二者之差为 $\Delta S-\dd S=0.0025=(\Delta x)^2$，正是高阶无穷小部分。相对误差为 $0.0025/0.3025\approx0.83\%$，可见当 $\Delta x$ 较小时，用微分代替增量已经相当精确。
+\end{solution}
+\begin{example}[用定义验证可微]\label{ex:ch07-x3}
+设 $y=x^3$，用定义证明它在任意点 $x$ 处可微，并求其微分。
+\end{example}
+\begin{solution}
+由二项式展开，
+\[
+  \Delta y=(x+\Delta x)^3-x^3
+  =3x^2\Delta x+\bigl[3x\Delta x+(\Delta x)^2\bigr]\Delta x .
+\]
+当 $\Delta x\to0$ 时，方括号内的量趋于 $0$，故余项是 $o(\Delta x)$。按定义，$y=x^3$ 在点 $x$ 处可微，且 $\dd y=3x^2\,\dd x$。
+\end{solution}
+\begin{tip}[“线性主部”的含义]\label{tip:ch07-mainpart}
+“线性主部”有两层意思：一是它是 $\Delta x$ 的一次函数，最容易计算；二是它与 $\Delta y$ 只相差一个比 $\Delta x$ 高阶的无穷小，因此在 $\Delta x$ 很小时几乎就等于 $\Delta y$。求微分，本质上就是求这个一次函数。
+\end{tip}
+
+\section{可微与可导}
+
+在微分的定义中，常数 $A$ 究竟等于什么？下面的定理告诉我们：$A$ 就是导数，而“可微”与“可导”其实是同一件事的两种说法。
+
+\begin{theorem}[可微与可导等价]\label{thm:ch07-equiv}
+设函数 $f$ 在点 $x_0$ 的某邻域内有定义。则 $f$ 在点 $x_0$ 处可微的充分必要条件是 $f$ 在点 $x_0$ 处可导。并且当 $f$ 在 $x_0$ 处可微时，定义~\ref{def:ch07-diff} 中的常数 $A$ 唯一确定，且 $A=f'(x_0)$，从而
+\begin{equation}\label{eq:ch07-dy}
+  \dd y=f'(x_0)\,\dd x .
+\end{equation}
+\end{theorem}
+\begin{proof}
+（充分性）设 $f$ 在 $x_0$ 处可导，即 $\dlim_{\Delta x\to0}\dfrac{\Delta y}{\Delta x}=f'(x_0)$ 存在。令
+\[
+  \alpha=\frac{\Delta y}{\Delta x}-f'(x_0),
+\]
+则当 $\Delta x\to0$ 时 $\alpha\to0$，且 $\Delta y=f'(x_0)\Delta x+\alpha\,\Delta x$。又因为
+\[
+  \lim_{\Delta x\to0}\frac{\alpha\,\Delta x}{\Delta x}=\lim_{\Delta x\to0}\alpha=0,
+\]
+所以 $\alpha\,\Delta x=o(\Delta x)$。按定义，$f$ 在 $x_0$ 处可微，且 $A=f'(x_0)$。
+
+（必要性）设 $f$ 在 $x_0$ 处可微，即有常数 $A$ 使 $\Delta y=A\,\Delta x+o(\Delta x)$。两边除以 $\Delta x\ (\Delta x\ne0)$，得
+\[
+  \frac{\Delta y}{\Delta x}=A+\frac{o(\Delta x)}{\Delta x},
+\]
+令 $\Delta x\to0$，右端第二项趋于 $0$，故 $\dfrac{\Delta y}{\Delta x}\to A$，即 $f$ 在 $x_0$ 处可导，且 $f'(x_0)=A$。唯一性也由此得到。
+\end{proof}
+\begin{corollary}[可微必连续]\label{cor:ch07-cont}
+若 $f$ 在点 $x_0$ 处可微，则 $f$ 在点 $x_0$ 处连续。
+\end{corollary}
+\begin{proof}
+设 $\Delta y=A\,\Delta x+o(\Delta x)$。当 $\Delta x\to0$ 时，$A\,\Delta x\to0$，$o(\Delta x)\to0$，故 $\Delta y\to0$，即 $f(x)\to f(x_0)$。
+\end{proof}
+\begin{remark}[导数是“微商”]\label{rem:ch07-quotient}
+由式~\eqref{eq:ch07-dy}，当 $\dd x\ne0$ 时 $f'(x)=\dfrac{\dd y}{\dd x}$。这正是莱布尼茨把导数称为\eng{differential quotient}（微商）的原因：导数就是两个微分之比。需要强调，这一写法是把式~\eqref{eq:ch07-dy} 两边同除以 $\dd x$ 得来的，并不是两个“无穷小量”的严格商；微分 $\dd y$ 是 $\dd x$ 的线性函数，$f'(x)$ 是这个线性函数的系数。正因为如此，导数公式与微分公式几乎可以逐条互译。
+\end{remark}
+\begin{example}[不可微因而不可导]\label{ex:ch07-abs}
+讨论 $f(x)=|x|$ 在 $x=0$ 处是否可微。
+\end{example}
+\begin{solution}
+在 $x=0$ 处，$\Delta y=|\Delta x|$。假设 $f$ 在 $0$ 处可微，则存在常数 $A$ 使
+\[
+  |\Delta x|=A\,\Delta x+o(\Delta x),
+\]
+两边除以 $\Delta x$，得 $\dfrac{|\Delta x|}{\Delta x}=A+\dfrac{o(\Delta x)}{\Delta x}$。令 $\Delta x\to0^+$，左端趋于 $1$，故 $A=1$；令 $\Delta x\to0^-$，左端趋于 $-1$，故 $A=-1$，矛盾。因此 $f$ 在 $0$ 处不可微，由定理~\ref{thm:ch07-equiv}，它在 $0$ 处也不可导。
+\end{solution}
+\begin{example}[用定义求微分]\label{ex:ch07-sqrt}
+设 $y=\sqrt{x}\ (x>0)$，用定义求 $\dd y$。
+\end{example}
+\begin{solution}
+对增量作有理化：
+\[
+  \Delta y=\sqrt{x+\Delta x}-\sqrt{x}
+  =\frac{\Delta x}{\sqrt{x+\Delta x}+\sqrt{x}}
+  =\frac{\Delta x}{2\sqrt{x}}+o(\Delta x),
+\]
+其中最后一步可由
+\[
+  \frac{\Delta x}{\sqrt{x+\Delta x}+\sqrt{x}}-\frac{\Delta x}{2\sqrt{x}}
+  =-\frac{(\Delta x)^2}{2\sqrt{x}\left(\sqrt{x}+\sqrt{x+\Delta x}\right)^2}
+\]
+看出，右端是 $o(\Delta x)$。于是 $A=\dfrac{1}{2\sqrt{x}}$，即 $\dd y=\dfrac{\dd x}{2\sqrt{x}}$，与由公式 $\dd y=(\sqrt{x})'\dd x$ 得到的结论一致。
+\end{solution}
+
+\section{微分的几何意义}
+
+把式~\eqref{eq:ch07-dy} 放到坐标系中，微分便有了鲜明的几何解释。设曲线 $y=f(x)$ 在点 $M(x_0,f(x_0))$ 处有切线，切线斜率为 $f'(x_0)$。当自变量由 $x_0$ 变到 $x_0+\Delta x$ 时，曲线上的点由 $M$ 变到 $P(x_0+\Delta x,f(x_0+\Delta x))$，切线上的点由 $M$ 变到 $T(x_0+\Delta x,f(x_0)+f'(x_0)\Delta x)$。记 $Q(x_0+\Delta x,f(x_0))$，则
+\[
+  QP=\Delta y,\qquad QT=\dd y=f'(x_0)\Delta x,\qquad TP=\Delta y-\dd y=o(\Delta x).
+\]
+也就是说，$\dd y$ 是\keyword{切线上纵坐标的增量}，而实际增量 $\Delta y$ 与它的差，正是曲线偏离切线的那一小段 $TP$，它是比 $\Delta x$ 高阶的无穷小。图~\ref{fig:ch07-geom} 把这三个量画在了同一条竖直线上。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.1,>=Stealth]
+    \draw[->,accent] (-0.2,0) -- (5.45,0) node[below left] {$x$};
+    \draw[->,accent] (0,-0.7) -- (0,3.0) node[left] {$y$};
+    \draw[thick,accent,domain=0.3:3.35,samples=90] plot (\x,{0.2*\x*\x});
+    \draw[accent!60,domain=0.4:3.9,samples=2] plot (\x,{0.4*\x-0.2});
+    \draw[dashed,accent] (1.0,0) -- (1.0,0.2);
+    \draw[dashed,accent] (3.2,0) -- (3.2,2.048);
+    \draw[dashed,accent] (1.0,0.2) -- (3.2,0.2);
+    \draw[dashed,accent] (3.2,0.2) -- (4.55,0.2);
+    \draw[dashed,accent] (3.2,2.048) -- (4.55,2.048);
+    \fill (1.0,0.2) circle (1.5pt);
+    \fill (3.2,1.08) circle (1.5pt);
+    \fill (3.2,2.048) circle (1.5pt);
+    \fill (3.2,0.2) circle (1.2pt);
+    \node[above,font=\footnotesize] at (1.0,0.26) {$M$};
+    \node[above left,font=\footnotesize] at (3.2,1.08) {$T$};
+    \node[above left,font=\footnotesize] at (3.2,2.048) {$P$};
+    \node[font=\footnotesize] at (2.86,0.35) {$Q$};
+    \node[accent,font=\footnotesize] at (3.5,2.85) {$y=f(x)$};
+    \node[font=\scriptsize] at (0.9,-0.16) {$x_0$};
+    \node[font=\scriptsize] at (3.65,-0.16) {$x_0+\Delta x$};
+    \draw[decorate,decoration={brace,amplitude=5pt,mirror},accent]
+      (1.0,-0.35) -- (3.2,-0.35) node[midway,below=6pt] {$\Delta x$};
+    \draw[decorate,decoration={brace,amplitude=5pt,mirror},accent]
+      (3.2,0.2) -- (3.2,1.08) node[midway,right=6pt,font=\footnotesize] {$\dd y$};
+    \draw[decorate,decoration={brace,amplitude=5pt,mirror},accent]
+      (3.2,1.08) -- (3.2,2.048) node[midway,right=6pt,font=\scriptsize] {$o(\Delta x)$};
+    \draw[decorate,decoration={brace,amplitude=5pt},accent]
+      (4.55,0.2) -- (4.55,2.048) node[midway,right=6pt] {$\Delta y$};
+  \end{tikzpicture}
+  \caption{微分的几何意义：$\dd y$ 是切线上的纵坐标增量，$\Delta y-\dd y=o(\Delta x)$}
+  \label{fig:ch07-geom}
+\end{figure}
+\begin{remark}[以直代曲]\label{rem:ch07-linearize}
+当 $f'(x_0)\ne0$ 时，可以进一步比较相对误差：
+\[
+  \frac{TP}{QP}=\frac{\Delta y-\dd y}{\Delta y}
+  =\frac{o(\Delta x)}{f'(x_0)\Delta x+o(\Delta x)}\longrightarrow0
+  \qquad(\Delta x\to0).
+\]
+因此用切线近似曲线时，不仅绝对误差是 $o(\Delta x)$，相对误差也趋于零。这就是\term{以直代曲}的精确含义：在一点附近，曲线可以被它的切线局部地替换，而且这种替换的误差随 $\Delta x\to0$ 迅速消失。
+\end{remark}
+\begin{example}[切线增量与函数增量]\label{ex:ch07-ln}
+设 $y=\ln x$，在 $x_0=1$ 处分别取 $\Delta x=0.1$ 与 $\Delta x=0.01$，计算 $\Delta y$、$\dd y$ 以及 $\Delta y-\dd y$，并观察相对误差的变化。
+\end{example}
+\begin{solution}
+在 $x_0=1$ 处 $f'(1)=1$，故 $\dd y=\Delta x$。
+当 $\Delta x=0.1$ 时，$\Delta y=\ln1.1\approx0.0953102$，$\dd y=0.1$，$\Delta y-\dd y\approx-0.0046898$，相对误差约为 $4.92\%$。
+当 $\Delta x=0.01$ 时，$\Delta y=\ln1.01\approx0.0099503$，$\dd y=0.01$，$\Delta y-\dd y\approx-0.0000497$，相对误差约为 $0.50\%$。
+可见 $\Delta x$ 缩小为原来的 $\frac1{10}$，绝对误差约缩小为原来的 $\frac1{100}$，相对误差约缩小为原来的 $\frac1{10}$，与 $o(\Delta x)$ 的结论相符。
+\end{solution}
+\begin{example}[几何意义的数值验证]\label{ex:ch07-cubicgeom}
+设 $y=x^3$，在 $x_0=2$ 处取 $\Delta x=0.01$，求 $\Delta y$ 与 $\dd y$，并验证 $\Delta y-\dd y$ 恰为高阶部分 $3x_0(\Delta x)^2+(\Delta x)^3$。
+\end{example}
+\begin{solution}
+由 $y'=3x^2$ 得 $\dd y=12\,\Delta x=0.12$。另一方面 $\Delta y=(2.01)^3-8=0.120601$，于是
+\[
+  \Delta y-\dd y=0.000601=3\times2\times(0.01)^2+(0.01)^3 .
+\]
+它与 $\Delta x$ 之比为 $3x_0\Delta x+(\Delta x)^2=0.0601$，当 $\Delta x\to0$ 时该比值趋于 $0$，验证了 $TP=o(\Delta x)$。
+\end{solution}
+\begin{pitfall}[$\dd y$ 与 $\Delta y$ 不是一回事]\label{pit:ch07-dy}
+$\dd y=f'(x_0)\Delta x$ 是 $\Delta x$ 的线性函数，$\Delta y$ 是函数的实际增量，二者一般\keyword{不相等}，只相差 $o(\Delta x)$。例如 $y=x^2$ 在 $x_0=1$ 处取 $\Delta x=0.1$，有 $\Delta y=0.21$ 而 $\dd y=0.2$。把 $\dd y$ 当作 $\Delta y$ 的精确值，是初学者最常见的错误之一。
+\end{pitfall}
+
+\section{微分法则与一阶微分形式不变性}
+
+由于可微与可导等价，导数的运算法则可以逐条“翻译”成微分的运算法则。这不仅使微分计算变得简单，也揭示出微分记号的一个深刻优点。
+
+\subsection{四则运算法则与基本公式表}
+
+\begin{proposition}[微分的四则运算]\label{prop:ch07-rules}
+设 $u=u(x)$、$v=v(x)$ 都可微，则
+\begin{align}
+  \dd(u\pm v)&=\dd u\pm\dd v,\label{eq:ch07-sum}\\
+  \dd(uv)&=u\,\dd v+v\,\dd u,\label{eq:ch07-prod}\\
+  \dd\left(\frac{u}{v}\right)&=\frac{v\,\dd u-u\,\dd v}{v^2}\quad(v\ne0).\label{eq:ch07-quot}
+\end{align}
+\end{proposition}
+\begin{proof}
+由定理~\ref{thm:ch07-equiv}，$u,v$ 的导数都存在。以乘积为例，由乘积求导法则，
+\[
+  \dd(uv)=(uv)'\dd x=(u'v+uv')\dd x=v(u'\dd x)+u(v'\dd x)=v\,\dd u+u\,\dd v .
+\]
+其余两式同理，只需把相应的求导法则代入 $\dd(\cdot)=(\cdot)'\dd x$ 即可。
+\end{proof}
+
+将基本导数公式表逐条乘以 $\dd x$，就得到基本微分公式表（表~\ref{tab:ch07-basicdiff}）。这是微分计算最大的便利：需要记住的仍是同一套公式。
+
+\begin{table}[htbp]
+  \centering
+  \caption{基本初等函数的微分公式（$a>0$，$a\ne1$）}
+  \label{tab:ch07-basicdiff}
+  \begin{tabular}{ll}
+    \toprule
+    $\dd(x^\alpha)=\alpha x^{\alpha-1}\,\dd x$ & $\dd(\sin x)=\cos x\,\dd x$ \\
+    $\dd(\cos x)=-\sin x\,\dd x$ & $\dd(\tan x)=\sec^2x\,\dd x$ \\
+    $\dd(\ee^x)=\ee^x\,\dd x$ & $\dd(a^x)=a^x\ln a\,\dd x$ \\
+    $\dd(\ln x)=\dfrac{\dd x}{x}$ & $\dd(\log_a x)=\dfrac{\dd x}{x\ln a}$ \\
+    $\dd(\arcsin x)=\dfrac{\dd x}{\sqrt{1-x^2}}$ & $\dd(\arctan x)=\dfrac{\dd x}{1+x^2}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{一阶微分形式不变性}
+
+在式~\eqref{eq:ch07-dy} 中，$x$ 是自变量。如果 $y$ 是复合函数 $y=f(u)$、$u=g(x)$，是否还有 $\dd y=f'(u)\,\dd u$？答案是肯定的，而且这一事实有专门的名字。
+
+\begin{theorem}[一阶微分形式不变性]\label{thm:ch07-invariance}
+设 $y=f(u)$ 可微。无论 $u$ 是自变量，还是另一可微函数 $u=g(x)$ 的因变量，都有
+\begin{equation}\label{eq:ch07-invariant}
+  \dd y=f'(u)\,\dd u .
+\end{equation}
+\end{theorem}
+\begin{proof}
+若 $u$ 是自变量，式~\eqref{eq:ch07-invariant} 就是式~\eqref{eq:ch07-dy}。若 $u=g(x)$ 是中间变量，则复合函数 $y=f(g(x))$ 可微，由链式法则
+\[
+  \frac{\dd y}{\dd x}=f'(u)\,g'(x),
+\]
+两边乘以 $\dd x$ 得 $\dd y=f'(u)\,g'(x)\,\dd x=f'(u)\,\dd u$，因为 $\dd u=g'(x)\,\dd x$。两种情形下公式的形式完全相同。
+\end{proof}
+\begin{tip}[形式不变性的用法]\label{tip:ch07-invariance}
+式~\eqref{eq:ch07-invariant} 说明：求微分时不必关心“谁是谁的自变量”，可以像剥洋葱一样由外向内逐层写出。例如把某个整体记作 $u$，先写外层函数的微分，再把 $\dd u$ 展开，这种写法比“先求导、再乘 $\dd x$”更直接，也更不容易出错。
+\end{tip}
+\begin{example}[复合函数的微分]\label{ex:ch07-composite}
+求 $y=\sin(2x+1)$ 的微分。
+\end{example}
+\begin{solution}
+记 $u=2x+1$，则 $y=\sin u$。由一阶微分形式不变性，
+\[
+  \dd y=\cos u\,\dd u=\cos(2x+1)\cdot2\,\dd x=2\cos(2x+1)\,\dd x .
+\]
+\end{solution}
+\begin{example}[隐函数的微分]\label{ex:ch07-implicit}
+设 $y=y(x)$ 由方程 $x^2+y^2=1$ 确定，求 $\dd y$。
+\end{example}
+\begin{solution}
+对方程两边同时求微分。由式~\eqref{eq:ch07-prod} 及常数的微分为零，
+\[
+  2x\,\dd x+2y\,\dd y=0 ,
+\]
+于是当 $y\ne0$ 时
+\[
+  \dd y=-\frac{x}{y}\,\dd x ,
+\]
+即 $y'=-\dfrac{x}{y}$。整个过程不需要先解出 $y$，体现了微分运算的整体性。
+\end{solution}
+
+\section{微分在近似计算中的应用}
+
+微分最直接的应用，是用它作近似计算。由 $\Delta y=\dd y+o(\Delta x)$ 立得：当 $|\Delta x|$ 很小时，
+\begin{equation}\label{eq:ch07-approx}
+  f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\,\Delta x ,
+\end{equation}
+而误差是 $o(\Delta x)$。若记 $x=x_0+\Delta x$，式~\eqref{eq:ch07-approx} 又可写成 $f(x)\approx f(x_0)+f'(x_0)(x-x_0)$。右端是一次函数，其图像就是曲线在点 $(x_0,f(x_0))$ 处的切线。因此，近似计算与“以直代曲”是同一件事的两种说法。
+
+作为特例，取 $x_0=0$，便得到一组常用的近似公式（$|x|$ 充分小）：
+\begin{equation}\label{eq:ch07-common}
+\begin{gathered}
+  \sin x\approx x,\qquad \tan x\approx x,\qquad \ee^x\approx1+x,\\
+  \ln(1+x)\approx x,\qquad (1+x)^\alpha\approx1+\alpha x .
+\end{gathered}
+\end{equation}
+它们都来自“函数值加导数乘以自变量的增量”：例如 $\sin x$ 在 $0$ 处取值为 $0$、导数值为 $1$，于是 $\sin x\approx x$；$(1+x)^\alpha$ 在 $0$ 处取值为 $1$、导数值为 $\alpha$，于是 $(1+x)^\alpha\approx1+\alpha x$。
+
+\begin{example}[用微分作近似计算]\label{ex:ch07-approx}
+用微分近似计算下列各值：(1) $\sqrt{1.02}$；(2) $\ln1.01$；(3) $\ee^{-0.01}$。
+\end{example}
+\begin{solution}
+(1) 取 $f(x)=\sqrt{x}$，$x_0=1$，$\Delta x=0.02$，由 $f'(1)=\frac12$ 得
+\[
+  \sqrt{1.02}\approx\sqrt1+\frac12\times0.02=1.01 .
+\]
+精确值为 $1.009950\ldots$，近似值的误差约为 $4.95\times10^{-5}$。
+
+(2) 由 $\ln(1+x)\approx x$，取 $x=0.01$ 得 $\ln1.01\approx0.01$。精确值为 $0.00995033\ldots$，误差约为 $4.97\times10^{-5}$。
+
+(3) 由 $\ee^x\approx1+x$，取 $x=-0.01$ 得 $\ee^{-0.01}\approx0.99$。精确值为 $0.99004983\ldots$，近似值比精确值小约 $4.98\times10^{-5}$。
+\end{solution}
+\begin{example}[计算 $\tan46\du$]\label{ex:ch07-tan46}
+用微分近似计算 $\tan46\du$，并估计误差。
+\end{example}
+\begin{solution}
+取 $f(x)=\tan x$，$x_0=45\du=\dfrac{\pi}{4}$，$\Delta x=1\du=\dfrac{\pi}{180}$（必须用弧度）。由 $f'(x)=\sec^2x$ 及 $\sec^2\dfrac{\pi}{4}=2$，
+\[
+  \tan46\du=\tan\left(\frac{\pi}{4}+\frac{\pi}{180}\right)
+  \approx\tan\frac{\pi}{4}+2\times\frac{\pi}{180}
+  =1+\frac{\pi}{90}\approx1.034907 .
+\]
+精确值为 $1.035530\ldots$，误差约为 $6.24\times10^{-4}$，相对误差约为 $0.06\%$。
+\end{solution}
+\begin{pitfall}[三角函数的近似计算要用弧度]\label{pit:ch07-radian}
+公式 $(\sin x)'=\cos x$、$(\tan x)'=\sec^2x$ 都是在\keyword{弧度制}下成立的。若把角度制的数值直接当作 $\Delta x$ 代入，例如把 $1\du$ 写成 $1$，就会把增量放大约 $57$ 倍，结果完全错误。正确的做法是先把角度化为弧度：$1\du=\dfrac{\pi}{180}$。
+\end{pitfall}
+
+\subsection{误差估计}
+
+微分不仅能作近似计算，还能分析误差的传播。设量 $y$ 由测量值 $x$ 按 $y=f(x)$ 算得，若 $x$ 的测量误差为 $\Delta x$，则 $y$ 的误差为 $\Delta y\approx\dd y=f'(x)\Delta x$。若 $x$ 的\,绝对误差限为 $\delta_x$（即 $|\Delta x|\le\delta_x$），则 $y$ 的\term{绝对误差限}可估计为
+\begin{equation}\label{eq:ch07-abserr}
+  \delta_y\approx|f'(x)|\,\delta_x ,
+\end{equation}
+相应的\term{相对误差限}为
+\begin{equation}\label{eq:ch07-relerr}
+  \frac{\delta_y}{|f(x)|}\approx\left|\frac{f'(x)}{f(x)}\right|\delta_x
+  \qquad\bigl(f(x)\ne0\bigr).
+\end{equation}
+这里的 $\delta_x$、$\delta_y$ 都是误差的\keyword{上界}，所以上述公式给出的是保守估计。实际计算时，通常把式~\eqref{eq:ch07-abserr} 的数值作为绝对误差限，把式~\eqref{eq:ch07-relerr} 的数值化为百分数作为相对误差限。
+
+\begin{example}[圆面积的误差]\label{ex:ch07-circle}
+测得圆的半径 $r=10\,\mathrm{cm}$，其绝对误差不超过 $0.05\,\mathrm{cm}$。求圆面积 $S=\pi r^2$ 的绝对误差限与相对误差限。
+\end{example}
+\begin{solution}
+由 $S'=2\pi r$，按式~\eqref{eq:ch07-abserr}，
+\[
+  \delta_S\approx2\pi r\,\delta_r=2\pi\times10\times0.05=\pi\approx3.14\ (\mathrm{cm}^2).
+\]
+相对误差限为
+\[
+  \frac{\delta_S}{S}\approx\frac{2\pi r\,\delta_r}{\pi r^2}
+  =\frac{2\delta_r}{r}=\frac{2\times0.05}{10}=0.01=1\% .
+\]
+也就是说，面积的相对误差不超过约 $1\%$。这也可以直接由式~\eqref{eq:ch07-relerr} 看出：面积与半径的平方成正比，半径的相对误差被放大了 $2$ 倍。
+\end{solution}
+\begin{tip}[误差传播的经验规律]\label{tip:ch07-error}
+若 $y$ 与 $x$ 的 $n$ 次方成正比，即 $y=Cx^n$，则由式~\eqref{eq:ch07-relerr}，相对误差限满足
+\[
+  \frac{\delta_y}{|y|}\approx|n|\,\frac{\delta_x}{|x|},
+\]
+即幂次 $n$ 放大了相对误差。例如面积（$n=2$）把半径的相对误差放大到 $2$ 倍，体积（$n=3$）则放大到 $3$ 倍。
+\end{tip}
+\begin{history}[查表时代的微分修正]\label{his:ch07-table}
+在电子计算机出现之前，航海、天文与测绘中的大量数值计算都要依靠函数表和手算。人们先从表中查得粗略结果，再用微分算出一次修正项加以改进，这正是“微分是增量的一次近似”的应用。今天，计算器可以瞬间给出高精度的小数，但用微分估计误差、判断近似值是否可信，仍然是每一门实验科学的基本功。
+\end{history}
+
+\section{高阶微分}
+
+如果把微分 $\dd y=f'(x)\dd x$ 本身再看作 $x$ 的函数（其中 $\dd x$ 与 $x$ 无关）并求微分，就得到二阶微分。它刻画的是函数在一点附近偏离切线的高阶信息。
+
+\begin{definition}[高阶微分]\label{def:ch07-highdiff}
+设 $y=f(x)$ 可微，$\dd x$ 视为与 $x$ 无关的常数。若 $\dd y=f'(x)\dd x$ 作为 $x$ 的函数仍可微，则定义 $y$ 的\term{二阶微分}为
+\[
+  \dd^2y=\dd(\dd y)=\dd\bigl(f'(x)\dd x\bigr)=f''(x)\,\dd x^2 ,
+\]
+其中约定 $\dd x^2=(\dd x)^2$。一般地，若这一过程可以进行 $n$ 次，就定义 $y$ 的\term{$n$ 阶微分}为
+\[
+  \dd^ny=\dd(\dd^{\,n-1}y)=f^{(n)}(x)\,\dd x^n ,
+\]
+并约定 $\dd x^n=(\dd x)^n$。
+\end{definition}
+\begin{theorem}[高阶微分公式]\label{thm:ch07-highdiff}
+若 $f$ 在点 $x$ 处 $n$ 阶可导，则
+\begin{equation}\label{eq:ch07-high}
+  \dd^ny=f^{(n)}(x)\,\dd x^n,\qquad n=1,2,\ldots
+\end{equation}
+\end{theorem}
+\begin{proof}
+对 $n$ 作归纳。$n=1$ 时即式~\eqref{eq:ch07-dy}。设 $n-1$ 阶的情形成立，则
+\[
+  \dd^ny=\dd\bigl(f^{(n-1)}(x)\dd x^{n-1}\bigr)
+  =f^{(n)}(x)\,\dd x\cdot\dd x^{n-1}=f^{(n)}(x)\,\dd x^n ,
+\]
+这里用到了 $\dd x$ 为常数这一事实。
+\end{proof}
+\begin{remark}[形式不变性对高阶微分不成立]\label{rem:ch07-highinv}
+一阶微分形式不变性不能推广到高阶。设 $y=f(u)$ 且 $u=g(x)$ 二阶可导，则
+\[
+  \dd^2y=\dd\bigl(f'(u)\dd u\bigr)
+  =f''(u)\,\dd u^2+f'(u)\,\dd^2u .
+\]
+当 $u$ 是自变量时 $\dd^2u=\dd(\dd u)=0$，上式化为 $f''(u)\dd u^2$；当 $u$ 是中间变量时，$\dd^2u=g''(x)\dd x^2$ 一般不为零，于是 $\dd^2y=f''(u)\dd u^2+f'(u)g''(x)\dd x^2\ne f''(u)\dd u^2$。因此求高阶微分时必须看清变量之间的复合关系，不能盲目套用 $f''(u)\dd u^2$。
+\end{remark}
+\begin{example}[求二阶微分]\label{ex:ch07-d2ln}
+设 $y=x^2\ln x\ (x>0)$，求 $\dd y$ 与 $\dd^2y$。
+\end{example}
+\begin{solution}
+先求一阶、二阶导数：
+\[
+  y'=2x\ln x+x^2\cdot\frac1x=2x\ln x+x,
+  \qquad
+  y''=2\ln x+2+1=2\ln x+3 .
+\]
+于是 $\dd y=x(2\ln x+1)\,\dd x$，$\dd^2y=(2\ln x+3)\,\dd x^2$。
+\end{solution}
+\begin{example}[二阶微分与形式不变性]\label{ex:ch07-highinv}
+设 $y=\ee^u$，$u=x^2$。分别按“$u$ 是中间变量”与“$u$ 是自变量”计算 $\dd^2y$，比较二者是否相同。
+\end{example}
+\begin{solution}
+先按复合函数计算。$y=\ee^{x^2}$，故
+\[
+  \dd y=2x\ee^{x^2}\,\dd x,\qquad
+  \dd^2y=\bigl(2\ee^{x^2}+4x^2\ee^{x^2}\bigr)\dd x^2
+  =\ee^{x^2}(2+4x^2)\,\dd x^2 .
+\]
+若把 $u$ 当作自变量，则 $f''(u)=\ee^u$，于是
+\[
+  f''(u)\,\dd u^2=\ee^{x^2}(2x\,\dd x)^2=4x^2\ee^{x^2}\,\dd x^2 .
+\]
+两者相差 $2\ee^{x^2}\dd x^2$，恰好等于 $f'(u)\,\dd^2u=\ee^{x^2}\cdot2\dd x^2$，印证了注~\ref{rem:ch07-highinv} 中的公式。这说明高阶微分不能只记住 $f''(u)\dd u^2$，还要补上 $f'(u)\dd^2u$ 这一项。
+\end{solution}
+
+\section{尾声}
+
+回望这一章，我们从正方形面积的一个增量出发，得到了 $\Delta y=A\,\Delta x+o(\Delta x)$，并证明了这个线性主部的系数正是导数。于是“可微”与“可导”合一，微分提供了另一种看导数的眼光：导数不再只是一个数，而是一个线性映射的系数；微分则把函数的变化拆成两部分——可以计算的线性主部，与可以忽略的高阶小量。这正是“以直代曲”的全部内容。
+
+然而微分只描述了一点附近的一阶行为。一个自然的问题是：这种局部线性近似究竟能“积攒”出什么？如果在区间 $[a,b]$ 上每一点都用切线代替曲线，再把所有的线性增量累加起来，就会得到整个区间上的变化量 $f(b)-f(a)$；把这一想法精确化，便得到微积分基本定理
+\[
+  \int_a^b f'(x)\,\dd x=f(b)-f(a),
+\]
+它把“累加”与“求原函数”这两件事联系了起来。另一条路是继续追问误差有多大：把一阶近似补上二阶项、三阶项，便得到泰勒公式；而比较函数在两点上的值与其中某点导数的关系，则得到拉格朗日中值定理
+\[
+  f(b)-f(a)=f'(\xi)(b-a),\qquad a<\xi<b .
+\]
+微分正是这些理论共同的出发点。
+
+从集合与映射开始，经极限与连续，到导数与微分，一条线索贯穿始终：把复杂的东西拆成简单的部分，把弯曲的世界在足够小的尺度上拉直。而微积分的故事并没有在这里结束——接下来，第 8 章要把导数用于研究函数本身，第 9、10 章则走进积分学：先求原函数，再把无穷多个“无限小”的量累加起来。微分是这段旅程的一个重要站点，也是下半程的起点。
+
+\begin{summary}
+本章要点：
+\begin{enumerate}
+  \item 微分是函数增量的线性主部：$\Delta y=A\,\Delta x+o(\Delta x)$，$\dd y=A\,\dd x$；
+  \item 一元函数可微与可导等价，且 $\dd y=f'(x)\,\dd x$，导数是“微商”；
+  \item 几何上，$\dd y$ 是切线纵坐标的增量，$\Delta y-\dd y=o(\Delta x)$，这是“以直代曲”的精确表述；
+  \item 微分满足四则运算法则，并具有一阶微分形式不变性 $\dd y=f'(u)\,\dd u$；
+  \item 近似计算用 $f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x$，误差限由 $\delta_y\approx|f'(x)|\delta_x$ 及其相对误差公式估计；高阶微分为 $\dd^ny=f^{(n)}(x)\,\dd x^n$，但一阶形式不变性不能推广到高阶。
+\end{enumerate}
+\end{summary}
+\begin{exercises}
+  \item 用微分定义证明 $y=\dfrac1x\ (x\ne0)$ 可微，并求 $\dd y$。
+  \item 求下列函数的微分：(1) $y=\sin^2x$；(2) $y=\ln(1+x^2)$；(3) $y=x^2\ee^{-x}$。
+  \item 讨论 $f(x)=|x|$ 在 $x=0$ 处的可微性，并说明理由。
+  \item 用微分近似计算下列各值：(1) $\sqrt{1.05}$；(2) $\ln0.98$；(3) $\ee^{0.02}$；(4) $\tan44\du$。
+  \item 测得立方体的边长 $a=5\,\mathrm{cm}$，绝对误差不超过 $0.01\,\mathrm{cm}$，求其体积的绝对误差限与相对误差限。
+  \item 求下列函数的二阶微分：(1) $y=x^2\ln x$；(2) $y=\ee^{2x}$。
+  \item 证明：若 $f$ 在点 $x_0$ 处可微，则 $f$ 在 $x_0$ 处连续；并举例说明其逆不成立。
+  \item 设 $f$、$g$ 在点 $x$ 处可微，直接用微分定义证明 $\dd(fg)=f\,\dd g+g\,\dd f$。
+\end{exercises}
+\begin{answers}
+  1. $\Delta y=-\dfrac{\Delta x}{x(x+\Delta x)}=-\dfrac{\Delta x}{x^2}+o(\Delta x)$，故 $\dd y=-\dfrac{\dd x}{x^2}$。\quad
+  2. (1) $2\sin x\cos x\,\dd x$；(2) $\dfrac{2x\,\dd x}{1+x^2}$；(3) $\ee^{-x}(2x-x^2)\,\dd x$。\quad
+  3. 不可微：若可微，则 $|\Delta x|/\Delta x$ 当 $\Delta x\to0$ 时须有极限，但左、右极限分别为 $-1$ 与 $1$。\quad
+  4. (1) $1.025$；(2) $-0.02$；(3) $1.02$；(4) $1-\dfrac{\pi}{90}\approx0.9651$。\quad
+  5. $\delta_V\approx3a^2\delta_a=0.75\,\mathrm{cm}^3$，相对误差限 $\dfrac{3\delta_a}{a}=0.6\%$。\quad
+  6. (1) $(2\ln x+3)\,\dd x^2$；(2) $4\ee^{2x}\,\dd x^2$。\quad
+  7. 由 $\Delta y=A\,\Delta x+o(\Delta x)\to0$ 得连续；反例 $f(x)=|x|$ 在 $0$ 处连续但不可微。\quad
+  8. 由 $\Delta(uv)=u\,\Delta v+v\,\Delta u+\Delta u\,\Delta v$ 及 $\Delta u,\Delta v\to0$ 得 $\Delta u\,\Delta v=o(\Delta x)$，故 $\dd(uv)=u\,\dd v+v\,\dd u$。
+\end{answers}

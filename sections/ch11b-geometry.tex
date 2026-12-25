@@ -1,0 +1,407 @@
+\section{平面及其方程}\label{sec:ch11-plane}
+
+平面是空间中最简单的曲面。由立体几何，不共线的三点确定一个平面；从向量的角度看，确定平面的关键是“一点 + 垂直于平面的方向”。
+
+\begin{definition}[平面的点法式方程]\label{def:ch11-plane}
+设平面 $\Pi$ 经过点 $M_0(x_0,y_0,z_0)$，且与非零向量 $\bm n=(A,B,C)$ 垂直，称 $\bm n$ 为 $\Pi$ 的\term{法向量}。点 $M(x,y,z)$ 在 $\Pi$ 上的充分必要条件是 $\bm n\cdot\vect{M_0M}=0$，即
+\begin{equation}\label{eq:ch11-plane-pointnormal}
+A(x-x_0)+B(y-y_0)+C(z-z_0)=0.
+\end{equation}
+称式~\eqref{eq:ch11-plane-pointnormal} 为平面的\term{点法式方程}。
+\end{definition}
+
+\begin{proposition}[平面的一般式方程]\label{prop:ch11-plane-general}
+三元一次方程 $Ax+By+Cz+D=0$（$A,B,C$ 不全为零）表示一个平面，其法向量为 $\bm n=(A,B,C)$；反之，任何平面都可写成这种形式。
+\end{proposition}
+\begin{proof}
+若 $A\ne0$，取 $M_0(-D/A,0,0)$，方程即为 $A(x+D/A)+By+Cz=0$，由点法式，它表示过 $M_0$、法向量为 $(A,B,C)$ 的平面。$A=0$ 时 $B,C$ 中至少一个不为零，同理可取 $y$ 轴或 $z$ 轴上的点。反之，展开点法式即得一般式。
+\end{proof}
+
+若 $A,B,C,D$ 都不为零，令 $a=-D/A$、$b=-D/B$、$c=-D/C$，一般式可写成
+\[
+\frac xa+\frac yb+\frac zc=1,
+\]
+称为平面的\term{截距式}，$a,b,c$ 分别是平面在三条坐标轴上的截距。当 $D=0$ 时平面过原点；当 $A=0$ 时法向量与 $x$ 轴垂直，平面平行于 $x$ 轴（若同时 $D=0$ 则包含 $x$ 轴）；当 $A=B=0$ 时平面平行于 $xOy$ 面，方程为 $z=-D/C$。其余情形类似。
+
+\begin{theorem}[两平面的夹角]\label{thm:ch11-plane-angle}
+设平面 $\pi_1,\pi_2$ 的法向量分别为 $\bm n_1=(A_1,B_1,C_1)$、$\bm n_2=(A_2,B_2,C_2)$，则两平面的夹角 $\theta\in[0,\pi/2]$ 满足
+\[
+\cos\theta=\frac{\abs{\bm n_1\cdot\bm n_2}}{\abs{\bm n_1}\abs{\bm n_2}}
+=\frac{\abs{A_1A_2+B_1B_2+C_1C_2}}
+{\sqrt{A_1^2+B_1^2+C_1^2}\sqrt{A_2^2+B_2^2+C_2^2}}.
+\]
+$\pi_1\parallel\pi_2\iff\bm n_1\parallel\bm n_2$；$\pi_1\perp\pi_2\iff A_1A_2+B_1B_2+C_1C_2=0$。
+\end{theorem}
+
+\begin{theorem}[点到平面的距离]\label{thm:ch11-point-plane}
+点 $P_0(x_0,y_0,z_0)$ 到平面 $Ax+By+Cz+D=0$ 的距离为
+\[
+d=\frac{\abs{Ax_0+By_0+Cz_0+D}}{\sqrt{A^2+B^2+C^2}}.
+\]
+\end{theorem}
+\begin{proof}
+在平面上任取一点 $M(x,y,z)$，则 $d$ 是 $\vect{MP_0}$ 在法向量 $\bm n=(A,B,C)$ 上投影的绝对值。由 $Ax+By+Cz=-D$，
+\[
+d=\frac{\abs{\vect{MP_0}\cdot\bm n}}{\abs{\bm n}}
+=\frac{\abs{A(x_0-x)+B(y_0-y)+C(z_0-z)}}{\sqrt{A^2+B^2+C^2}}
+=\frac{\abs{Ax_0+By_0+Cz_0+D}}{\sqrt{A^2+B^2+C^2}}.
+\]
+\end{proof}
+
+\begin{remark}[平面束]\label{rem:ch11-pencil}
+设 $\pi_1:A_1x+B_1y+C_1z+D_1=0$ 与 $\pi_2:A_2x+B_2y+C_2z+D_2=0$ 相交于直线 $L$，则方程
+\[
+(A_1x+B_1y+C_1z+D_1)+\lambda(A_2x+B_2y+C_2z+D_2)=0
+\]
+（$\lambda$ 为实数）表示过 $L$ 的平面（不含 $\pi_2$）；$\lambda$ 取遍实数时得到过 $L$ 的一族平面，称为\term{平面束}。这是因为 $L$ 上任一点同时满足两方程，从而满足它们的任意线性组合；反之，过 $L$ 的任一平面都可由 $\pi_1,\pi_2$ 线性表示。若取 $\mu\pi_1+\lambda\pi_2=0$（$\mu,\lambda$ 不同时为零），则还包括 $\pi_2$。
+\end{remark}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.0,>=Stealth]
+    \fill[accentlight] (-2.0,-0.5) -- (1.7,-0.9) -- (3.1,0.5) -- (-0.6,1.0) -- cycle;
+    \draw[accent!35] (-2.0,-0.5) -- (1.7,-0.9) -- (3.1,0.5) -- (-0.6,1.0) -- cycle;
+    \coordinate (M0) at (-0.5,0.12);
+    \coordinate (Q) at (1.4,0.35);
+    \coordinate (P) at (1.85,1.17);
+    \draw[->,very thick,accent] (M0) -- (0.15,1.30) node[left] {$\bm n$};
+    \draw[densely dashed,pitFrame] (P) -- (Q);
+    \fill[accentdark] (M0) circle (1.5pt);
+    \fill[accentdark] (P) circle (1.5pt);
+    \fill[pitFrame] (Q) circle (1.5pt);
+    \node[left,font=\scriptsize] at (M0) {$M_0$};
+    \node[above,font=\scriptsize] at (P) {$P$};
+    \node[below,font=\scriptsize] at (Q) {$Q$};
+    \node[right,font=\scriptsize,pitFrame] at (1.62,0.78) {$d$};
+    \node[font=\footnotesize,accent] at (2.45,0.28) {$\Pi$};
+  \end{tikzpicture}
+  \caption{平面由点 $M_0$ 与法向量 $\bm n$ 确定；点 $P$ 到平面的距离 $d$ 是 $\vect{M_0P}$ 在 $\bm n$ 方向上投影的绝对值}
+  \label{fig:ch11-plane}
+\end{figure}
+
+\begin{example}[过三点的平面]\label{ex:ch11-plane3pts}
+求过三点 $A(2,-1,1)$、$B(3,2,0)$、$C(0,1,-2)$ 的平面方程。
+\end{example}
+\begin{solution}
+$\vect{AB}=(1,3,-1)$，$\vect{AC}=(-2,2,-3)$，取法向量
+\[
+\bm n=\vect{AB}\times\vect{AC}
+=\begin{vmatrix}
+\bm i&\bm j&\bm k\\
+1&3&-1\\
+-2&2&-3
+\end{vmatrix}
+=(-7,5,8).
+\]
+由点法式，所求平面为
+\[
+-7(x-2)+5(y+1)+8(z-1)=0,
+\]
+即 $7x-5y-8z-11=0$。代入 $A,B,C$ 的坐标均满足方程，故结果正确。
+\end{solution}
+
+\section{空间直线及其方程}\label{sec:ch11-line}
+
+直线可以由一点与一个方向向量确定，也可以看作两张不平行的平面的交线。前者便于写出对称式与参数式，后者便于联立求解。
+
+\begin{definition}[空间直线的方程]\label{def:ch11-line}
+两平面 $\pi_1:A_1x+B_1y+C_1z+D_1=0$ 与 $\pi_2:A_2x+B_2y+C_2z+D_2=0$（法向量不平行）的交线 $L$ 的方程为
+\[
+\begin{cases}
+A_1x+B_1y+C_1z+D_1=0,\\
+A_2x+B_2y+C_2z+D_2=0,
+\end{cases}
+\]
+称为直线的一般式方程，其方向向量可取 $\bm s=\bm n_1\times\bm n_2$。
+
+若 $L$ 经过点 $M_0(x_0,y_0,z_0)$，且与方向向量 $\bm s=(m,n,p)\ne\bm 0$ 平行，则 $L$ 上点 $M(x,y,z)$ 满足 $\vect{M_0M}=t\bm s$，消去参数 $t$ 得
+\[
+\frac{x-x_0}{m}=\frac{y-y_0}{n}=\frac{z-z_0}{p},
+\]
+称为直线的\term{对称式}（\term{点向式}）方程；令比值为 $t$ 得参数式
+\[
+x=x_0+mt,\qquad y=y_0+nt,\qquad z=z_0+pt\qquad(t\in\R).
+\]
+当 $m,n,p$ 中某个为零时，对称式应理解为相应的分子为零，例如 $m=0$ 时写成 $x=x_0$ 且 $\dfrac{y-y_0}{n}=\dfrac{z-z_0}{p}$。
+\end{definition}
+
+过两点 $P_1(x_1,y_1,z_1)$、$P_2(x_2,y_2,z_2)$ 的直线，可取 $P_1$ 为已知点、$\bm s=\vect{P_1P_2}$ 为方向向量，直接写出对称式。
+
+\begin{theorem}[两直线的夹角]\label{thm:ch11-line-angle}
+设两直线 $L_1,L_2$ 的方向向量分别为 $\bm s_1,\bm s_2$，则它们的夹角 $\theta\in[0,\pi/2]$ 满足
+\[
+\cos\theta=\frac{\abs{\bm s_1\cdot\bm s_2}}{\abs{\bm s_1}\abs{\bm s_2}}.
+\]
+$L_1\parallel L_2\iff\bm s_1\parallel\bm s_2$；$L_1\perp L_2\iff\bm s_1\cdot\bm s_2=0$。
+\end{theorem}
+
+\begin{theorem}[直线与平面的夹角]\label{thm:ch11-line-plane}
+设直线 $L$ 的方向向量为 $\bm s$，平面 $\pi$ 的法向量为 $\bm n$，则直线与平面的夹角 $\varphi\in[0,\pi/2]$ 满足
+\[
+\sin\varphi=\frac{\abs{\bm s\cdot\bm n}}{\abs{\bm s}\abs{\bm n}}.
+\]
+$L\parallel\pi$（或 $L$ 在 $\pi$ 内）$\iff\bm s\cdot\bm n=0$；$L\perp\pi\iff\bm s\parallel\bm n$。
+\end{theorem}
+
+公式的由来：$\varphi$ 是直线与它在平面上投影的夹角，与 $\bm s,\bm n$ 的夹角互余，故 $\sin\varphi=\abs{\cos\langle\bm s,\bm n\rangle}$。求直线与平面的交点，通常把直线的参数式代入平面方程解出 $t$：若 $\bm s\cdot\bm n\ne0$，则有唯一交点；若 $\bm s\cdot\bm n=0$，再取直线上一点代入平面方程，满足则直线在平面内，不满足则平行。
+
+\begin{pitfall}[线面角用正弦]\label{pit:ch11-line-plane}
+两直线夹角、两平面夹角的公式都是余弦（取绝对值）；直线与平面的夹角等于直线与法向量夹角的余角，因此公式用正弦：$\sin\varphi=\abs{\bm s\cdot\bm n}/(\abs{\bm s}\abs{\bm n})$。做题时先看清是“线线、面面”还是“线面”，不要套错公式。另外，$\bm s\cdot\bm n=0$ 只说明直线平行于平面或在其内，需再代入一点区分；$\bm s\parallel\bm n$ 才是直线垂直于平面。
+\end{pitfall}
+
+\begin{theorem}[点到直线的距离]\label{thm:ch11-point-line}
+设直线 $L$ 过点 $M_0$、方向向量为 $\bm s$，则点 $P$ 到 $L$ 的距离为
+\[
+d=\frac{\abs{\vect{M_0P}\times\bm s}}{\abs{\bm s}}.
+\]
+\end{theorem}
+\begin{proof}
+以 $\vect{M_0P}$ 与 $\bm s$ 为邻边作平行四边形，其面积为 $\abs{\vect{M_0P}\times\bm s}$。若以 $L$ 为底边、$\bm s$ 为另一边，则底边上的高恰为点 $P$ 到 $L$ 的距离 $d$，面积也等于 $\abs{\bm s}d$，故 $d=\abs{\vect{M_0P}\times\bm s}/\abs{\bm s}$。
+\end{proof}
+
+若 $L_1,L_2$ 异面，方向向量为 $\bm s_1,\bm s_2$，$M_1\in L_1$、$M_2\in L_2$，则公垂线的方向为 $\bm s_1\times\bm s_2$，两直线的距离为
+\[
+d=\frac{\abs{\vect{M_1M_2}\cdot(\bm s_1\times\bm s_2)}}{\abs{\bm s_1\times\bm s_2}}.
+\]
+求直线 $L$ 在平面 $\pi$ 上的投影直线时，过 $L$ 作垂直于 $\pi$ 的平面 $\pi'$，其法向量可取 $\bm s\times\bm n$（$\bm s$ 为 $L$ 的方向向量，$\bm n$ 为 $\pi$ 的法向量），则 $\pi$ 与 $\pi'$ 的交线就是投影直线。
+
+\begin{example}[直线的方程、交点与夹角]\label{ex:ch11-line-plane}
+已知 $A(1,-1,2)$、$B(2,1,1)$。（1）求过 $A,B$ 的直线 $L$ 的对称式与参数式方程；（2）求 $L$ 与平面 $\pi:x+y+z=3$ 的交点及夹角。
+\end{example}
+\begin{solution}
+（1）$\bm s=\vect{AB}=(1,2,-1)$，故
+\[
+L:\ \frac{x-1}{1}=\frac{y+1}{2}=\frac{z-2}{-1},
+\qquad
+\begin{cases}
+x=1+t,\\ y=-1+2t,\\ z=2-t.
+\end{cases}
+\]
+（2）把参数式代入平面方程：
+\[
+(1+t)+(-1+2t)+(2-t)=2+2t=3\implies t=\frac12,
+\]
+交点为 $\left(\frac32,0,\frac32\right)$。又 $\bm n=(1,1,1)$，
+\[
+\sin\varphi=\frac{\abs{\bm s\cdot\bm n}}{\abs{\bm s}\abs{\bm n}}
+=\frac{\abs{1+2-1}}{\sqrt6\cdot\sqrt3}=\frac{\sqrt2}{3},
+\]
+故 $\varphi=\arcsin\dfrac{\sqrt2}{3}$。
+\end{solution}
+
+\section{曲面与空间曲线}\label{sec:ch11-surface}
+
+平面与直线是最简单的图形。一般曲面可用方程 $F(x,y,z)=0$ 或 $z=f(x,y)$ 表示；空间曲线可以看作两张曲面的交线，也可以用参数方程表示。本节介绍柱面、旋转曲面、几类标准二次曲面，以及空间曲线在坐标面上的投影。
+
+若点 $P(x,y,z)$ 在曲面 $\Sigma$ 上当且仅当其坐标满足 $F(x,y,z)=0$，则称 $F(x,y,z)=0$ 为 $\Sigma$ 的\term{一般方程}；若能解出 $z=f(x,y)$，则称 $z=f(x,y)$ 为\term{显式方程}。
+
+\begin{definition}[柱面]\label{def:ch11-cylinder}
+平行于定直线并沿定曲线 $C$ 移动的直线 $L$ 所形成的曲面称为\term{柱面}，定曲线 $C$ 称为\term{准线}，动直线 $L$ 称为\term{母线}。例如 $x^2+y^2=R^2$ 是母线平行于 $z$ 轴的圆柱面，$y^2=2x$ 是母线平行于 $z$ 轴的抛物柱面，$x^2-y^2=1$ 是母线平行于 $z$ 轴的双曲柱面。
+\end{definition}
+
+一般地，柱面方程中缺少哪个变量，母线就平行于哪个坐标轴。例如 $z^2=2x$ 中缺少 $y$，它是母线平行于 $y$ 轴的抛物柱面。
+
+\begin{definition}[旋转曲面]\label{def:ch11-revolution}
+平面曲线 $C$ 绕同一平面内的一条定直线 $L$ 旋转一周所形成的曲面称为\term{旋转曲面}，$C$ 称为\term{母线}，$L$ 称为\term{旋转轴}。
+\end{definition}
+
+\begin{theorem}[旋转曲面的方程]\label{thm:ch11-revolution}
+设母线 $C$ 在 $yOz$ 平面内，方程为 $f(y,z)=0$。则 $C$ 绕 $z$ 轴旋转所得曲面的方程为
+\[
+f\bigl(\pm\sqrt{x^2+y^2},\,z\bigr)=0;
+\]
+绕 $y$ 轴旋转所得曲面的方程为
+\[
+f\bigl(y,\,\pm\sqrt{x^2+z^2}\bigr)=0.
+\]
+这里“$\pm$”表示两个方程中至少一个成立，即 $f(\sqrt{\cdots},z)=0$ 或 $f(-\sqrt{\cdots},z)=0$；当母线方程关于被替换的变量为偶函数时，两个符号给出同一方程。
+\end{theorem}
+\begin{proof}
+以绕 $z$ 轴为例。设 $(0,y_0,z_0)$ 是母线上一点，则 $f(y_0,z_0)=0$。该点绕 $z$ 轴旋转的轨迹是圆 $x^2+y^2=y_0^2$、$z=z_0$，即 $y_0=\pm\sqrt{x^2+y^2}$。因此旋转面上的点满足 $f(\pm\sqrt{x^2+y^2},z)=0$；反之，满足此式的点 $(x,y,z)$，取 $y_0=\pm\sqrt{x^2+y^2}$ 便知它由母线上的点 $(0,y_0,z)$ 旋转得到。绕 $y$ 轴的情形同理。
+\end{proof}
+
+\begin{example}[旋转曲面]\label{ex:ch11-revolution}
+（1）将 $yOz$ 面上的椭圆 $4y^2+9z^2=36$ 绕 $z$ 轴旋转一周，求曲面方程并指出曲面类型；\\
+（2）将 $yOz$ 面上的抛物线 $z=y^2$ 绕 $z$ 轴旋转一周，求曲面方程。
+\end{example}
+\begin{solution}
+（1）把 $y^2$ 换成 $x^2+y^2$，得 $4(x^2+y^2)+9z^2=36$，即
+\[
+\frac{x^2}{9}+\frac{y^2}{9}+\frac{z^2}{4}=1,
+\]
+这是旋转椭球面。
+
+（2）把 $y^2$ 换成 $x^2+y^2$，得 $z=x^2+y^2$，这是旋转抛物面。
+\end{solution}
+
+由 $x,y,z$ 的二次方程所表示的曲面称为\term{二次曲面}。常用\term{截痕法}识别：用平行于坐标面的平面去截曲面，观察截线的形状。表~\ref{tab:ch11-quadric} 列出了几种标准二次曲面，其中 $a,b,c>0$；$a=b=c$ 时椭球面为球面，椭圆锥面为圆锥面。
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    名称 & 标准方程（$a,b,c>0$）\\
+    \midrule
+    椭球面 & $\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1$\\
+    椭圆抛物面 & $z=\frac{x^2}{a^2}+\frac{y^2}{b^2}$\\
+    双曲抛物面（马鞍面） & $z=\frac{x^2}{a^2}-\frac{y^2}{b^2}$\\
+    单叶双曲面 & $\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1$\\
+    双叶双曲面 & $\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=-1$\\
+    椭圆锥面 & $\frac{x^2}{a^2}+\frac{y^2}{b^2}=\frac{z^2}{c^2}$\\
+    \bottomrule
+  \end{tabularx}
+  \caption{几种标准二次曲面}
+  \label{tab:ch11-quadric}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.85,>=Stealth]
+    % (a) 圆柱面
+    \begin{scope}
+      \draw[thick,accent] (-1,1.3) -- (-1,-1.3);
+      \draw[thick,accent] (1,1.3) -- (1,-1.3);
+      \draw[thick,accent] (0,1.3) ellipse (1 and 0.33);
+      \draw[thick,accent] (-1,-1.3) arc (180:360:1 and 0.33);
+      \draw[densely dashed,accent!55] (1,-1.3) arc (0:180:1 and 0.33);
+      \draw[densely dashed,accent!55] (0,-1.8) -- (0,1.85);
+      \node[above,font=\scriptsize] at (0,1.85) {$z$};
+      \node[below,font=\footnotesize] at (0,-2.05) {(a) 圆柱面};
+    \end{scope}
+    % (b) 圆锥面
+    \begin{scope}[xshift=4.1cm]
+      \coordinate (V) at (0,-1.3);
+      \draw[thick,accent] (-1,1.3) -- (V) -- (1,1.3);
+      \draw[thick,accent] (0,1.3) ellipse (1 and 0.33);
+      \draw[densely dashed,accent!55] (0,-1.8) -- (0,1.85);
+      \node[above,font=\scriptsize] at (0,1.85) {$z$};
+      \node[below,font=\footnotesize] at (0,-2.05) {(b) 圆锥面};
+    \end{scope}
+    % (c) 旋转抛物面
+    \begin{scope}[xshift=8.2cm]
+      \draw[thick,accent] (0,1.3) ellipse (1 and 0.33);
+      \draw[thick,accent] (-1,1.3) .. controls (-0.9,0.55) and (-0.55,-0.65) .. (0,-1.15);
+      \draw[thick,accent] (1,1.3) .. controls (0.9,0.55) and (0.55,-0.65) .. (0,-1.15);
+      \draw[densely dashed,accent!55] (0,-1.6) -- (0,1.85);
+      \node[above,font=\scriptsize] at (0,1.85) {$z$};
+      \node[below,font=\footnotesize] at (0,-2.05) {(c) 旋转抛物面};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{常见曲面：(a) 圆柱面 $x^2+y^2=R^2$；(b) 圆锥面 $x^2+y^2=z^2$；(c) 旋转抛物面 $z=x^2+y^2$}
+  \label{fig:ch11-surface}
+\end{figure}
+
+\begin{example}[识别二次曲面]\label{ex:ch11-identify}
+指出下列方程表示的曲面类型：
+（1）$4x^2+y^2+4z^2=4$；（2）$z=2x^2+y^2$；（3）$x^2-y^2=4z$；（4）$x^2+y^2-z^2=1$。
+\end{example}
+\begin{solution}
+（1）化为 $x^2+\dfrac{y^2}{4}+z^2=1$，是椭球面。
+
+（2）是椭圆抛物面，开口朝 $z$ 轴正向，顶点在原点。
+
+（3）化为 $z=\dfrac{x^2}{4}-\dfrac{y^2}{4}$，是双曲抛物面（马鞍面）。
+
+（4）是单叶双曲面，对称轴为 $z$ 轴。
+\end{solution}
+
+空间曲线 $\Gamma$ 可看作两张曲面的交线
+\[
+\Gamma:\ 
+\begin{cases}
+F(x,y,z)=0,\\
+G(x,y,z)=0,
+\end{cases}
+\]
+称为曲线的一般方程。若曲线上点的坐标可表示为参数 $t$ 的函数
+\[
+x=x(t),\qquad y=y(t),\qquad z=z(t)\qquad(t\in[\alpha,\beta]),
+\]
+则称为曲线的参数方程。例如 $x=a\cos t$、$y=a\sin t$、$z=bt$（$a,b>0$）是圆柱螺旋线，它位于圆柱面 $x^2+y^2=a^2$ 上。
+
+设 $\Gamma$ 的一般方程为 $\begin{cases}F(x,y,z)=0,\\G(x,y,z)=0.\end{cases}$ 从两方程中消去 $z$，得 $H(x,y)=0$，称它为 $\Gamma$ 关于 $xOy$ 面的\term{投影柱面}；它与 $xOy$ 面的交线
+\[
+\begin{cases}
+H(x,y)=0,\\
+z=0
+\end{cases}
+\]
+称为 $\Gamma$ 在 $xOy$ 面上的\term{投影曲线}。类似地，消去 $x$ 或 $y$ 可得在 $yOz$ 面或 $zOx$ 面上的投影曲线。求投影时按“消元、联立、查范围”三步进行：消去要投掉的变量得投影柱面，再与相应坐标面联立，最后结合原方程中变量的取值范围检查，防止消元增根。
+
+\begin{example}[空间曲线的投影]\label{ex:ch11-projection}
+求曲线 $\Gamma:\begin{cases}x^2+y^2+z^2=1,\\x+y+z=0\end{cases}$ 在 $xOy$ 面上的投影曲线方程，并说明它是什么曲线。
+\end{example}
+\begin{solution}
+由第二式得 $z=-(x+y)$，代入第一式：
+\[
+x^2+y^2+(x+y)^2=1,
+\]
+即 $2x^2+2xy+2y^2=1$。故投影曲线为
+\[
+\begin{cases}
+2x^2+2xy+2y^2=1,\\
+z=0.
+\end{cases}
+\]
+这是 $xOy$ 面上的椭圆（二次型的判别式 $2^2-4\cdot2\cdot2=-12<0$）。原曲线是球面被过球心的平面截得的圆，投影后成为椭圆。
+\end{solution}
+
+\begin{summary}
+本章的主线是“用坐标表示向量，用向量表示图形”。三种向量运算汇总如下。
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+运算 & 坐标公式与几何意义\\
+\midrule
+数量积 & $\bm a\cdot\bm b=a_xb_x+a_yb_y+a_zb_z$；用于夹角、投影、垂直判定\\
+向量积 & $\bm a\times\bm b$ 由行列式给出；模为平行四边形面积；用于法向量、面积、平行判定\\
+混合积 & $(\bm a,\bm b,\bm c)$ 为三阶行列式；绝对值为平行六面体体积；用于共面判定\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\begin{enumerate}
+  \item 坐标与线性运算：两点距离 $\abs{P_1P_2}=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$，球面 $(x-x_0)^2+(y-y_0)^2+(z-z_0)^2=R^2$，方向余弦满足 $\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1$；$\bm b\parallel\bm a\iff\bm b=\lambda\bm a$（$\bm a\ne\bm 0$）；$\bm a,\bm b$ 不共线时，$\bm c$ 与它们共面 $\iff\bm c=\lambda\bm a+\mu\bm b$；中点与定比分点公式见 11.2 节。
+  \item 数量积与向量积：非零向量满足 $\bm a\cdot\bm b=0\iff\bm a\perp\bm b$、$\bm a\times\bm b=\bm 0\iff\bm a\parallel\bm b$；$\operatorname{Prj}_{\bm b}\bm a=\bm a\cdot\bm b/\abs{\bm b}$；混合积为零判共面，四面体体积为 $\frac16\abs{(\bm a,\bm b,\bm c)}$。
+  \item 平面：点法式、一般式、截距式；两平面夹角 $\cos\theta=\abs{\bm n_1\cdot\bm n_2}/(\abs{\bm n_1}\abs{\bm n_2})$；点到平面距离 $d=\abs{Ax_0+By_0+Cz_0+D}/\sqrt{A^2+B^2+C^2}$；平面束 $\pi_1+\lambda\pi_2=0$。
+  \item 直线：一般式、对称式、参数式；两直线夹角用方向向量余弦；线面角 $\sin\varphi=\abs{\bm s\cdot\bm n}/(\abs{\bm s}\abs{\bm n})$；点到直线距离 $d=\abs{\vect{M_0P}\times\bm s}/\abs{\bm s}$；异面直线距离 $d=\abs{\vect{M_1M_2}\cdot(\bm s_1\times\bm s_2)}/\abs{\bm s_1\times\bm s_2}$。
+  \item 曲面：柱面方程缺哪个变量，母线就平行于哪个坐标轴；$yOz$ 面上母线 $f(y,z)=0$ 绕 $z$ 轴旋转得 $f(\pm\sqrt{x^2+y^2},z)=0$，绕 $y$ 轴旋转得 $f(y,\pm\sqrt{x^2+z^2})=0$；二次曲面用截痕法识别（表~\ref{tab:ch11-quadric}）；投影曲线消去 $z$ 得 $H(x,y)=0$，再与 $z=0$ 联立。
+  \item 易错点：线面角公式用正弦；投影消元可能增根，须结合变量范围检查；混合积换序变号，求体积取绝对值；旋转曲面中“$\pm$”表示两种符号之一。
+\end{enumerate}
+\end{summary}
+
+\begin{exercises}
+  \item 已知 $A(2,1,0)$、$B(1,3,-2)$，求 $\abs{AB}$ 及 $\vect{AB}$ 的方向余弦。
+  \item 已知 $\bm a=(2,1,-1)$、$\bm b=(1,-2,3)$，求 $2\bm a-\bm b$、$\abs{\bm a+2\bm b}$ 及与 $\bm a$ 同向的单位向量。
+  \item 已知 $\bm a=(2,-1,2)$、$\bm b=(1,2,2)$，求 $\bm a\cdot\bm b$、夹角余弦、$\bm a$ 在 $\bm b$ 上的投影及投影向量。
+  \item 已知 $\bm a=(1,-2,3)$、$\bm b=(2,m,1)$：（1）若 $\bm a\perp\bm b$，求 $m$；（2）是否存在 $m$ 使 $\bm a\parallel\bm b$？
+  \item 已知 $\bm a=(2,-1,1)$、$\bm b=(1,2,-1)$，求 $\bm a\times\bm b$、以 $\bm a,\bm b$ 为邻边的平行四边形与三角形的面积，以及与 $\bm a,\bm b$ 都垂直的单位向量。
+  \item 已知四点 $A(0,0,0)$、$B(1,1,0)$、$C(1,0,1)$、$D(0,1,1)$，求四面体 $ABCD$ 的体积，并判断四点是否共面。
+  \item 判断 $\bm a=(1,2,-1)$、$\bm b=(2,1,1)$、$\bm c=(1,1,0)$ 是否共面；若共面，将 $\bm c$ 用 $\bm a,\bm b$ 线性表示。
+  \item 求过三点 $A(1,2,-1)$、$B(2,0,1)$、$C(0,1,3)$ 的平面方程。
+  \item 求点 $P(3,-1,2)$ 到平面 $2x-y+2z-6=0$ 的距离；求平面 $x+y=1$ 与 $x+z=1$ 的夹角。
+  \item 求过 $A(1,2,-1)$、$B(2,4,1)$ 的直线方程，并求该直线与平面 $2x-y+2z=6$ 的交点及夹角。
+  \item 求点 $P(2,3,1)$ 到直线 $\dfrac{x-1}{1}=\dfrac{y-1}{2}=\dfrac{z-2}{2}$ 的距离及垂足。
+  \item 将 $yOz$ 面上的双曲线 $y^2-z^2=1$ 绕 $z$ 轴旋转一周，求旋转曲面方程并指出曲面类型。
+  \item 求曲线 $\Gamma:\begin{cases}x^2+y^2+z^2=4,\\x+z=1\end{cases}$ 在 $xOy$ 面上的投影曲线方程，并指出投影曲线的类型。
+  \item 指出下列方程表示的曲面类型：
+  （1）$9x^2+4y^2+z^2=36$；（2）$z=4x^2+y^2$；（3）$z=x^2-y^2$；（4）$x^2+y^2-z^2=-1$；（5）$4x^2+4y^2-z^2=0$。
+\end{exercises}
+
+\begin{answers}
+  1. $\vect{AB}=(-1,2,-2)$，$\abs{AB}=3$，方向余弦为 $\left(-\frac13,\frac23,-\frac23\right)$。\quad
+  2. $2\bm a-\bm b=(3,4,-5)$；$\bm a+2\bm b=(4,-3,5)$，$\abs{\bm a+2\bm b}=5\sqrt2$；单位向量为 $\frac{1}{\sqrt6}(2,1,-1)$。\quad
+  3. $\bm a\cdot\bm b=4$，$\cos\theta=\frac49$，$\operatorname{Prj}_{\bm b}\bm a=\frac43$，投影向量为 $\left(\frac49,\frac89,\frac89\right)$。\quad
+  4. （1）$\bm a\cdot\bm b=5-2m=0$，故 $m=\frac52$；（2）不存在。若 $\bm b=\lambda\bm a$，则 $\lambda=2$、$m=-4$、$1=6$，矛盾。\quad
+  5. $\bm a\times\bm b=(-1,3,5)$；平行四边形面积 $\sqrt{35}$，三角形面积 $\frac{\sqrt{35}}2$；垂直单位向量为 $\pm\frac{1}{\sqrt{35}}(-1,3,5)$。\quad
+  6. $\vect{AB}=(1,1,0)$，$\vect{AC}=(1,0,1)$，$\vect{AD}=(0,1,1)$，$(\vect{AB},\vect{AC},\vect{AD})=-2$，四面体体积为 $\frac13$；混合积非零，四点不共面。\quad
+  7. $(\bm a,\bm b,\bm c)=0$，三向量共面，且 $\bm c=\frac13(\bm a+\bm b)$。\quad
+  8. 法向量取 $\vect{AB}\times\vect{AC}=(-6,-6,-3)\parallel(2,2,1)$，平面为 $2x+2y+z-5=0$。\quad
+  9. $d=\frac{\abs{6+1+4-6}}{3}=\frac53$；两平面法向量为 $(1,1,0)$ 与 $(1,0,1)$，$\cos\theta=\frac12$，故夹角为 $\frac{\pi}{3}$。\quad
+  10. $\bm s=(1,2,2)$，直线为 $\frac{x-1}{1}=\frac{y-2}{2}=\frac{z+1}{2}$；代入平面得 $t=2$，交点为 $(3,6,3)$；$\sin\varphi=\frac{\abs{(1,2,2)\cdot(2,-1,2)}}{3\cdot3}=\frac49$，$\varphi=\arcsin\frac49$。\quad
+  11. 取 $M_0(1,1,2)$、$\bm s=(1,2,2)$，$\vect{M_0P}=(1,2,-1)$，$\vect{M_0P}\times\bm s=(6,-3,0)$，故 $d=\frac{3\sqrt5}{3}=\sqrt5$；垂足 $Q=M_0+\frac{\vect{M_0P}\cdot\bm s}{9}\bm s=(1,1,2)+\frac13(1,2,2)=\left(\frac43,\frac53,\frac83\right)$。\quad
+  12. 把 $y^2$ 换成 $x^2+y^2$，得 $x^2+y^2-z^2=1$，是单叶双曲面。\quad
+  13. 由 $z=1-x$ 代入球面方程得 $x^2+y^2+(1-x)^2=4$，即 $2x^2-2x+y^2-3=0$（配方为 $2\left(x-\frac12\right)^2+y^2=\frac72$）；投影曲线为 $\begin{cases}2x^2-2x+y^2-3=0,\\z=0,\end{cases}$ 是椭圆。\quad
+  14. （1）椭球面；（2）椭圆抛物面；（3）双曲抛物面；（4）双叶双曲面；（5）椭圆锥面（$z=\pm2\sqrt{x^2+y^2}$）。
+\end{answers}

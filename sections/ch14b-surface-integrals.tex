@@ -1,0 +1,481 @@
+\section{第一类曲面积分（对面积）}\label{sec:ch14-surface1}
+
+曲线积分在一维曲线弧上累积；当累积发生在一张曲面上，就得到曲面积分。与曲线积分类似，曲面积分也分两类：第一类对面积累积标量，与曲面的侧无关；第二类对坐标累积向量，与曲面的侧有关。本节先讨论第一类。
+
+\subsection{引例与定义}
+
+设 $\Sigma$ 是一张光滑曲面薄片，面密度 $\mu(x,y,z)$ 连续，求其质量。把 $\Sigma$ 分成 $n$ 小块，第 $i$ 块的面积记为 $\Delta S_i$，在其上任取一点 $(\xi_i,\eta_i,\zeta_i)$。当小块很小时，其质量近似为 $\mu(\xi_i,\eta_i,\zeta_i)\Delta S_i$；求和并令 $\lambda$（各小块直径的最大值）趋于零，极限就是薄片的质量。把 $\mu$ 换成一般的 $f$，便得下面的定义。
+
+\begin{definition}[第一类曲面积分]\label{def:ch14-surface1}
+设 $\Sigma$ 为空间光滑曲面（或分片光滑曲面），$f(x,y,z)$ 在 $\Sigma$ 上有界。把 $\Sigma$ 任意分成 $n$ 小块，第 $i$ 块面积记为 $\Delta S_i$，在其上任取一点 $(\xi_i,\eta_i,\zeta_i)$，作和
+\[
+  \sum_{i=1}^{n}f(\xi_i,\eta_i,\zeta_i)\,\Delta S_i .
+\]
+记 $\lambda$ 为各小块直径的最大值。若当 $\lambda\to0$ 时此和式的极限存在，且与分法、取点无关，则称此极限为 $f$ 沿 $\Sigma$ 的\term{第一类曲面积分}（或\term{对面积的曲面积分}），记作
+\[
+  \iint_\Sigma f(x,y,z)\,\dd S .
+\]
+\end{definition}
+
+当 $f$ 连续时，第一类曲面积分存在；以下总假定 $f$ 连续。$\dd S$ 是面积微元，恒为正。取 $f\equiv1$ 得 $\iint_\Sigma\dd S=S(\Sigma)$，即曲面面积，这与第 13 章用二重积分求曲面面积一致。第一类曲面积分与曲面的侧无关，并具有线性、可加性等性质；当 $f$ 连续且 $\Sigma$ 连通时，还存在 $(\xi,\eta,\zeta)\in\Sigma$ 使 $\iint_\Sigma f\,\dd S=f(\xi,\eta,\zeta)S(\Sigma)$。
+
+\subsection{计算与应用}
+
+\begin{theorem}[投影法]\label{thm:ch14-surface1-calc}
+设 $\Sigma$ 由 $z=z(x,y)$ 给出，$(x,y)\in D_{xy}$，$z$ 在 $D_{xy}$ 上有连续一阶偏导数；$f$ 在 $\Sigma$ 上连续。则
+\begin{equation}\label{eq:ch14-surface1-calc}
+  \iint_\Sigma f(x,y,z)\,\dd S=\iint_{D_{xy}}f\bigl(x,y,z(x,y)\bigr)\sqrt{1+z_x^2+z_y^2}\,\dd x\dd y .
+\end{equation}
+\end{theorem}
+
+式~\eqref{eq:ch14-surface1-calc} 来自面积微元 $\dd S=\sqrt{1+z_x^2+z_y^2}\,\dd x\dd y$，这正是第 13 章的曲面面积公式。使用投影法时要注意：投影必须是一一对应的；若曲面不能单值地表示为 $z=z(x,y)$（如球面），就分成上下两片分别计算；若曲面由 $x=x(y,z)$ 或 $y=y(x,z)$ 给出，则分别投影到 $yz$ 平面或 $zx$ 平面，$\dd S$ 相应换成 $\sqrt{1+x_y^2+x_z^2}\,\dd y\dd z$ 或 $\sqrt{1+y_x^2+y_z^2}\,\dd x\dd z$。
+
+\begin{example}[上半球面上的对面积积分]\label{ex:ch14-surf-z}
+计算 $\displaystyle\iint_\Sigma z\,\dd S$，其中 $\Sigma$ 为上半球面 $z=\sqrt{a^2-x^2-y^2}$。
+\end{example}
+\begin{solution}
+$z_x=-x/z$，$z_y=-y/z$，故 $\dd S=\dfrac{a}{z}\,\dd x\dd y$。投影区域 $D:x^2+y^2\le a^2$，于是
+\[
+  \iint_\Sigma z\,\dd S=\iint_D z\cdot\frac{a}{z}\,\dd x\dd y
+  =a\iint_D\dd x\dd y=\pi a^3 .
+\]
+\end{solution}
+
+\begin{example}[均匀半球面的质心]\label{ex:ch14-surf-hemi}
+设 $\Sigma$ 为上半球面 $z=\sqrt{a^2-x^2-y^2}$，面密度为常数 $\rho$。求其质量与质心。
+\end{example}
+\begin{solution}
+$\Sigma$ 的面积为 $2\pi a^2$，故 $M=2\pi a^2\rho$。由对称性 $\bar x=\bar y=0$。由例~\ref{ex:ch14-surf-z}，$\iint_\Sigma z\,\dd S=\pi a^3$，故
+\[
+  \bar z=\frac1M\iint_\Sigma z\rho\,\dd S=\frac{\rho\cdot\pi a^3}{2\pi a^2\rho}=\frac a2 .
+\]
+故质心为 $\bigl(0,0,\frac a2\bigr)$。
+\end{solution}
+
+\section{第二类曲面积分（对坐标）}\label{sec:ch14-surface2}
+
+第一类曲面积分对面积累积标量，不考虑曲面的侧；而流量、电通量等量需要指定流体穿过曲面的方向，因而与曲面的侧有关。这就是第二类曲面积分。
+
+\subsection{引例与定义}
+
+设流体以速度 $\bm v=(P,Q,R)$ 流动，$\Sigma$ 是一张有向曲面。在 $\Sigma$ 上取面积微元 $\dd S$，其单位法向量为 $\bm n=(\cos\alpha,\cos\beta,\cos\gamma)$。单位时间内穿过 $\dd S$ 的流体体积为
+\[
+  \dd\Phi=\bm v\cdot\bm n\,\dd S
+  =P\cos\alpha\,\dd S+Q\cos\beta\,\dd S+R\cos\gamma\,\dd S .
+\]
+记 $\dd y\dd z=\cos\alpha\,\dd S$、$\dd z\dd x=\cos\beta\,\dd S$、$\dd x\dd y=\cos\gamma\,\dd S$，它们分别是有向面积微元在 $yz$、$zx$、$xy$ 坐标面上的投影，可正可负。把流量微元在 $\Sigma$ 上累积，就得到下面的积分。
+
+\begin{definition}[第二类曲面积分]\label{def:ch14-surface2}
+设 $\Sigma$ 为有向光滑曲面，$P,Q,R$ 在 $\Sigma$ 上连续，$\bm n=(\cos\alpha,\cos\beta,\cos\gamma)$ 为所选侧的单位法向量。把 $\Sigma$ 分成 $n$ 小块，第 $i$ 块面积为 $\Delta S_i$，在其上任取一点 $(\xi_i,\eta_i,\zeta_i)$，以该点处的法向量 $\bm n_i$ 近似整块的法向，作和
+\[
+  \sum_{i=1}^{n}\bigl[P\cos\alpha_i+Q\cos\beta_i+R\cos\gamma_i\bigr]\Delta S_i .
+\]
+记 $\lambda$ 为各小块直径的最大值。若 $\lambda\to0$ 时极限存在且与分法、取点无关，则称此极限为 $P,Q,R$ 沿 $\Sigma$ 所取侧的\term{第二类曲面积分}（或\term{对坐标的曲面积分}），记作
+\[
+  \iint_\Sigma P\,\dd y\dd z+Q\,\dd z\dd x+R\,\dd x\dd y
+  =\iint_\Sigma(P\cos\alpha+Q\cos\beta+R\cos\gamma)\,\dd S .
+\]
+\end{definition}
+
+曲面的侧由法向量 $\bm n$ 指定，改变侧时积分变号，即 $\iint_{-\Sigma}=-\iint_\Sigma$。若 $\Sigma$ 由 $z=z(x,y)$ 给出，法向量 $z$ 分量为正的一侧称为\term{上侧}，为负的一侧称为\term{下侧}；类似地，由 $x=x(y,z)$ 或 $y=y(x,z)$ 给出时，按法向量的 $x$ 分量或 $y$ 分量的正负分别称为\term{前侧}/\term{后侧}、\term{右侧}/\term{左侧}。闭曲面取\term{外侧}时法向量指向外部，取\term{内侧}时指向内部。$\dd y\dd z,\dd z\dd x,\dd x\dd y$ 不是普通微分的乘积，而是有向投影，例如 $|\dd y\dd z|\le\dd S$。
+
+\begin{figure}[htbp]
+  \centering
+\begin{tikzpicture}[>=Stealth,scale=0.83]
+    \begin{scope}
+      \fill[accent!16] (0.4,1.2) .. controls (1.2,1.85) and (2.6,1.85) .. (3.6,1.25)
+        .. controls (2.7,0.65) and (1.2,0.65) .. cycle;
+      \draw[thick,accent] (0.4,1.2) .. controls (1.2,1.85) and (2.6,1.85) .. (3.6,1.25)
+        .. controls (2.7,0.65) and (1.2,0.65) .. cycle;
+      \fill[accentdark] (2.0,1.28) circle (1.6pt);
+      \node[below left,font=\scriptsize] at (1.98,1.22) {$M$};
+      \draw[->,very thick,pitFrame] (2.0,1.28) -- (2.6,2.35)
+        node[above right,font=\footnotesize] {$\bm n$};
+      \draw[->,thick,accent!60,dashed] (2.0,1.28) -- (1.4,0.25)
+        node[below left,font=\scriptsize] {$-\bm n$};
+      \node[accent,font=\footnotesize] at (3.65,1.2) {$\Sigma$};
+    \end{scope}
+    \begin{scope}[xshift=6.2cm]
+      \fill[accent!16] (0.4,1.2) .. controls (1.2,1.85) and (2.6,1.85) .. (3.6,1.25)
+        .. controls (2.7,0.65) and (1.2,0.65) .. cycle;
+      \draw[thick,accent] (0.4,1.2) .. controls (1.2,1.85) and (2.6,1.85) .. (3.6,1.25)
+        .. controls (2.7,0.65) and (1.2,0.65) .. cycle;
+      \foreach \x/\y in {0.95/0.35, 1.75/0.25, 2.55/0.4}
+        \draw[->,thick,exFrame] (\x,\y) -- (\x+0.35,\y+1.35);
+      \node[exFrame,font=\scriptsize] at (0.85,1.95) {$\bm v$};
+      \fill[accentdark] (2.0,1.28) circle (1.6pt);
+      \draw[->,very thick,pitFrame] (2.0,1.28) -- (2.5,2.3)
+        node[above right,font=\footnotesize] {$\bm n$};
+      \node[font=\scriptsize] at (2.15,-0.2)
+        {$\dd\Phi=\bm v\cdot\bm n\,\dd S$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{有向曲面与通量：左图法向量 $\bm n$ 指定曲面的一侧；右图流体速度 $\bm v$ 穿过面积微元 $\dd S$ 的流量为 $\bm v\cdot\bm n\,\dd S$}
+  \label{fig:ch14-surface}
+\end{figure}
+
+\begin{theorem}[投影法]\label{thm:ch14-surface2-calc}
+设 $\Sigma$ 由 $z=z(x,y)$ 给出，$(x,y)\in D_{xy}$，取上侧。则
+\begin{equation}\label{eq:ch14-surface2-calc}
+  \iint_\Sigma P\,\dd y\dd z+Q\,\dd z\dd x+R\,\dd x\dd y
+  =\iint_{D_{xy}}\bigl(-Pz_x-Qz_y+R\bigr)\,\dd x\dd y ,
+\end{equation}
+其中 $P,Q,R$ 均在 $(x,y,z(x,y))$ 处取值；若取下侧，右端变号。若 $\Sigma:x=x(y,z)$ 取前侧，则右端为 $\iint_{D_{yz}}(P-Qx_y-Rx_z)\,\dd y\dd z$；若 $\Sigma:y=y(x,z)$ 取右侧，则右端为 $\iint_{D_{xz}}(-Py_x+Q-Ry_z)\,\dd x\dd z$。
+\end{theorem}
+
+式~\eqref{eq:ch14-surface2-calc} 的由来是：上侧的单位法向量为
+\[
+  \bm n=\frac{(-z_x,-z_y,1)}{\sqrt{1+z_x^2+z_y^2}},
+\]
+故 $\dd y\dd z=-z_x\dd x\dd y$、$\dd z\dd x=-z_y\dd x\dd y$、$\dd x\dd y=+\dd x\dd y$，代入即得。计算时可记口诀：\keyword{一投二代三定号}——先投影到坐标面，再把曲面方程代入，最后看所取侧与坐标轴正向的关系定正负：上正下负、前正后负、右正左负。若曲面需要分片或投影不唯一，应分片计算后相加。
+
+\begin{pitfall}[第二类曲面积分的符号]\label{pit:ch14-surface-sign}
+第二类曲面积分的符号由所取侧决定，不能一律取正。对 $z=z(x,y)$ 的上侧，$\dd x\dd y$ 取正，$\dd y\dd z=-z_x\dd x\dd y$，$\dd z\dd x=-z_y\dd x\dd y$；下侧全部反号。若用“分面投影”分别计算三个坐标面上的积分，三块的侧要一致，不能对 $\dd y\dd z$ 取上侧而对 $\dd x\dd y$ 取下侧。闭曲面一般分成若干块分别投影，例如球面分上、下两个半球；若直接用高斯公式，则要检查闭曲面是否取外侧。
+\end{pitfall}
+
+\begin{example}[上半球面上的对坐标积分]\label{ex:ch14-flux-z}
+计算 $\displaystyle\iint_\Sigma z\,\dd x\dd y$，其中 $\Sigma:z=\sqrt{a^2-x^2-y^2}$，取上侧。
+\end{example}
+\begin{solution}
+上侧 $\dd x\dd y$ 为正，故
+\[
+  \iint_\Sigma z\,\dd x\dd y
+  =\iint_D\sqrt{a^2-x^2-y^2}\,\dd x\dd y
+  =\int_0^{2\pi}\int_0^a\sqrt{a^2-r^2}\,r\,\dd r\dd\theta
+  =\frac23\pi a^3 .
+\]
+\end{solution}
+
+\begin{example}[位置向量场的通量]\label{ex:ch14-flux-r}
+求向量场 $\bm F=(x,y,z)$ 穿过上半球面 $\Sigma:z=\sqrt{a^2-x^2-y^2}$（取上侧）的通量。
+\end{example}
+\begin{solution}
+在 $\Sigma$ 上，单位法向量 $\bm n=\dfrac{(x,y,z)}{a}$，故 $\bm F\cdot\bm n=\dfrac{x^2+y^2+z^2}{a}=a$。由两类曲面积分的联系，
+\[
+  \iint_\Sigma\bm F\cdot\bm n\,\dd S=\iint_\Sigma a\,\dd S=a\cdot2\pi a^2=2\pi a^3 .
+\]
+用 $\iint_\Sigma(x\,\dd y\dd z+y\,\dd z\dd x+z\,\dd x\dd y)$ 直接计算，结果相同。
+\end{solution}
+
+\section{高斯公式与散度}\label{sec:ch14-gauss}
+
+闭曲面的第二类曲面积分（通量）与区域内部的散度之间，有与格林公式完全类似的关系。这一公式由高斯在研究引力时得到特殊情形，奥斯特罗格拉茨基给出了一般证明，因此也称为高斯--奥斯特罗格拉茨基公式。
+
+\begin{theorem}[高斯公式]\label{thm:ch14-gauss}
+设 $\Omega$ 为空间有界闭区域，其边界 $\Sigma$ 为分片光滑闭曲面，取外侧；$P,Q,R$ 在 $\Omega$ 上具有一阶连续偏导数。则
+\begin{equation}\label{eq:ch14-gauss}
+  \iint_\Sigma P\,\dd y\dd z+Q\,\dd z\dd x+R\,\dd x\dd y
+  =\iiint_\Omega\Bigl(\pd Px+\pd Qy+\pd Rz\Bigr)\dd V .
+\end{equation}
+\end{theorem}
+\begin{proof}
+先设 $\Omega$ 是 $z$ 型简单区域：
+\[
+  \Omega=\set{(x,y,z)\mid (x,y)\in D,\ z_1(x,y)\le z\le z_2(x,y)},
+\]
+其中 $z_1,z_2$ 在 $D$ 上连续。边界由顶面 $z=z_2$（上侧）、底面 $z=z_1$（下侧）和侧面组成；侧面的法向量与 $z$ 轴垂直，故对 $\dd x\dd y$ 项无贡献。于是
+\begin{align*}
+  \iint_\Sigma R\,\dd x\dd y
+  &=\iint_D R(x,y,z_2)\,\dd x\dd y-\iint_D R(x,y,z_1)\,\dd x\dd y\\
+  &=\iint_D\int_{z_1}^{z_2}\pd Rz\,\dd z\,\dd x\dd y
+  =\iiint_\Omega\pd Rz\,\dd V .
+\end{align*}
+若 $\Omega$ 同时对三个坐标面都是简单区域，则对 $P$ 项、$Q$ 项分别投影到 $yz$ 平面、$zx$ 平面，同理得 $\iint_\Sigma P\,\dd y\dd z=\iiint_\Omega\pd Px\,\dd V$、$\iint_\Sigma Q\,\dd z\dd x=\iiint_\Omega\pd Qy\,\dd V$。三式相加即得式~\eqref{eq:ch14-gauss}。一般区域可分割为有限个上述类型的区域，公共曲面上的积分方向相反而抵消；有洞时沿外表面与洞的内表面按外侧积分，结论仍成立。
+\end{proof}
+
+\begin{corollary}[用曲面积分表示体积]\label{cor:ch14-gauss-volume}
+设 $\Omega$ 的边界 $\Sigma$ 取外侧，体积为 $V$，则
+\[
+  V=\frac13\iint_\Sigma x\,\dd y\dd z+y\,\dd z\dd x+z\,\dd x\dd y .
+\]
+\end{corollary}
+在式~\eqref{eq:ch14-gauss} 中取 $P=x,Q=y,R=z$ 即得此式。
+
+\begin{definition}[散度]\label{def:ch14-div}
+设 $\bm F=(P,Q,R)$ 的分量具有一阶连续偏导数，称
+\[
+  \divg\bm F=\pd Px+\pd Qy+\pd Rz
+\]
+为 $\bm F$ 的\term{散度}（\eng{divergence}），也记作 $\nabla\cdot\bm F$。
+\end{definition}
+
+高斯公式的向量形式为
+\[
+  \iint_\Sigma\bm F\cdot\bm n\,\dd S=\iiint_\Omega\divg\bm F\,\dd V\qquad(\Sigma\text{ 取外侧}).
+\]
+散度的物理意义是\term{通量密度}（源汇强度）。在点 $M$ 附近取包含 $M$ 的小闭区域 $\Omega_\eps$，边界为 $\Sigma_\eps$，由高斯公式与积分中值定理，
+\[
+  \frac{1}{V(\Omega_\eps)}\iint_{\Sigma_\eps}\bm F\cdot\bm n\,\dd S
+  =\frac{1}{V(\Omega_\eps)}\iiint_{\Omega_\eps}\divg\bm F\,\dd V
+  \longrightarrow\divg\bm F(M)\qquad(\eps\to0).
+\]
+因此 $\divg\bm F(M)>0$ 表示 $M$ 附近有源，$\divg\bm F(M)<0$ 表示有汇，$\divg\bm F\equiv0$ 时称为无源场；不可压缩流体的速度场满足 $\divg\bm v=0$。在静电场中，高斯公式就是高斯定理的数学形式：穿过闭曲面的电通量只由内部电荷决定。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=0.83]
+    \begin{scope}
+      \fill[accent!14] (2.0,1.5) ellipse (1.35 and 0.95);
+      \draw[thick,accent] (2.0,1.5) ellipse (1.35 and 0.95);
+      \node[font=\footnotesize] at (2.0,1.5) {$\Omega$};
+      \node[accent,font=\footnotesize] at (2.0,2.75) {$\Sigma$：闭曲面，取外侧};
+      \draw[->,thick,pitFrame] (2.0,2.45) -- (2.0,3.05) node[above,font=\scriptsize] {$\bm n$};
+      \draw[->,thick,pitFrame] (3.35,1.5) -- (3.95,1.5) node[right,font=\scriptsize] {$\bm n$};
+      \draw[->,thick,pitFrame] (2.0,0.55) -- (2.0,0.0) node[below,font=\scriptsize] {$\bm n$};
+      \draw[->,thick,pitFrame] (0.65,1.5) -- (0.05,1.5) node[left,font=\scriptsize] {$\bm n$};
+    \end{scope}
+    \begin{scope}[xshift=6.2cm]
+      \fill[accent!12] (0.5,0.85) .. controls (0.8,2.4) and (3.2,2.4) .. (3.5,0.85) -- cycle;
+      \fill[accent!30] (2.0,0.85) ellipse (1.5 and 0.34);
+      \draw[thick,accent] (0.5,0.85) .. controls (0.8,2.4) and (3.2,2.4) .. (3.5,0.85);
+      \draw[thick,accent] (2.0,0.85) ellipse (1.5 and 0.34);
+      \node[font=\footnotesize] at (2.0,1.35) {$\Omega$};
+      \node[accent,font=\scriptsize] at (2.45,2.35) {$\Sigma$（上侧）};
+      \draw[->,thick,pitFrame] (2.0,1.95) -- (2.0,2.65) node[above,font=\scriptsize] {$\bm n$};
+      \draw[->,thick,pitFrame] (2.0,0.85) -- (2.0,0.15) node[below,font=\scriptsize] {$\bm n$};
+      \node[font=\scriptsize] at (2.0,-0.35) {补面 $D$：$z=0$，取下侧};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{高斯公式：左图为闭曲面 $\Sigma$ 及其外侧法向量；右图为开曲面 $\Sigma$（上侧）与补面 $D$（下侧）拼成闭曲面，二者外侧法向量方向相反}
+  \label{fig:ch14-gauss}
+\end{figure}
+
+\begin{tip}[高斯公式怎么用]\label{tip:ch14-gauss}
+(1) 曲面封闭且取外侧：直接化为三重积分；(2) 曲面不封闭：补上一块或几块辅助曲面使其封闭，用高斯公式后再减去辅助曲面上的积分，补面的方向要与整体外侧一致；(3) 场在区域内有奇点：挖去奇点附近的小区域，在剩余区域上用高斯公式，再单独计算小边界上的积分；(4) 算完后检查散度的符号与补面的正负号。
+\end{tip}
+
+\begin{example}[立方体表面的通量]\label{ex:ch14-gauss-cube}
+计算 $\displaystyle\iint_\Sigma x^2\,\dd y\dd z+y^2\,\dd z\dd x+z^2\,\dd x\dd y$，其中 $\Sigma$ 为立方体 $[0,1]^3$ 的表面，取外侧。
+\end{example}
+\begin{solution}
+这里 $P=x^2$，$Q=y^2$，$R=z^2$，$\divg\bm F=2(x+y+z)$。由高斯公式，
+\[
+  \iint_\Sigma\cdots=\iiint_{[0,1]^3}2(x+y+z)\,\dd V
+  =2\Bigl(\frac12+\frac12+\frac12\Bigr)=3 .
+\]
+\end{solution}
+
+\begin{example}[补面法]\label{ex:ch14-gauss-cap}
+计算 $\displaystyle\iint_\Sigma x^3\,\dd y\dd z+y^3\,\dd z\dd x+z^3\,\dd x\dd y$，其中 $\Sigma$ 为上半球面 $z=\sqrt{a^2-x^2-y^2}$，取上侧。
+\end{example}
+\begin{solution}
+$\Sigma$ 不封闭。补上圆盘 $D:z=0,\ x^2+y^2\le a^2$，取下侧，则 $\Sigma+D$ 是上半球体 $\Omega$ 的外侧边界。在 $D$ 上 $z=0$，且 $D$ 的法向量为 $(0,0,-1)$，故 $\dd y\dd z=\dd z\dd x=0$，被积式为 $0$，即 $\iint_D=0$。这里 $\divg\bm F=3(x^2+y^2+z^2)$，由高斯公式及球面坐标，
+\[
+  \iint_\Sigma\cdots=\iiint_\Omega3(x^2+y^2+z^2)\,\dd V
+  =3\int_0^{2\pi}\int_0^{\pi/2}\int_0^a r^2\cdot r^2\sin\varphi\,\dd r\dd\varphi\dd\theta
+  =\frac65\pi a^5 .
+\]
+\end{solution}
+
+\section{斯托克斯公式与旋度}\label{sec:ch14-stokes}
+
+格林公式把平面闭曲线的环量化为二重积分；对空间闭曲线，相应的公式是斯托克斯公式：沿空间闭曲线的环量等于旋度场穿过以该曲线为边界的曲面的通量。
+
+\begin{theorem}[斯托克斯公式]\label{thm:ch14-stokes}
+设 $\Sigma$ 为分片光滑的有向曲面，其边界 $\Gamma$ 为分段光滑的简单闭曲线；$P,Q,R$ 在 $\Sigma$ 上具有一阶连续偏导数。$\Gamma$ 的方向与 $\Sigma$ 所取侧的单位法向量 $\bm n=(\cos\alpha,\cos\beta,\cos\gamma)$ 符合右手法则：右手四指沿 $\Gamma$ 的方向弯曲时，拇指指向 $\bm n$（等价地，沿 $\Gamma$ 前进时若观察者头朝 $\bm n$ 方向，则曲面在左侧；从 $\bm n$ 所在一侧看，$\Gamma$ 为逆时针方向）。则
+\begin{align}
+  \oint_\Gamma P\,\dd x+Q\,\dd y+R\,\dd z
+  &=\iint_\Sigma(R_y-Q_z)\,\dd y\dd z+(P_z-R_x)\,\dd z\dd x+(Q_x-P_y)\,\dd x\dd y\notag\\
+  &=\iint_\Sigma\bigl[(R_y-Q_z)\cos\alpha+(P_z-R_x)\cos\beta\notag\\
+  &\qquad +(Q_x-P_y)\cos\gamma\bigr]\dd S .
+  \label{eq:ch14-stokes}
+\end{align}
+\end{theorem}
+
+对平面区域取上侧（$\bm n=\bm k$）时，右手法则给出逆时针方向，这正是格林公式中的正向。例如上半球面取上侧（$n_z>0$）时，其边界（赤道圆）从 $z$ 轴正向看去为逆时针方向。若 $\Gamma$ 的方向相反，式~\eqref{eq:ch14-stokes} 右端变号。
+
+\begin{proof}
+先设 $\Sigma$ 可表示为 $z=z(x,y)$，$(x,y)\in D$，取上侧，且 $\Gamma$ 的投影为 $D$ 的正向边界。由 $\dd z=z_x\dd x+z_y\dd y$，
+\[
+  \oint_\Gamma P\,\dd x+Q\,\dd y+R\,\dd z
+  =\oint_{\partial D}(P+Rz_x)\,\dd x+(Q+Rz_y)\,\dd y .
+\]
+由格林公式，右端
+\begin{align*}
+  &=\iint_D\bigl[\partial_x(Q+Rz_y)-\partial_y(P+Rz_x)\bigr]\dd x\dd y\\
+  &=\iint_D(Q_x-P_y+Q_z z_x-P_z z_y+R_x z_y-R_y z_x)\,\dd x\dd y .
+\end{align*}
+另一方面，取上侧时 $\dd y\dd z=-z_x\dd x\dd y$、$\dd z\dd x=-z_y\dd x\dd y$、$\dd x\dd y=\dd x\dd y$，故式~\eqref{eq:ch14-stokes} 右端等于
+\[
+  \iint_D\bigl[-(R_y-Q_z)z_x-(P_z-R_x)z_y+(Q_x-P_y)\bigr]\dd x\dd y,
+\]
+与上式相同。对下侧或投影到另两个坐标面的情形同理；一般曲面可分片为这样的曲面片，公共边界上的积分相反而抵消。
+\end{proof}
+
+\begin{definition}[旋度]\label{def:ch14-curl}
+设 $\bm F=(P,Q,R)$ 的分量具有一阶连续偏导数，称向量
+\[
+  \rot\bm F=(R_y-Q_z)\bm i+(P_z-R_x)\bm j+(Q_x-P_y)\bm k
+\]
+为 $\bm F$ 的\term{旋度}（\eng{curl}），也记作 $\nabla\times\bm F$。
+\end{definition}
+
+于是斯托克斯公式的向量形式为
+\[
+  \oint_\Gamma\bm F\cdot\dd\bm r=\iint_\Sigma(\rot\bm F)\cdot\bm n\,\dd S .
+\]
+旋度是\term{环量面密度}：在点 $M$ 附近取以 $\bm n$ 为法向的小曲面片 $\Sigma_\eps$，边界为 $\Gamma_\eps$，则 $\frac{1}{S(\Sigma_\eps)}\oint_{\Gamma_\eps}\bm F\cdot\dd\bm r\to\rot\bm F(M)\cdot\bm n$。例如刚体以角速度 $\omega$ 绕 $z$ 轴旋转，速度场 $\bm v=(-\omega y,\omega x,0)$，$\rot\bm v=(0,0,2\omega)$；沿半径为 $R$ 的圆周的环量为 $2\omega\cdot\pi R^2$，恰为 $2\omega$ 乘圆面积。这说明旋度刻画了场在一点附近的旋转强度。
+
+\subsection{场论初步}
+
+第 12 章已引入梯度。对数量场 $f$ 与向量场 $\bm F=(P,Q,R)$，梯度、散度、旋度分别记为
+\[
+  \grad f=(f_x,f_y,f_z),\qquad
+  \divg\bm F=P_x+Q_y+R_z,\qquad
+  \rot\bm F=(R_y-Q_z,P_z-R_x,Q_x-P_y).
+\]
+再记拉普拉斯算子 $\Delta f=\divg(\grad f)=f_{xx}+f_{yy}+f_{zz}$。这些算子之间有一系列恒等式。
+
+\begin{proposition}[场论恒等式]\label{prop:ch14-identities}
+设 $f$ 具有二阶连续偏导数，$\bm F,\bm G$ 具有连续的一阶偏导数（需要二阶偏导时假定二阶连续），则
+\begin{enumerate}[label=(\arabic*)]
+  \item $\rot(\grad f)=\bm 0$；
+  \item $\divg(\rot\bm F)=0$；
+  \item $\divg(f\bm F)=f\divg\bm F+\bm F\cdot\grad f$；
+  \item $\rot(f\bm F)=f\rot\bm F+\grad f\times\bm F$。
+\end{enumerate}
+此外还有 $\rot(\rot\bm F)=\grad(\divg\bm F)-\Delta\bm F$，其中 $\Delta\bm F=(\Delta P,\Delta Q,\Delta R)$。
+\end{proposition}
+\begin{proof}
+以 (1)、(2) 为例。由混合偏导相等，
+\[
+  \rot(\grad f)=\bigl(f_{zy}-f_{yz},\ f_{xz}-f_{zx},\ f_{yx}-f_{xy}\bigr)=\bm 0,
+\]
+\[
+  \divg(\rot\bm F)=(R_y-Q_z)_x+(P_z-R_x)_y+(Q_x-P_y)_z
+  =R_{yx}-Q_{zx}+P_{zy}-R_{xy}+Q_{xz}-P_{yz}=0 .
+\]
+其余恒等式按定义展开并整理即得。
+\end{proof}
+
+式 (1)、(2) 表明：梯度场是无旋场，旋度场是无源场。在空间单连通区域 $\Omega$ 内，若 $P,Q,R$ 具有连续一阶偏导数，则“沿任一闭曲线积分为零”“积分与路径无关”“$P\,\dd x+Q\,\dd y+R\,\dd z=\dd u$”“$\rot\bm F=\bm 0$”四者等价；证明与定理~\ref{thm:ch14-path} 平行，其中由 $\rot\bm F=\bm 0$ 推出闭曲线积分为零用斯托克斯公式。此时 $\bm F=\grad u$ 称为\term{保守场}，$u$ 称为\term{势函数}，积分值 $u(B)-u(A)$ 与路径无关。求势函数可沿折线积分：
+\[
+  u(x,y,z)=\int_{x_0}^xP(t,y_0,z_0)\,\dd t+\int_{y_0}^yQ(x,t,z_0)\,\dd t+\int_{z_0}^zR(x,y,t)\,\dd t+C .
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=0.83]
+    \begin{scope}
+      \fill[accent!14] (0.6,1.1) .. controls (1.2,0.4) and (3.2,0.5) .. (3.7,1.4)
+        .. controls (2.8,2.2) and (1.0,2.0) .. cycle;
+      \draw[thick,accent,
+        postaction={decorate,decoration={markings,
+          mark=at position 0.12 with {\arrow{Stealth}},
+          mark=at position 0.37 with {\arrow{Stealth}},
+          mark=at position 0.62 with {\arrow{Stealth}},
+          mark=at position 0.87 with {\arrow{Stealth}}}}]
+        (0.6,1.1) .. controls (1.2,0.4) and (3.2,0.5) .. (3.7,1.4)
+        .. controls (2.8,2.2) and (1.0,2.0) .. cycle;
+      \draw[accent!45] (1.2,1.35) .. controls (1.8,1.8) and (2.6,1.75) .. (3.1,1.3);
+      \fill[accentdark] (2.15,1.3) circle (1.6pt);
+      \draw[->,very thick,pitFrame] (2.15,1.3) -- (2.15,2.45)
+        node[above,font=\footnotesize] {$\bm n$};
+      \node[accent,font=\footnotesize] at (3.75,1.85) {$\Sigma$};
+      \node[pitFrame,font=\footnotesize] at (0.9,0.45) {$\Gamma$};
+    \end{scope}
+    \begin{scope}[xshift=6.2cm]
+      \fill[accent!14] (2.0,1.2) ellipse (1.45 and 0.55);
+      \draw[thick,accent,
+        postaction={decorate,decoration={markings,
+          mark=at position 0.12 with {\arrow{Stealth}},
+          mark=at position 0.37 with {\arrow{Stealth}},
+          mark=at position 0.62 with {\arrow{Stealth}},
+          mark=at position 0.87 with {\arrow{Stealth}}}}]
+        (3.45,1.2) arc[start angle=0,end angle=360,x radius=1.45,y radius=0.55];
+      \draw[->,very thick,pitFrame] (2.0,1.2) -- (2.0,2.25)
+        node[above,font=\footnotesize] {$\bm n=\bm k$};
+      \node[font=\footnotesize] at (2.0,1.2) {$\Sigma_0$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{斯托克斯公式的定向：左图曲面所取的侧由法向量 $\bm n$ 指定，边界 $\Gamma$ 由右手法则确定；右图平面区域取上侧时，边界为逆时针方向}
+  \label{fig:ch14-stokes}
+\end{figure}
+
+\begin{example}[三角形边界上的斯托克斯公式]\label{ex:ch14-stokes-tri}
+计算 $\displaystyle\oint_\Gamma y\,\dd x+z\,\dd y+x\,\dd z$，其中 $\Gamma$ 为平面 $x+y+z=1$ 与三个坐标面围成的三角形的边界，取 $A(1,0,0)\to B(0,1,0)\to C(0,0,1)\to A$ 的方向。
+\end{example}
+\begin{solution}
+取 $\Sigma$ 为该三角形，法向量取 $\bm n=\frac1{\sqrt3}(1,1,1)$。因为 $(B-A)\times(C-A)=(1,1,1)$，所以 $\Gamma$ 的方向与 $\bm n$ 成右手系。这里 $P=y,Q=z,R=x$，故
+\[
+  \rot\bm F=(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y)=(-1,-1,-1).
+\]
+三角形的边长为 $\sqrt2$，面积为 $\frac{\sqrt3}{2}$，于是
+\[
+  \oint_\Gamma y\,\dd x+z\,\dd y+x\,\dd z
+  =\iint_\Sigma(-1,-1,-1)\cdot\frac1{\sqrt3}(1,1,1)\,\dd S
+  =-\sqrt3\cdot\frac{\sqrt3}{2}=-\frac32 .
+\]
+也可直接沿三条边计算验证。
+\end{solution}
+
+\begin{history}[斯托克斯公式与麦克斯韦]\label{his:ch14-stokes}
+斯托克斯公式得名于英国数学家斯托克斯（\eng{G. G. Stokes}，1819--1903）。1850 年，开尔文在给斯托克斯的信中已经写下这一定理；1854 年，斯托克斯把它作为剑桥大学史密斯奖考试的题目，考生中就有后来建立电磁场理论的麦克斯韦；1861 年，汉克尔才把它正式发表。19 世纪 60 年代，麦克斯韦把高斯公式、斯托克斯公式与格林公式作为基本工具，写出了电磁场方程的积分形式。
+\end{history}
+
+\begin{table}[htbp]
+\centering\small
+\caption{两类曲线积分与两类曲面积分对照}\label{tab:ch14-compare}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{6.7cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+类型 & 记号与意义 & 定向与计算\\
+\midrule
+第一类曲线 & $\int_L f\,\dd s$：对弧长；质量、质心、弧长 & 无定向；$\dd s=\sqrt{\varphi'^2+\psi'^2}\,\dd t$，与走向无关\\
+第二类曲线 & $\int_L P\,\dd x+Q\,\dd y$：对坐标；功、环量 & 有定向，反向变号；$\int_\alpha^\beta(P\varphi'+Q\psi')\,\dd t$，下限对起点、上限对终点\\
+第一类曲面 & $\iint_\Sigma f\,\dd S$：对面积；质量、面积、转动惯量 & 无定向，与侧无关；$\dd S=\sqrt{1+z_x^2+z_y^2}\,\dd x\dd y$\\
+第二类曲面 & $\iint_\Sigma P\,\dd y\dd z$ $+Q\,\dd z\dd x+R\,\dd x\dd y$：对坐标；通量 & 有定向，换侧变号；投影定号（上正下负等），或高斯、斯托克斯\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{summary}
+本章要点：
+\begin{enumerate}
+  \item 两类曲线积分：第一类 $\int_L f\,\dd s$ 对弧长累积标量，与方向无关，$\dd s=\sqrt{\varphi'^2+\psi'^2}\,\dd t$；第二类 $\int_L P\,\dd x+Q\,\dd y$ 对坐标累积向量，与方向有关，$\int_{-L}=-\int_L$，参数式为 $\int_\alpha^\beta(P\varphi'+Q\psi')\,\dd t$。两者联系：$\int_L P\,\dd x+Q\,\dd y=\int_L(P\cos\alpha+Q\cos\beta)\,\dd s$。
+  \item 格林公式：$\oint_L P\,\dd x+Q\,\dd y=\iint_D(\pd Qx-\pd Py)\,\dd\sigma$，要求 $L$ 为 $D$ 的正向边界、$P,Q$ 在 $D$ 上 $C^1$；开曲线用补线法，区域有奇点用挖洞法，面积 $A=\frac12\oint_L x\,\dd y-y\,\dd x$。在单连通区域内，沿闭曲线积分为零、与路径无关、$P\,\dd x+Q\,\dd y=\dd u$、$\pd Py=\pd Qx$ 四者等价；求 $u$ 可用凑微分、偏积分或折线积分。若区域有洞，偏导相等不足以保证路径无关。
+  \item 两类曲面积分：第一类 $\iint_\Sigma f\,\dd S$ 与侧无关，$\dd S=\sqrt{1+z_x^2+z_y^2}\,\dd x\dd y$，用于质量、质心、转动惯量；第二类 $\iint_\Sigma P\,\dd y\dd z+Q\,\dd z\dd x+R\,\dd x\dd y=\iint_\Sigma(P\cos\alpha+Q\cos\beta+R\cos\gamma)\,\dd S$ 与侧有关，物理意义是通量。对 $z=z(x,y)$ 上侧，$\dd y\dd z=-z_x\dd x\dd y$、$\dd z\dd x=-z_y\dd x\dd y$、$\dd x\dd y=+\dd x\dd y$，下侧反号；口诀“一投二代三定号”。
+  \item 高斯公式：$\iint_\Sigma P\,\dd y\dd z+Q\,\dd z\dd x+R\,\dd x\dd y=\iiint_\Omega(P_x+Q_y+R_z)\,\dd V$，$\Sigma$ 为 $\Omega$ 的边界、取外侧；开曲面补面，奇点挖洞。散度 $\divg\bm F=P_x+Q_y+R_z$ 是通量密度（源汇强度）。
+  \item 斯托克斯公式：$\oint_\Gamma P\,\dd x+Q\,\dd y+R\,\dd z=\iint_\Sigma(R_y-Q_z)\,\dd y\dd z+(P_z-R_x)\,\dd z\dd x+(Q_x-P_y)\,\dd x\dd y$，$\Gamma$ 与 $\Sigma$ 的侧符合右手法则；旋度 $\rot\bm F=(R_y-Q_z)\bm i+(P_z-R_x)\bm j+(Q_x-P_y)\bm k$ 是环量面密度。
+  \item 场论恒等式：$\rot(\grad f)=\bm 0$，$\divg(\rot\bm F)=0$，$\divg(f\bm F)=f\divg\bm F+\bm F\cdot\grad f$，$\rot(f\bm F)=f\rot\bm F+\grad f\times\bm F$；梯度场无旋，旋度场无源。在空间单连通区域上，保守场、无旋场、有势场与路径无关的场是一回事；势函数可沿折线积分求得。
+  \item 三大公式的条件与定向：格林——$D$ 有界闭区域、$L$ 正向（区域在左）、$P,Q\in C^1$；高斯——$\Omega$ 有界闭区域、$\Sigma$ 外侧、$P,Q,R\in C^1$；斯托克斯——$\Sigma$ 有向分片光滑曲面、$\Gamma$ 与 $\bm n$ 成右手系、$P,Q,R\in C^1$。定向反了要变号，有奇点时不能直接使用。易错点：第二类曲线积分上下限与起终点弄反；格林公式中把 $\pd Qx-\pd Py$ 写成 $\pd Py-\pd Qx$；第二类曲面积分换侧不变号或投影定号错误；高斯公式中补面方向取反；斯托克斯公式中边界定向与法向量不匹配。
+  \item 两类积分的对照见表~\ref{tab:ch14-compare}。
+\end{enumerate}
+\end{summary}
+
+\begin{exercises}
+  \item 计算 $\displaystyle\int_L(x^2+y^2)\,\dd s$，其中 $L$ 为圆周 $x^2+y^2=2x$。
+  \item 计算 $\displaystyle\int_L(x+y)\,\dd x+(y-x)\,\dd y$，其中 $L$ 为抛物线 $y=x^2$ 从 $(0,0)$ 到 $(1,1)$ 的一段；若 $L$ 反向，结果如何？
+  \item 计算 $\displaystyle\int_L y\,\dd x+z\,\dd y+x\,\dd z$，其中 $L$ 为螺旋线 $x=\cos t,\ y=\sin t,\ z=t\ (0\le t\le2\pi)$。
+  \item 将 $\displaystyle\oint_L(x-y)\,\dd x+(x+y)\,\dd y$ 化为第一类曲线积分并计算，其中 $L$ 为圆周 $x^2+y^2=a^2$，取逆时针方向。
+  \item 计算 $\displaystyle\oint_L xy\,\dd x+x^2\,\dd y$，其中 $L$ 为正方形 $[0,1]\times[0,1]$ 的边界，取正向。
+  \item 计算 $\displaystyle\int_L(x-y)\,\dd x+(x+y)\,\dd y$，其中 $L$ 为上半圆周 $x^2+y^2=1\ (y\ge0)$，从 $(1,0)$ 到 $(-1,0)$。
+  \item 计算 $\displaystyle\oint_L\frac{x\,\dd y-y\,\dd x}{x^2+y^2}$，其中 $L$ 为圆周 $(x-1)^2+y^2=4$，取逆时针方向。
+  \item 验证 $(\ee^x\sin y+2y)\,\dd x+(\ee^x\cos y+2x)\,\dd y$ 是某函数的全微分，求该函数，并计算 $\displaystyle\int_{(0,0)}^{(1,\pi)}(\ee^x\sin y+2y)\,\dd x+(\ee^x\cos y+2x)\,\dd y$。
+  \item 计算：(1) $\displaystyle\iint_\Sigma z^2\,\dd S$，$\Sigma$ 为上半球面 $z=\sqrt{a^2-x^2-y^2}$；(2) $\displaystyle\iint_\Sigma(x+y+z)\,\dd S$，$\Sigma$ 为平面 $x+y+z=1$ 位于第一卦限的部分。
+  \item 计算 $\displaystyle\iint_\Sigma z\,\dd x\dd y$，其中 $\Sigma$ 为锥面 $z=\sqrt{x^2+y^2}\ (0\le z\le1)$，取下侧。
+  \item 计算 $\displaystyle\oint_\Gamma y\,\dd x+z\,\dd y+x\,\dd z$，其中 $\Gamma$ 为球面 $x^2+y^2+z^2=a^2$ 与平面 $x+y+z=0$ 的交线，从 $z$ 轴正向看去取逆时针方向。
+  \item 计算 $\displaystyle\oint_\Gamma(y-z)\,\dd x+(z-x)\,\dd y+(x-y)\,\dd z$，其中 $\Gamma$ 为圆周 $x^2+y^2=a^2,\ z=0$，从 $z$ 轴正向看去取逆时针方向。
+  \item 计算 $\displaystyle\iint_\Sigma x^3\,\dd y\dd z+y^3\,\dd z\dd x+z^3\,\dd x\dd y$，其中 $\Sigma$ 为球面 $x^2+y^2+z^2=a^2$，取外侧。
+  \item 计算 $\displaystyle\iint_\Sigma x\,\dd y\dd z+y\,\dd z\dd x+z\,\dd x\dd y$，其中 $\Sigma$ 为上半球面 $z=\sqrt{a^2-x^2-y^2}$，取上侧。
+  \item 验证 $\bm F=(y+z,\ x+z,\ x+y)$ 为保守场，求势函数，并计算从 $(0,0,0)$ 到 $(1,1,1)$ 的线积分。
+  \item 证明：(1) 设 $L$ 为任一不经过原点、包围原点的分段光滑简单闭曲线，取逆时针方向，则 $\displaystyle\oint_L\frac{x\,\dd y-y\,\dd x}{x^2+y^2}=2\pi$；(2) 设 $\Omega$ 为空间有界闭区域，边界 $\Sigma$ 取外侧，体积为 $V$，则 $\displaystyle\iint_\Sigma(x\cos\alpha+y\cos\beta+z\cos\gamma)\,\dd S=3V$，其中 $(\cos\alpha,\cos\beta,\cos\gamma)$ 为 $\Sigma$ 的单位外法向量。
+\end{exercises}
+
+\begin{answers}
+  1. 令 $x=1+\cos t,\ y=\sin t$，则 $\dd s=\dd t$，$x^2+y^2=2+2\cos t$，原式 $=\int_0^{2\pi}(2+2\cos t)\,\dd t=4\pi$。\quad
+  2. 令 $x=t,\ y=t^2$，原式 $=\int_0^1(t-t^2+2t^3)\,\dd t=\dfrac23$；反向为 $-\dfrac23$。\quad
+  3. 原式 $=\int_0^{2\pi}(-\sin^2t+t\cos t+\cos t)\,\dd t=-\pi$。\quad
+  4. 单位切向量 $\bm\tau=(-\sin t,\cos t)$，被积函数 $=(x-y)(-\sin t)+(x+y)\cos t=a$，故原式 $=\int_0^{2\pi}a\cdot a\,\dd t=2\pi a^2$。\quad
+  5. 由格林公式，$\pd Qx-\pd Py=2x-x=x$，原式 $=\int_0^1\int_0^1x\,\dd y\dd x=\dfrac12$。\quad
+  6. 补线段 $L_1$ 从 $(-1,0)$ 到 $(1,0)$，$L+L_1$ 为上半圆盘正向边界；$\pd Qx-\pd Py=2$，故 $\oint_{L+L_1}=2\cdot\dfrac\pi2=\pi$；$L_1$ 上积分为 $0$，所以原式 $=\pi$。\quad
+  7. 圆心 $(1,0)$、半径 $2$，包围原点；由挖洞法，原式 $=\oint_{x^2+y^2=\eps^2}\dfrac{x\,\dd y-y\,\dd x}{x^2+y^2}=2\pi$。\quad
+  8. $\pd Py=\ee^x\cos y+2=\pd Qx$，故 $u=\ee^x\sin y+2xy+C$；原式 $=u(1,\pi)-u(0,0)=2\pi$。\quad
+  9. (1) $\dd S=\frac az\,\dd x\dd y$，原式 $=\iint_D a\sqrt{a^2-x^2-y^2}\,\dd x\dd y=\frac23\pi a^4$；(2) 在 $\Sigma$ 上 $x+y+z=1$，$\dd S=\sqrt3\,\dd x\dd y$，投影区域面积为 $\frac12$，原式 $=\frac{\sqrt3}{2}$。\quad
+  10. 下侧 $\dd x\dd y=-\dd x\dd y$，原式 $=-\iint_{x^2+y^2\le1}\sqrt{x^2+y^2}\,\dd x\dd y=-\int_0^{2\pi}\int_0^1r^2\,\dd r\dd\theta=-\dfrac{2\pi}{3}$。\quad
+  11. 取平面圆盘 $\Sigma$ 为以 $\Gamma$ 为边界、法向量 $\bm n=\frac1{\sqrt3}(1,1,1)$ 的圆盘；$\rot\bm F=(-1,-1,-1)$，故 $\rot\bm F\cdot\bm n=-\sqrt3$，又面积为 $\pi a^2$，原式 $=-\sqrt3\pi a^2$。\quad
+  12. 取 $\Sigma$ 为圆盘 $z=0,\ x^2+y^2\le a^2$，上侧；$\rot\bm F=(-2,-2,-2)$，原式 $=\iint_\Sigma(-2)\,\dd S=-2\pi a^2$。\quad
+  13. 由高斯公式，$\divg\bm F=3(x^2+y^2+z^2)$，原式 $=3\int_0^{2\pi}\int_0^\pi\int_0^a r^2\cdot r^2\sin\varphi\,\dd r\dd\varphi\dd\theta=\dfrac{12}{5}\pi a^5$。\quad
+  14. 补圆盘 $D:z=0,\ x^2+y^2\le a^2$ 取下侧；$\iint_\Sigma+\iint_D=\iiint_\Omega3\,\dd V=2\pi a^3$，而 $D$ 上积分为 $0$，故原式 $=2\pi a^3$。\quad
+  15. $P_y=Q_x=1$，$P_z=R_x=1$，$Q_z=R_y=1$，故 $\rot\bm F=\bm 0$；$u=xy+xz+yz+C$，线积分 $=u(1,1,1)-u(0,0,0)=3$。\quad
+  16. (1) 取充分小的圆 $C_\eps:x^2+y^2=\eps^2$ 完全位于 $L$ 内部；在 $L$ 与 $C_\eps$ 所围的区域上 $\pd Qx=\pd Py$，由格林公式得 $\oint_L=\oint_{C_\eps}=2\pi$。(2) 由高斯公式，原式 $=\iiint_\Omega(1+1+1)\,\dd V=3V$。
+\end{answers}

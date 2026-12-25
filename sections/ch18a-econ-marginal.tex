@@ -1,0 +1,388 @@
+\chapter{数学的经济应用}\label{ch:18}
+
+经济学中的核心问题——生产多少、如何生产、为谁生产——最终都表现为变量之间的变化率与累积量。第 6、8 章用导数刻画变化率，第 9、10 章用积分刻画累积量，第 12 章与第 16 章分别提供了约束最优化与微分方程的工具；本章把这些工具集中用于经济学：从需求、供给、成本、收益、利润等基本函数出发，讨论边际分析、弹性分析、最优化与比较静态，再用积分计算剩余、现值与资本存量，最后介绍 Cobb--Douglas 生产函数、差分方程与蛛网模型。本章不系统阐述经济学理论，而是让微积分成为分析经济模型的语言：每一节都从经济直觉出发，给出严格的数学表述与可核对的计算。
+
+\begin{objectives}
+  \item 理解需求、供给、成本、收益、利润等经济函数，会求市场均衡并解释其比较静态性质；
+  \item 掌握边际分析与弹性分析，能计算边际成本、边际收益、需求价格弹性，并解释边际量与平均量、弹性与收益之间的关系；
+  \item 会用导数与拉格朗日乘数法求解利润最大、收益最大等经济最优化问题，理解乘子的影子价格含义；
+  \item 会用定积分与反常积分计算消费者剩余、生产者剩余、连续现金流现值与资本存量；
+  \item 了解 Cobb--Douglas 生产函数、一阶差分方程与蛛网模型，能建立并求解简单的经济模型。
+\end{objectives}
+
+\section{经济学中的函数}\label{sec:ch18-functions}
+
+经济学中的变量之间通常不是简单的线性关系：价格越高，愿意购买的人越少；产量越大，平均成本可能先降后升；收益增加时，利润未必同步增加。把这种依赖关系写成函数，再用导数研究“再多一单位会怎样”、用积分研究“整段变化累积起来是多少”，正是微积分进入经济学的入口。本节先建立需求、供给、成本、收益与利润这几个基本函数，并说明市场均衡与常用函数形式。
+
+\subsection{需求、供给与市场均衡}
+
+\term{需求}（\eng{demand}）描述消费者在不同价格下愿意且能够购买的数量。把价格 $P$ 看作自变量、需求量 $Q_d$ 看作因变量，就得到需求函数 $Q_d=D(P)$；通常情况下价格上升使需求量减少，故假定 $D$ 在相关价格区间上严格单调减少。若把需求曲线改写成“给定数量下的最高支付价格”，就得到\term{反需求函数} $P=P_d(Q)=D^{-1}(Q)$；后面计算消费者剩余时，用反需求函数最方便。
+
+\term{供给}（\eng{supply}）描述生产者在不同价格下愿意且能够出售的数量，记作 $Q_s=S(P)$；价格越高，厂商越愿意扩大生产，故通常假定 $S$ 严格单调增加。把需求与供给放在同一个以 $Q$ 为横轴、$P$ 为纵轴的坐标系中，两条曲线的交点就是市场均衡，如图~\ref{fig:ch18-demand-supply} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.02,>=Stealth]
+    \draw[->,accent] (-0.1,0) -- (10.9,0) node[below left] {$Q$};
+    \draw[->,accent] (0,-0.1) -- (0,5.75) node[left] {$P$};
+    \foreach \x/\lab in {2/20,4/40,6/60,8/80,10/100}
+      \draw[accent!70] (\x,0.07) -- (\x,-0.07) node[below,font=\scriptsize] {\lab};
+    \foreach \y/\lab in {1/10,2/20,3/30,4/40,5/50}
+      \draw[accent!70] (0.07,\y) -- (-0.07,\y) node[left,font=\scriptsize] {\lab};
+    \draw[thick,accent,domain=0:10] plot (\x,{5-0.5*\x});
+    \draw[thick,exFrame,domain=0:10.4] plot (\x,{(\x+2)/3});
+    \draw[dashed,accent!70] (5.2,0) -- (5.2,2.4) -- (0,2.4);
+    \fill[pitFrame] (5.2,2.4) circle (1.6pt);
+    \node[pitFrame,font=\footnotesize,above right] at (5.2,2.4) {$E(52,24)$};
+    \node[accent,font=\footnotesize] at (8.3,1.3) {$Q_d=100-2P$};
+    \node[exFrame,font=\footnotesize] at (7.7,3.95) {$Q_s=-20+3P$};
+  \end{tikzpicture}
+  \caption{线性需求与供给决定市场均衡：交点 $E(52,24)$ 对应均衡价格 $P^*=24$ 与均衡数量 $Q^*=52$}
+  \label{fig:ch18-demand-supply}
+\end{figure}
+
+\begin{definition}[需求、供给与市场均衡]\label{def:ch18-demand}
+设 $D,S$ 是定义在价格区间 $I\subseteq[0,+\infty)$ 上的函数。称 $Q_d=D(P)$ 为\term{需求函数}，$Q_s=S(P)$ 为\term{供给函数}。若 $P^*\in I$ 满足 $Q_d(P^*)=Q_s(P^*)$，则称 $P^*$ 为\term{均衡价格}，$Q^*=Q_d(P^*)=Q_s(P^*)$ 为\term{均衡数量}，$(P^*,Q^*)$ 为\term{市场均衡}。当 $D$ 严格单调减少且可逆时，其反函数 $P=P_d(Q)=D^{-1}(Q)$ 称为\term{反需求函数}；类似地，$P=P_s(Q)=S^{-1}(Q)$ 称为\term{反供给函数}。
+\end{definition}
+
+若 $D$ 连续且严格减少、$S$ 连续且严格增加，则 $F(P)=D(P)-S(P)$ 连续且严格减少；只要在某一价格处 $F>0$、在另一价格处 $F<0$，由零点定理即得唯一的均衡价格，严格单调性保证均衡数量也随之唯一。这就是均衡存在唯一性的一般依据。
+
+\begin{remark}[记号约定]\label{rem:ch18-notation}
+本章统一用 $Q$ 表示产量或需求量，用 $P$ 表示价格（第 8 章曾用小写 $p$，含义相同），用 $C(Q)$、$R(Q)$、$L(Q)$ 分别表示总成本、总收益与总利润；平均量记作 $\mathrm{AC}$、$\mathrm{AR}$，边际量记作 $\mathrm{MC}$、$\mathrm{MR}$、$\mathrm{ML}$。需求价格弹性 $E_d$ 沿用第 8 章的约定取正值，定义见 18.3 节。18.6 节讨论 Cobb--Douglas 生产函数时，$L$ 表示劳动投入；为避免混淆，该节把利润改记作 $\Pi$。
+\end{remark}
+
+\begin{example}[线性市场的均衡]\label{ex:ch18-equilibrium}
+设某商品的需求函数为 $Q_d=100-2P$，供给函数为 $Q_s=-20+3P$。求均衡价格与均衡数量；并判断 $P=20$ 与 $P=30$ 时的市场状态。
+\end{example}
+\begin{solution}
+令 $Q_d=Q_s$，得 $100-2P=-20+3P$，故 $P^*=24$，$Q^*=100-2\times24=52$。
+
+当 $P=20$ 时 $Q_d=60$、$Q_s=40$，需求大于供给，出现 $20$ 单位的短缺，价格有上升压力；当 $P=30$ 时 $Q_d=40$、$Q_s=70$，供给大于需求，出现 $30$ 单位的过剩，价格有下降压力。两种情形都会向均衡价格 $P^*=24$ 调整。
+\end{solution}
+
+\subsection{成本、收益与利润}
+
+厂商的决策离不开成本与收益。总成本 $C(Q)$ 是生产 $Q$ 单位产品所需的总支出，其中不随产量变化的部分称为固定成本，随产量变化的部分称为可变成本；平均成本把总成本分摊到每单位产品上。总收益是价格与销售量的乘积；当厂商是价格接受者时价格由市场给定，当厂商面对向下倾斜的需求曲线时价格由反需求函数给出。收益减去成本就是利润。
+
+\begin{definition}[成本、收益与利润]\label{def:ch18-cost}
+设产量为 $Q\ge0$。称 $C(Q)$ 为\term{总成本函数}，$C(0)$ 为\term{固定成本}，$C(Q)-C(0)$ 为\term{可变成本}；当 $Q>0$ 时，称 $\mathrm{AC}(Q)=C(Q)/Q$ 为\term{平均成本}。若产品价格为 $P$，则称 $R(Q)=PQ$ 为\term{总收益}；当价格由市场给定（完全竞争）时 $P$ 为常数，当厂商面对向下倾斜的需求曲线时 $P=P_d(Q)$ 为反需求函数。当 $Q>0$ 时，称 $\mathrm{AR}(Q)=R(Q)/Q$ 为\term{平均收益}；对 $Q\ge0$（约定 $R(0)=0$），称 $L(Q)=R(Q)-C(Q)$ 为\term{总利润}（简称利润）。利润为负时称为亏损。
+\end{definition}
+
+例如，$C(Q)=Q^2+20Q+100$ 时，$\mathrm{AC}(Q)=Q+20+100/Q$，它在 $Q=10$ 处取得最小值 $40$，而此时 $C'(10)=40$；下一节将说明，这一相等并非巧合，而是边际量与平均量之间的一般关系。常用的需求函数有线性型 $Q_d=a-bP$、幂函数型 $Q_d=AP^{-\gamma}$ 与指数型 $Q_d=A\ee^{-kP}$，成本函数常用线性、二次或三次型；本章例题多取线性或二次函数，以便把注意力集中在方法本身。为方便书写，下文有时把反需求曲线 $P=P_d(Q)$（以及反供给曲线 $P=P_s(Q)$）简称为“需求函数/需求曲线”“供给函数/供给曲线”，读者可由上下文分辨；涉及弹性、剩余等需要区分自变量的问题时，仍按本节的 $Q_d=D(P)$、$P=P_d(Q)$ 约定。
+
+\section{边际分析}\label{sec:ch18-marginal}
+
+第 8 章已经用导数初步解释了“边际”与“弹性”：边际描述绝对增量，弹性描述相对变化。本节把边际分析放进企业决策的完整框架：先定义边际成本、边际收益与边际利润，再说明利润最大化的边际条件，最后建立边际量与平均量之间的一般联系。经济学的“边际”并不是新的数学对象，而是导数在“再增加一个单位”这一语境中的解释；真正需要留意的是条件的必要性与充分性，以及边界情形。
+
+\begin{definition}[边际函数与边际量]\label{def:ch18-marginal}
+设 $f$ 在点 $Q$ 处可导，则 $f'(Q)$ 称为 $f$ 在 $Q$ 处的\term{边际函数}，$f'(Q_0)$ 称为 $f$ 在 $Q_0$ 处的\term{边际值}。对于总成本 $C(Q)$、总收益 $R(Q)$ 与总利润 $L(Q)$，分别称
+\[
+  \mathrm{MC}(Q)=C'(Q),\qquad
+  \mathrm{MR}(Q)=R'(Q),\qquad
+  \mathrm{ML}(Q)=L'(Q)
+\]
+为\term{边际成本}、\term{边际收益}与\term{边际利润}。由 $L=R-C$ 得 $\mathrm{ML}=\mathrm{MR}-\mathrm{MC}$。
+\end{definition}
+
+由 $f(Q_0+1)-f(Q_0)\approx f'(Q_0)$，边际值近似表示“产量在 $Q_0$ 处再增加一个单位时总量增加的数量”。例如 $C(Q)=0.5Q^2+10Q+200$ 时，$C(10)=350$，$C(11)=370.5$，实际增量为 $20.5$；而 $\mathrm{MC}(10)=C'(10)=20$，二者相差 $0.5$。当单位产量相对于总产量很小时，这个差别通常可以忽略，这也是经济学中常用导数代替离散增量的原因。
+
+\begin{theorem}[利润最大化的边际条件]\label{thm:ch18-profitmax}
+设 $R(Q)$、$C(Q)$ 在区间 $I$ 上二阶可导，$L(Q)=R(Q)-C(Q)$。若 $Q^*$ 是 $L$ 在 $I$ 内部的极大值点，则 $\mathrm{MR}(Q^*)=\mathrm{MC}(Q^*)$。反之，若 $\mathrm{MR}(Q^*)=\mathrm{MC}(Q^*)$ 且 $L''(Q^*)=R''(Q^*)-C''(Q^*)<0$，则 $Q^*$ 是 $L$ 的极大值点。
+\end{theorem}
+\begin{proof}
+由 $L'=R'-C'=\mathrm{MR}-\mathrm{MC}$ 及费马引理，内部极大值点处 $L'(Q^*)=0$，即 $\mathrm{MR}(Q^*)=\mathrm{MC}(Q^*)$。反之，若 $L'(Q^*)=0$ 且 $L''(Q^*)<0$，由极值的第二充分条件，$Q^*$ 是极大值点。
+\end{proof}
+
+\begin{proposition}[边际量与平均量的关系]\label{prop:ch18-marginal-avg}
+设 $C(Q)$、$R(Q)$ 可导，$Q>0$。记 $\mathrm{AC}=C/Q$、$\mathrm{AR}=R/Q$，则
+\[
+  \mathrm{AC}'(Q)=\frac{\mathrm{MC}(Q)-\mathrm{AC}(Q)}{Q},
+  \qquad
+  \mathrm{AR}'(Q)=\frac{\mathrm{MR}(Q)-\mathrm{AR}(Q)}{Q}.
+\]
+因此：$\mathrm{MC}<\mathrm{AC}$ 时平均成本下降，$\mathrm{MC}>\mathrm{AC}$ 时平均成本上升；若 $\mathrm{AC}$ 在 $Q_0>0$ 处取极小值且可导，则 $\mathrm{MC}(Q_0)=\mathrm{AC}(Q_0)$。对平均收益有完全类似的结论。
+\end{proposition}
+\begin{proof}
+由商的求导法则，
+\[
+  \mathrm{AC}'(Q)=\frac{QC'(Q)-C(Q)}{Q^2}
+  =\frac{\mathrm{MC}(Q)-\mathrm{AC}(Q)}{Q}.
+\]
+同理 $\mathrm{AR}'(Q)=\dfrac{QR'(Q)-R(Q)}{Q^2}=\dfrac{\mathrm{MR}(Q)-\mathrm{AR}(Q)}{Q}$。由 $Q>0$，$\mathrm{AC}'$ 的符号与 $\mathrm{MC}-\mathrm{AC}$ 的符号相同；在 $\mathrm{AC}$ 的内部极小值点处 $\mathrm{AC}'=0$，故 $\mathrm{MC}=\mathrm{AC}$。平均收益的结论同理。
+\end{proof}
+
+图~\ref{fig:ch18-marginal} 把 $MR$、$MC$、$AC$ 与需求曲线画在一起：$MR=MC$ 决定最优产量，再由需求曲线读出价格；$MC=AC$ 的位置则是平均成本的最低点。两个交点（$MR=MC$ 与 $MC=AC$）经济含义完全不同，不能混为一谈。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        width=11.4cm,height=6.0cm,
+        axis lines=left,
+        xlabel={$Q$},ylabel={$P$},
+        xmin=0,xmax=32,ymin=0,ymax=85,
+        xtick={0,10,20,30},ytick={0,20,40,60,80},
+        tick label style={font=\scriptsize},
+        label style={font=\small},
+        legend style={at={(0.98,0.98)},anchor=north east,font=\scriptsize,
+                      draw=accent!30,fill=accentlight!50},
+        legend cell align=left,
+        samples=100,
+      ]
+      \addplot[thick,accent,domain=0:32] {80-2*x};
+      \addplot[thick,pitFrame,domain=0:20] {80-4*x};
+      \addplot[thick,solFrame,domain=0:32] {x+10};
+      \addplot[thick,remFrame,dashed,domain=2.6:32] {0.5*x+10+200/x};
+      \addplot[only marks,mark=*,mark size=1.5pt,forget plot]
+        coordinates {(14,24) (14,52) (20,30)};
+      \draw[dashed,accent!60] (axis cs:14,0) -- (axis cs:14,24);
+      \draw[dashed,accent!60] (axis cs:0,24) -- (axis cs:14,24);
+      \draw[dashed,accent!60] (axis cs:0,52) -- (axis cs:14,52);
+      \draw[dashed,accent!60] (axis cs:20,0) -- (axis cs:20,30);
+      \node[font=\scriptsize,anchor=east] at (axis cs:13.4,24) {$MR=MC$};
+      \node[font=\scriptsize,anchor=south east] at (axis cs:14,52) {$P^*=52$};
+      \node[font=\scriptsize,anchor=north west] at (axis cs:20,30) {$MC=AC$};
+      \node[font=\scriptsize,below] at (axis cs:14,0) {$Q^*=14$};
+      \legend{$P=80-2Q$,$MR=80-4Q$,$MC=Q+10$,$AC$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{垄断厂商的边际收益、边际成本与平均成本：$MR=MC$ 决定最优产量 $Q^*=14$，再由需求曲线读出价格 $P^*=52$；$MC=AC$ 处为平均成本最低点 $Q=20$}
+  \label{fig:ch18-marginal}
+\end{figure}
+
+\begin{example}[利润最大化与平均成本]\label{ex:ch18-profitmax}
+某垄断厂商的需求函数为 $P=80-2Q$，总成本函数为 $C(Q)=0.5Q^2+10Q+200$。求利润最大时的产量、价格与利润；并求平均成本最低时的产量与平均成本，比较两者的差异。
+\end{example}
+\begin{solution}
+总收益与总利润分别为
+\[
+  R(Q)=PQ=(80-2Q)Q=80Q-2Q^2,
+\]
+\[
+  L(Q)=R(Q)-C(Q)=-2.5Q^2+70Q-200.
+\]
+求导得 $\mathrm{MR}(Q)=80-4Q$、$\mathrm{MC}(Q)=Q+10$、$L'(Q)=70-5Q$。令 $L'(Q)=0$ 得 $Q=14$；又 $L''(Q)=-5<0$，故 $Q=14$ 是极大值点。与边界 $Q=0$ 处的 $L(0)=-200$ 比较，$L(14)=290$ 确实是最大值。此时
+\[
+  P^*=80-2\times14=52,\qquad L^*=290,
+\]
+且 $\mathrm{MR}(14)=24=\mathrm{MC}(14)$，与定理~\ref{thm:ch18-profitmax} 一致。
+
+平均成本为 $\mathrm{AC}(Q)=0.5Q+10+\dfrac{200}{Q}$。令 $\mathrm{AC}'(Q)=0.5-\dfrac{200}{Q^2}=0$，得 $Q=20$，此时 $\mathrm{AC}(20)=30$。与 $Q=14$ 相比：$Q=14$ 时 $\mathrm{AC}(14)\approx31.29$，利润为 $290$；$Q=20$ 时平均成本最低，但价格降至 $40$，利润仅为 $L(20)=200$。可见平均成本最低与利润最大并不是同一回事。
+
+若改以收益最大为目标，则 $R'(Q)=0$ 给出 $Q=20$、$P=40$、$R_{\max}=800$，但此时利润仅 $200$，小于 $290$；因此“收益最大”与“利润最大”是两个不同的目标：前者只需 $\mathrm{MR}=0$，后者要求 $\mathrm{MR}=\mathrm{MC}$。
+\end{solution}
+
+\begin{pitfall}[$\mathrm{MR}=\mathrm{MC}$ 只是必要条件]\label{pit:ch18-profitmax}
+(1) $\mathrm{MR}=\mathrm{MC}$ 是内部极值点的必要条件，不是最大值的充分条件；还要检查二阶条件、比较多个驻点，并考虑边界 $Q=0$（停产）与产能上限。在例~\ref{ex:ch18-profitmax} 中，$Q=14$ 处 $L''=-5<0$，且与 $Q=0$ 比较后可知它是最大值点；若只解出 $L'=0$ 就下结论，是不完整的。
+
+(2) $\mathrm{MC}=\mathrm{AC}$ 给出的是平均成本的最低点，不是利润最大点。在例~\ref{ex:ch18-profitmax} 中，平均成本在 $Q=20$ 处最低，但该点的利润为 $200$，小于 $Q=14$ 时的 $290$。
+
+(3) 若需求曲线在某区间上缺乏弹性，$\mathrm{MR}$ 可能为负；此时增产虽然增加产量，却使收益下降，不能仅凭“多生产”判断利润会增加。
+\end{pitfall}
+
+\section{弹性分析}\label{sec:ch18-elasticity}
+
+边际量用绝对增量衡量变化，但不同商品、不同货币单位的绝对增量无法直接比较：猪肉每斤涨价一元与房价每平方米涨价一元，对需求的影响显然不同。\term{弹性}（\eng{elasticity}）用相对变化率衡量敏感程度，它不依赖计量单位，因而更适合比较。第 8 章已经引入需求价格弹性；本节把它推广到一般的点弹性，给出需求弹性、供给弹性、收入弹性与交叉弹性的定义，并推导弹性与收益、边际收益之间的定量关系。
+
+\begin{definition}[点弹性、需求价格弹性与供给价格弹性]\label{def:ch18-elasticity}
+设 $y=f(x)$ 在点 $x$ 处可导且 $f(x)\ne0$，称
+\[
+  E_{y/x}=\frac{x}{y}\frac{\dd y}{\dd x}=\frac{\dd\ln y}{\dd\ln x}
+\]
+为 $f$ 在 $x$ 处的\term{点弹性}。对需求函数 $Q_d=D(P)$，由于需求量通常随价格上升而减少，约定
+\[
+  E_d=-\frac{P}{Q_d}\frac{\dd Q_d}{\dd P}
+\]
+为\term{需求价格弹性}，取负号使其为正；对供给函数 $Q_s=S(P)$，称
+\[
+  E_s=\frac{P}{Q_s}\frac{\dd Q_s}{\dd P}
+\]
+为\term{供给价格弹性}。类似地，若需求还依赖于收入 $Y$ 与相关商品价格 $P_y$，可定义\term{收入弹性}与\term{交叉价格弹性}
+\[
+  E_Y=\frac{Y}{Q}\pd{Q}{Y},\qquad
+  E_{xy}=\frac{P_y}{Q_x}\pd{Q_x}{P_y}.
+\]
+\end{definition}
+
+点弹性的含义是：自变量增加 $1\%$ 时，函数值近似增加 $E_{y/x}\%$；$|E|$ 越大越敏感。对需求价格弹性，$E_d>1$ 称为\term{富有弹性}，$E_d=1$ 称为\term{单位弹性}，$0<E_d<1$ 称为\term{缺乏弹性}。需要强调，弹性是“点”的概念：对线性需求 $Q=a-bP$，$E_d=\dfrac{bP}{a-bP}$ 随 $P$ 递增，在 $P=\dfrac{a}{2b}$ 处 $E_d=1$；对幂需求 $Q=AP^{-\gamma}$，$E_d=\gamma$ 为常数；对指数需求 $Q=A\ee^{-kP}$，$E_d=kP$ 随价格线性递增。若使用带负号的弹性 $\eta=\dfrac{P}{Q}\dfrac{\dd Q}{\dd P}$，判断规则与 $E_d$ 相反，因此本章统一使用取正值的 $E_d$。
+
+\begin{theorem}[弹性、收益与边际收益]\label{thm:ch18-elasticity-rev}
+设需求函数 $Q=Q(P)$ 可导且 $Q>0$，收益 $R(P)=PQ(P)$。则
+\[
+  R'(P)=Q\bigl(1-E_d\bigr),\qquad
+  \mathrm{MR}(Q)=P\left(1-\frac{1}{E_d}\right).
+\]
+因此：$E_d>1$ 时 $R'(P)<0$，涨价使收益减少、降价使收益增加；$E_d<1$ 时 $R'(P)>0$，涨价使收益增加；$E_d=1$ 时 $R'(P)=0$，收益取得驻点。对产量而言，$E_d>1$ 时 $\mathrm{MR}>0$，$E_d<1$ 时 $\mathrm{MR}<0$。
+\end{theorem}
+\begin{proof}
+由乘积求导法则及 $Q'(P)=-\dfrac{E_dQ}{P}$，
+\[
+  R'(P)=Q(P)+P Q'(P)=Q-\frac{P E_dQ}{P}=Q(1-E_d).
+\]
+又由反函数求导，$\dfrac{\dd P}{\dd Q}=\dfrac{1}{Q'(P)}=-\dfrac{P}{E_dQ}$，故
+\[
+  \mathrm{MR}(Q)=\frac{\dd R}{\dd Q}=P+Q\frac{\dd P}{\dd Q}
+  =P-\frac{P}{E_d}=P\left(1-\frac{1}{E_d}\right).
+\]
+由 $Q>0$、$P>0$ 及 $E_d>0$，$R'$ 的符号由 $1-E_d$ 决定，$\mathrm{MR}$ 的符号由 $1-\dfrac{1}{E_d}$ 决定，结论得证。
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        width=6.9cm,height=4.9cm,
+        axis lines=left,
+        xlabel={$Q$},ylabel={$P$},
+        xmin=0,xmax=105,ymin=0,ymax=55,
+        xtick={0,20,40,60,80,100},ytick={0,10,20,30,40,50},
+        tick label style={font=\scriptsize},
+        label style={font=\small},
+        samples=80,
+      ]
+      \addplot[thick,pitFrame,domain=0:50] {50-0.5*x};
+      \addplot[thick,solFrame,domain=50:100] {50-0.5*x};
+      \addplot[only marks,mark=*,mark size=1.4pt,forget plot]
+        coordinates {(20,40) (40,30) (50,25) (60,20)};
+      \draw[dashed,accent!60] (axis cs:0,25) -- (axis cs:50,25);
+      \draw[dashed,accent!60] (axis cs:50,0) -- (axis cs:50,25);
+      \node[pitFrame,font=\scriptsize] at (axis cs:26,46) {$E_d>1$};
+      \node[solFrame,font=\scriptsize] at (axis cs:82,14) {$E_d<1$};
+      \node[font=\scriptsize,above right] at (axis cs:50,25) {$E_d=1$};
+    \end{axis}
+  \end{tikzpicture}
+  \hfill
+  \begin{tikzpicture}
+    \begin{axis}[
+        width=6.9cm,height=4.9cm,
+        axis lines=left,
+        xlabel={$P$},ylabel={$R$},
+        xmin=0,xmax=52,ymin=0,ymax=1400,
+        xtick={0,10,20,30,40,50},ytick={0,250,500,750,1000,1250},
+        tick label style={font=\scriptsize},
+        label style={font=\small},
+        samples=80,
+      ]
+      \addplot[thick,accent,domain=0:50] {100*x-2*x^2};
+      \addplot[only marks,mark=*,mark size=1.5pt,forget plot] coordinates {(25,1250)};
+      \draw[dashed,accent!60] (axis cs:25,0) -- (axis cs:25,1250);
+      \draw[dashed,accent!60] (axis cs:0,1250) -- (axis cs:25,1250);
+      \node[font=\scriptsize,above] at (axis cs:25,1250) {$R_{\max}=1250$};
+      \node[font=\scriptsize,below] at (axis cs:25,0) {$25$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{左：需求 $Q=100-2P$ 上弹性随价格递增，$P=25$ 处 $E_d=1$；右：收益 $R(P)=100P-2P^2$ 在 $E_d=1$ 处取最大值 $1250$}
+  \label{fig:ch18-elasticity}
+\end{figure}
+
+\begin{example}[线性需求上的弹性与收益]\label{ex:ch18-elasticity-linear}
+设需求函数为 $Q=100-2P$（$0<P<50$）。求 $P=20,25,30,40$ 时的需求价格弹性；求收益最大时的价格与产量；并说明 $P=20$ 与 $P=30$ 时提价对收益的影响。
+\end{example}
+\begin{solution}
+由 $Q'(P)=-2$ 得 $E_d=-\dfrac{P}{Q}Q'(P)=\dfrac{2P}{100-2P}$，分别代入：
+\[
+  \begin{aligned}
+    &P=20:\ Q=60,\ E_d=\frac23;\qquad P=25:\ Q=50,\ E_d=1;\\
+    &P=30:\ Q=40,\ E_d=\frac32;\qquad P=40:\ Q=20,\ E_d=4.
+  \end{aligned}
+\]
+收益 $R(P)=P(100-2P)=100P-2P^2$，$R'(P)=100-4P$。令 $R'(P)=0$ 得 $P=25$，此时 $Q=50$，$R_{\max}=1250$，且 $E_d=1$，与定理~\ref{thm:ch18-elasticity-rev} 一致。在 $P=20$ 处 $E_d=\frac23<1$，$R'(20)=60\times(1-\frac23)=20>0$，故提价使收益增加；在 $P=30$ 处 $E_d=\frac32>1$，$R'(30)=40\times(1-\frac32)=-20<0$，故提价使收益减少。
+
+对常数弹性的幂需求 $Q=AP^{-\gamma}$，有 $E_d=\gamma$，收益 $R=AP^{1-\gamma}$：$\gamma>1$ 时涨价减收，$\gamma<1$ 时涨价增收，$\gamma=1$ 时收益恒为 $A$。
+\end{solution}
+
+\begin{remark}[收入弹性与交叉弹性]\label{rem:ch18-income-cross}
+收入弹性 $E_Y$ 衡量需求量对收入变化的敏感程度：$E_Y>0$ 为正常品，其中 $0<E_Y<1$ 为必需品，$E_Y>1$ 为奢侈品；$E_Y<0$ 为低档品（劣等品）。交叉弹性 $E_{xy}$ 衡量 $x$ 的需求对相关商品 $y$ 价格变化的敏感程度：$E_{xy}>0$ 时二者为替代品，$E_{xy}<0$ 时为互补品。例如，$Q=100+0.2Y$ 在 $Y=500$ 时 $E_Y=0.5$，为必需品；$Q_x=80-2P_x+0.5P_y$ 在 $P_x=20$、$P_y=40$ 时 $E_{xy}=\frac13>0$，二者互为替代品。
+\end{remark}
+
+\section{导数与最优化}\label{sec:ch18-optimization}
+
+企业的许多决策都可以写成最优化问题：给定需求与成本，选择产量使利润最大；给定资源总量，把资源分配到不同产品使收益最大；给定产出要求，选择要素组合使成本最小。第 8 章讨论了闭区间上连续函数的最值，第 12 章介绍了拉格朗日乘数法；本节把这两套工具放到经济语境中，说明一阶条件、二阶条件与边界比较分别对应什么经济含义，并重点解释拉格朗日乘子作为“影子价格”的意义，最后介绍比较静态分析。无约束的利润最大化已在 18.2 节通过 $\mathrm{MR}=\mathrm{MC}$ 讨论；成本最小化将在 18.6 节作为拉格朗日乘数法的应用。
+
+\subsection{约束最优化与拉格朗日乘子}
+
+无约束问题的一般步骤是：建立目标函数并明确定义域；由一阶条件求驻点；用二阶条件或一阶导数的符号变化判断驻点类型；最后比较所有驻点、边界点与不可导点。第 4 步在经济问题中尤为重要：产量不能为负，产能可能有上限，固定成本使 $Q=0$ 处的利润为 $-C(0)$，因此“停产”始终是一个需要比较的边界方案。
+
+许多经济问题还带有约束：资源总量有限、预算给定、产出指标必须完成。一般地，考虑
+\[
+  \max\ (\text{或}\ \min)\ f(x,y)\qquad \text{s.t.}\quad g(x,y)=c,
+\]
+其中 $f$ 为目标函数，$g(x,y)=c$ 为约束条件。构造\term{拉格朗日函数}
+\[
+  \mathcal{L}(x,y,\lambda)=f(x,y)-\lambda\bigl(g(x,y)-c\bigr),
+\]
+（注意：本章采用 $f-\lambda(g-c)$ 的写法，与第 12 章的 $L=f+\lambda g$ 相差一个符号；下面的 $\lambda=\dd f^*/\dd c$ 恰为影子价格，按此约定取正。）
+
+则内部极值点满足如下必要条件。
+
+\begin{proposition}[拉格朗日必要条件]\label{prop:ch18-lagrange}
+设 $f,g$ 有连续偏导数，$(x^*,y^*)$ 是 $f$ 在约束 $g(x,y)=c$ 下的内部极值点，且 $\grad g(x^*,y^*)\ne\bm{0}$。则存在常数 $\lambda$，使
+\[
+  \pd{f}{x}(x^*,y^*)=\lambda\pd{g}{x}(x^*,y^*),\qquad
+  \pd{f}{y}(x^*,y^*)=\lambda\pd{g}{y}(x^*,y^*),\qquad
+  g(x^*,y^*)=c.
+\]
+\end{proposition}
+\begin{proof}[证明思路]
+在 $\grad g\ne\bm{0}$ 的点附近，约束曲线可局部地写成 $y=\varphi(x)$。代入 $f$ 后化为一元函数 $h(x)=f(x,\varphi(x))$ 的极值问题；由 $h'(x^*)=0$ 及隐函数求导 $\varphi'(x^*)=-g_x/g_y$ 可得 $f_xg_y-f_yg_x=0$。取 $\lambda=f_x/g_x=f_y/g_y$（分母非零时）即得结论；$\grad g=\bm{0}$ 时结论未必成立，故需假设 $\grad g\ne\bm{0}$。
+\end{proof}
+
+\begin{definition}[影子价格]\label{def:ch18-shadow}
+在约束 $g(x,y)=c$ 下，记最优值为 $f^*(c)$。若 $f^*(c)$ 可导，则称
+\[
+  \lambda=\frac{\dd f^*(c)}{\dd c}
+\]
+为约束的\term{影子价格}（\eng{shadow price}），它表示约束右端增加一个单位时最优值近似增加的数量。
+\end{definition}
+
+\begin{proposition}[乘子的经济含义]\label{prop:ch18-shadow}
+在命题~\ref{prop:ch18-lagrange} 的条件下，若最优解 $(x^*(c),y^*(c))$ 关于 $c$ 可导，则 $\dfrac{\dd f^*(c)}{\dd c}=\lambda$。
+\end{proposition}
+\begin{proof}
+由 $g(x^*(c),y^*(c))=c$ 及 $f^*(c)=f(x^*(c),y^*(c))$，对 $c$ 求导并利用一阶条件：
+\[
+  \frac{\dd f^*}{\dd c}
+  =f_x\frac{\dd x^*}{\dd c}+f_y\frac{\dd y^*}{\dd c}
+  =\lambda\left(g_x\frac{\dd x^*}{\dd c}+g_y\frac{\dd y^*}{\dd c}\right)
+  =\lambda\frac{\dd}{\dd c}g(x^*(c),y^*(c))=\lambda.
+\]
+\end{proof}
+
+乘子的经济解释随约束而定：若约束是资源总量，$\lambda$ 是资源增加一单位带来的最大收益增量；若约束是产出要求，$\lambda$ 是产出增加一单位带来的最小成本增量（即边际成本）；若约束是预算，$\lambda$ 是预算增加一单位带来的最大产量增量。无论哪种情形，$\lambda$ 衡量的都是约束的松紧程度，而不是目标函数的最优值本身。
+
+\begin{example}[资源约束下的收益最大化]\label{ex:ch18-allocation}
+某厂商用总量为 $100$ 的资源生产两种产品，产量分别为 $x,y$，收益函数为
+\[
+  R=100x-x^2+80y-0.5y^2.
+\]
+求收益最大时的产量组合与最大收益；并解释拉格朗日乘子的经济含义。
+\end{example}
+\begin{solution}
+约束为 $x+y=100$，$x,y\ge0$。构造
+\[
+  \mathcal{L}=100x-x^2+80y-0.5y^2-\lambda(x+y-100).
+\]
+由一阶条件
+\[
+  100-2x=\lambda,\qquad 80-y=\lambda,\qquad x+y=100.
+\]
+由前两式得 $y=2x-20$，代入第三式得 $3x-20=100$，故 $x^*=40$、$y^*=60$、$\lambda=20$。此时
+\[
+  R=100\times40-40^2+80\times60-0.5\times60^2=2400+3000=5400.
+\]
+二阶条件：$\mathcal{L}$ 关于 $(x,y)$ 的 Hessian 矩阵为 $\diag(-2,-1)$，负定，故该点为极大值点；它也是约束线段上的最大值点。
+
+乘子 $\lambda=20$ 表明：若资源总量由 $100$ 增加到 $101$，最大收益约增加 $20$。直接计算资源为 $101$ 时的最大收益约为 $5419.67$，比 $5400$ 多约 $19.67$，与一阶近似吻合。
+\end{solution}
+
+\subsection{比较静态分析}
+
+\term{比较静态分析}（\eng{comparative statics}）研究外生参数变化时，均衡值或最优值如何变化。它不关心调整过程，只比较变动前后的两个静态结果。常用方法是在均衡方程或一阶条件中把参数看作变量，对参数求导，再利用隐函数求导得到比较静态导数；这与第 12 章的隐函数求导完全一致，只是把变量换成了经济量。
+
+例如，市场供给与需求为 $Q_d=100-2P$、$Q_s=-20+3P$，政府对每单位商品向卖方征收 $t$ 元从量税，则卖方实际得到 $P-t$，供给变为 $Q_s=-20+3(P-t)$。均衡条件为
+\[
+  100-2P=-20+3(P-t)\quad\Longleftrightarrow\quad 5P=120+3t,
+\]
+故 $P(t)=24+\frac35t$，$Q(t)=100-2P(t)=52-\frac65t$，于是 $\frac{\dd P}{\dd t}=\frac35$、$\frac{\dd Q}{\dd t}=-\frac65$。用隐函数求导：令 $F(P,t)=120-5P+3t=0$，则 $\frac{\dd P}{\dd t}=-\frac{F_t}{F_P}=\frac35$，结果相同。当 $t=5$ 时，$P=27$、$Q=46$，卖方实际得到 $22$；与无税时 $P^*=24$ 相比，消费者每单位多付 $3$ 元，生产者每单位少收 $2$ 元，因此消费者承担 $3/5$ 的税负，生产者承担 $2/5$，税收总额为 $5\times46=230$。一般地，若 $Q_d=a-bP$、$Q_s=-c+d(P-t)$，则 $\frac{\dd P}{\dd t}=\frac{d}{b+d}$：供给越富有弹性（$d$ 越大），消费者承担的税负比例越大。
+
+最后提醒：拉格朗日一阶条件只是内部极值点的必要条件，还须检查二阶条件、边界点与约束集的有界性；乘子 $\lambda$ 不是目标函数的最优值，比较静态导数应在最优解处求，若最优解发生“换角”，原公式不再适用。

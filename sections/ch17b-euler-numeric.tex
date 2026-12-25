@@ -1,0 +1,379 @@
+\section{\eng{Euler} 积分：Gamma 与 Beta 函数}\label{sec:ch17-euler}
+
+阶乘 $n!$ 只对非负整数有定义，但 Wallis 公式、二项式系数与概率积分都希望把它推广到非整数。\eng{Euler} 在 18 世纪研究阶乘插值时发现，积分 $\int_0^{+\infty}x^{s-1}\ee^{-x}\,\dd x$ 恰好满足 $\Gamma(s+1)=s\Gamma(s)$，从而 $\Gamma(n+1)=n!$；而积分 $\int_0^1x^{p-1}(1-x)^{q-1}\,\dd x$ 则把 Beta 函数与 Gamma 函数联系起来。这两种积分都带收敛条件，正好用上 17.2 节的判别法。
+
+\begin{definition}[$\Gamma$ 函数]\label{def:ch17-gamma}
+对 $s>0$，定义
+\[
+  \Gamma(s)=\int_0^{+\infty}x^{s-1}\ee^{-x}\,\dd x ,
+\]
+称为\term{Gamma 函数}（$\Gamma$ 函数）。
+\end{definition}
+
+\begin{proposition}[$\Gamma$ 函数的收敛域与连续性]\label{prop:ch17-gamma-conv}
+积分 $\displaystyle\int_0^{+\infty}x^{s-1}\ee^{-x}\,\dd x$ 收敛当且仅当 $s>0$；且 $\Gamma(s)$ 在 $(0,+\infty)$ 上连续。
+\end{proposition}
+\begin{proof}
+拆成 $\int_0^1+\int_1^{+\infty}$。当 $0<x\le1$ 时 $0<x^{s-1}\ee^{-x}\le x^{s-1}$，由式~\eqref{eq:ch17-p}，$\int_0^1$ 当且仅当 $s>0$ 时收敛；$s\le0$ 时 $x^{s-1}\ee^{-x}\ge\ee^{-1}x^{s-1}$，故发散。当 $x\ge1$ 时 $\ee^x$ 比任意幂增长得快，故 $x^{s-1}\ee^{-x}\le C_sx^{-2}$，$\int_1^{+\infty}$ 对一切 $s$ 收敛。在任意 $[\delta,S]\subset(0,+\infty)$ 上，被积函数分别被 $x^{\delta-1}$（$0<x\le1$）与 $x^{S-1}\ee^{-x}$（$x\ge1$）控制，由 M-判别法（瑕积分情形同理）与连续性定理，$\Gamma$ 在 $(0,+\infty)$ 上连续。
+\end{proof}
+
+\begin{theorem}[递推关系与阶乘]\label{thm:ch17-gamma-rec}
+对 $s>0$ 有 $\Gamma(s+1)=s\Gamma(s)$，从而 $\Gamma(n+1)=n!$（$n=0,1,2,\dots$），且 $\Gamma(1)=1$。
+\end{theorem}
+\begin{proof}
+由分部积分，$\Gamma(s+1)=\int_0^{+\infty}x^s\ee^{-x}\dd x=\bigl[-x^s\ee^{-x}\bigr]_0^{+\infty}+s\int_0^{+\infty}x^{s-1}\ee^{-x}\dd x$。当 $s>0$ 时边界项在 $0$ 与 $+\infty$ 处都为零，故 $\Gamma(s+1)=s\Gamma(s)$。又 $\Gamma(1)=\int_0^{+\infty}\ee^{-x}\dd x=1$，逐次使用递推式得 $\Gamma(n+1)=n!$。
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.74\textwidth, height=0.34\textwidth,
+      axis lines=left, xmin=0, xmax=4.6, ymin=0, ymax=9.2,
+      xlabel={$s$}, ylabel={$\Gamma(s)$},
+      tick label style={font=\scriptsize}, label style={font=\small},
+      samples=120,
+    ]
+      \addplot[accent, very thick, smooth] coordinates {
+        (0.15,6.2203) (0.2,4.5908) (0.25,3.6256) (0.3,2.9916) (0.35,2.5461)
+        (0.4,2.2182) (0.45,1.9681) (0.5,1.7725) (0.55,1.6161) (0.6,1.4892)
+        (0.65,1.3848) (0.7,1.2981) (0.75,1.2254) (0.8,1.1642) (0.85,1.1125)
+        (0.9,1.0686) (0.95,1.0315) (1.0,1.0000) (1.05,0.9735) (1.1,0.9514)
+        (1.15,0.9330) (1.2,0.9182) (1.25,0.9064) (1.3,0.8975) (1.35,0.8912)
+        (1.4,0.8873) (1.45,0.8857) (1.5,0.8862) (1.55,0.8889) (1.6,0.8935)
+        (1.65,0.9001) (1.7,0.9086) (1.75,0.9191) (1.8,0.9314) (1.85,0.9456)
+        (1.9,0.9618) (1.95,0.9799) (2.0,1.0000) (2.1,1.0465) (2.2,1.1018)
+        (2.3,1.1667) (2.4,1.2422) (2.5,1.3293) (2.6,1.4296) (2.7,1.5447)
+        (2.8,1.6765) (2.9,1.8274) (3.0,2.0000) (3.1,2.1976) (3.2,2.4240)
+        (3.3,2.6834) (3.4,2.9812) (3.5,3.3234) (3.6,3.7170) (3.7,4.1707)
+        (3.8,4.6942) (3.9,5.2993) (4.0,6.0000) (4.1,6.8126) (4.2,7.7567)
+        (4.3,8.8553)
+      };
+      \addplot[only marks, mark=*, mark size=1.8pt, color=accentdark] coordinates {
+        (0.5,1.7725) (1,1) (2,1) (3,2) (4,6)
+      };
+      \node[font=\scriptsize, accentdark, align=left] at (axis cs:2.35,7.15)
+        {整数点 $\Gamma(n+1)=n!$：\\ $(1,1),(2,1),(3,2),(4,6)$};
+      \node[font=\scriptsize, accent, align=left] at (axis cs:1.0,8.45)
+        {$\Gamma(s)\to+\infty$\\（$s\to0^+$）};
+      \node[font=\scriptsize, accent] at (axis cs:1.05,1.95) {$\Gamma(\frac12)=\sqrt{\pi}$};
+      \node[font=\scriptsize, accentdark] at (axis cs:2.55,0.38)
+        {最小值约 $0.8856$（$s\approx1.46$）};
+      \draw[->, accent!70, thin] (axis cs:2.2,0.5) -- (axis cs:1.48,0.88);
+    \end{axis}
+  \end{tikzpicture}
+  \caption{$\Gamma$ 函数的图像：在 $(0,+\infty)$ 上连续，$s\to0^+$ 时趋于 $+\infty$，在 $s\approx1.46$ 处取最小值约 $0.8856$；整数点 $(n+1,n!)$ 对应阶乘}
+  \label{fig:ch17-gamma}
+\end{figure}
+
+\begin{definition}[Beta 函数]\label{def:ch17-beta}
+对 $p>0$、$q>0$，定义
+\[
+  B(p,q)=\int_0^1x^{p-1}(1-x)^{q-1}\,\dd x ,
+\]
+称为\term{Beta 函数}（$B$ 函数）。
+\end{definition}
+
+\begin{proposition}[收敛域、对称性与三角形式]\label{prop:ch17-beta-conv}
+积分 $B(p,q)$ 收敛当且仅当 $p>0$ 且 $q>0$；且 $B(p,q)=B(q,p)$，$B(p,1)=\dfrac1p$，并有
+\begin{equation}\label{eq:ch17-beta-trig}
+  B(p,q)=2\int_0^{\pi/2}\sin^{2p-1}\theta\cos^{2q-1}\theta\,\dd\theta .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$x\to0^+$ 时 $(1-x)^{q-1}\to1$，被积函数与 $x^{p-1}$ 同阶；$x\to1^-$ 时与 $(1-x)^{q-1}$ 同阶，故收敛当且仅当 $p>0$、$q>0$。作代换 $x=1-t$ 得对称性；直接积分得 $B(p,1)=\frac1p$；令 $x=\sin^2\theta$，$\dd x=2\sin\theta\cos\theta\,\dd\theta$，即得式~\eqref{eq:ch17-beta-trig}。
+\end{proof}
+
+\begin{theorem}[Beta 与 Gamma 的关系]\label{thm:ch17-beta-gamma}
+对 $p>0$、$q>0$，
+\begin{equation}\label{eq:ch17-betagamma}
+  B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}.
+\end{equation}
+\end{theorem}
+\begin{proof}[证明思路]
+利用第 13 章二重积分换元法（被积函数非负）：
+\[
+  \Gamma(p)\Gamma(q)
+  =\int_0^{+\infty}\int_0^{+\infty}u^{p-1}v^{q-1}\ee^{-(u+v)}\,\dd u\,\dd v .
+\]
+令 $u=xt$、$v=(1-x)t$（$x\in(0,1)$，$t>0$），雅可比行列式为 $t$，得
+\[
+  \Gamma(p)\Gamma(q)
+  =\int_0^1x^{p-1}(1-x)^{q-1}\,\dd x\int_0^{+\infty}t^{p+q-1}\ee^{-t}\,\dd t
+  =B(p,q)\,\Gamma(p+q),
+\]
+即得式~\eqref{eq:ch17-betagamma}。
+\end{proof}
+
+\begin{theorem}[$\Gamma(1/2)=\sqrt\pi$ 与高斯积分]\label{thm:ch17-gamma-half}
+\[
+  \Gamma\left(\frac12\right)=\sqrt\pi,\qquad
+  \int_0^{+\infty}\ee^{-x^2}\,\dd x=\frac{\sqrt\pi}{2}.
+\]
+\end{theorem}
+\begin{proof}
+令 $x=\sin^2\theta$ 得 $B\left(\frac12,\frac12\right)=\int_0^1\frac{\dd x}{\sqrt{x(1-x)}}=\int_0^{\pi/2}2\,\dd\theta=\pi$。由定理~\ref{thm:ch17-beta-gamma} 及 $\Gamma(1)=1$，$\Gamma(\frac12)^2=B(\frac12,\frac12)=\pi$；又 $\Gamma(\frac12)>0$，故 $\Gamma(\frac12)=\sqrt\pi$。再令 $t=x^2$，则 $\dd x=\frac{\dd t}{2\sqrt t}$，
+\[
+  \int_0^{+\infty}\ee^{-x^2}\,\dd x
+  =\frac12\int_0^{+\infty}t^{-1/2}\ee^{-t}\,\dd t
+  =\frac12\Gamma\left(\frac12\right)=\frac{\sqrt\pi}{2}.
+\]
+\end{proof}
+
+\begin{example}[Euler 积分的两个应用]\label{ex:ch17-euler-apps}
+(1) 用 Beta 函数导出 Wallis 公式 $\displaystyle I_{2k}=\int_0^{\pi/2}\sin^{2k}x\,\dd x=\frac{(2k-1)!!}{(2k)!!}\cdot\frac{\pi}{2}$，并求 $I_6$；
+(2) 用 $\Gamma\left(\frac12\right)=\sqrt\pi$ 计算 $\displaystyle\int_{-\infty}^{+\infty}\ee^{-x^2/2}\,\dd x$。
+\end{example}
+\begin{solution}
+(1) 取 $p=k+\frac12$、$q=\frac12$，由式~\eqref{eq:ch17-beta-trig} 得 $I_{2k}=\frac12B(k+\frac12,\frac12)=\frac{\Gamma(k+\frac12)\Gamma(\frac12)}{2\Gamma(k+1)}$。由 $\Gamma(\frac12)=\sqrt\pi$ 与定理~\ref{thm:ch17-gamma-rec}，归纳得 $\Gamma(k+\frac12)=\frac{(2k-1)!!}{2^k}\sqrt\pi$，于是
+\[
+  I_{2k}=\frac{(2k-1)!!}{2^k}\cdot\frac{\pi}{2k!}
+  =\frac{(2k-1)!!}{(2k)!!}\cdot\frac{\pi}{2}
+  \qquad\bigl((2k)!!=2^kk!\bigr).
+\]
+取 $k=3$ 得 $I_6=\frac{5!!}{6!!}\cdot\frac{\pi}{2}=\frac{15}{48}\cdot\frac{\pi}{2}=\frac{5\pi}{32}$。
+
+(2) 令 $x=\sqrt2\,t$，则 $\int_{-\infty}^{+\infty}\ee^{-x^2/2}\dd x=\sqrt2\int_{-\infty}^{+\infty}\ee^{-t^2}\dd t=2\sqrt2\int_0^{+\infty}\ee^{-t^2}\dd t=2\sqrt2\cdot\frac{\sqrt\pi}{2}=\sqrt{2\pi}$；两边除以 $\sqrt{2\pi}$ 得 $\int_{-\infty}^{+\infty}\frac1{\sqrt{2\pi}}\ee^{-x^2/2}\,\dd x=1$，这正是正态分布密度的归一化。
+\end{solution}
+
+\begin{history}[从阶乘到 Euler 积分]\label{his:ch17-euler}
+把阶乘推广到非整数是 18 世纪分析学的一个核心问题。欧拉在 1729 年致哥德巴赫的信中开始系统研究这一插值问题，考察了形如 $\int_0^1(-\ln x)^{s-1}\,\dd x$ 的积分；后来他进一步得到 $\int_0^{+\infty}x^{s-1}\ee^{-x}\,\dd x$ 的形式。19 世纪，Legendre 采用了 $\Gamma$ 记号，Binet 引入了 $B$ 记号，这两类积分后来被统称为 Euler 积分；今天阶乘、Wallis 公式与正态积分都统一在 $\Gamma$ 函数的框架下。
+\end{history}
+
+\section{数值积分}\label{sec:ch17-numeric}
+
+第 10 章已初步介绍梯形公式与 Simpson 公式。实际计算中，我们不仅关心“算出一个数”，还关心“误差有多大、怎样用较少的节点达到较高精度”。本节把这两个公式系统化：先给出复化公式与余项，再讨论代数精度与 Romberg 外推。
+
+\subsection{复化梯形与复化 Simpson 公式}
+
+把 $[a,b]$ 等分为 $n$ 份，步长 $h=\dfrac{b-a}{n}$，节点 $x_i=a+ih$，记 $f_i=f(x_i)$。在每个小区间上用弦代替曲线，得\term{复化梯形公式}
+\begin{equation}\label{eq:ch17-trap}
+  T_n=\frac h2\Bigl[f_0+2\sum_{i=1}^{n-1}f_i+f_n\Bigr].
+\end{equation}
+把相邻两个小区间合在一起，用过三点的抛物线代替曲线（要求 $n$ 为偶数），得\term{复化 Simpson 公式}
+\begin{equation}\label{eq:ch17-simpson}
+  S_n=\frac h3\Bigl[f_0+4(f_1+f_3+\cdots+f_{n-1})+2(f_2+f_4+\cdots+f_{n-2})+f_n\Bigr],
+\end{equation}
+系数按 $1,4,2,4,2,\dots,4,1$ 排列。
+
+\begin{theorem}[复化梯形公式的余项]\label{thm:ch17-trap-error}
+设 $f\in C^2[a,b]$，$h=\dfrac{b-a}{n}$，则存在 $\xi\in(a,b)$ 使
+\begin{equation}\label{eq:ch17-trap-error}
+  \int_a^b f(x)\,\dd x-T_n=-\frac{b-a}{12}h^2f''(\xi),
+\end{equation}
+故 $\abs{R_T}\le\dfrac{b-a}{12}M_2h^2$，其中 $M_2=\max_{[a,b]}\abs{f''}$。
+\end{theorem}
+\begin{proof}[证明思路]
+在 $[x_{i-1},x_i]$ 上对 $w(x)=(x-x_{i-1})(x_i-x)$ 用分部积分，得
+\[
+  \int_{x_{i-1}}^{x_i}f(x)\,\dd x-\frac h2(f_{i-1}+f_i)
+  =-\int_{x_{i-1}}^{x_i}f''(x)\frac{(x-x_{i-1})(x_i-x)}{2}\,\dd x .
+\]
+右端权函数非负且积分为 $\frac{h^3}{6}$，由 $f''$ 连续及介值定理，它等于 $-\frac{h^3}{12}f''(\eta_i)$。对 $i=1,\dots,n$ 求和得 $\int_a^b f\dd x-T_n=-\frac{h^3}{12}\sum f''(\eta_i)$，右端是 $-\frac{(b-a)h^2}{12}$ 乘以 $f''$ 的加权平均；由 $f''$ 连续及介值定理，该平均等于某个 $f''(\xi)$，即得式~\eqref{eq:ch17-trap-error}。
+\end{proof}
+
+\begin{theorem}[复化 Simpson 公式的余项]\label{thm:ch17-simpson-error}
+设 $f\in C^4[a,b]$，$n$ 为偶数，$h=\dfrac{b-a}{n}$，则存在 $\xi\in(a,b)$ 使
+\begin{equation}\label{eq:ch17-simpson-error}
+  \int_a^b f(x)\,\dd x-S_n=-\frac{b-a}{180}h^4f^{(4)}(\xi),
+\end{equation}
+故 $\abs{R_S}\le\dfrac{b-a}{180}M_4h^4$，其中 $M_4=\max_{[a,b]}\abs{f^{(4)}}$。
+\end{theorem}
+其证明思路与梯形余项类似：对单面板 $[x_{i-1},x_{i+1}]$ 作带积分余项的泰勒展开，利用 Simpson 公式对三次多项式精确，可得单面板误差 $-\frac{h^5}{90}f^{(4)}(\zeta_i)$；再对 $n/2$ 个面板求和，由 $f^{(4)}$ 连续即得式~\eqref{eq:ch17-simpson-error}。
+
+\begin{definition}[代数精度]\label{def:ch17-algprec}
+若数值积分公式对次数不超过 $m$ 的多项式都精确成立，而对某个 $m+1$ 次多项式不精确成立，则称该公式具有 $m$ 次\term{代数精度}。
+\end{definition}
+
+由式~\eqref{eq:ch17-trap-error}，$T_1$ 的余项含因子 $f''$，故对一次多项式精确，对 $f(x)=x^2$ 有 $T_1=\frac12\ne\frac13=\int_0^1x^2\dd x$，代数精度为 $1$。由式~\eqref{eq:ch17-simpson-error}，$S_2$ 的余项含因子 $f^{(4)}$，故对三次以下多项式精确；对 $f(x)=x^4$ 有 $S_2=\frac16(0+4\cdot\frac1{16}+1)=\frac5{24}\ne\frac15=\int_0^1x^4\dd x$，代数精度为 $3$。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[x=3.3cm,y=2.6cm,>=Stealth]
+      \fill[accent!20] plot[domain=0:1,samples=80] (\x,{sin(180*\x)}) -- (1,0) -- (0,0) -- cycle;
+      \draw[->,accent] (-0.05,0) -- (1.16,0) node[below] {$x$};
+      \draw[->,accent] (0,-0.06) -- (0,1.22) node[left] {$y$};
+      \draw[thick,accent] plot[domain=0:1,samples=100] (\x,{sin(180*\x)});
+      \draw[pitFrame,thick,dashed] (0,0) -- (1,0);
+      \fill[accent] (0.5,1) circle (1.3pt);
+      \node[below,font=\scriptsize] at (0,0) {$0$};
+      \node[below,font=\scriptsize] at (0.5,0) {$\frac12$};
+      \node[below,font=\scriptsize] at (1,0) {$1$};
+      \node[accent,font=\scriptsize] at (0.17,0.98) {$y=\sin\pi x$};
+      \node[pitFrame,font=\scriptsize] at (0.78,0.16) {弦};
+      \node[font=\scriptsize] at (0.5,-0.34) {(a) 梯形公式};
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[x=3.3cm,y=2.6cm,>=Stealth]
+      \fill[pitFrame!22] (0,0) -- plot[domain=0:0.5,samples=50] (\x,{4*\x*(1-\x)}) -- plot[domain=0.5:0,samples=60] (\x,{sin(180*\x)}) -- cycle;
+      \fill[accent!25] (0.5,1) -- plot[domain=0.5:1,samples=60] (\x,{sin(180*\x)}) -- plot[domain=1:0.5,samples=50] (\x,{4*\x*(1-\x)}) -- cycle;
+      \draw[->,accent] (-0.05,0) -- (1.16,0) node[below] {$x$};
+      \draw[->,accent] (0,-0.06) -- (0,1.22) node[left] {$y$};
+      \draw[thick,accent] plot[domain=0:1,samples=100] (\x,{sin(180*\x)});
+      \draw[pitFrame,thick,dashed] plot[domain=0:1,samples=80] (\x,{4*\x*(1-\x)});
+      \foreach \x in {0,0.5,1}{\fill[accentdark] (\x,{sin(180*\x)}) circle (1.3pt);}
+      \node[below,font=\scriptsize] at (0,0) {$0$};
+      \node[below,font=\scriptsize] at (0.5,0) {$\frac12$};
+      \node[below,font=\scriptsize] at (1,0) {$1$};
+      \node[accent,font=\scriptsize] at (0.15,0.98) {$y=\sin\pi x$};
+      \node[pitFrame,font=\scriptsize] at (0.83,1.10) {抛物线};
+      \node[font=\scriptsize] at (0.5,-0.34) {(b) Simpson 公式};
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{数值积分的几何意义（$f(x)=\sin\pi x$）：(a) 梯形公式用弦代替曲线，$T_1=0$；(b) Simpson 公式用经过三点的抛物线代替曲线，$S_2=\frac23$，精确值 $\frac2\pi\approx0.6366$；本例中抛物线始终位于曲线上方，误差同号，但 Simpson 误差远小于梯形}
+  \label{fig:ch17-numeric}
+\end{figure}
+
+\begin{example}[$n=4$ 的梯形与 Simpson 公式]\label{ex:ch17-numeric-ln2}
+用 $n=4$ 的复化梯形公式与复化 Simpson 公式计算 $\displaystyle\int_0^1\frac{\dd x}{1+x}$，并与精确值 $\ln2$ 比较。
+\end{example}
+\begin{solution}
+步长 $h=\dfrac14$，节点及函数值为
+\[
+  \begin{array}{c|ccccc}
+    x_i & 0 & \frac14 & \frac12 & \frac34 & 1\\ \hline
+    f_i & 1 & \frac45 & \frac23 & \frac47 & \frac12
+  \end{array}
+\]
+由式~\eqref{eq:ch17-trap}、式~\eqref{eq:ch17-simpson}，
+\[
+  T_4=\frac18\Bigl[1+2\Bigl(\frac45+\frac23+\frac47\Bigr)+\frac12\Bigr]
+  =\frac{1171}{1680}\approx0.697024,
+\]
+\[
+  S_4=\frac1{12}\Bigl[1+4\cdot\frac45+2\cdot\frac23+4\cdot\frac47+\frac12\Bigr]
+  =\frac{1747}{2520}\approx0.693254 .
+\]
+精确值 $\ln2=0.69314718\ldots$，$T_4$ 的误差约为 $3.88\times10^{-3}$，$S_4$ 的误差约为 $1.07\times10^{-4}$，Simpson 公式的误差约为梯形公式的 $1/36$。在 $[0,1]$ 上 $\abs{f''}\le2$、$\abs{f^{(4)}}\le24$，由余项公式得 $\abs{R_T}\le\frac1{96}\approx1.04\times10^{-2}$、$\abs{R_S}\le\frac1{1920}\approx5.21\times10^{-4}$，实际误差都在界内。
+\end{solution}
+
+\subsection{\eng{Romberg} 外推}
+
+当 $f$ 足够光滑时，复化梯形公式的误差有展开 $T_n=I+c_2h^2+c_4h^4+\cdots$（$h=\frac{b-a}{n}$）。把步长减半得 $T_{2n}=I+c_2\frac{h^2}{4}+c_4\frac{h^4}{16}+\cdots$，于是
+\[
+  \frac{4T_{2n}-T_n}{3}=I-\frac{c_4}{4}h^4+\cdots ,
+\]
+消去了 $h^2$ 项；而 $S_{2n}=\dfrac{4T_{2n}-T_n}{3}$ 正是步长 $\frac h2$ 的复化 Simpson 公式。继续用 $h^4$、$h^6$ 项作同样的消去，就得到精度越来越高的近似值，这就是 \eng{Romberg} 外推。设 $T_{2^k}$ 已知，按
+\begin{equation}\label{eq:ch17-romberg}
+  R_{k,0}=T_{2^k},\qquad
+  R_{k,j}=\frac{4^jR_{k,j-1}-R_{k-1,j-1}}{4^j-1}\quad(j=1,\dots,k)
+\end{equation}
+生成下三角表，其中 $R_{k,1}=S_{2^k}$，$R_{k,2}$ 是更高阶的外推值。为减少计算量，$T_{2n}$ 可由 $T_n$ 递推：
+\begin{equation}\label{eq:ch17-doubling}
+  T_{2n}=\frac12T_n+\frac h2\sum_{i=0}^{n-1}f\left(a+\Bigl(i+\frac12\Bigr)h\right),\qquad h=\frac{b-a}{n},
+\end{equation}
+即每加密一次只需计算新增的中点函数值。例如对例~\ref{ex:ch17-numeric-ln2} 的积分，算得 $T_2=0.708333$，$T_4=0.697024$，$T_8=0.694122$，于是 $S_4=0.693254$，$S_8=0.693155$，再外推得 $R_{3,2}=\frac{16S_8-S_4}{15}\approx0.693148$；与 $\ln2=0.69314718\ldots$ 比较，$T_8$、$S_8$、$R_{3,2}$ 的误差分别约为 $9.75\times10^{-4}$、$7.35\times10^{-6}$、$7.2\times10^{-7}$，精度逐级提高。
+
+\begin{tip}[误差阶与事后估计]\label{tip:ch17-numeric}
+步长减半时，梯形公式的误差约缩小为 $1/4$，Simpson 公式的误差约缩小为 $1/16$。实际计算中常先算 $T_n$ 与 $T_{2n}$，用 $\abs{T_{2n}-I}\approx\frac{\abs{T_n-T_{2n}}}{3}$ 作事后误差估计（$\frac{\abs{T_n-T_{2n}}}{3}$ 是 $T_{2n}$ 的误差，而非 $T_n$ 的）；Simpson 公式相应有 $\abs{S_{2n}-I}\approx\frac{\abs{S_n-S_{2n}}}{15}$。若需更高精度，可按 Romberg 表逐列外推。注意：Simpson 公式要求 $n$ 为偶数；误差公式中的 $h$ 是子区间长度 $\frac{b-a}{n}$，不是面板长度；Romberg 外推要求 $f$ 足够光滑，否则未必改善精度。
+\end{tip}
+
+\section{积分不等式与综合}\label{sec:ch17-ineq}
+
+第 10 章已给出若干基本不等式（如 $\abs{\int_a^b f}\le\int_a^b\abs f$、估值定理）。本节再介绍三件有力工具：Cauchy--Schwarz 不等式、加权积分中值定理、凸函数的 Hermite--Hadamard 不等式，并通过综合例题展示它们与前面各节的配合。
+
+\begin{theorem}[Cauchy--Schwarz 积分不等式]\label{thm:ch17-cauchy}
+设 $f,g$ 在 $[a,b]$ 上连续，则
+\begin{equation}\label{eq:ch17-cauchy}
+  \left(\int_a^b f(x)g(x)\,\dd x\right)^2
+  \le\int_a^b f^2(x)\,\dd x\int_a^b g^2(x)\,\dd x .
+\end{equation}
+等号成立当且仅当 $f,g$ 线性相关，即存在不全为零的常数 $\alpha,\beta$ 使 $\alpha f+\beta g\equiv0$。
+\end{theorem}
+\begin{proof}
+令 $Q(\lambda)=\int_a^b\bigl[f(x)+\lambda g(x)\bigr]^2\dd x\ge0$。若 $\int_a^b g^2=0$，由 $g$ 连续得 $g\equiv0$，式~\eqref{eq:ch17-cauchy} 两端均为零；以下设 $\int_a^b g^2>0$。展开得 $Q(\lambda)=\lambda^2\int_a^b g^2+2\lambda\int_a^b fg+\int_a^b f^2\ge0$ 对一切 $\lambda\in\R$ 成立，故判别式非正，即 $4(\int_a^b fg)^2-4\int_a^b f^2\int_a^b g^2\le0$，得式~\eqref{eq:ch17-cauchy}。等号成立当且仅当存在 $\lambda_0$ 使 $Q(\lambda_0)=0$，即 $f+\lambda_0g\equiv0$（被积函数连续非负且积分为零）。
+\end{proof}
+
+在式~\eqref{eq:ch17-cauchy} 中取 $g\equiv1$，得 $\left(\int_a^b f\right)^2\le(b-a)\int_a^b f^2$；若 $f>0$，把 $f$ 换成 $\sqrt f$、$g$ 换成 $1/\sqrt f$，得
+\[
+  \int_a^b f(x)\,\dd x\int_a^b\frac{\dd x}{f(x)}\ge(b-a)^2 .
+\]
+两式的等号都当且仅当 $f$ 为常数。
+
+\begin{theorem}[加权积分中值定理]\label{thm:ch17-weighted-mvt}
+设 $f,g$ 在 $[a,b]$ 上连续，$g(x)\ge0$，且 $\int_a^b g(x)\,\dd x>0$。则存在 $\xi\in[a,b]$ 使
+\begin{equation}\label{eq:ch17-weighted-mvt}
+  \int_a^b f(x)g(x)\,\dd x=f(\xi)\int_a^b g(x)\,\dd x .
+\end{equation}
+\end{theorem}
+\begin{proof}
+设 $m$、$M$ 为 $f$ 在 $[a,b]$ 上的最小值与最大值。由 $g\ge0$ 得 $m\int_a^b g\le\int_a^b fg\le M\int_a^b g$。因 $\int_a^b g>0$，令 $\mu=\frac{\int_a^b fg}{\int_a^b g}$，则 $m\le\mu\le M$。由 $f$ 连续及介值定理，存在 $\xi\in[a,b]$ 使 $f(\xi)=\mu$，即得式~\eqref{eq:ch17-weighted-mvt}。
+\end{proof}
+
+取 $g\equiv1$ 就回到第 10 章的积分中值定理。若进一步 $f$ 非常数且 $g>0$，则 $m<\mu<M$，$\xi$ 可取在 $(a,b)$ 内。例如取 $f(x)=x$、$g(x)=\sqrt x$、$[a,b]=[0,1]$，由 $\int_0^1x^{3/2}\dd x=\xi\int_0^1x^{1/2}\dd x$ 得 $\xi=\frac35$。
+
+\begin{proposition}[凸函数的积分不等式]\label{prop:ch17-hermite}
+设 $f$ 在 $[a,b]$ 上连续且为凸函数，则
+\begin{equation}\label{eq:ch17-hermite}
+  f\left(\frac{a+b}{2}\right)
+  \le\frac1{b-a}\int_a^b f(x)\,\dd x
+  \le\frac{f(a)+f(b)}{2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+记 $m=\frac{a+b}{2}$。对任意 $x\in[a,b]$，点 $x$ 与 $a+b-x$ 的中点是 $m$，由凸性，$f(m)\le\frac{f(x)+f(a+b-x)}{2}$。两边积分并用区间再现公式 $\int_a^b f(a+b-x)\dd x=\int_a^b f\dd x$，得 $(b-a)f(m)\le\int_a^b f$。再由凸函数图像位于弦的下方，$f(x)\le\frac{b-x}{b-a}f(a)+\frac{x-a}{b-a}f(b)$，两边积分得 $\int_a^b f\le\frac{b-a}{2}[f(a)+f(b)]$，从而式~\eqref{eq:ch17-hermite} 成立。
+\end{proof}
+
+几何上，式~\eqref{eq:ch17-hermite} 的左端是中点处的高，右端是梯形的高，故对凸函数，中点矩形低估积分、梯形高估积分；这也解释了定理~\ref{thm:ch17-trap-error} 中 $f''>0$ 时 $T_n>\int_a^b f$。
+
+\begin{example}[单调函数的积分不等式]\label{ex:ch17-chebyshev}
+设 $f$ 在 $[0,1]$ 上连续且单调增加。证明 $\displaystyle\int_0^1xf(x)\,\dd x\ge\frac12\int_0^1f(x)\,\dd x$。
+\end{example}
+\begin{solution}
+考察二重积分
+\[
+  J=\int_0^1\int_0^1(x-y)\bigl[f(x)-f(y)\bigr]\dd x\,\dd y .
+\]
+因为 $f$ 单调增加，$(x-y)$ 与 $f(x)-f(y)$ 同号（或至少一个为零），故被积函数非负，$J\ge0$。展开并逐项积分，注意 $\int_0^1x\,\dd x=\frac12$，得 $J=2\int_0^1xf(x)\,\dd x-\int_0^1f(x)\,\dd x$。由 $J\ge0$ 即得所证不等式；等号成立当且仅当 $f$ 为常数。
+\end{solution}
+
+\begin{summary}
+本章要点：
+\begin{enumerate}
+  \item 区间再现公式 $\int_a^b f(x)\dd x=\int_a^b f(a+b-x)\dd x$；若 $f(a+b-x)=f(x)$ 则积分为 $2\int_a^m f$，若 $f(a+b-x)=-f(x)$ 则为 $0$。配对求和如 $\int_0^{\pi/2}\frac{\sin^nx}{\sin^nx+\cos^nx}\dd x=\frac\pi4$；倒代换、指数代换与分部积分递推（如 $\int_0^1(1-x^2)^n\dd x=\frac{(2n)!!}{(2n+1)!!}$）是常用技巧。
+  \item 反常积分“先积分、再取极限”，混合情形必须拆开且每段都收敛；$p$-积分基准：$\int_1^{+\infty}x^{-p}\dd x$ 收敛 $\iff p>1$，$\int_0^1x^{-p}\dd x$ 收敛 $\iff p<1$。非负函数的比较判别法及极限形式；绝对收敛必收敛，反之不然；Dirichlet 判别法处理“有界振荡 $\times$ 单调衰减”，如 $\int_1^{+\infty}\frac{\sin x}{x}\dd x$ 条件收敛、$\int_0^{+\infty}\frac{\sin x}{x}\dd x=\frac{\pi}{2}$。
+  \item 含参正常积分：$f$ 连续 $\Rightarrow$ 连续；$f,f_t$ 连续 $\Rightarrow$ 可在积分号下求导；矩形上连续 $\Rightarrow$ 可交换积分次序。含参反常积分：一致收敛（$\sup_t\abs{\int_A^{+\infty}f}\to0$）；Weierstrass M-判别法；一致收敛加连续 $\Rightarrow$ 连续；$f_t$ 一致收敛 $\Rightarrow$ 可在积分号下求导。
+  \item Euler 积分：$\Gamma(s)=\int_0^{+\infty}x^{s-1}\ee^{-x}\dd x\ (s>0)$，$\Gamma(s+1)=s\Gamma(s)$，$\Gamma(n+1)=n!$，$\Gamma(\frac12)=\sqrt\pi$；$B(p,q)=\int_0^1x^{p-1}(1-x)^{q-1}\dd x\ (p,q>0)$，$B(p,q)=B(q,p)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}=2\int_0^{\pi/2}\sin^{2p-1}\theta\cos^{2q-1}\theta\dd\theta$；$\int_0^{+\infty}\ee^{-x^2}\dd x=\frac{\sqrt\pi}{2}$，$\int_{-\infty}^{+\infty}\ee^{-x^2/2}\dd x=\sqrt{2\pi}$。
+  \item 数值积分：$T_n=\frac h2[f_0+2\sum_{i=1}^{n-1}f_i+f_n]$，余项 $-\frac{b-a}{12}h^2f''(\xi)$，代数精度 $1$；$S_n=\frac h3[f_0+4(f_1+f_3+\cdots)+2(f_2+f_4+\cdots)+f_n]$（$n$ 偶），余项 $-\frac{b-a}{180}h^4f^{(4)}(\xi)$，代数精度 $3$；Romberg 外推 $R_{k,0}=T_{2^k}$，$R_{k,j}=\frac{4^jR_{k,j-1}-R_{k-1,j-1}}{4^j-1}$。
+  \item 积分不等式：Cauchy--Schwarz $(\int fg)^2\le\int f^2\int g^2$；加权中值定理 $\int fg=f(\xi)\int g$（$g\ge0$）；凸函数的 Hermite--Hadamard 不等式 $f(\frac{a+b}{2})\le\frac1{b-a}\int_a^b f\le\frac{f(a)+f(b)}2$。
+  \item 易错点：比较判别法要求非负；$f\to0$ 不保证收敛；混合反常积分必须拆开；含参积分求导、交换次序前要验证一致收敛或连续性；Beta 的收敛条件 $p>0,q>0$ 缺一不可；Simpson 要求 $n$ 偶数，误差公式中 $h$ 是子区间长度；使用 Cauchy--Schwarz 时注意等号条件与“配什么函数”。
+\end{enumerate}
+\end{summary}
+
+\begin{exercises}
+  \item 用区间再现公式计算：(1) $\displaystyle\int_0^{\pi/2}\frac{\dd x}{1+\tan^{\sqrt2}x}$；(2) $\displaystyle\int_0^{\pi/4}\ln(1+\tan x)\,\dd x$。
+  \item 设 $I_n=\displaystyle\int_0^{\pi/4}\tan^nx\,\dd x$。求 $I_n$ 的递推式，并计算 $I_2$、$I_3$。
+  \item 计算反常积分：(1) $\displaystyle\int_1^{+\infty}\frac{\ln x}{x^2}\,\dd x$；(2) $\displaystyle\int_0^1\frac{\ln x}{\sqrt x}\,\dd x$；(3) $\displaystyle\int_0^{+\infty}\frac{\dd x}{\sqrt x\,(1+x)}$；(4) $\displaystyle\int_1^{+\infty}\frac{\dd x}{x^2(1+x)}$。
+  \item 判断下列反常积分的敛散性：(1) $\displaystyle\int_1^{+\infty}\frac{\sin^2x}{x^2}\,\dd x$；(2) $\displaystyle\int_0^1\frac{\dd x}{x\sqrt{1-x}}$；(3) $\displaystyle\int_1^{+\infty}\frac{x}{x^2+1}\,\dd x$；(4) $\displaystyle\int_0^{+\infty}\frac{\ee^{-x}}{\sqrt x}\,\dd x$。
+  \item 证明 $\displaystyle\int_1^{+\infty}\frac{\sin x}{\sqrt x}\,\dd x$ 条件收敛。
+  \item 设 $I(t)=\displaystyle\int_0^1x^t\,\dd x$（$t>0$）。在积分号下求导两次，计算 $\displaystyle\int_0^1x^t\ln x\,\dd x$ 与 $\displaystyle\int_0^1x^t(\ln x)^2\,\dd x$。
+  \item 用交换积分次序计算 $\displaystyle\int_0^1\frac{x^3-x}{\ln x}\,\dd x$。
+  \item 计算 $\displaystyle\int_0^{+\infty}\frac{\ee^{-2x}-\ee^{-5x}}{x}\,\dd x$（可引入含参积分 $\displaystyle F(a)=\int_0^{+\infty}\frac{\ee^{-ax}-\ee^{-5x}}{x}\,\dd x$）。
+  \item 计算：(1) $\Gamma\left(\dfrac52\right)$；(2) $B(2,5)$；(3) $\displaystyle\int_0^1x^2(1-x)^3\,\dd x$。
+  \item 利用 Beta 函数计算：(1) $\displaystyle\int_0^{\pi/2}\sin^4x\cos^2x\,\dd x$；(2) $\displaystyle\int_0^1\frac{x^2}{\sqrt{1-x}}\,\dd x$。
+  \item 用 $n=4$ 的复化梯形公式与复化 Simpson 公式计算 $\displaystyle\int_0^1\frac{\sin x}{x}\,\dd x$，与精确值 $0.9460831\ldots$ 比较；再取 $n=8$ 并用外推公式 $S_{2n}=\dfrac{4T_{2n}-T_n}{3}$ 改善结果。
+  \item 设 $f$ 在 $[0,1]$ 上连续。证明 $\left(\int_0^1f(x)\dd x\right)^2\le\int_0^1f^2(x)\dd x$，并求等号成立条件；由此证明 $\displaystyle\int_0^1\sqrt{1+x^2}\,\dd x\le\frac2{\sqrt3}$。
+  \item 设 $f\in C^1[0,1]$ 且 $f(0)=0$。证明 $\displaystyle\int_0^1f^2(x)\,\dd x\le\frac12\int_0^1\bigl[f'(x)\bigr]^2\,\dd x$。
+  \item 设 $f$ 在 $[0,1]$ 上连续且 $f(x)>0$。证明 $\displaystyle\int_0^1f(x)\,\dd x\int_0^1\frac{\dd x}{f(x)}\ge1$。
+\end{exercises}
+
+\begin{answers}
+  1. (1) 令 $x\mapsto\dfrac\pi2-x$，得 $2I=\frac\pi2$，故 $I=\frac\pi4$；(2) 令 $x\mapsto\dfrac\pi4-x$，由 $1+\tan(\frac\pi4-x)=\dfrac2{1+\tan x}$ 得 $2I=\frac\pi4\ln2$，故 $I=\frac\pi8\ln2$。\quad
+  2. 由 $\tan^nx=\tan^{n-2}x(\sec^2x-1)$ 得 $I_n=\dfrac1{n-1}-I_{n-2}$（$n\ge2$），$I_0=\frac\pi4$，$I_1=\frac12\ln2$；故 $I_2=1-\frac\pi4$，$I_3=\frac12-\frac12\ln2$。\quad
+  3. (1) $1$（分部积分）；(2) $-4$（令 $t=\sqrt x$）；(3) $\pi$（拆成 $[0,1]$ 与 $[1,+\infty)$，再令 $t=\sqrt x$）；(4) $1-\ln2$（令 $x=1/t$，化为 $\int_0^1\frac{t}{1+t}\dd t$）。\quad
+  4. (1) 收敛（$\le\frac1{x^2}$）；(2) 发散（$x\to0^+$ 时与 $\frac1x$ 同阶）；(3) 发散（原函数 $\frac12\ln(x^2+1)\to+\infty$）；(4) 收敛（令 $t=\sqrt x$，化为 $2\int_0^{+\infty}\ee^{-t^2}\dd t=\sqrt\pi$）。\quad
+  5. 由 Dirichlet 判别法（$f=\sin x$，$g=x^{-1/2}$）知收敛；又 $\frac{\abs{\sin x}}{\sqrt x}\ge\frac{\sin^2x}{\sqrt x}=\frac1{2\sqrt x}-\frac{\cos2x}{2\sqrt x}$，第一项积分发散、第二项由 Dirichlet 判别法收敛，故非绝对收敛。\quad
+  6. $I(t)=\frac1{t+1}$，故 $I'(t)=\int_0^1x^t\ln x\,\dd x=-\frac1{(t+1)^2}$，$I''(t)=\int_0^1x^t(\ln x)^2\,\dd x=\frac2{(t+1)^3}$。\quad
+  7. $\frac{x^3-x}{\ln x}=\int_1^3x^y\dd y$，交换次序得 $\int_1^3\frac{\dd y}{1+y}=\ln2$。\quad
+  8. 设 $F(a)=\int_0^{+\infty}\frac{\ee^{-ax}-\ee^{-5x}}{x}\dd x$，则 $F'(a)=-\int_0^{+\infty}\ee^{-ax}\dd x=-\frac1a$，$F(5)=0$，故 $F(2)=F(5)-\int_2^5F'(a)\,\dd a=\int_2^5\frac{\dd a}{a}=\ln\frac52$。\quad
+  9. (1) $\frac{3\sqrt\pi}{4}$；(2) $\frac1{30}$；(3) $B(3,4)=\frac{2!\,3!}{6!}=\frac1{60}$。\quad
+  10. (1) $\frac12B(\frac52,\frac32)=\frac{\pi}{32}$；(2) $B(3,\frac12)=\frac{16}{15}$。\quad
+  11. $T_4\approx0.944514$（误差约 $-1.57\times10^{-3}$），$S_4\approx0.946087$（误差约 $3.9\times10^{-6}$）；$T_8\approx0.945691$，$S_8=\frac{4T_8-T_4}{3}\approx0.9460833$（误差约 $2.4\times10^{-7}$）。\quad
+  12. 取 $g\equiv1$ 用 Cauchy--Schwarz 即得；等号当且仅当 $f$ 为常数。又 $\int_0^1\sqrt{1+x^2}\dd x\le\left(\int_0^1\dd x\int_0^1(1+x^2)\dd x\right)^{1/2}=\left(\frac43\right)^{1/2}=\frac2{\sqrt3}$。\quad
+  13. 由 $f(x)=\int_0^xf'(t)\dd t$ 及 Cauchy--Schwarz，$f^2(x)\le x\int_0^xf'^2(t)\dd t\le x\int_0^1f'^2(t)\dd t$，再对 $x$ 从 $0$ 到 $1$ 积分得 $\int_0^1f^2\le\frac12\int_0^1f'^2$。\quad
+  14. 由 Cauchy--Schwarz，$\left(\int_0^1\dd x\right)^2=\left(\int_0^1\sqrt f\cdot\frac1{\sqrt f}\dd x\right)^2\le\int_0^1f\,\dd x\int_0^1\frac{\dd x}{f}$，即得；等号当且仅当 $f$ 为常数。
+\end{answers}
